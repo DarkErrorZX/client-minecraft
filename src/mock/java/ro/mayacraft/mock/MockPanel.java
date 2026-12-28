@@ -26,6 +26,8 @@ public final class MockPanel implements AutoCloseable {
     public final Map<String, String> files = new ConcurrentHashMap<>(Map.of("/plugins/", "", "/world/", "", "/plugins/LuckPerms/", "", "/plugins/chat.yml", "# Chat\nformat: '&7{name}'\ncooldown: 3\nlinks: false\n",
             "/server.properties", "#Minecraft server properties\r\ndifficulty=easy\r\ngamemode=survival\r\nmax-players=20\r\nmotd=\u00a76MayaCraft \u00a7aSurvival\r\nonline-mode=true\r\nview-distance=10\r\n",
             "/ops.json", "[\n  {\n    \"name\": \"Radu\",\n    \"level\": 4,\n    \"bypassesPlayerLimit\": false\n  }\n]\n", "/server.jar", "PK\0"));
+    public volatile String variable = "26.4.1";
+    public volatile String image = "yolks:java_21";
     private final HttpServer http;
     private final ServerSocket ws;
     private final ServerSocket minecraft;
@@ -38,7 +40,12 @@ public final class MockPanel implements AutoCloseable {
         http = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
         http.createContext("/", x -> {
             String path = x.getRequestURI().toString();
-            String body = new String(x.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
+            byte[] raw = x.getRequestBody().readAllBytes();
+            String body = new String(raw, StandardCharsets.UTF_8);
+            if (path.startsWith("/wings/")) {
+                wings(x, x.getRequestURI().getQuery(), new String(raw, StandardCharsets.ISO_8859_1));
+                return;
+            }
             requests.add(x.getRequestMethod() + " " + path + " " + body);
             String id = path.replaceAll("/api/client/servers/([^/]+).*", "$1");
             String out = "";
@@ -46,7 +53,12 @@ public final class MockPanel implements AutoCloseable {
             else if (path.endsWith("/resources")) out = "{\"attributes\":{\"current_state\":\"" + states.get(id) + "\",\"resources\":" + usage(37.4) + "}}";
             else if (path.endsWith("/websocket")) out = "{\"data\":{\"token\":\"jwt-" + id + "\",\"socket\":\"ws://127.0.0.1:" + ws.getLocalPort() + "/api/servers/" + id + "/ws\"}}";
             else if (path.contains("/files/")) out = files(x.getRequestURI().getPath().replaceAll(".*/files/", ""), x.getRequestURI().getQuery(), body);
-            else if (path.endsWith("/power")) states.put(id, "starting");
+            else if (path.endsWith("/power")) states.put(id, body.contains("stop") ? "offline" : "starting");
+            else if (path.endsWith("/startup")) out = "{\"data\":[{\"attributes\":{\"env_variable\":\"MINECRAFT_VERSION\",\"server_value\":\"" + variable + "\",\"default_value\":\"latest\",\"is_editable\":true}}],"
+                    + "\"meta\":{\"startup_command\":\"java -Xms128M -jar server.jar\",\"docker_images\":{\"Java 17\":\"yolks:java_17\",\"Java 21\":\"yolks:java_21\",\"Java 25\":\"yolks:java_25\"}}}";
+            else if (path.endsWith("/startup/variable")) variable = com.google.gson.JsonParser.parseString(body).getAsJsonObject().get("value").getAsString();
+            else if (path.endsWith("/docker-image")) image = com.google.gson.JsonParser.parseString(body).getAsJsonObject().get("docker_image").getAsString();
+            else if (path.matches("/api/client/servers/[^/]+")) out = "{\"attributes\":{\"docker_image\":\"" + image + "\"}}";
             byte[] b = out.getBytes(StandardCharsets.UTF_8);
             x.sendResponseHeaders(b.length == 0 ? 204 : 200, b.length == 0 ? -1 : b.length);
             x.getResponseBody().write(b);
@@ -55,7 +67,37 @@ public final class MockPanel implements AutoCloseable {
         http.start();
     }
 
+    /** Masina serverului: urcarile si descarcarile merg direct la ea, fara cheia API. */
+    private void wings(com.sun.net.httpserver.HttpExchange x, String query, String body) throws IOException {
+        if (x.getRequestHeaders().containsKey("Authorization")) requests.add("CHEIE TRIMISA LA WINGS");
+        byte[] out = new byte[0];
+        if (x.getRequestMethod().equals("POST")) {
+            String name = body.replaceAll("(?s).*?filename=\"([^\"]+)\".*", "$1");
+            int from = body.indexOf("\r\n\r\n") + 4;
+            String folder = query.substring(query.indexOf("directory=") + 10);
+            files.put((folder.endsWith("/") ? folder : folder + "/") + name, body.substring(from, body.lastIndexOf("\r\n--mayacraft")));
+        } else {
+            out = files.get(query.substring(query.indexOf("file=") + 5)).getBytes(StandardCharsets.ISO_8859_1);
+        }
+        x.sendResponseHeaders(200, out.length == 0 ? -1 : out.length);
+        x.getResponseBody().write(out);
+        x.close();
+    }
+
+    private void unzip(String root, String name) {
+        try (var zip = new java.util.zip.ZipInputStream(new java.io.ByteArrayInputStream(files.get(root + name).getBytes(StandardCharsets.ISO_8859_1)))) {
+            for (var e = zip.getNextEntry(); e != null; e = zip.getNextEntry()) {
+                for (int i = e.getName().indexOf('/'); i > 0; i = e.getName().indexOf('/', i + 1)) files.putIfAbsent(root + e.getName().substring(0, i + 1), "");
+                files.put(root + e.getName(), new String(zip.readAllBytes(), StandardCharsets.ISO_8859_1));
+            }
+        } catch (IOException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
     private String files(String what, String query, String body) {
+        if (what.equals("upload")) return "{\"attributes\":{\"url\":\"" + url() + "/wings/upload?token=t\"}}";
+        if (what.equals("download")) return "{\"attributes\":{\"url\":\"" + url() + "/wings/download?" + query + "\"}}";
         String arg = query == null ? "" : query.substring(query.indexOf('=') + 1);
         if (what.equals("contents")) return files.get(arg);
         if (what.equals("write")) files.put(arg, body);
@@ -65,7 +107,7 @@ public final class MockPanel implements AutoCloseable {
                     && !e.getKey().substring(in.length()).replaceAll("/$", "").contains("/")).map(e -> {
                         boolean dir = e.getKey().endsWith("/");
                         String name = e.getKey().substring(in.length()).replace("/", "");
-                        return "{\"attributes\":{\"name\":\"" + name + "\",\"size\":" + (name.endsWith(".jar") ? 61_500_000 : e.getValue().length()) + ",\"is_file\":" + !dir + ",\"is_editable\":" + (!dir && !name.endsWith(".jar"))
+                        return "{\"attributes\":{\"name\":\"" + name + "\",\"size\":" + (e.getValue().equals("PK\0") ? 61_500_000 : e.getValue().length()) + ",\"is_file\":" + !dir + ",\"is_editable\":" + (!dir && !name.endsWith(".jar"))
                                 + ",\"modified_at\":\"2026-12-20T18:04:11+00:00\"}}";
                     }).toList()) + "]}";
         }
@@ -77,8 +119,12 @@ public final class MockPanel implements AutoCloseable {
             case "delete" -> o.getAsJsonArray("files").forEach(f -> files.keySet().removeIf(k -> (k + "/").startsWith(root + f.getAsString() + "/")));
             case "rename" -> {
                 var f = o.getAsJsonArray("files").get(0).getAsJsonObject();
-                files.put(root + f.get("to").getAsString(), files.remove(root + f.get("from").getAsString()));
+                String from = root + f.get("from").getAsString();
+                String to = root + f.get("to").getAsString();
+                if (files.containsKey(to) || files.containsKey(to + "/")) throw new IllegalStateException("exista deja: " + to);
+                for (String k : java.util.List.copyOf(files.keySet())) if ((k + "/").startsWith(from + "/")) files.put(to + k.substring(from.length()), files.remove(k));
             }
+            case "decompress" -> unzip(root, o.get("file").getAsString());
             default -> { }
         }
         return "";

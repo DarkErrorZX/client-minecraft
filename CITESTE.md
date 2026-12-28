@@ -5,7 +5,7 @@ Client pentru Minecraft Java 26.4.1 (Fabric). **Nu este un produs oficial Minecr
 ## Instalare
 
 1. Instalează [Modrinth App](https://modrinth.com/app) sau [Prism Launcher](https://prismlauncher.org) și intră cu contul tău Microsoft.
-2. Importă `MayaCraft-Client-2.4.0.mrpack` (în Modrinth App: **+ → From file**; în Prism: **Add Instance → Import**).
+2. Importă `MayaCraft-Client-2.5.0.mrpack` (în Modrinth App: **+ → From file**; în Prism: **Add Instance → Import**).
 3. Pornește instanța. Launcherul descarcă singur Fabric și modurile de optimizare.
 
 Minecraft 26.4.1 cere Java 25; launcherul o descarcă de obicei singur. Varianta pentru Minecraft 1.21.11 a rămas în [commitul 1.2.0](https://github.com/DarkErrorZX/client-minecraft/tree/d6bac7e).
@@ -36,6 +36,13 @@ Apasă **B** în joc sau iconița **Birou** din meniul principal. Un click pe un
 
 - **Ferestre**: le tragi, le redimensionezi din colțul din dreapta jos și le lipești de margini. Pătratul albastru ține fereastra pe ecran cât timp joci. **−** și **+** schimbă mărimea.
 - **Consola**: jurnal live, căutare, istoric cu săgețile, completare cu **Tab** (comenzi și jucători), grafice CPU și RAM. Click dreapta copiază un rând.
+- **Magazinul**: iconița cu săculeț, din Birou, din Consolă sau din Host.
+  - **Pluginuri / Moduri**: cauți pe Modrinth și instalezi; vin și cele de care au nevoie. Iconița cu ceas arată toate versiunile.
+  - **Instalate**: schimbi versiunea, cauți actualizări, oprești, pornești sau ștergi.
+  - **Modpackuri**: doar pentru Fabric. Modurile vechi rămân în `mods-vechi-<data>`.
+  - **Versiune**: Paper, Purpur, Fabric sau Vanilla. Fișierul vechi rămâne ca `server.jar.vechi`. Se alege și versiunea de Java, dacă panelul o oferă. Serverele Forge și NeoForge primesc moduri, dar versiunea lor se schimbă din panel.
+  - Fă o copie a lumii înainte să schimbi versiunea. Clientul nu face copia în locul tău.
+  - Fișierele se descarcă întâi pe calculatorul tău, li se verifică semnătura (Fabric nu publică una pentru server) și abia apoi se urcă. Cheia API nu pleacă spre site-urile astea.
 - **Fișiere**: intri din Birou sau din Host, cu iconița de folder. Deschizi fișierul cu dublu click sau cu iconița **Editează**; poți și să creezi, să redenumești și să ștergi. Ștergerea este definitivă.
 - **Editorul**: culori, numere de rând, undo (**Ctrl+Z**), căutare (**Ctrl+F**), salvare (butonul **Salvează** sau **Ctrl+S**). Doar fișiere text de cel mult 512 KB. Dacă fișierul s-a schimbat pe server între timp, întreabă înainte să îl înlocuiască. Ce nu ai salvat se pierde dacă închizi jocul.
 - **Jucători**: cine e online, plus OP, gamemode, vindecare, kick și ban. **Citește date** arată viața, poziția și inventarul; cere un server 1.13 sau mai nou, iar operatorii online pot vedea răspunsurile în chat. Nu trebuie niciun plugin, dar serverul trebuie să scrie mesajele în engleză.
@@ -83,7 +90,7 @@ Ai nevoie de JDK 25.
 Jarul apare în `build/libs`. Pachetul `.mrpack` se face apoi cu:
 
 ```bash
-mkdir -p dist && python3 tools/pack.py tools/moduri.json build/libs/mayacraft-client-2.4.0.jar dist/MayaCraft-Client-2.4.0.mrpack
+mkdir -p dist && python3 tools/pack.py tools/moduri.json build/libs/mayacraft-client-2.5.0.jar dist/MayaCraft-Client-2.5.0.mrpack
 ```
 Testul care pornește jocul și încearcă toate ecranele:
 

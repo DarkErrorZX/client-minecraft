@@ -1,5 +1,9 @@
 package ro.mayacraft.test;
 
+import ro.mayacraft.mock.MockStore;
+import ro.mayacraft.client.core.Store;
+import java.util.Map;
+import java.io.IOException;
 import ro.mayacraft.client.ui.MayaButton;
 import ro.mayacraft.client.core.Lang;
 import net.minecraft.client.gui.screens.Screen;
@@ -104,6 +108,58 @@ public final class ClientTest implements FabricClientGameTest {
         // Unealta de test trimite tastele fara modificatori, asa ca facem evenimentul cum il face jocul.
         c.runOnClient(mc -> mc.gui.screen().keyPressed(new KeyEvent(key, SDLKeyboard.SDL_GetKeyFromScancode(key, (short) 0, false), InputQuirks.EDIT_SHORTCUT_KEY_MODIFIER, false)));
         c.waitTicks(4);
+    }
+
+    /** Magazinul: plugin cu tot ce ii trebuie, alta versiune, versiunea serverului si un modpack. */
+    private static void shop(ClientGameTestContext c, MockPanel panel) {
+        Map<String, String> before = Map.copyOf(panel.files);
+        try (MockStore web = new MockStore()) {
+            Store.mirror = web.url();
+            c.waitTicks(20);
+            press(c, "Pluginuri", 1);
+            c.waitTicks(15);
+            shot(c, "06a-magazin");
+            press(c, "Instalează Permisiuni", 1);
+            c.waitTicks(40);
+            check(panel.files.containsKey("/plugins/Permisiuni-2.0.jar") && panel.files.containsKey("/plugins/Librarie-3.1.jar"), "pluginul nu s-a instalat: " + panel.files.keySet());
+            press(c, "Instalate", 1);
+            c.waitTicks(15);
+            shot(c, "06b-instalate");
+            press(c, "Schimbă versiunea: Permisiuni", 1);
+            c.waitTicks(15);
+            shot(c, "06c-versiuni");
+            press(c, "Înapoi", 1);
+            press(c, "Dezactivează Permisiuni", 1);
+            c.waitTicks(20);
+            check(panel.files.containsKey("/plugins/Permisiuni-2.0.jar.disabled"), "pluginul nu s-a dezactivat");
+            press(c, "Versiune", 1);
+            c.waitTicks(15);
+            press(c, "26.3", 1);
+            c.waitTicks(15);
+            shot(c, "06d-versiune-server");
+            check(!panel.files.containsKey("/server.jar.vechi"), "a schimbat versiunea fara sa intrebe");
+            press(c, "Schimbă", 1);
+            c.waitTicks(100);
+            check(panel.files.get("/server.jar").equals("PK paper 26.4.1") && panel.files.containsKey("/server.jar.vechi"), "versiunea nu s-a schimbat");
+            press(c, "Modpackuri", 1);
+            c.waitTicks(15);
+            press(c, "Instalează Survival Optimizat", 1);
+            c.waitTicks(15);
+            shot(c, "06e-modpack");
+            press(c, "Instalează", 1);
+            c.waitTicks(100);
+            check(panel.files.containsKey("/mods/lithium-fabric-0.27.jar") && panel.files.get("/server.jar").equals("PK fabric"), "modpackul nu s-a instalat: " + panel.files.keySet());
+            c.waitTicks(10);
+            shot(c, "06f-gata");
+            press(c, "Închide fereastra", 1);
+        } catch (IOException e) {
+            throw new IllegalStateException(e);
+        } finally {
+            Store.mirror = null;
+            panel.files.clear();
+            panel.files.putAll(before);
+            panel.states.put("srv0", "running");
+        }
     }
 
     /** In fiecare limba, textele trebuie sa incapa pe butoane si in panouri. */
@@ -343,6 +399,11 @@ public final class ClientTest implements FabricClientGameTest {
         c.waitTicks(5);
         press(c, "ops.json", 1);
         press(c, "Închide fereastra", 1);
+        c.getInput().pressKey(InputConstants.KEY_ESCAPE);
+        c.waitForScreen(HostScreen.class);
+        click(c, "Magazin: MayaCraft Survival");
+        c.waitForScreen(DeskScreen.class);
+        shop(c, panel);
         c.getInput().pressKey(InputConstants.KEY_ESCAPE);
         c.waitForScreen(HostScreen.class);
         click(c, "Consola MayaCraft Survival");

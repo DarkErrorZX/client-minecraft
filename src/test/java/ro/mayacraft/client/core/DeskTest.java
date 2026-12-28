@@ -113,7 +113,7 @@ class DeskTest {
                 var m = texts.matcher(java.nio.file.Files.readString(f));
                 while (m.find()) {
                     seen++;
-                    if (!Lang.known(m.group(1)) && !m.group(1).equals("on")) missing.add(f.getFileName() + ": " + m.group(1));
+                    if (!Lang.known(m.group(1)) && !(m.group(1).endsWith(": ") && Lang.known(m.group(1) + "{0}")) && !m.group(1).equals("on")) missing.add(f.getFileName() + ": " + m.group(1));
                 }
             }
         }

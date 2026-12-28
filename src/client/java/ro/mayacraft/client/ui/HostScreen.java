@@ -146,13 +146,14 @@ public final class HostScreen extends MayaScreen {
         page = Math.clamp(page, 0, Math.max(0, (total - 1) / perPage()));
         int y = py + 28;
         for (PanelClient.Server s : visible()) {
-            int bx = px + pw - 12 - 6 * 24;
+            int bx = px + pw - 12 - 7 * 24;
             row(bx, y, t("Consola {0}", s.name()), "console", s, () -> Desk.open(this, s));
             row(bx + 24, y, t("Fișiere: {0}", s.name()), "folder", s, () -> Desk.openFiles(this, s));
-            row(bx + 48, y, t("Pornește {0}", s.name()), "start", s, () -> power(s, PanelClient.Power.START));
-            row(bx + 72, y, t("Repornește {0}", s.name()), "restart", s, () -> power(s, PanelClient.Power.RESTART));
-            row(bx + 96, y, t("Oprește {0}", s.name()), "stop", s, () -> power(s, PanelClient.Power.STOP));
-            row(bx + 120, y, t("Intră pe {0}", s.name()), "play", s, () -> Host.join(parent, s)).active = Host.isMinecraft(s) && !s.address().isEmpty() && minecraft.level == null;
+            row(bx + 48, y, t("Magazin: {0}", s.name()), "item/bundle", s, () -> Desk.openShop(this, s)).active = Host.isMinecraft(s);
+            row(bx + 72, y, t("Pornește {0}", s.name()), "start", s, () -> power(s, PanelClient.Power.START));
+            row(bx + 96, y, t("Repornește {0}", s.name()), "restart", s, () -> power(s, PanelClient.Power.RESTART));
+            row(bx + 120, y, t("Oprește {0}", s.name()), "stop", s, () -> power(s, PanelClient.Power.STOP));
+            row(bx + 144, y, t("Intră pe {0}", s.name()), "play", s, () -> Host.join(parent, s)).active = Host.isMinecraft(s) && !s.address().isEmpty() && minecraft.level == null;
             y += ROW;
         }
         addRenderableWidget(new MayaButton(px + 10, py + ph - 26, 112, 20, "Deconectează", "quit", MayaButton.Style.DARK, this::logout));
@@ -236,7 +237,7 @@ public final class HostScreen extends MayaScreen {
         int y = py + 28;
         for (PanelClient.Server s : visible()) {
             PanelClient.Stats st = Host.stats(s.id());
-            int tw = pw - 200;
+            int tw = pw - 224;
             Ui.icon(g, Host.isMinecraft(s) ? "singleplayer" : "server", px + 10, y + 6, 20);
             g.fill(px + 26, y + 21, px + 32, y + 27, 0xFF0A0E16);
             g.fill(px + 27, y + 22, px + 31, y + 26, dot(st == null ? "" : st.state()));

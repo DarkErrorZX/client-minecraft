@@ -90,6 +90,10 @@ public final class Desk {
         show(w -> same(w, FilesWindow.class, s), () -> new FilesWindow(Host.client(), s), 410, 266);
     }
 
+    static void shop(PanelClient.Server s) {
+        show(w -> same(w, ShopWindow.class, s), () -> new ShopWindow(Host.client(), s), 420, 270);
+    }
+
     static void players(PanelClient.Server s) {
         show(w -> same(w, PlayersWindow.class, s), () -> new PlayersWindow(Host.client(), s), 410, 266);
     }
@@ -175,6 +179,11 @@ public final class Desk {
     /** Din meniul Host: deschide biroul direct pe consola serverului. */
     public static void open(Screen parent, PanelClient.Server s) {
         if (s != null) console(s);
+        Minecraft.getInstance().gui.setScreen(new DeskScreen(parent));
+    }
+
+    public static void openShop(Screen parent, PanelClient.Server s) {
+        shop(s);
         Minecraft.getInstance().gui.setScreen(new DeskScreen(parent));
     }
 

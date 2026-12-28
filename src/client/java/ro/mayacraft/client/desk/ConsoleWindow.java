@@ -211,9 +211,10 @@ final class ConsoleWindow extends Window implements PanelSocket.Listener {
         boolean listed = Host.isMinecraft(server);
         p.tool("folder", t("Fișiere"), x + w - 18, y, 18, true, () -> Desk.files(server));
         p.tool("item/totem_of_undying", t("Jucători"), x + w - 37, y, 18, listed, () -> Desk.players(server));
-        p.tool(listed ? "on" : "off", listed ? t("Apare la Multiplayer") : t("Nu apare la Multiplayer"), x + w - 56, y, 18, true, () -> Host.show(server, !listed));
+        p.tool("item/bundle", t("Magazin"), x + w - 56, y, 18, listed, () -> Desk.shop(server));
+        p.tool(listed ? "on" : "off", listed ? t("Apare la Multiplayer") : t("Nu apare la Multiplayer"), x + w - 75, y, 18, true, () -> Host.show(server, !listed));
         int sx = x + 192;
-        if (x + w - 59 - sx > 40) search.draw(p, this, sx, y + 1, x + w - 59 - sx, 16);
+        if (x + w - 78 - sx > 40) search.draw(p, this, sx, y + 1, x + w - 78 - sx, 16);
 
         int top = y + 21;
         int bottom = y + h - 33;

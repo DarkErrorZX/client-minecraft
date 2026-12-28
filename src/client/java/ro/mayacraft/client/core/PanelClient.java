@@ -5,6 +5,8 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.net.URI;
 import java.net.URLEncoder;
 import java.net.http.HttpClient;
@@ -14,6 +16,8 @@ import java.net.http.WebSocket;
 import java.nio.ByteBuffer;
 import java.nio.charset.CharacterCodingException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -216,6 +220,101 @@ public final class PanelClient {
         send("POST", files(id, "create-folder"), o.toString());
     }
 
+    public record Variable(String name, String value, boolean editable) {}
+
+    /** Comanda de pornire, variabilele si imaginile Docker din care se poate alege. */
+    public record Startup(String command, List<Variable> variables, List<String> images) {
+        String value(String name) {
+            return variables.stream().filter(v -> v.name().equals(name)).map(Variable::value).findFirst().orElse("");
+        }
+    }
+
+    public Startup startup(String id) throws IOException, InterruptedException {
+        JsonObject root = parse(send("GET", "/api/client/servers/" + checkId(id) + "/startup", null));
+        try {
+            List<Variable> all = new ArrayList<>();
+            for (JsonElement e : root.getAsJsonArray("data")) {
+                JsonObject a = e.getAsJsonObject().getAsJsonObject("attributes");
+                String value = text(a, "server_value");
+                all.add(new Variable(a.get("env_variable").getAsString(), value.isEmpty() ? text(a, "default_value") : value, a.get("is_editable").getAsBoolean()));
+            }
+            JsonObject meta = root.getAsJsonObject("meta");
+            List<String> images = new ArrayList<>();
+            if (meta.has("docker_images") && meta.get("docker_images").isJsonObject()) for (var e : meta.getAsJsonObject("docker_images").entrySet()) images.add(e.getValue().getAsString());
+            return new Startup(text(meta, "startup_command"), all, images);
+        } catch (RuntimeException e) {
+            throw new PanelException("Răspuns neașteptat de la panel.");
+        }
+    }
+
+    public void variable(String id, String name, String value) throws IOException, InterruptedException {
+        JsonObject o = new JsonObject();
+        o.addProperty("key", name);
+        o.addProperty("value", value);
+        send("PUT", "/api/client/servers/" + checkId(id) + "/startup/variable", o.toString());
+    }
+
+    public String image(String id) throws IOException, InterruptedException {
+        JsonObject root = parse(send("GET", "/api/client/servers/" + checkId(id), null));
+        try {
+            return text(root.getAsJsonObject("attributes"), "docker_image");
+        } catch (RuntimeException e) {
+            throw new PanelException("Răspuns neașteptat de la panel.");
+        }
+    }
+
+    public void image(String id, String image) throws IOException, InterruptedException {
+        JsonObject o = new JsonObject();
+        o.addProperty("docker_image", image);
+        send("PUT", "/api/client/servers/" + checkId(id) + "/settings/docker-image", o.toString());
+    }
+
+    /** Adresa de unica folosinta de pe masina serverului. Cheia API nu se trimite acolo. */
+    private String signed(String path) throws IOException, InterruptedException {
+        JsonObject root = parse(send("GET", path, null));
+        try {
+            String s = root.getAsJsonObject("attributes").get("url").getAsString();
+            URI u = URI.create(s);
+            if ("https".equals(u.getScheme()) || local(base) && local(u)) return s;
+        } catch (RuntimeException e) {
+            throw new PanelException("Răspuns neașteptat de la panel.");
+        }
+        throw new PanelException("Panelul nu folosește o legătură sigură pentru fișiere.");
+    }
+
+    /** Urca un fisier de orice fel; il inlocuieste pe cel cu acelasi nume. */
+    public void upload(String id, String folder, String name, Path file) throws IOException, InterruptedException {
+        String mark = "mayacraft" + Long.toHexString(System.nanoTime());
+        String head = "--" + mark + "\r\nContent-Disposition: form-data; name=\"files\"; filename=\"" + name.replace("\"", "%22") + "\"\r\nContent-Type: application/octet-stream\r\n\r\n";
+        URI to = URI.create(signed(files(id, "upload")) + "&directory=" + enc(folder));
+        HttpRequest r = HttpRequest.newBuilder(to).timeout(Duration.ofMinutes(15)).header("Content-Type", "multipart/form-data; boundary=" + mark)
+                .POST(HttpRequest.BodyPublishers.concat(HttpRequest.BodyPublishers.ofString(head), HttpRequest.BodyPublishers.ofFile(file), HttpRequest.BodyPublishers.ofString("\r\n--" + mark + "--\r\n"))).build();
+        int s = http.send(r, HttpResponse.BodyHandlers.discarding()).statusCode();
+        if (s == 413) throw new PanelException("Fișierul depășește limita de urcare a panelului.");
+        if (s < 200 || s >= 300) throw new PanelException("Urcarea fișierului nu a mers: " + s);
+    }
+
+    public void download(String id, String file, Path to) throws IOException, InterruptedException {
+        URI from = URI.create(signed(files(id, "download?file=" + enc(file))));
+        HttpResponse<InputStream> r = http.send(HttpRequest.newBuilder(from).timeout(Duration.ofSeconds(60)).build(), HttpResponse.BodyHandlers.ofInputStream());
+        try (InputStream in = r.body(); OutputStream out = Files.newOutputStream(to)) {
+            if (r.statusCode() != 200) throw new PanelException("Eroare de la panel: " + r.statusCode());
+            long left = 400L << 20;
+            byte[] b = new byte[1 << 16];
+            for (int n; (n = in.read(b)) > 0; ) {
+                if ((left -= n) < 0) throw new PanelException("Fișierul este prea mare.");
+                out.write(b, 0, n);
+            }
+        }
+    }
+
+    public void decompress(String id, String folder, String name) throws IOException, InterruptedException {
+        JsonObject o = new JsonObject();
+        o.addProperty("root", folder);
+        o.addProperty("file", name);
+        request("POST", files(id, "decompress"), "application/json", o.toString(), 300);
+    }
+
     public URI keysPage() {
         return URI.create(base + "/account/api");
     }
@@ -234,7 +333,11 @@ public final class PanelClient {
     }
 
     private byte[] request(String method, String path, String type, String body) throws IOException, InterruptedException {
-        HttpRequest.Builder b = HttpRequest.newBuilder(URI.create(base + path)).timeout(Duration.ofSeconds(12))
+        return request(method, path, type, body, 20);
+    }
+
+    private byte[] request(String method, String path, String type, String body, int seconds) throws IOException, InterruptedException {
+        HttpRequest.Builder b = HttpRequest.newBuilder(URI.create(base + path)).timeout(Duration.ofSeconds(seconds == 20 ? 12 : seconds))
                 .header("Authorization", "Bearer " + key).header("Accept", "application/json");
         if (body == null) b.GET();
         else b.header("Content-Type", type).method(method, HttpRequest.BodyPublishers.ofString(body));
@@ -243,7 +346,7 @@ public final class PanelClient {
         // Limita de timp acopera si corpul raspunsului, iar cea de marime opreste un raspuns fara sfarsit.
         var pending = http.sendAsync(b.build(), info -> new Limited());
         try {
-            HttpResponse<byte[]> res = pending.get(20, TimeUnit.SECONDS);
+            HttpResponse<byte[]> res = pending.get(seconds, TimeUnit.SECONDS);
             s = res.statusCode();
             reply = res.body();
         } catch (TimeoutException e) {

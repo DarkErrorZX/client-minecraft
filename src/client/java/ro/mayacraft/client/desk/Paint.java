@@ -134,6 +134,11 @@ final class Paint {
     }
 
     void button(String text, String icon, int x, int y, int w, int h, int tone, boolean active, Runnable action) {
+        button(text, text, icon, x, y, w, h, tone, active, action);
+    }
+
+    /** label deosebeste intre ele butoanele cu acelasi text de pe randuri diferite. */
+    void button(String text, String label, String icon, int x, int y, int w, int h, int tone, boolean active, Runnable action) {
         boolean hot = active && over(x, y, w, h);
         raised(x, y, w, h, base(tone), hot, active);
         int is = icon == null ? 0 : h - 5;
@@ -143,7 +148,7 @@ final class Paint {
         int left = x + (w - font.width(shown) - is - gap) / 2;
         if (icon != null) icon(icon, left, y + 2, is);
         g.text(font, shown, left + is + gap, y + (h - 9) / 2, active ? hot ? 0xFFFFFFA0 : Ui.WHITE : 0xFF8A8A90, active);
-        if (active) hit(x, y, w, h, text, (e, twice) -> action.run());
+        if (active) hit(x, y, w, h, label, (e, twice) -> action.run());
     }
 
     /** Bara ca aceea de experienta, impartita in bucati. */
