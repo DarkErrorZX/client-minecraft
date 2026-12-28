@@ -19,6 +19,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.DisconnectedScreen;
+import net.minecraft.client.gui.screens.ConfirmLinkScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import net.minecraft.client.gui.screens.options.OptionsScreen;
@@ -43,6 +44,7 @@ import ro.mayacraft.client.ui.NewsScreen;
 import ro.mayacraft.client.ui.SecurityScreen;
 import ro.mayacraft.client.ui.ServerScreen;
 import ro.mayacraft.client.ui.StartServerScreen;
+import ro.mayacraft.mock.MockBilling;
 import ro.mayacraft.mock.MockPanel;
 
 /** Porneste jocul real si foloseste clientul ca un jucator. */
@@ -159,6 +161,82 @@ public final class ClientTest implements FabricClientGameTest {
             panel.files.clear();
             panel.files.putAll(before);
             panel.states.put("srv0", "running");
+        }
+    }
+
+    /** Pagina de pe site se deschide doar dupa intrebarea jocului; aici raspundem nu. */
+    private static void refuseLink(ClientGameTestContext c) {
+        c.waitForScreen(ConfirmLinkScreen.class);
+        c.getInput().pressKey(InputConstants.KEY_ESCAPE);
+        c.waitForScreen(DeskScreen.class);
+        c.waitTicks(4);
+    }
+
+    /** Contul MayaBill: legare cu cod, reinnoire din credit, magazin, adresa noua si deconectare de pe site. */
+    private static void billing(ClientGameTestContext c, MockPanel panel) {
+        try (MockBilling site = new MockBilling()) {
+            press(c, "MayaBill", 1);
+            press(c, "Adresa site-ului", 1);
+            control(c, InputConstants.KEY_A);
+            c.getInput().typeChars(site.url());
+            c.waitTicks(4);
+            shot(c, "07a-mayabill");
+            press(c, "Conectează", 1);
+            refuseLink(c);
+            shot(c, "07b-cod");
+            check(present(c, "Deschide pagina"), "codul nu mai este pe ecran");
+            site.state = "ok";
+            c.waitTicks(45);
+            check(Files.exists(MayaCraftClient.configDir().resolve("mayacraft-mayabill-SECRET.json")), "contul nu s-a salvat");
+            shot(c, "07c-servere");
+            press(c, "Reînnoiește Iron 4 GB (Survival)", 1);
+            c.waitTicks(15);
+            check(site.requests.stream().noneMatch(r -> r.startsWith("POST pay")), "a platit fara sa intrebe");
+            shot(c, "07d-plata");
+            press(c, "Plătește", 1);
+            c.waitTicks(15);
+            check(site.requests.contains("POST pay id=7"), "plata nu a ajuns: " + site.requests);
+            press(c, "Magazin", 1);
+            c.waitTicks(15);
+            press(c, "1 an", 1);
+            shot(c, "07e-magazin");
+            press(c, "Cumpără Diamond 8 GB", 1);
+            press(c, "Deschide", 1);
+            refuseLink(c);
+            press(c, "Serverele mele", 1);
+            c.waitTicks(15);
+            press(c, "Adresa Iron 4 GB (Survival)", 1);
+            c.waitTicks(15);
+            shot(c, "07f-adresa");
+            press(c, "91.99.10.5:25565", 1);
+            shot(c, "07g-muta");
+            check(site.requests.stream().noneMatch(r -> r.startsWith("POST setip")), "a schimbat IP-ul fara sa intrebe");
+            press(c, "Schimbă", 1);
+            c.waitTicks(20);
+            check(site.requests.contains("POST setip id=1&to=60"), "IP-ul nu s-a schimbat: " + site.requests);
+            shot(c, "07h-reporneste");
+            press(c, "Repornește", 1);
+            c.waitTicks(10);
+            check(panel.requests.contains("POST /api/client/servers/srv0/power {\"signal\":\"restart\"}"), "repornirea nu a ajuns");
+            panel.states.put("srv0", "running");
+            press(c, "Alt domeniu", 1);
+            press(c, "numele serverului", 1);
+            control(c, InputConstants.KEY_A);
+            c.getInput().typeChars("noul-meu");
+            c.waitTicks(3);
+            press(c, "Salvează", 1);
+            press(c, "Schimbă", 1);
+            c.waitTicks(20);
+            check(site.requests.contains("POST setname id=1&name=noul-meu&domain=2"), "numele nu s-a schimbat: " + site.requests);
+            shot(c, "07i-nume");
+            site.linked = false;
+            press(c, "Citește din nou", 1);
+            c.waitTicks(15);
+            shot(c, "07j-deconectat");
+            check(!Files.exists(MayaCraftClient.configDir().resolve("mayacraft-mayabill-SECRET.json")), "cheia site-ului nu a fost stearsa");
+            press(c, "Închide fereastra", 1);
+        } catch (IOException e) {
+            throw new IllegalStateException(e);
         }
     }
 
@@ -416,6 +494,7 @@ public final class ClientTest implements FabricClientGameTest {
         click(c, "Consola MayaCraft Survival");
         c.waitForScreen(DeskScreen.class);
         desk(c, panel);
+        billing(c, panel);
         c.getInput().pressKey(InputConstants.KEY_ESCAPE);
         c.waitForScreen(HostScreen.class);
         click(c, "Înapoi");

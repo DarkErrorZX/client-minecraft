@@ -233,6 +233,7 @@ public final class DeskScreen extends MayaScreen {
         p.hit(0, y, w, TASKBAR, "Bara", (e, twice) -> { });
         p.tool("back", t("Înapoi"), 3, y + 5, 18, true, this::onClose);
         p.tool("host", t("Hostul meu"), 23, y + 5, 18, true, () -> minecraft.gui.setScreen(new HostScreen(this)));
+        p.tool("item/emerald", "MayaBill", 43, y + 5, 18, true, Desk::billing);
         int right = w - 40;
         p.tool("minus", t("Mai mic"), right, y + 5, 18, Desk.fits(Desk.scale() - 1), () -> Desk.zoom(-1));
         p.tool("plus", t("Mai mare"), right + 19, y + 5, 18, Desk.fits(Desk.scale() + 1), () -> Desk.zoom(1));
@@ -242,8 +243,8 @@ public final class DeskScreen extends MayaScreen {
         if (n == 0) return;
         List<Window> stable = new ArrayList<>(Desk.WINDOWS);
         stable.sort(java.util.Comparator.comparingInt(System::identityHashCode));
-        int each = Math.min(118, (right - 94) / n);
-        int x = 45;
+        int each = Math.min(118, (right - 114) / n);
+        int x = 65;
         Window top = Desk.top();
         for (Window o : stable) {
             boolean on = o == top;

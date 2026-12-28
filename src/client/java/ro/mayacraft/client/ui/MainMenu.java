@@ -74,6 +74,7 @@ public final class MainMenu {
                 new Tool("Module", "mods", () -> mc.gui.setScreen(new ModulesScreen(screen))),
                 new Tool("Birou", "desk", () -> Desk.open(screen, null)),
                 new Tool("Host", "host", () -> mc.gui.setScreen(new HostScreen(screen))),
+                new Tool("MayaBill", "item/emerald", () -> Desk.openBilling(screen)),
                 new Tool("Noutăți", "edit", () -> mc.gui.setScreen(new NewsScreen(screen))),
                 new Tool(Lang.code().toUpperCase(java.util.Locale.ROOT), "item/globe_banner_pattern", () -> mc.gui.setScreen(new LanguageScreen(screen))),
                 new Tool("Securitate", MayaCraftClient.modWarnings() > 0 ? "alert" : "security", () -> mc.gui.setScreen(new SecurityScreen(screen))));

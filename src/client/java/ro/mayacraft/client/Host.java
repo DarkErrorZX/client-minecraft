@@ -98,7 +98,7 @@ public final class Host {
             String problem = null;
             if (save) {
                 try {
-                    PanelStore.save(login);
+                    PanelStore.save(PanelStore.PANEL, login);
                 } catch (IOException e) {
                     problem = "Conectat, dar nu am putut salva datele.";
                 }
@@ -151,7 +151,7 @@ public final class Host {
     }
 
     public static void logout() throws IOException {
-        PanelStore.clear();
+        PanelStore.clear(PanelStore.PANEL);
         session++;
         client = null;
         Desk.clear();
@@ -163,6 +163,12 @@ public final class Host {
     /** Lista de servere, cel mult o data pe minut. */
     public static void refresh() {
         if (client != null && !loading && System.currentTimeMillis() - lastList > LIST_MS) load(client, () -> {}, why -> {});
+    }
+
+    /** Dupa ce adresa unui server s-a schimbat: citeste lista imediat. */
+    public static void refreshNow() {
+        lastList = 0;
+        refresh();
     }
 
     public static void refreshStats(boolean now) {
@@ -185,7 +191,7 @@ public final class Host {
     public static void tick(Minecraft mc) {
         if (!started && mc.gui.screen() instanceof TitleScreen) {
             started = true;
-            PanelStore.Login saved = PanelStore.load();
+            PanelStore.Login saved = PanelStore.load(PanelStore.PANEL);
             if (saved != null && client == null) login(saved, false, why -> {
                 if (why != null) MayaCraftClient.LOG.warn("Hostul nu a putut fi citit: {}", why);
             });

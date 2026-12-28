@@ -33,7 +33,7 @@ test { useJUnitPlatform() }
 processResources {
 	def v = project.version
 	def values = ['version': v, 'server': project.server_address, 'panel': project.panel_address, 'discord': project.discord_app_id,
-		'discord_server': project.discord_server_url, 'discord_host': project.discord_host_url, 'social': project.social_links]
+		'discord_server': project.discord_server_url, 'discord_host': project.discord_host_url, 'social': project.social_links, 'billing': project.billing_address]
 	inputs.properties values
 	filesMatching('fabric.mod.json') { expand values }
 }

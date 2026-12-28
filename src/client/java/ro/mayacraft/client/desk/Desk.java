@@ -98,6 +98,10 @@ public final class Desk {
         show(w -> same(w, PlayersWindow.class, s), () -> new PlayersWindow(Host.client(), s), 410, 266);
     }
 
+    static void billing() {
+        show(BillingWindow.class::isInstance, BillingWindow::new, 440, 280);
+    }
+
     static void edit(PanelClient.Server s, String path) {
         show(w -> same(w, EditorWindow.class, s) && ((EditorWindow) w).path.equals(path), () -> new EditorWindow(Host.client(), s, path), 440, 262);
     }
@@ -189,6 +193,11 @@ public final class Desk {
 
     public static void openFiles(Screen parent, PanelClient.Server s) {
         files(s);
+        Minecraft.getInstance().gui.setScreen(new DeskScreen(parent));
+    }
+
+    public static void openBilling(Screen parent) {
+        billing();
         Minecraft.getInstance().gui.setScreen(new DeskScreen(parent));
     }
 

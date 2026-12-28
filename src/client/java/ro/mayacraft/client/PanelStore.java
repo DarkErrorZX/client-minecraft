@@ -12,7 +12,7 @@ import java.nio.file.attribute.PosixFilePermissions;
 import java.util.Base64;
 
 /**
- * Adresa panelului si cheia API, separat de setari. Pe Windows cheia este criptata cu contul Windows (DPAPI);
+ * Adresa si cheia panelului sau ale site-ului MayaBill, separat de setari. Pe Windows cheia este criptata cu contul Windows (DPAPI);
  * in rest fisierul poate fi citit doar de utilizatorul lui.
  */
 public final class PanelStore {
@@ -26,28 +26,30 @@ public final class PanelStore {
 
     private record Saved(String url, String key, String sealed) {}
 
+    public static final String PANEL = "mayacraft-panel-SECRET.json";
+    public static final String BILLING = "mayacraft-mayabill-SECRET.json";
     private static final boolean WINDOWS = System.getProperty("os.name").startsWith("Windows");
 
     private PanelStore() {}
 
-    private static Path file() {
-        return MayaCraftClient.configDir().resolve("mayacraft-panel-SECRET.json");
+    private static Path file(String name) {
+        return MayaCraftClient.configDir().resolve(name);
     }
 
-    public static Login load() {
+    public static Login load(String name) {
         try {
-            if (!Files.exists(file())) return null;
-            Saved s = new Gson().fromJson(Files.readString(file()), Saved.class);
+            if (!Files.exists(file(name))) return null;
+            Saved s = new Gson().fromJson(Files.readString(file(name)), Saved.class);
             if (s == null || s.url() == null) return null;
             if (s.sealed() != null) {
                 return new Login(s.url(), new String(Crypt32Util.cryptUnprotectData(Base64.getDecoder().decode(s.sealed())), StandardCharsets.UTF_8));
             }
             if (s.key() == null) return null;
             Login l = new Login(s.url(), s.key());
-            if (WINDOWS) save(l); // fisier din versiunile vechi: il criptam
+            if (WINDOWS) save(name, l); // fisier din versiunile vechi: il criptam
             return l;
         } catch (IOException | JsonParseException | IllegalArgumentException | LinkageError | com.sun.jna.platform.win32.Win32Exception e) {
-            MayaCraftClient.LOG.warn("Nu am putut citi datele panelului");
+            MayaCraftClient.LOG.warn("Nu am putut citi datele salvate");
             return null;
         }
     }
@@ -63,8 +65,8 @@ public final class PanelStore {
         return new Saved(l.url(), l.key(), null);
     }
 
-    public static void save(Login login) throws IOException {
-        Path f = file();
+    public static void save(String name, Login login) throws IOException {
+        Path f = file(name);
         Path tmp = f.resolveSibling(f.getFileName() + ".tmp");
         Files.deleteIfExists(tmp);
         if (f.getFileSystem().supportedFileAttributeViews().contains("posix")) {
@@ -74,7 +76,7 @@ public final class PanelStore {
         Files.move(tmp, f, StandardCopyOption.REPLACE_EXISTING);
     }
 
-    public static void clear() throws IOException {
-        Files.deleteIfExists(file());
+    public static void clear(String name) throws IOException {
+        Files.deleteIfExists(file(name));
     }
 }

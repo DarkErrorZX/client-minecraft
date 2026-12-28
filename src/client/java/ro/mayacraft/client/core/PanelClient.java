@@ -46,7 +46,7 @@ public final class PanelClient {
 
     public enum Power { START, STOP, RESTART }
 
-    public static final class PanelException extends IOException {
+    public static class PanelException extends IOException {
         public PanelException(String message) {
             super(message);
         }
@@ -319,7 +319,7 @@ public final class PanelClient {
         return URI.create(base + "/account/api");
     }
 
-    private static boolean local(URI u) {
+    static boolean local(URI u) {
         return "localhost".equals(u.getHost()) || "127.0.0.1".equals(u.getHost());
     }
 
@@ -366,7 +366,7 @@ public final class PanelClient {
         });
     }
 
-    private static final class Limited implements HttpResponse.BodySubscriber<byte[]> {
+    static final class Limited implements HttpResponse.BodySubscriber<byte[]> {
         private static final int MAX = 4 << 20;
         private final HttpResponse.BodySubscriber<byte[]> all = HttpResponse.BodySubscribers.ofByteArray();
         private Flow.Subscription source;
@@ -407,8 +407,12 @@ public final class PanelClient {
 
     /** Text de la panel pentru ecran: fara coduri de culoare, caractere ascunse sau inversate. */
     static String label(String s) {
+        return label(s, 64);
+    }
+
+    static String label(String s, int max) {
         String clean = s.replaceAll("\u00a7.?", "").replaceAll("[\\p{Cntrl}\\p{Cf}]", "").strip();
-        return clean.length() > 64 ? clean.substring(0, 64) : clean;
+        return clean.length() > max ? clean.substring(0, max) : clean;
     }
 
     private static JsonObject parse(String s) throws PanelException {
@@ -419,7 +423,7 @@ public final class PanelClient {
         }
     }
 
-    private static String text(JsonObject o, String k) {
+    static String text(JsonObject o, String k) {
         return o.has(k) && !o.get(k).isJsonNull() ? o.get(k).getAsString() : "";
     }
 

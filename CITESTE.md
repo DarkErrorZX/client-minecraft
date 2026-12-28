@@ -5,7 +5,7 @@ Client pentru Minecraft Java 26.4.1 (Fabric). **Nu este un produs oficial Minecr
 ## Instalare
 
 1. Instalează [Modrinth App](https://modrinth.com/app) sau [Prism Launcher](https://prismlauncher.org) și intră cu contul tău Microsoft.
-2. Importă `MayaCraft-Client-2.5.3.mrpack` (în Modrinth App: **+ → From file**; în Prism: **Add Instance → Import**).
+2. Importă `MayaCraft-Client-2.6.0.mrpack` (în Modrinth App: **+ → From file**; în Prism: **Add Instance → Import**).
 3. Pornește instanța. Launcherul descarcă singur Fabric și modurile de optimizare.
 
 Minecraft 26.4.1 cere Java 25; launcherul o descarcă de obicei singur. Varianta pentru Minecraft 1.21.11 a rămas în [commitul 1.2.0](https://github.com/DarkErrorZX/client-minecraft/tree/d6bac7e).
@@ -49,6 +49,16 @@ Apasă **B** în joc sau iconița **Birou** din meniul principal. Un click pe un
 
 Cheia API poate face tot ce poate contul tău din panel, inclusiv să șteargă fișiere.
 
+## MayaBill
+
+Butonul **MayaBill** din meniul principal sau smaraldul din bara Biroului. Cere modulul **MayaClient** instalat pe site (se livrează separat).
+
+- **Conectează**: jocul arată un cod, tu îl confirmi pe site. Parola nu se scrie în joc. Cheia primită stă doar pe calculatorul tău, în `config/mayacraft-mayabill-SECRET.json`, la fel ca cea a panelului.
+- **Serverele mele**: scadența, prețul, reînnoirea și adresa. **Facturi**: plătești din creditul contului; cu cardul plătești numai pe site.
+- **Magazin**: planurile și prețurile. Comanda se deschide pe site.
+- **Adresa**: alt IP:port liber sau alt nume. Clientul întreabă înainte și propune repornirea serverului.
+- Adresa site-ului vine de la `billing_address`, din `gradle.properties`, și se poate scrie și în joc.
+
 ## Orice versiune de server
 
 Pachetul include **ViaFabricPlus**: clientul află singur versiunea serverului. Probat pe servere originale 1.8.8, 1.12.2, 1.16.5, 1.20.4, 26.2 și 26.4.1.
@@ -90,7 +100,7 @@ Ai nevoie de JDK 25.
 Jarul apare în `build/libs`. Pachetul `.mrpack` se face apoi cu:
 
 ```bash
-mkdir -p dist && python3 tools/pack.py tools/moduri.json build/libs/mayacraft-client-2.5.3.jar dist/MayaCraft-Client-2.5.3.mrpack
+mkdir -p dist && python3 tools/pack.py tools/moduri.json build/libs/mayacraft-client-2.6.0.jar dist/MayaCraft-Client-2.6.0.mrpack
 ```
 Testul care pornește jocul și încearcă toate ecranele:
 
