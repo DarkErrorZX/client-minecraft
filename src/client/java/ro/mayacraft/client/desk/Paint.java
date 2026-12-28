@@ -6,7 +6,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.resources.Identifier;
 import ro.mayacraft.client.ui.Ui;
 
 /** Deseneaza elementele biroului si tine minte unde se poate da click in cadrul curent. */
@@ -114,10 +113,8 @@ final class Paint {
         };
     }
 
-    /** "item/..." si "block/..." sunt texturile jocului, deci arata ca in pachetul de texturi al jucatorului. */
     void icon(String name, int x, int y, int size) {
-        if (name.indexOf('/') < 0) Ui.icon(g, name, x, y, size);
-        else Ui.image(g, Identifier.withDefaultNamespace("textures/" + name + ".png"), x, y, size, size, 16, 16);
+        Ui.icon(g, name, x, y, size);
     }
 
     void text(String s, int x, int y, int w, int color) {

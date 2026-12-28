@@ -4,10 +4,13 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import ro.mayacraft.client.core.Anim;
+import ro.mayacraft.client.core.Lang;
 
 /** Baza ecranelor MayaCraft: fundal animat in meniu, estompat in joc, si panou cu titlu. */
 public abstract class MayaScreen extends Screen {
     protected final Screen parent;
+    /** Netradus: limba se poate schimba cat timp ecranul asteapta in spate. */
+    private final String name;
     private final long opened = System.nanoTime();
     protected int px;
     protected int py;
@@ -15,7 +18,8 @@ public abstract class MayaScreen extends Screen {
     protected int ph;
 
     protected MayaScreen(String title, Screen parent) {
-        super(Component.literal(title));
+        super(Component.literal(Lang.t(title)));
+        this.name = title;
         this.parent = parent;
     }
 
@@ -37,7 +41,7 @@ public abstract class MayaScreen extends Screen {
         g.fill(0, 0, width, height, Ui.alpha(0x080A10, 0.45f * k));
         int slide = Math.round((1 - k) * 14);
         Ui.panel(g, px, py + slide, pw, ph - slide);
-        g.text(font, title, px + 10, py + 10 + slide, Ui.GOLD);
+        g.text(font, Lang.t(name), px + 10, py + 10 + slide, Ui.GOLD);
     }
 
     @Override

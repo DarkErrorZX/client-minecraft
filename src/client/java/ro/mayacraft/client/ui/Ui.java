@@ -122,8 +122,10 @@ public final class Ui {
         slice(g, gui("panel"), x, y, w, h, WHITE);
     }
 
+    /** "item/..." si "block/..." sunt texturile jocului, deci arata ca in pachetul de texturi al jucatorului. */
     public static void icon(GuiGraphicsExtractor g, String name, int x, int y, int size) {
-        g.blit(GuiPipeline.TEXTURED, gui("icons/" + name), x, y, 0, 0, size, size, 32, 32, 32, 32);
+        if (name.indexOf('/') > 0) image(g, Identifier.withDefaultNamespace("textures/" + name + ".png"), x, y, size, size, 16, 16);
+        else g.blit(GuiPipeline.TEXTURED, gui("icons/" + name), x, y, 0, 0, size, size, 32, 32, 32, 32);
     }
 
     /** Busola cu 32 de cadre; frame = directia sau timpul. */

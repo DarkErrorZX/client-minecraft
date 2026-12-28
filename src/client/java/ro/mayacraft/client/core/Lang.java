@@ -8,17 +8,17 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Limbile Biroului. Textul romanesc din cod este cheia; traducerile stau in limbi/birou.txt, cate un rand de text. */
+/** Limbile clientului. Textul romanesc din cod este cheia; traducerile stau in limbi/texte.txt, cate un rand de text. */
 public final class Lang {
     private static final Map<String, List<String>> TABLE = new HashMap<>();
     /** Codurile, in ordinea coloanelor: ro, en, ... */
     public static final List<String> CODES;
     /** Numele fiecarei limbi, scris in limba ei. */
     public static final List<String> NAMES;
-    private static int now;
+    private static volatile int now;
 
     static {
-        try (InputStream in = Lang.class.getResourceAsStream("/assets/mayacraft/limbi/birou.txt")) {
+        try (InputStream in = Lang.class.getResourceAsStream("/assets/mayacraft/limbi/texte.txt")) {
             List<List<String>> rows = new String(in.readAllBytes(), StandardCharsets.UTF_8).lines().filter(l -> !l.isBlank()).map(l -> List.of(l.split(" \\| "))).toList();
             CODES = rows.get(0);
             NAMES = rows.get(1);

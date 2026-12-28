@@ -1,5 +1,7 @@
 package ro.mayacraft.client;
 
+import static ro.mayacraft.client.core.Lang.t;
+
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.minecraft.client.Minecraft;
@@ -32,7 +34,7 @@ public final class Reconnect {
                     tries++;
                     go(mc);
                 } else if (left[0] > 0) {
-                    b.setMessage(Component.literal("Reconectează (" + (left[0] / 20 + 1) + ")"));
+                    b.setMessage(Component.literal(t("Reconectează ({0})", left[0] / 20 + 1)));
                 }
             });
         });

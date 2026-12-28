@@ -1,0 +1,249 @@
+ro | en | de | fr | es | it | hu | ru
+Română | English | Deutsch | Français | Español | Italiano | Magyar | Русский
+Limba | Language | Sprache | Langue | Idioma | Lingua | Nyelv | Язык
+Biroul serverelor tale | Your server desk | Dein Server-Schreibtisch | Le bureau de tes serveurs | El escritorio de tus servidores | La scrivania dei tuoi server | A szervereid asztala | Рабочий стол серверов
+Leagă întâi contul de host. | Link your host account first. | Verbinde zuerst dein Host-Konto. | Associe d'abord ton compte d'hébergement. | Vincula primero tu cuenta del host. | Collega prima il tuo account host. | Előbb kapcsold össze a host fiókod. | Сначала привяжи аккаунт хостинга.
+Leagă hostul | Link host | Host verbinden | Associer l'hôte | Vincular host | Collega host | Host csatolása | Привязать хост
+Hostul meu | My host | Mein Host | Mon hôte | Mi host | Il mio host | Hostom | Мой хост
+Înapoi | Back | Zurück | Retour | Volver | Indietro | Vissza | Назад
+Mai mic | Smaller | Kleiner | Plus petit | Más pequeño | Più piccolo | Kisebb | Меньше
+Mai mare | Larger | Größer | Plus grand | Más grande | Più grande | Nagyobb | Больше
+Consolă | Console | Konsole | Console | Consola | Console | Konzol | Консоль
+Consolă: {0} | Console: {0} | Konsole: {0} | Console : {0} | Consola: {0} | Console: {0} | Konzol: {0} | Консоль: {0}
+Fișiere | Files | Dateien | Fichiers | Archivos | File | Fájlok | Файлы
+Fișiere: {0} | Files: {0} | Dateien: {0} | Fichiers : {0} | Archivos: {0} | File: {0} | Fájlok: {0} | Файлы: {0}
+Jucători | Players | Spieler | Joueurs | Jugadores | Giocatori | Játékosok | Игроки
+Jucători: {0} | Players: {0} | Spieler: {0} | Joueurs : {0} | Jugadores: {0} | Giocatori: {0} | Játékosok: {0} | Игроки: {0}
+Pornește | Start | Starten | Démarrer | Iniciar | Avvia | Indítás | Запустить
+Oprește | Stop | Stoppen | Arrêter | Detener | Ferma | Leállítás | Остановить
+Repornește | Restart | Neu starten | Redémarrer | Reiniciar | Riavvia | Újraindítás | Перезапустить
+Pornește {0} | Start {0} | {0} starten | Démarrer {0} | Iniciar {0} | Avvia {0} | {0} indítása | Запустить {0}
+Oprește {0} | Stop {0} | {0} stoppen | Arrêter {0} | Detener {0} | Ferma {0} | {0} leállítása | Остановить {0}
+{0}: pornește | {0}: starting | {0}: startet | {0} : démarrage | {0}: iniciando | {0}: in avvio | {0}: indul | {0}: запускается
+{0}: se oprește | {0}: stopping | {0}: stoppt | {0} : arrêt en cours | {0}: deteniéndose | {0}: in arresto | {0}: leáll | {0}: останавливается
+{0}: repornește | {0}: restarting | {0}: startet neu | {0} : redémarrage | {0}: reiniciando | {0}: in riavvio | {0}: újraindul | {0}: перезапускается
+Intră pe server | Join server | Server beitreten | Rejoindre le serveur | Entrar al servidor | Entra nel server | Belépés a szerverre | Войти на сервер
+Pornit | Running | Läuft | En marche | Encendido | Acceso | Fut | Работает
+Oprit | Stopped | Gestoppt | Arrêté | Apagado | Spento | Leállítva | Остановлен
+Pornește... | Starting... | Startet... | Démarrage... | Iniciando... | In avvio... | Indul... | Запускается...
+Se oprește... | Stopping... | Stoppt... | Arrêt... | Deteniéndose... | In arresto... | Leáll... | Останавливается...
+Închide fereastra | Close window | Fenster schließen | Fermer la fenêtre | Cerrar ventana | Chiudi finestra | Ablak bezárása | Закрыть окно
+Mărește | Maximize | Maximieren | Agrandir | Maximizar | Ingrandisci | Teljes méret | Развернуть
+Ascunde | Minimize | Minimieren | Réduire | Minimizar | Riduci | Elrejtés | Свернуть
+Ține pe ecran când joci | Keep on screen while playing | Beim Spielen anzeigen | Garder à l'écran en jeu | Mantener en pantalla al jugar | Mostra mentre giochi | Játék közben is látszik | Показывать во время игры
+Renunță | Cancel | Abbrechen | Annuler | Cancelar | Annulla | Mégse | Отмена
+Închide | Close | Schließen | Fermer | Cerrar | Chiudi | Bezárás | Закрыть
+Închizi fără să salvezi? | Close without saving? | Ohne Speichern schließen? | Fermer sans enregistrer ? | ¿Cerrar sin guardar? | Chiudere senza salvare? | Bezárod mentés nélkül? | Закрыть без сохранения?
+Scrie o comandă; Tab completează | Type a command; Tab completes | Befehl eingeben; Tab ergänzt | Écris une commande ; Tab complète | Escribe un comando; Tab completa | Scrivi un comando; Tab completa | Írj parancsot; Tab kiegészít | Введи команду; Tab дополняет
+Caută | Search | Suchen | Rechercher | Buscar | Cerca | Keresés | Поиск
+Mă conectez la consolă... | Connecting to console... | Verbinde mit Konsole... | Connexion à la console... | Conectando a la consola... | Connessione alla console... | Csatlakozás a konzolhoz... | Подключение к консоли...
+Apare la Multiplayer | Shown in Multiplayer | In Mehrspieler sichtbar | Visible en Multijoueur | Visible en Multijugador | Visibile in Multigiocatore | Látszik a Többjátékosnál | Виден в сетевой игре
+Nu apare la Multiplayer | Hidden from Multiplayer | In Mehrspieler verborgen | Masqué du Multijoueur | Oculto en Multijugador | Nascosto da Multigiocatore | Nem látszik a Többjátékosnál | Скрыт из сетевой игры
+Rândul a fost copiat | Line copied | Zeile kopiert | Ligne copiée | Línea copiada | Riga copiata | Sor kimásolva | Строка скопирована
+Pornit de {0} | Up for {0} | Läuft seit {0} | En marche depuis {0} | Encendido hace {0} | Acceso da {0} | Fut: {0} | Работает {0}
+Caută în folder | Search folder | Ordner durchsuchen | Chercher ici | Buscar en carpeta | Cerca nella cartella | Keresés a mappában | Поиск в папке
+Se citește... | Loading... | Wird geladen... | Chargement... | Cargando... | Caricamento... | Betöltés... | Загрузка...
+Folder gol. | Empty folder. | Leerer Ordner. | Dossier vide. | Carpeta vacía. | Cartella vuota. | Üres mappa. | Папка пуста.
+Numele nu este bun. | That name is not valid. | Der Name ist ungültig. | Ce nom n'est pas valide. | El nombre no es válido. | Il nome non è valido. | A név nem jó. | Недопустимое имя.
+Există deja ceva cu numele ăsta. | That name is already taken. | Der Name existiert bereits. | Ce nom existe déjà. | Ese nombre ya existe. | Il nome esiste già. | Ez a név már foglalt. | Такое имя уже есть.
+Fișierul nu este text. | This is not a text file. | Das ist keine Textdatei. | Ce n'est pas un fichier texte. | No es un archivo de texto. | Non è un file di testo. | Ez nem szövegfájl. | Это не текстовый файл.
+Fișierul e prea mare pentru editor. | The file is too large for the editor. | Die Datei ist zu groß für den Editor. | Le fichier est trop gros pour l'éditeur. | El archivo es demasiado grande para el editor. | Il file è troppo grande per l'editor. | A fájl túl nagy a szerkesztőhöz. | Файл слишком большой для редактора.
+Închide întâi editorul fișierului. | Close the file's editor first. | Schließe zuerst den Editor der Datei. | Ferme d'abord l'éditeur du fichier. | Cierra antes el editor del archivo. | Chiudi prima l'editor del file. | Előbb zárd be a fájl szerkesztőjét. | Сначала закрой редактор файла.
+Nume nou | New name | Neuer Name | Nouveau nom | Nombre nuevo | Nuovo nome | Új név | Новое имя
+Redenumește | Rename | Umbenennen | Renommer | Renombrar | Rinomina | Átnevezés | Переименовать
+Redenumește {0} | Rename {0} | {0} umbenennen | Renommer {0} | Renombrar {0} | Rinomina {0} | {0} átnevezése | Переименовать {0}
+Redenumit | Renamed | Umbenannt | Renommé | Renombrado | Rinominato | Átnevezve | Переименовано
+Ștergi definitiv {0}? | Permanently delete {0}? | {0} endgültig löschen? | Supprimer définitivement {0} ? | ¿Eliminar {0} para siempre? | Eliminare per sempre {0}? | Végleg törlöd: {0}? | Удалить {0} навсегда?
+Ștergi definitiv folderul {0} cu tot ce are în el? | Permanently delete the folder {0} and everything in it? | Ordner {0} mit gesamtem Inhalt endgültig löschen? | Supprimer définitivement le dossier {0} et tout son contenu ? | ¿Eliminar para siempre la carpeta {0} y todo su contenido? | Eliminare per sempre la cartella {0} e tutto il contenuto? | Végleg törlöd a(z) {0} mappát mindennel együtt? | Удалить папку {0} со всем содержимым навсегда?
+Șterge | Delete | Löschen | Supprimer | Eliminar | Elimina | Törlés | Удалить
+Șterge {0} | Delete {0} | {0} löschen | Supprimer {0} | Eliminar {0} | Elimina {0} | {0} törlése | Удалить {0}
+Șters: {0} | Deleted: {0} | Gelöscht: {0} | Supprimé : {0} | Eliminado: {0} | Eliminato: {0} | Törölve: {0} | Удалено: {0}
+Numele folderului | Folder name | Ordnername | Nom du dossier | Nombre de la carpeta | Nome della cartella | Mappa neve | Имя папки
+Numele fișierului | File name | Dateiname | Nom du fichier | Nombre del archivo | Nome del file | Fájl neve | Имя файла
+Creează | Create | Erstellen | Créer | Crear | Crea | Létrehozás | Создать
+Creat: {0} | Created: {0} | Erstellt: {0} | Créé : {0} | Creado: {0} | Creato: {0} | Létrehozva: {0} | Создано: {0}
+Folderul de sus | Parent folder | Übergeordneter Ordner | Dossier parent | Carpeta superior | Cartella superiore | Szülőmappa | Папка выше
+Reîncarcă | Reload | Neu laden | Recharger | Recargar | Ricarica | Frissítés | Обновить
+Fișier nou | New file | Neue Datei | Nouveau fichier | Archivo nuevo | Nuovo file | Új fájl | Новый файл
+Folder nou | New folder | Neuer Ordner | Nouveau dossier | Carpeta nueva | Nuova cartella | Új mappa | Новая папка
+{0} elemente. Dublu click deschide. | {0} items. Double-click to open. | {0} Elemente. Doppelklick öffnet. | {0} éléments. Double-clic pour ouvrir. | {0} elementos. Doble clic para abrir. | {0} elementi. Doppio clic per aprire. | {0} elem. Dupla kattintás megnyitja. | Объектов: {0}. Двойной клик открывает.
+Caută, apoi Enter | Search, then Enter | Suchen, dann Enter | Rechercher, puis Entrée | Buscar y Enter | Cerca, poi Invio | Keresés, majd Enter | Поиск, затем Enter
+Se încarcă... | Loading... | Wird geladen... | Chargement... | Cargando... | Caricamento... | Betöltés... | Загрузка...
+Se salvează... | Saving... | Wird gespeichert... | Enregistrement... | Guardando... | Salvataggio... | Mentés... | Сохранение...
+Fișierul s-a schimbat pe server între timp. Îl înlocuiești cu varianta ta? | The file changed on the server in the meantime. Replace it with your version? | Die Datei wurde inzwischen auf dem Server geändert. Durch deine Version ersetzen? | Le fichier a changé sur le serveur entre-temps. Le remplacer par ta version ? | El archivo cambió en el servidor mientras tanto. ¿Reemplazarlo por tu versión? | Nel frattempo il file è cambiato sul server. Sostituirlo con la tua versione? | A fájl közben megváltozott a szerveren. Lecseréled a tiédre? | Файл на сервере уже изменился. Заменить его твоей версией?
+Înlocuiește | Replace | Ersetzen | Remplacer | Reemplazar | Sostituisci | Csere | Заменить
+Nu s-a salvat: {0} | Not saved: {0} | Nicht gespeichert: {0} | Non enregistré : {0} | No se guardó: {0} | Non salvato: {0} | Nincs mentve: {0} | Не сохранено: {0}
+Salvat: {0} | Saved: {0} | Gespeichert: {0} | Enregistré : {0} | Guardado: {0} | Salvato: {0} | Mentve: {0} | Сохранено: {0}
+Nu am găsit textul. | Text not found. | Text nicht gefunden. | Texte introuvable. | Texto no encontrado. | Testo non trovato. | Nincs találat. | Текст не найден.
+Salvează | Save | Speichern | Enregistrer | Guardar | Salva | Mentés | Сохранить
+Rând {0}, coloana {1} | Line {0}, column {1} | Zeile {0}, Spalte {1} | Ligne {0}, colonne {1} | Línea {0}, columna {1} | Riga {0}, colonna {1} | {0}. sor, {1}. oszlop | Строка {0}, столбец {1}
+Nesalvat. Ctrl+S salvează. | Unsaved. Ctrl+S saves. | Ungespeichert. Strg+S speichert. | Non enregistré. Ctrl+S enregistre. | Sin guardar. Ctrl+S guarda. | Non salvato. Ctrl+S salva. | Nincs mentve. Ctrl+S ment. | Не сохранено. Ctrl+S сохраняет.
+Salvat pe server. | Saved on the server. | Auf dem Server gespeichert. | Enregistré sur le serveur. | Guardado en el servidor. | Salvato sul server. | Mentve a szerverre. | Сохранено на сервере.
+Caută jucător | Search player | Spieler suchen | Chercher un joueur | Buscar jugador | Cerca giocatore | Játékos keresése | Найти игрока
+Reîncarcă lista | Reload list | Liste neu laden | Recharger la liste | Recargar lista | Ricarica lista | Lista frissítése | Обновить список
+Trimis: {0} | Sent: {0} | Gesendet: {0} | Envoyé : {0} | Enviado: {0} | Inviato: {0} | Elküldve: {0} | Отправлено: {0}
+Nu e nimeni pe server. | Nobody is online. | Niemand ist online. | Personne n'est connecté. | No hay nadie conectado. | Nessuno è online. | Senki sincs a szerveren. | На сервере никого нет.
+Alege un jucător. | Pick a player. | Wähle einen Spieler. | Choisis un joueur. | Elige un jugador. | Scegli un giocatore. | Válassz játékost. | Выбери игрока.
+Citește date | Read data | Daten lesen | Lire les données | Leer datos | Leggi dati | Adatok lekérése | Прочитать данные
+Apasă pe Citește date | Press Read data | Drücke Daten lesen | Appuie sur Lire les données | Pulsa Leer datos | Premi Leggi dati | Nyomd meg: Adatok lekérése | Нажми «Прочитать данные»
+Viață {0} | Health {0} | Leben {0} | Vie {0} | Vida {0} | Vita {0} | Élet {0} | Здоровье {0}
+Foame {0} | Food {0} | Hunger {0} | Faim {0} | Comida {0} | Fame {0} | Éhség {0} | Сытость {0}
+Nivel {0} | Level {0} | Level {0} | Niveau {0} | Nivel {0} | Livello {0} | {0}. szint | Уровень {0}
+poziție ascunsă | position hidden | Position verborgen | position masquée | posición oculta | posizione nascosta | rejtett pozíció | позиция скрыта
+Adu la mine | Bring to me | Zu mir holen | Amener à moi | Traer aquí | Porta da me | Hozzám hozás | Ко мне
+Dă OP | Give OP | OP geben | Donner OP | Dar OP | Dai OP | OP adása | Выдать OP
+Scoate OP | Remove OP | OP nehmen | Retirer OP | Quitar OP | Togli OP | OP elvétele | Забрать OP
+Vindecă | Heal | Heilen | Soigner | Curar | Cura | Gyógyítás | Исцелить
+Dai drepturi de operator lui {0}? | Give operator rights to {0}? | {0} Operatorrechte geben? | Donner les droits d'opérateur à {0} ? | ¿Dar permisos de operador a {0}? | Dare i permessi di operatore a {0}? | Operátori jogot adsz neki: {0}? | Выдать {0} права оператора?
+Motiv pentru kick (poate fi gol) | Kick reason (may be empty) | Kick-Grund (darf leer sein) | Raison du kick (facultatif) | Motivo del kick (opcional) | Motivo del kick (facoltativo) | Kirúgás oka (lehet üres) | Причина кика (можно пусто)
+Motiv pentru ban (poate fi gol) | Ban reason (may be empty) | Bann-Grund (darf leer sein) | Raison du ban (facultatif) | Motivo del ban (opcional) | Motivo del ban (facoltativo) | Kitiltás oka (lehet üres) | Причина бана (можно пусто)
+Inventarul nu a putut fi citit. | The inventory could not be read. | Das Inventar konnte nicht gelesen werden. | L'inventaire n'a pas pu être lu. | No se pudo leer el inventario. | Impossibile leggere l'inventario. | Az eszköztár nem olvasható. | Не удалось прочитать инвентарь.
+Nu mă pot conecta la panel. | Cannot reach the panel. | Panel nicht erreichbar. | Impossible de joindre le panel. | No puedo conectar con el panel. | Impossibile raggiungere il pannello. | A panel nem érhető el. | Панель недоступна.
+Adresa nu răspunde ca un panel Pterodactyl. | The address does not answer like a Pterodactyl panel. | Die Adresse antwortet nicht wie ein Pterodactyl-Panel. | L'adresse ne répond pas comme un panel Pterodactyl. | La dirección no responde como un panel Pterodactyl. | L'indirizzo non risponde come un pannello Pterodactyl. | A cím nem Pterodactyl panelként válaszol. | Адрес не отвечает как панель Pterodactyl.
+Consola nu folosește o legătură sigură (wss). | The console does not use a secure connection (wss). | Die Konsole nutzt keine sichere Verbindung (wss). | La console n'utilise pas de connexion sécurisée (wss). | La consola no usa una conexión segura (wss). | La console non usa una connessione sicura (wss). | A konzol nem biztonságos kapcsolatot használ (wss). | Консоль не использует защищённое соединение (wss).
+Fișierul nu este text și nu poate fi editat aici. | The file is not text and cannot be edited here. | Die Datei ist kein Text und kann hier nicht bearbeitet werden. | Le fichier n'est pas du texte et ne peut pas être modifié ici. | El archivo no es texto y no se puede editar aquí. | Il file non è testo e non si può modificare qui. | A fájl nem szöveg, itt nem szerkeszthető. | Файл не текстовый, здесь его нельзя изменить.
+Panelul răspunde prea greu. | The panel is responding too slowly. | Das Panel antwortet zu langsam. | Le panel répond trop lentement. | El panel responde demasiado lento. | Il pannello risponde troppo lentamente. | A panel túl lassan válaszol. | Панель отвечает слишком медленно.
+Răspuns neașteptat de la panel. | Unexpected answer from the panel. | Unerwartete Antwort vom Panel. | Réponse inattendue du panel. | Respuesta inesperada del panel. | Risposta inattesa dal pannello. | Váratlan válasz a paneltől. | Неожиданный ответ панели.
+Răspunsul panelului este prea mare. | The panel's answer is too large. | Die Antwort des Panels ist zu groß. | La réponse du panel est trop grande. | La respuesta del panel es demasiado grande. | La risposta del pannello è troppo grande. | A panel válasza túl nagy. | Ответ панели слишком большой.
+Cheia API nu este acceptată de panel. | The panel rejected the API key. | Das Panel lehnt den API-Schlüssel ab. | Le panel refuse la clé API. | El panel rechaza la clave API. | Il pannello rifiuta la chiave API. | A panel elutasította az API-kulcsot. | Панель не приняла ключ API.
+Cheia API nu are acces la acțiunea asta. | The API key is not allowed to do this. | Der API-Schlüssel darf das nicht. | La clé API n'a pas accès à cette action. | La clave API no tiene permiso para esto. | La chiave API non può fare questa azione. | Az API-kulcsnak ehhez nincs joga. | Ключу API это не разрешено.
+Nu am găsit serverul sau API-ul la adresa asta. | No server or API found at this address. | Kein Server oder API unter dieser Adresse. | Serveur ou API introuvable à cette adresse. | No hay servidor ni API en esta dirección. | Nessun server o API a questo indirizzo. | Nincs szerver vagy API ezen a címen. | По этому адресу нет сервера или API.
+Serverul este ocupat (instalare sau mentenanță). | The server is busy (installing or in maintenance). | Der Server ist beschäftigt (Installation oder Wartung). | Le serveur est occupé (installation ou maintenance). | El servidor está ocupado (instalación o mantenimiento). | Il server è occupato (installazione o manutenzione). | A szerver foglalt (telepítés vagy karbantartás). | Сервер занят (установка или обслуживание).
+Prea multe cereri. Așteaptă puțin. | Too many requests. Wait a moment. | Zu viele Anfragen. Warte kurz. | Trop de requêtes. Patiente un peu. | Demasiadas peticiones. Espera un poco. | Troppe richieste. Aspetta un momento. | Túl sok kérés. Várj egy kicsit. | Слишком много запросов. Подожди немного.
+Panelul redirecționează. Folosește adresa finală. | The panel redirects. Use the final address. | Das Panel leitet weiter. Nutze die endgültige Adresse. | Le panel redirige. Utilise l'adresse finale. | El panel redirige. Usa la dirección final. | Il pannello reindirizza. Usa l'indirizzo finale. | A panel átirányít. Használd a végleges címet. | Панель перенаправляет. Используй конечный адрес.
+Eroare de la panel: {0} | Panel error: {0} | Panel-Fehler: {0} | Erreur du panel : {0} | Error del panel: {0} | Errore del pannello: {0} | Panelhiba: {0} | Ошибка панели: {0}
+Consola nu răspunde. Încerc din nou... | The console is not answering. Retrying... | Die Konsole antwortet nicht. Neuer Versuch... | La console ne répond pas. Nouvel essai... | La consola no responde. Reintentando... | La console non risponde. Riprovo... | A konzol nem válaszol. Újrapróbálom... | Консоль не отвечает. Пробую снова...
+Consola nu a putut reînnoi accesul. | The console could not renew its access. | Die Konsole konnte den Zugang nicht erneuern. | La console n'a pas pu renouveler l'accès. | La consola no pudo renovar el acceso. | La console non ha potuto rinnovare l'accesso. | A konzol nem tudta megújítani a hozzáférést. | Консоль не смогла продлить доступ.
+Panelul nu acceptă accesul la consolă. | The panel refuses console access. | Das Panel verweigert den Konsolenzugriff. | Le panel refuse l'accès à la console. | El panel rechaza el acceso a la consola. | Il pannello nega l'accesso alla console. | A panel nem enged a konzolhoz. | Панель запрещает доступ к консоли.
+Consola s-a închis. Încerc din nou... | The console closed. Retrying... | Konsole geschlossen. Neuer Versuch... | La console s'est fermée. Nouvel essai... | La consola se cerró. Reintentando... | La console si è chiusa. Riprovo... | A konzol bezárult. Újrapróbálom... | Консоль закрылась. Пробую снова...
+Consola s-a întrerupt. Încerc din nou... | The console was interrupted. Retrying... | Konsole unterbrochen. Neuer Versuch... | La console a été interrompue. Nouvel essai... | La consola se interrumpió. Reintentando... | La console si è interrotta. Riprovo... | A konzol megszakadt. Újrapróbálom... | Связь с консолью прервалась. Пробую снова...
+Singleplayer | Singleplayer | Einzelspieler | Solo | Un jugador | Giocatore singolo | Egyjátékos | Одиночная игра
+Multiplayer | Multiplayer | Mehrspieler | Multijoueur | Multijugador | Multigiocatore | Többjátékos | Сетевая игра
+Setări | Options | Optionen | Options | Ajustes | Opzioni | Opciók | Опции
+Ieșire | Quit | Beenden | Quitter | Salir | Esci | Kilépés | Выход
+Schimbă serverul | Change server | Server wechseln | Changer de serveur | Cambiar servidor | Cambia server | Szerver váltása | Сменить сервер
+Module | Modules | Module | Modules | Módulos | Moduli | Modulok | Модули
+Birou | Desk | Büro | Bureau | Escritorio | Scrivania | Asztal | Стол
+Host | Host | Host | Hôte | Host | Host | Host | Хост
+Noutăți | News | Neues | Nouveautés | Novedades | Novità | Újdonságok | Новости
+Securitate | Security | Sicherheit | Sécurité | Seguridad | Sicurezza | Biztonság | Защита
+Client neoficial | Unofficial client | Inoffizieller Client | Client non officiel | Cliente no oficial | Client non ufficiale | Nem hivatalos kliens | Неофициальный клиент
+Server nesetat | No server set | Kein Server gewählt | Aucun serveur | Sin servidor | Nessun server | Nincs szerver | Сервер не выбран
+Se verifică... | Checking... | Wird geprüft... | Vérification... | Comprobando... | Verifica... | Ellenőrzés... | Проверка...
+Offline | Offline | Offline | Hors ligne | Desconectado | Offline | Offline | Не в сети
+Online | Online | Online | En ligne | En línea | Online | Online | В сети
+Reconectează | Reconnect | Neu verbinden | Se reconnecter | Reconectar | Riconnetti | Újracsatlakozás | Переподключиться
+Reconectează ({0}) | Reconnect ({0}) | Neu verbinden ({0}) | Se reconnecter ({0}) | Reconectar ({0}) | Riconnetti ({0}) | Újracsatlakozás ({0}) | Переподключиться ({0})
+Freecam merge doar în singleplayer, creative sau spectator. | Freecam only works in singleplayer, creative or spectator. | Freecam geht nur im Einzelspieler, Kreativ- oder Zuschauermodus. | La freecam ne marche qu'en solo, créatif ou spectateur. | Freecam solo funciona en un jugador, creativo o espectador. | La freecam funziona solo in giocatore singolo, creativa o spettatore. | A freecam csak egyjátékos, kreatív vagy néző módban megy. | Freecam работает только в одиночной игре, творчестве или наблюдении.
+Freecam pornit. Apasă din nou tasta ca să ieși. | Freecam on. Press the key again to exit. | Freecam an. Taste erneut drücken zum Beenden. | Freecam activée. Appuie de nouveau pour quitter. | Freecam activada. Pulsa otra vez para salir. | Freecam attiva. Premi di nuovo il tasto per uscire. | Freecam bekapcsolva. Nyomd meg újra a kilépéshez. | Freecam включён. Нажми клавишу ещё раз для выхода.
+Conectat, dar nu am putut salva datele. | Connected, but the data could not be saved. | Verbunden, aber die Daten konnten nicht gespeichert werden. | Connecté, mais les données n'ont pas pu être enregistrées. | Conectado, pero no se pudieron guardar los datos. | Connesso, ma non è stato possibile salvare i dati. | Csatlakozva, de az adatok mentése nem sikerült. | Подключено, но данные не удалось сохранить.
+Încă se conectează. Încearcă iar în câteva secunde. | Still connecting. Try again in a few seconds. | Verbindet noch. Versuche es gleich erneut. | Connexion en cours. Réessaie dans quelques secondes. | Aún conectando. Inténtalo en unos segundos. | Connessione in corso. Riprova tra qualche secondo. | Még csatlakozik. Próbáld újra pár másodperc múlva. | Ещё подключается. Попробуй через несколько секунд.
+Adresa panelului nu este validă. | The panel address is not valid. | Die Panel-Adresse ist ungültig. | L'adresse du panel n'est pas valide. | La dirección del panel no es válida. | L'indirizzo del pannello non è valido. | A panel címe érvénytelen. | Неверный адрес панели.
+Cheia API lipsește sau nu este validă. | The API key is missing or not valid. | Der API-Schlüssel fehlt oder ist ungültig. | La clé API manque ou n'est pas valide. | La clave API falta o no es válida. | La chiave API manca o non è valida. | Az API-kulcs hiányzik vagy érvénytelen. | Ключ API отсутствует или неверен.
+Panelul trebuie să folosească https, altfel cheia poate fi interceptată. | The panel must use https, otherwise the key could be intercepted. | Das Panel muss https nutzen, sonst kann der Schlüssel abgefangen werden. | Le panel doit utiliser https, sinon la clé peut être interceptée. | El panel debe usar https o la clave podría ser interceptada. | Il pannello deve usare https, altrimenti la chiave può essere intercettata. | A panelnek https-t kell használnia, különben a kulcs ellopható. | Панель должна использовать https, иначе ключ могут перехватить.
+ID de server nevalid. | Invalid server ID. | Ungültige Server-ID. | ID de serveur non valide. | ID de servidor no válido. | ID del server non valido. | Érvénytelen szerverazonosító. | Неверный ID сервера.
+Oprit: intră ca să-l pornești | Stopped: join to start it | Gestoppt: beitreten zum Starten | Arrêté : rejoins pour démarrer | Apagado: entra para iniciarlo | Spento: entra per avviarlo | Leállítva: lépj be az indításhoz | Остановлен: войди, чтобы запустить
+Adresa panelului | Panel address | Panel-Adresse | Adresse du panel | Dirección del panel | Indirizzo del pannello | A panel címe | Адрес панели
+Cheia API | API key | API-Schlüssel | Clé API | Clave API | Chiave API | API-kulcs | Ключ API
+Fă o cheie | Create a key | Schlüssel erstellen | Créer une clé | Crear una clave | Crea una chiave | Kulcs készítése | Создать ключ
+Conectează | Connect | Verbinden | Connecter | Conectar | Collega | Csatlakozás | Подключить
+Scrie întâi adresa panelului. | Enter the panel address first. | Gib zuerst die Panel-Adresse ein. | Écris d'abord l'adresse du panel. | Escribe antes la dirección del panel. | Scrivi prima l'indirizzo del pannello. | Előbb írd be a panel címét. | Сначала введи адрес панели.
+Se conectează... | Connecting... | Verbindet... | Connexion... | Conectando... | Connessione... | Csatlakozás... | Подключение...
+Nu am găsit servere Minecraft în cont. | No Minecraft servers found in this account. | Keine Minecraft-Server in diesem Konto. | Aucun serveur Minecraft sur ce compte. | No hay servidores de Minecraft en la cuenta. | Nessun server Minecraft in questo account. | Nincs Minecraft szerver a fiókban. | В аккаунте нет серверов Minecraft.
+Gata! Serverele Minecraft sunt acum și la Multiplayer. | Done! Your Minecraft servers are now in Multiplayer too. | Fertig! Deine Minecraft-Server sind nun auch im Mehrspieler. | Terminé ! Tes serveurs Minecraft sont aussi en Multijoueur. | ¡Listo! Tus servidores de Minecraft ya están en Multijugador. | Fatto! I tuoi server Minecraft sono anche in Multigiocatore. | Kész! A Minecraft szervereid a Többjátékosnál is ott vannak. | Готово! Серверы Minecraft теперь есть и в сетевой игре.
+Consola {0} | Console of {0} | Konsole von {0} | Console de {0} | Consola de {0} | Console di {0} | {0} konzolja | Консоль {0}
+Repornește {0} | Restart {0} | {0} neu starten | Redémarrer {0} | Reiniciar {0} | Riavvia {0} | {0} újraindítása | Перезапустить {0}
+Intră pe {0} | Join {0} | {0} beitreten | Rejoindre {0} | Entrar en {0} | Entra in {0} | Belépés: {0} | Войти на {0}
+Deconectează | Disconnect | Trennen | Déconnecter | Desconectar | Disconnetti | Lecsatlakozás | Отключить
+Doar Minecraft | Minecraft only | Nur Minecraft | Minecraft seul | Solo Minecraft | Solo Minecraft | Csak Minecraft | Только Minecraft
+Arată toate ({0}) | Show all ({0}) | Alle zeigen ({0}) | Tout afficher ({0}) | Ver todos ({0}) | Mostra tutti ({0}) | Mind ({0}) | Показать все ({0})
+Mai multe | More | Mehr | Plus | Más | Altri | Továbbiak | Ещё
+Trimit comanda... | Sending command... | Befehl wird gesendet... | Envoi de la commande... | Enviando comando... | Invio del comando... | Parancs küldése... | Отправка команды...
+Comandă trimisă către {0}. | Command sent to {0}. | Befehl an {0} gesendet. | Commande envoyée à {0}. | Comando enviado a {0}. | Comando inviato a {0}. | Parancs elküldve ide: {0}. | Команда отправлена на {0}.
+Ai fișiere nesalvate în Birou. | You have unsaved files in the Desk. | Du hast ungespeicherte Dateien im Büro. | Des fichiers du Bureau ne sont pas enregistrés. | Tienes archivos sin guardar en el Escritorio. | Hai file non salvati nella Scrivania. | Mentetlen fájljaid vannak az Asztalon. | На Столе есть несохранённые файлы.
+Nu am putut șterge datele salvate. | The saved data could not be deleted. | Die gespeicherten Daten konnten nicht gelöscht werden. | Impossible de supprimer les données enregistrées. | No se pudieron borrar los datos guardados. | Impossibile eliminare i dati salvati. | A mentett adatokat nem sikerült törölni. | Не удалось удалить сохранённые данные.
+Adresa panelului Pterodactyl | Pterodactyl panel address | Adresse des Pterodactyl-Panels | Adresse du panel Pterodactyl | Dirección del panel Pterodactyl | Indirizzo del pannello Pterodactyl | A Pterodactyl panel címe | Адрес панели Pterodactyl
+Cheia API a contului (Account > API Credentials) | Account API key (Account > API Credentials) | API-Schlüssel des Kontos (Account > API Credentials) | Clé API du compte (Account > API Credentials) | Clave API de la cuenta (Account > API Credentials) | Chiave API dell'account (Account > API Credentials) | A fiók API-kulcsa (Account > API Credentials) | Ключ API аккаунта (Account > API Credentials)
+Serverele tale Minecraft apar apoi singure la Multiplayer. Cheia rămâne doar pe calculatorul tău. Nu o da nimănui. | Your Minecraft servers then appear in Multiplayer on their own. The key stays only on your computer. Never give it to anyone. | Deine Minecraft-Server erscheinen dann von selbst im Mehrspieler. Der Schlüssel bleibt nur auf deinem Computer. Gib ihn niemandem. | Tes serveurs Minecraft apparaissent ensuite seuls en Multijoueur. La clé reste seulement sur ton ordinateur. Ne la donne à personne. | Tus servidores de Minecraft aparecerán solos en Multijugador. La clave se queda solo en tu ordenador. No se la des a nadie. | I tuoi server Minecraft compaiono poi da soli in Multigiocatore. La chiave resta solo sul tuo computer. Non darla a nessuno. | A Minecraft szervereid ezután maguktól megjelennek a Többjátékosnál. A kulcs csak a gépeden marad. Ne add oda senkinek. | Твои серверы Minecraft сами появятся в сетевой игре. Ключ остаётся только на твоём компьютере. Никому его не давай.
+Suspendat | Suspended | Gesperrt | Suspendu | Suspendido | Sospeso | Felfüggesztve | Приостановлен
+Se citește starea... | Reading status... | Status wird gelesen... | Lecture de l'état... | Leyendo estado... | Lettura dello stato... | Állapot lekérése... | Чтение состояния...
+Editor HUD | HUD editor | HUD-Editor | Éditeur HUD | Editor HUD | Editor HUD | HUD szerkesztő | Редактор HUD
+Resetează | Reset | Zurücksetzen | Réinitialiser | Restablecer | Ripristina | Visszaállítás | Сбросить
+Gata | Done | Fertig | Terminé | Listo | Fatto | Kész | Готово
+Trage elementele. Rotița schimbă mărimea. | Drag the elements. The wheel changes their size. | Ziehe die Elemente. Das Mausrad ändert die Größe. | Déplace les éléments. La molette change la taille. | Arrastra los elementos. La rueda cambia el tamaño. | Trascina gli elementi. La rotella cambia la dimensione. | Húzd az elemeket. A görgő a méretet állítja. | Перетаскивай элементы. Колёсико меняет размер.
+Module MayaCraft | MayaCraft modules | MayaCraft-Module | Modules MayaCraft | Módulos MayaCraft | Moduli MayaCraft | MayaCraft modulok | Модули MayaCraft
+Editează HUD | Edit HUD | HUD bearbeiten | Modifier le HUD | Editar HUD | Modifica HUD | HUD szerkesztése | Изменить HUD
+Altele | More | Weitere | Autres | Otros | Altri | Többi | Другие
+Biroul | The Desk | Das Büro | Le Bureau | El Escritorio | La Scrivania | Az Asztal | Стол
+Hostul tău | Your host | Dein Host | Ton hôte | Tu host | Il tuo host | A hostod | Твой хост
+Nou în 2.4: tot clientul vorbește 8 limbi. Apasă B în joc pentru Birou: consolă, fișiere, editor și jucători, în ferestre peste joc. | New in 2.4: the whole client speaks 8 languages. Press B in game for the Desk: console, files, editor and players, in windows over the game. | Neu in 2.4: Der ganze Client spricht 8 Sprachen. Drücke B im Spiel für das Büro: Konsole, Dateien, Editor und Spieler, in Fenstern über dem Spiel. | Nouveau en 2.4 : tout le client parle 8 langues. Appuie sur B en jeu pour le Bureau : console, fichiers, éditeur et joueurs, dans des fenêtres. | Nuevo en 2.4: todo el cliente habla 8 idiomas. Pulsa B en el juego para el Escritorio: consola, archivos, editor y jugadores, en ventanas. | Novità in 2.4: tutto il client parla 8 lingue. Premi B in gioco per la Scrivania: console, file, editor e giocatori, in finestre sul gioco. | Új a 2.4-ben: az egész kliens 8 nyelven beszél. Nyomj B-t játék közben az Asztalhoz: konzol, fájlok, szerkesztő és játékosok ablakokban. | Новое в 2.4: весь клиент на 8 языках. Нажми B в игре, чтобы открыть Стол: консоль, файлы, редактор и игроки в окнах поверх игры.
+Leagă-ți contul din Host și serverele tale Minecraft apar singure la Multiplayer. Ai și consolă live, iar pe cele oprite le pornești dintr-un click. | Link your account in Host and your Minecraft servers appear in Multiplayer on their own. You also get a live console and start stopped servers in one click. | Verbinde dein Konto unter Host und deine Minecraft-Server erscheinen von selbst im Mehrspieler. Mit Live-Konsole, und gestoppte Server startest du per Klick. | Associe ton compte dans Hôte et tes serveurs Minecraft apparaissent seuls en Multijoueur. Avec console en direct, et démarrage en un clic. | Vincula tu cuenta en Host y tus servidores de Minecraft aparecen solos en Multijugador. Con consola en vivo y arranque con un clic. | Collega il tuo account in Host e i tuoi server Minecraft compaiono da soli in Multigiocatore. Con console dal vivo e avvio con un clic. | Csatold a fiókod a Host menüben, és a Minecraft szervereid maguktól megjelennek a Többjátékosnál. Élő konzollal és egykattintásos indítással. | Привяжи аккаунт в разделе Хост, и серверы Minecraft сами появятся в сетевой игре. Есть живая консоль, а остановленные запускаются одним кликом.
+Nu este produs oficial Minecraft. Fără legătură cu Mojang. | Not an official Minecraft product. Not affiliated with Mojang. | Kein offizielles Minecraft-Produkt. Nicht mit Mojang verbunden. | Produit Minecraft non officiel. Sans lien avec Mojang. | No es un producto oficial de Minecraft ni está asociado a Mojang. | Non è un prodotto ufficiale Minecraft. Non affiliato a Mojang. | Nem hivatalos Minecraft-termék. Nincs kapcsolata a Mojanggal. | Не официальный продукт Minecraft. Не связан с Mojang.
+Securitate: modurile tale | Security: your mods | Sicherheit: deine Mods | Sécurité : tes mods | Seguridad: tus mods | Sicurezza: le tue mod | Biztonság: a modjaid | Защита: твои моды
+Le-am verificat, sunt bune | I checked them, they are fine | Geprüft, alles in Ordnung | Vérifiés, tout est bon | Revisados, están bien | Controllate, vanno bene | Átnéztem, rendben vannak | Я проверил, всё в порядке
+Nu am putut salva lista. | The list could not be saved. | Die Liste konnte nicht gespeichert werden. | Impossible d'enregistrer la liste. | No se pudo guardar la lista. | Impossibile salvare l'elenco. | A listát nem sikerült menteni. | Не удалось сохранить список.
+Moduri noi sau schimbate: {0}. Tu le-ai pus? | New or changed mods: {0}. Did you add them? | Neue oder geänderte Mods: {0}. Warst du das? | Mods nouveaux ou modifiés : {0}. C'est toi ? | Mods nuevos o cambiados: {0}. ¿Los pusiste tú? | Mod nuove o cambiate: {0}. Le hai messe tu? | Új vagy módosult modok: {0}. Te tetted be? | Новые или изменённые моды: {0}. Это ты их добавил?
+Nimic schimbat de la ultima verificare. | Nothing changed since the last check. | Seit der letzten Prüfung nichts geändert. | Rien n'a changé depuis la dernière vérification. | Nada ha cambiado desde la última revisión. | Nulla è cambiato dall'ultimo controllo. | Semmi sem változott a legutóbbi ellenőrzés óta. | С последней проверки ничего не изменилось.
+NOU | NEW | NEU | NOUVEAU | NUEVO | NUOVA | ÚJ | НОВЫЙ
+SCHIMBAT | CHANGED | GEÄNDERT | MODIFIÉ | CAMBIADO | CAMBIATA | MÓDOSULT | ИЗМЕНЁН
+Ia moduri doar de pe Modrinth sau de la autor. Nu rula fișiere .jar primite pe Discord. | Only get mods from Modrinth or their author. Never run .jar files sent to you on Discord. | Hole Mods nur von Modrinth oder vom Autor. Starte keine .jar-Dateien, die du über Discord bekommst. | Prends tes mods seulement sur Modrinth ou chez l'auteur. Ne lance jamais un .jar reçu sur Discord. | Descarga mods solo de Modrinth o del autor. No ejecutes archivos .jar recibidos por Discord. | Scarica le mod solo da Modrinth o dall'autore. Non avviare file .jar ricevuti su Discord. | Modot csak a Modrinthről vagy a szerzőtől tölts le. Ne futtass Discordon kapott .jar fájlt. | Скачивай моды только с Modrinth или у автора. Не запускай файлы .jar, присланные в Discord.
+Serverul pentru PLAY | Server for PLAY | Server für PLAY | Serveur pour PLAY | Servidor para PLAY | Server per PLAY | A PLAY gomb szervere | Сервер для PLAY
+Adresa serverului | Server address | Serveradresse | Adresse du serveur | Dirección del servidor | Indirizzo del server | A szerver címe | Адрес сервера
+Intră | Join | Beitreten | Rejoindre | Entrar | Entra | Belépés | Войти
+Adresa nu este validă. | The address is not valid. | Die Adresse ist ungültig. | L'adresse n'est pas valide. | La dirección no es válida. | L'indirizzo non è valido. | A cím érvénytelen. | Неверный адрес.
+Adresa (IP sau domeniu, cu port dacă e nevoie) | Address (IP or domain, with port if needed) | Adresse (IP oder Domain, evtl. mit Port) | Adresse (IP ou domaine, port si besoin) | Dirección (IP o dominio, puerto opcional) | Indirizzo (IP o dominio, porta se serve) | Cím (IP vagy domain, porttal ha kell) | Адрес (IP или домен, при нужде порт)
+Serverul pornește. Intri imediat ce e gata. | The server is starting. You join as soon as it is ready. | Der Server startet. Du trittst bei, sobald er bereit ist. | Le serveur démarre. Tu entres dès qu'il est prêt. | El servidor está iniciando. Entras en cuanto esté listo. | Il server si avvia. Entri appena è pronto. | A szerver indul. Belépsz, amint kész. | Сервер запускается. Ты войдёшь, как только он будет готов.
+Serverul este oprit. | The server is stopped. | Der Server ist gestoppt. | Le serveur est arrêté. | El servidor está apagado. | Il server è spento. | A szerver le van állítva. | Сервер остановлен.
+Pornește și intră | Start and join | Starten und beitreten | Démarrer et rejoindre | Iniciar y entrar | Avvia ed entra | Indítás és belépés | Запустить и войти
+Pornește. Intri imediat ce e gata. | Starting. You join as soon as it is ready. | Startet. Du trittst bei, sobald er bereit ist. | Démarrage. Tu entres dès que c'est prêt. | Iniciando. Entras en cuanto esté listo. | In avvio. Entri appena è pronto. | Indul. Belépsz, amint kész. | Запускается. Ты войдёшь, как только он будет готов.
+Nu a pornit în 5 minute. Uită-te în consolă. | It did not start in 5 minutes. Check the console. | Nach 5 Minuten nicht gestartet. Sieh in die Konsole. | Pas démarré en 5 minutes. Regarde la console. | No inició en 5 minutos. Mira la consola. | Non si è avviato in 5 minuti. Guarda la console. | 5 perc alatt nem indult el. Nézd meg a konzolt. | Не запустился за 5 минут. Посмотри в консоль.
+Coordonate | Coordinates | Position | Position | Posición | Posizione | Pozíció | Позиция
+Keystrokes | Keystrokes | Tasten | Touches | Teclas | Tasti | Gombok | Клавиши
+Armură | Armor | Rüstung | Armure | Armadura | Armatura | Páncél | Броня
+Efecte | Effects | Effekte | Effets | Efectos | Effetti | Hatások | Эффекты
+Ceas | Clock | Uhr | Horloge | Reloj | Orologio | Óra | Часы
+Server | Server | Server | Serveur | Servidor | Server | Szerver | Сервер
+Memorie | Memory | Speicher | Mémoire | Memoria | Memoria | Memória | Память
+Viteză | Speed | Tempo | Vitesse | Velocidad | Velocità | Sebesség | Скорость
+Zi | Day | Tag | Jour | Día | Giorno | Nap | День
+Reconectare | Reconnect | Verbinden | Reconnexion | Reconexión | Riconnetti | Visszalépés | Возврат
+Cadre pe secundă | Frames per second | Bilder pro Sekunde | Images par seconde | Fotogramas por segundo | Fotogrammi al secondo | Képkocka másodpercenként | Кадры в секунду
+Clickuri pe secundă, stânga și dreapta | Clicks per second, left and right | Klicks pro Sekunde, links und rechts | Clics par seconde, gauche et droite | Clics por segundo, izquierda y derecha | Clic al secondo, sinistro e destro | Kattintás másodpercenként, bal és jobb | Клики в секунду, левый и правый
+Latența până la server | Latency to the server | Verzögerung zum Server | Latence vers le serveur | Latencia con el servidor | Latenza verso il server | Késleltetés a szerverig | Задержка до сервера
+Poziție, direcție și biom | Position, direction and biome | Position, Richtung und Biom | Position, direction et biome | Posición, dirección y bioma | Posizione, direzione e bioma | Pozíció, irány és biom | Позиция, направление и биом
+Tastele WASD, space și mouse | WASD, space and mouse buttons | WASD, Leertaste und Maus | Touches WASD, espace et souris | Teclas WASD, espacio y ratón | Tasti WASD, spazio e mouse | WASD, szóköz és egér | Клавиши WASD, пробел и мышь
+Armura și itemul din mână, cu durabilitate | Armor and held item, with durability | Rüstung und Gegenstand in der Hand, mit Haltbarkeit | Armure et objet en main, avec durabilité | Armadura y objeto en mano, con durabilidad | Armatura e oggetto in mano, con durabilità | Páncél és kézben tartott tárgy, tartóssággal | Броня и предмет в руке, с прочностью
+Poțiuni active și timpul rămas | Active potions and time left | Aktive Tränke und Restzeit | Potions actives et temps restant | Pociones activas y tiempo restante | Pozioni attive e tempo rimasto | Aktív bájitalok és hátralévő idő | Активные зелья и оставшееся время
+Ora reală | Real time | Echte Uhrzeit | Heure réelle | Hora real | Ora reale | Valós idő | Реальное время
+Adresa serverului curent | Address of the current server | Adresse des aktuellen Servers | Adresse du serveur actuel | Dirección del servidor actual | Indirizzo del server attuale | A jelenlegi szerver címe | Адрес текущего сервера
+Cât RAM folosește jocul | How much RAM the game uses | Wie viel RAM das Spiel nutzt | RAM utilisée par le jeu | Cuánta RAM usa el juego | Quanta RAM usa il gioco | Mennyi RAM-ot használ a játék | Сколько ОЗУ использует игра
+Blocuri pe secundă | Blocks per second | Blöcke pro Sekunde | Blocs par seconde | Bloques por segundo | Blocchi al secondo | Blokk másodpercenként | Блоки в секунду
+Ziua și ora din lume | Day and time in the world | Tag und Uhrzeit in der Welt | Jour et heure du monde | Día y hora del mundo | Giorno e ora nel mondo | Nap és idő a világban | День и время в мире
+Alergi fără să ții tasta apăsată | Sprint without holding the key | Sprinten, ohne die Taste zu halten | Courir sans maintenir la touche | Corre sin mantener la tecla | Corri senza tenere premuto il tasto | Futás a gomb nyomva tartása nélkül | Бег без удержания клавиши
+Ține apăsat C ca să apropii imaginea | Hold C to zoom in | C halten zum Heranzoomen | Maintiens C pour zoomer | Mantén C para acercar la imagen | Tieni premuto C per ingrandire | Tartsd nyomva a C-t a nagyításhoz | Удерживай C, чтобы приблизить
+Setări grafice pentru FPS maxim; la oprire revin cele vechi | Graphics settings for maximum FPS; turning it off restores yours | Grafik für maximale FPS; beim Ausschalten kommt deine zurück | Graphismes pour un max de FPS ; tes réglages reviennent après | Gráficos para máximos FPS; al apagarlo vuelven los tuyos | Grafica per il massimo FPS; spegnendolo tornano le tue | Grafika a legtöbb FPS-hez; kikapcsolva visszaáll a régi | Графика для максимума FPS; при выключении вернётся твоя
+Ascunde coordonatele și adresa serverului | Hides coordinates and the server address | Verbirgt Koordinaten und Serveradresse | Masque les coordonnées et l'adresse du serveur | Oculta coordenadas y dirección del servidor | Nasconde coordinate e indirizzo del server | Elrejti a koordinátákat és a szerver címét | Скрывает координаты и адрес сервера
+Tasta V; doar singleplayer, creative sau spectator | V key; only singleplayer, creative or spectator | Taste V; nur Einzelspieler, Kreativ oder Zuschauer | Touche V ; seulement solo, créatif ou spectateur | Tecla V; solo un jugador, creativo o espectador | Tasto V; solo giocatore singolo, creativa o spettatore | V gomb; csak egyjátékos, kreatív vagy néző | Клавиша V; одиночная игра, творчество или наблюдение
+Reintră singur după o deconectare, de cel mult 5 ori | Rejoins on its own after a disconnect, up to 5 times | Verbindet nach einem Abbruch selbst neu, höchstens 5-mal | Se reconnecte seul après une coupure, 5 fois maximum | Vuelve a entrar solo tras una desconexión, máximo 5 veces | Rientra da solo dopo una disconnessione, al massimo 5 volte | Megszakadás után magától visszalép, legfeljebb 5-ször | Сам возвращается после разрыва, не более 5 раз
+Arată pe profilul Discord că joci pe MayaCraft | Shows on your Discord profile that you play MayaCraft | Zeigt im Discord-Profil, dass du MayaCraft spielst | Montre sur ton profil Discord que tu joues à MayaCraft | Muestra en tu perfil de Discord que juegas en MayaCraft | Mostra sul profilo Discord che giochi su MayaCraft | A Discord-profilodon mutatja, hogy MayaCraftozol | Показывает в профиле Discord, что ты играешь на MayaCraft
+Ziua {0} | Day {0} | Tag {0} | Jour {0} | Día {0} | Giorno {0} | {0}. nap | День {0}
+Ascuns | Hidden | Verborgen | Masqué | Oculto | Nascosto | Rejtett | Скрыто
+Ascuns de server | Hidden by the server | Vom Server verborgen | Masqué par le serveur | Oculto por el servidor | Nascosto dal server | A szerver elrejti | Скрыто сервером
+Junglă | Jungle | Dschungel | Jungle | Jungla | Giungla | Dzsungel | Джунгли
+Sud | South | Süd | Sud | Sur | Sud | Dél | Юг
+Sud-Vest | South-West | Südwest | Sud-Ouest | Suroeste | Sud-Ovest | Délnyugat | Юго-запад
+Vest | West | West | Ouest | Oeste | Ovest | Nyugat | Запад
+Nord-Vest | North-West | Nordwest | Nord-Ouest | Noroeste | Nord-Ovest | Északnyugat | Северо-запад
+Nord | North | Nord | Nord | Norte | Nord | Észak | Север
+Nord-Est | North-East | Nordost | Nord-Est | Noreste | Nord-Est | Északkelet | Северо-восток
+Est | East | Ost | Est | Este | Est | Kelet | Восток
+Sud-Est | South-East | Südost | Sud-Est | Sureste | Sud-Est | Délkelet | Юго-восток
+infinit | infinite | unendlich | infini | infinito | infinito | végtelen | бесконечно
+În meniu | In the menu | Im Menü | Dans le menu | En el menú | Nel menu | A menüben | В меню
+Joacă singur | Playing alone | Spielt allein | Joue en solo | Jugando solo | Gioca da solo | Egyedül játszik | Играет один
+În multiplayer | In multiplayer | Im Mehrspieler | En multijoueur | En multijugador | In multigiocatore | Többjátékosban | В сетевой игре
+Pe {0} | On {0} | Auf {0} | Sur {0} | En {0} | Su {0} | Itt: {0} | На {0}
+1 jucător online | 1 player online | 1 Spieler online | 1 joueur en ligne | 1 jugador en línea | 1 giocatore online | 1 játékos online | 1 игрок в сети
+{0} jucători online | {0} players online | {0} Spieler online | {0} joueurs en ligne | {0} jugadores en línea | {0} giocatori online | {0} játékos online | Игроков в сети: {0}
+Cumpără host | Buy hosting | Hosting kaufen | Acheter un hébergement | Comprar hosting | Compra hosting | Tárhely vásárlása | Купить хостинг
+Editează {0} | Edit {0} | {0} bearbeiten | Modifier {0} | Editar {0} | Modifica {0} | {0} szerkesztése | Изменить {0}

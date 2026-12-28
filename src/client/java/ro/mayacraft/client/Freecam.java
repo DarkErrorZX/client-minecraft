@@ -1,5 +1,7 @@
 package ro.mayacraft.client;
 
+import static ro.mayacraft.client.core.Lang.t;
+
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -48,7 +50,7 @@ public final class Freecam {
             return;
         }
         if (!allowed(mc, p)) {
-            p.sendOverlayMessage(Component.literal("Freecam merge doar în singleplayer, creative sau spectator."));
+            p.sendOverlayMessage(Component.literal(t("Freecam merge doar în singleplayer, creative sau spectator.")));
             return;
         }
         Camera camera = mc.gameRenderer.mainCamera();
@@ -58,7 +60,7 @@ public final class Freecam {
         last = System.nanoTime();
         world = mc.level;
         active = true;
-        p.sendOverlayMessage(Component.literal("Freecam pornit. Apasă din nou tasta ca să ieși."));
+        p.sendOverlayMessage(Component.literal(t("Freecam pornit. Apasă din nou tasta ca să ieși.")));
     }
 
     public static void tick(Minecraft mc) {

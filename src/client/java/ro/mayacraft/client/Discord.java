@@ -1,5 +1,7 @@
 package ro.mayacraft.client;
 
+import static ro.mayacraft.client.core.Lang.t;
+
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import java.util.regex.Pattern;
@@ -63,14 +65,14 @@ public final class Discord {
         lastTick = now;
         var c = MayaCraftClient.config();
         if (!c.on(Module.DISCORD)) wanted = "";
-        else if (mc.player == null) wanted = "În meniu\n";
-        else if (mc.isLocalServer()) wanted = "Joacă singur\n";
+        else if (mc.player == null) wanted = t("În meniu") + "\n";
+        else if (mc.isLocalServer()) wanted = t("Joacă singur") + "\n";
         else {
             var server = mc.getCurrentServer();
             String home = MayaCraftClient.setting("server");
             boolean ours = server != null && !home.isEmpty() && (server.ip.equalsIgnoreCase(home) || server.ip.toLowerCase(java.util.Locale.ROOT).endsWith("." + home));
             int online = mc.getConnection() == null ? 0 : mc.getConnection().getOnlinePlayers().size();
-            wanted = ours && !c.on(Module.STREAMER) ? "Pe " + home + "\n" + (online == 1 ? "1 jucător online" : online + " jucători online") : "În multiplayer\n";
+            wanted = ours && !c.on(Module.STREAMER) ? t("Pe {0}", home) + "\n" + (online == 1 ? t("1 jucător online") : t("{0} jucători online", online)) : t("În multiplayer") + "\n";
         }
     }
 
@@ -87,8 +89,8 @@ public final class Discord {
         art.addProperty("large_text", "MayaCraft Client " + MayaCraftClient.version());
         a.add("assets", art);
         JsonArray buttons = new JsonArray();
-        button(buttons, "Intră pe server", MayaCraftClient.setting("discord_server"));
-        button(buttons, "Cumpără host", MayaCraftClient.setting("discord_host"));
+        button(buttons, t("Intră pe server"), MayaCraftClient.setting("discord_server"));
+        button(buttons, t("Cumpără host"), MayaCraftClient.setting("discord_host"));
         if (!buttons.isEmpty()) a.add("buttons", buttons);
         return a;
     }

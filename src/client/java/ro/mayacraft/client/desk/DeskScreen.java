@@ -209,9 +209,7 @@ public final class DeskScreen extends MayaScreen {
         for (int i = 0; i < n; i++) {
             String code = Lang.CODES.get(i);
             p.button(Lang.NAMES.get(i), null, menu[0] + 4, menu[1] + 4 + i * 16, menu[2] - 8, 16, code.equals(Lang.code()) ? Ui.GREEN : Paint.EDGE, true, () -> {
-                Lang.use(code);
-                MayaCraftClient.config().deskLanguage = code;
-                MayaCraftClient.saveConfig();
+                MayaCraftClient.language(code);
                 menu = null;
             });
         }

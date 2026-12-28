@@ -1,5 +1,7 @@
 package ro.mayacraft.client.ui;
 
+import static ro.mayacraft.client.core.Lang.t;
+
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
@@ -18,7 +20,7 @@ public final class HudEditorScreen extends Screen {
     private double grabY;
 
     public HudEditorScreen(Screen parent) {
-        super(Component.literal("Editor HUD"));
+        super(Component.literal(t("Editor HUD")));
         this.parent = parent;
     }
 
@@ -46,7 +48,7 @@ public final class HudEditorScreen extends Screen {
             g.fill(b.x() - 2, b.y() - 2, b.x() + b.w() + 2, b.y() + b.h() + 2, m == hot ? 0x9028A87A : 0x40FFFFFF);
             Hud.draw(g, m, b, true);
         }
-        g.centeredText(font, "Trage elementele. Rotița schimbă mărimea.", width / 2, height / 2 - 6, Ui.WHITE);
+        g.centeredText(font, t("Trage elementele. Rotița schimbă mărimea."), width / 2, height / 2 - 6, Ui.WHITE);
     }
 
     private Module at(double mx, double my) {

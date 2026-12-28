@@ -1,5 +1,7 @@
 package ro.mayacraft.client;
 
+import static ro.mayacraft.client.core.Lang.t;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.ConnectScreen;
 import net.minecraft.client.gui.screens.Screen;
@@ -59,10 +61,10 @@ public final class ServerStatus {
     public static String label() {
         ServerData d = data;
         return switch (state) {
-            case NONE -> "Server nesetat";
-            case CHECKING -> "Se verifică...";
-            case OFFLINE -> "Offline";
-            case ONLINE -> d != null && d.players != null ? "Online  " + d.players.online() + "/" + d.players.max() : "Online";
+            case NONE -> t("Server nesetat");
+            case CHECKING -> t("Se verifică...");
+            case OFFLINE -> t("Offline");
+            case ONLINE -> d != null && d.players != null ? t("Online") + "  " + d.players.online() + "/" + d.players.max() : t("Online");
         };
     }
 

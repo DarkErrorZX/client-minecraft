@@ -1,5 +1,11 @@
 package ro.mayacraft.test;
 
+import ro.mayacraft.client.ui.MayaButton;
+import ro.mayacraft.client.core.Lang;
+import net.minecraft.client.gui.screens.Screen;
+import java.util.function.Supplier;
+import java.util.List;
+import java.util.ArrayList;
 import com.mojang.blaze3d.platform.InputConstants;
 import java.nio.file.Files;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
@@ -100,6 +106,44 @@ public final class ClientTest implements FabricClientGameTest {
         c.waitTicks(4);
     }
 
+    /** In fiecare limba, textele trebuie sa incapa pe butoane si in panouri. */
+    private static void languages(ClientGameTestContext c) {
+        click(c, "RO");
+        shot(c, "13-limba");
+        click(c, "Deutsch");
+        c.waitForScreen(TitleScreen.class);
+        check(MayaCraftClient.config().language.equals("de"), "limba nu s-a salvat");
+        find(c, "Einzelspieler");
+        List<String> cut = new ArrayList<>();
+        for (String code : Lang.CODES) {
+            c.runOnClient(mc -> MayaCraftClient.language(code));
+            List<Supplier<Screen>> screens = List.of(TitleScreen::new, () -> new ModulesScreen(null), () -> new HostScreen(null), () -> new SecurityScreen(null), () -> new ServerScreen(null), () -> new NewsScreen(null), () -> new HudEditorScreen(null));
+            for (int i = 0; i < screens.size(); i++) {
+                var make = screens.get(i);
+                c.setScreen(make::get);
+                c.waitTicks(3);
+                c.runOnClient(mc -> mc.gui.screen().children().forEach(e -> {
+                    if (e instanceof MayaButton b && b.cut()) cut.add(code + ": " + b.getMessage().getString());
+                }));
+                if (code.equals("de") || code.equals("ru")) c.takeScreenshot("14-" + code + "-" + i);
+            }
+            c.runOnClient(mc -> {
+                for (Module m : Module.values()) {
+                    if (mc.font.width(Lang.t(m.title)) > 64) cut.add(code + ": " + Lang.t(m.title));
+                    if (mc.font.width(Lang.t(m.description)) > 380) cut.add(code + ": " + Lang.t(m.description));
+                }
+                for (String s : new String[] {"Adresa panelului Pterodactyl", "Cheia API a contului (Account > API Credentials)", "Moduri noi sau schimbate: {0}. Tu le-ai pus?", "Gata! Serverele Minecraft sunt acum și la Multiplayer.", "Nu am găsit servere Minecraft în cont."})
+                    if (mc.font.width(Lang.t(s)) > 380) cut.add(code + ": " + Lang.t(s));
+                // Butoane care apar doar cu contul legat sau dupa o deconectare.
+                if (mc.font.width(Lang.t("Deconectează")) > 83 || mc.font.width(Lang.t("Arată toate ({0})", 99)) > 122 || mc.font.width(Lang.t("Pornește și intră")) > 131 || mc.font.width(Lang.t("Reconectează ({0})", 10)) > 171) cut.add(code + ": butoane host");
+                if (mc.font.width(Lang.t("Adresa (IP sau domeniu, cu port dacă e nevoie)")) > 260) cut.add(code + ": Adresa (IP");
+            });
+        }
+        c.runOnClient(mc -> MayaCraftClient.language("ro"));
+        c.setScreen(TitleScreen::new);
+        check(cut.isEmpty(), "texte care nu incap: " + cut);
+    }
+
     /** Biroul: consola, fisiere, editor, jucatori si ferestre. */
     private static void desk(ClientGameTestContext c, MockPanel panel) {
         c.waitTicks(20);
@@ -117,7 +161,9 @@ public final class ClientTest implements FabricClientGameTest {
 
         press(c, "Fișiere", 1);
         c.waitTicks(10);
-        press(c, "server.properties", 2);
+        press(c, "server.properties", 1);
+        shot(c, "05e-fisiere");
+        press(c, "Editează server.properties", 1);
         c.waitTicks(10);
         check(present(c, "Text"), "editorul nu s-a deschis");
         c.getInput().pressKey(InputConstants.KEY_DOWN);
@@ -135,6 +181,11 @@ public final class ClientTest implements FabricClientGameTest {
         press(c, "Înlocuiește", 1);
         c.waitTicks(10);
         check(panel.files.get("/server.properties").equals(old.replace("easy", "hard")), "salvarea a stricat fisierul: " + panel.files.get("/server.properties"));
+        c.getInput().typeChars("x");
+        c.waitTicks(2);
+        press(c, "Salvează", 1);
+        c.waitTicks(10);
+        check(panel.files.get("/server.properties").equals(old.replace("easy", "hardx")), "butonul Salveaza nu salveaza");
         c.getInput().typeChars("x");
         press(c, "Închide fereastra", 1);
         check(present(c, "Închide"), "editorul nesalvat s-a inchis fara intrebare");
@@ -191,7 +242,7 @@ public final class ClientTest implements FabricClientGameTest {
         shot(c, "05o-rusa");
         press(c, "RU", 1);
         press(c, "English", 1);
-        check(MayaCraftClient.config().deskLanguage.equals("en"), "limba nu s-a salvat");
+        check(MayaCraftClient.config().language.equals("en"), "limba nu s-a salvat");
         press(c, "Players", 1);
         shot(c, "05p-engleza");
         press(c, "Close window", 1);
@@ -287,6 +338,13 @@ public final class ClientTest implements FabricClientGameTest {
         shot(c, "05a-host-toate");
         click(c, "Doar Minecraft");
 
+        click(c, "Fișiere: MayaCraft Survival");
+        c.waitForScreen(DeskScreen.class);
+        c.waitTicks(5);
+        press(c, "ops.json", 1);
+        press(c, "Închide fereastra", 1);
+        c.getInput().pressKey(InputConstants.KEY_ESCAPE);
+        c.waitForScreen(HostScreen.class);
         click(c, "Consola MayaCraft Survival");
         c.waitForScreen(DeskScreen.class);
         desk(c, panel);
@@ -456,6 +514,8 @@ public final class ClientTest implements FabricClientGameTest {
             check(c.computeOnClient(mc -> mc.player.isSprinting()), "toggle sprint nu alearga");
             c.getInput().releaseKey(o -> o.keyUp);
         }
+        c.waitForScreen(TitleScreen.class);
+        languages(c);
         c.waitForScreen(TitleScreen.class);
         // Ferestre mici si mari: totul trebuie sa incapa.
         c.getInput().resizeWindow(854, 480);

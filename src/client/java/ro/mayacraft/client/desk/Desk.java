@@ -178,6 +178,11 @@ public final class Desk {
         Minecraft.getInstance().gui.setScreen(new DeskScreen(parent));
     }
 
+    public static void openFiles(Screen parent, PanelClient.Server s) {
+        files(s);
+        Minecraft.getInstance().gui.setScreen(new DeskScreen(parent));
+    }
+
     public static void tick() {
         TOASTS.removeIf(t -> System.currentTimeMillis() - t.at() > TOAST_MS);
     }

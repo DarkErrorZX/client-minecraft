@@ -6,6 +6,7 @@ import net.minecraft.network.chat.Component;
 import ro.mayacraft.client.Host;
 import ro.mayacraft.client.ServerStatus;
 import ro.mayacraft.client.core.McPing;
+import ro.mayacraft.client.core.Lang;
 import ro.mayacraft.client.core.PanelClient;
 
 /** Porneste un server oprit si intra pe el cand raspunde. */
@@ -80,7 +81,7 @@ public final class StartServerScreen extends MayaScreen {
         int mouseY = g.mouseY();
         super.extractRenderState(g);
         int y = py + 34;
-        for (var line : font.split(Component.literal(message), pw - 20)) {
+        for (var line : font.split(Component.literal(Lang.error(message)), pw - 20)) {
             g.text(font, line, px + 10, y, failed ? Ui.RED : Ui.WHITE);
             y += 11;
         }

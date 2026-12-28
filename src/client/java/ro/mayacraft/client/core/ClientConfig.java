@@ -3,6 +3,7 @@ package ro.mayacraft.client.core;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParseException;
+import com.google.gson.annotations.SerializedName;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -26,7 +27,8 @@ public final class ClientConfig {
         String serverName = "MayaCraft";
         String serverAddress = "";
         int deskScale;
-        String deskLanguage;
+        @SerializedName(value = "language", alternate = "deskLanguage")
+        String language;
         Map<String, ModuleState> modules = new LinkedHashMap<>();
         Map<String, String> boostBackup = new LinkedHashMap<>();
         Map<String, HostList.Entry> hostServers = new LinkedHashMap<>();
@@ -39,8 +41,8 @@ public final class ClientConfig {
     public String serverAddress = "";
     /** Pixeli pe punct in Birou; 0 = se alege singur. */
     public int deskScale;
-    /** Limba Biroului, din Lang.CODES. */
-    public String deskLanguage = "ro";
+    /** Limba clientului, din Lang.CODES. */
+    public String language = "ro";
 
     /** Setarile grafice dinainte de FPS Boost; gol cand este oprit. */
     public final Map<String, String> boostBackup = new LinkedHashMap<>();
@@ -73,7 +75,7 @@ public final class ClientConfig {
         if (data == null) data = new Data();
         if (data.serverName != null) config.serverName = data.serverName;
         if (data.serverAddress != null) config.serverAddress = data.serverAddress;
-        if (data.deskLanguage != null && Lang.CODES.contains(data.deskLanguage)) config.deskLanguage = data.deskLanguage;
+        if (data.language != null && Lang.CODES.contains(data.language)) config.language = data.language;
         config.deskScale = Math.clamp(data.deskScale, 0, 16);
         if (data.boostBackup != null) config.boostBackup.putAll(data.boostBackup);
         if (data.hostServers != null) config.hostServers.putAll(data.hostServers);
@@ -127,7 +129,7 @@ public final class ClientConfig {
         data.serverName = serverName;
         data.serverAddress = serverAddress;
         data.deskScale = deskScale;
-        data.deskLanguage = deskLanguage;
+        data.language = language;
         data.boostBackup = boostBackup;
         data.hostServers = hostServers;
         data.hostShow = hostShow;

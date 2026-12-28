@@ -5,7 +5,7 @@ Client pentru Minecraft Java 26.4.1 (Fabric). **Nu este un produs oficial Minecr
 ## Instalare
 
 1. Instalează [Modrinth App](https://modrinth.com/app) sau [Prism Launcher](https://prismlauncher.org) și intră cu contul tău Microsoft.
-2. Importă `MayaCraft-Client-2.3.0.mrpack` (în Modrinth App: **+ → From file**; în Prism: **Add Instance → Import**).
+2. Importă `MayaCraft-Client-2.4.0.mrpack` (în Modrinth App: **+ → From file**; în Prism: **Add Instance → Import**).
 3. Pornește instanța. Launcherul descarcă singur Fabric și modurile de optimizare.
 
 Minecraft 26.4.1 cere Java 25; launcherul o descarcă de obicei singur. Varianta pentru Minecraft 1.21.11 a rămas în [commitul 1.2.0](https://github.com/DarkErrorZX/client-minecraft/tree/d6bac7e).
@@ -36,8 +36,8 @@ Apasă **B** în joc sau iconița **Birou** din meniul principal. Un click pe un
 
 - **Ferestre**: le tragi, le redimensionezi din colțul din dreapta jos și le lipești de margini. Pătratul albastru ține fereastra pe ecran cât timp joci. **−** și **+** schimbă mărimea.
 - **Consola**: jurnal live, căutare, istoric cu săgețile, completare cu **Tab** (comenzi și jucători), grafice CPU și RAM. Click dreapta copiază un rând.
-- **Fișiere**: deschizi, creezi, redenumești și ștergi. Ștergerea este definitivă.
-- **Editorul**: culori, numere de rând, undo (**Ctrl+Z**), căutare (**Ctrl+F**), salvare (**Ctrl+S**). Doar fișiere text de cel mult 512 KB. Dacă fișierul s-a schimbat pe server între timp, întreabă înainte să îl înlocuiască. Ce nu ai salvat se pierde dacă închizi jocul.
+- **Fișiere**: intri din Birou sau din Host, cu iconița de folder. Deschizi fișierul cu dublu click sau cu iconița **Editează**; poți și să creezi, să redenumești și să ștergi. Ștergerea este definitivă.
+- **Editorul**: culori, numere de rând, undo (**Ctrl+Z**), căutare (**Ctrl+F**), salvare (butonul **Salvează** sau **Ctrl+S**). Doar fișiere text de cel mult 512 KB. Dacă fișierul s-a schimbat pe server între timp, întreabă înainte să îl înlocuiască. Ce nu ai salvat se pierde dacă închizi jocul.
 - **Jucători**: cine e online, plus OP, gamemode, vindecare, kick și ban. **Citește date** arată viața, poziția și inventarul; cere un server 1.13 sau mai nou, iar operatorii online pot vedea răspunsurile în chat. Nu trebuie niciun plugin, dar serverul trebuie să scrie mesajele în engleză.
 
 Cheia API poate face tot ce poate contul tău din panel, inclusiv să șteargă fișiere.
@@ -83,7 +83,7 @@ Ai nevoie de JDK 25.
 Jarul apare în `build/libs`. Pachetul `.mrpack` se face apoi cu:
 
 ```bash
-mkdir -p dist && python3 tools/pack.py tools/moduri.json build/libs/mayacraft-client-2.3.0.jar dist/MayaCraft-Client-2.3.0.mrpack
+mkdir -p dist && python3 tools/pack.py tools/moduri.json build/libs/mayacraft-client-2.4.0.jar dist/MayaCraft-Client-2.4.0.mrpack
 ```
 Testul care pornește jocul și încearcă toate ecranele:
 
@@ -95,7 +95,7 @@ Testul care pornește jocul și încearcă toate ecranele:
 
 - **Iconițele Biroului** (foldere, fișiere, jucători și celelalte) sunt desenate pentru acest proiect, din `tools/desk_icons.py`.
 - **Origin Realms**: iconițele din `assets/mayacraft/textures/gui/icons`. Păstrează acordul lor scris și asigură-te că acoperă și clientul distribuit, nu doar site-ul.
-- **Limbile Biroului**: `assets/mayacraft/limbi/birou.txt`, un rând de text pe linie și o coloană pentru fiecare limbă. Limba se alege din bara de jos a Biroului.
+- **Limbile clientului**: `assets/mayacraft/limbi/texte.txt`, un rând de text pe linie și o coloană pentru fiecare limbă. Limba se alege din bara de sus a meniului sau din bara de jos a Biroului.
 - **Fundalul animat**: `assets/mayacraft/clip/meniu.mjpg`. Îl schimbi cu `sh tools/make_clip.sh clip.mp4` (cere ffmpeg).
 - **Imaginile de rezervă și cardurile**: capturile din `art/`; imaginile apar în locul filmului când FPS Boost e pornit. Ca să le schimbi, înlocuiește `art/fundal_1..4.webp` și rulează `python3 tools/make_backgrounds.py`.
 - **Logoul**: animațiile MayaCraft. Se schimbă singur după anotimp (iarnă, primăvară, vară, toamnă), la fel și particulele din fundal.

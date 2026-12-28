@@ -9,6 +9,7 @@ import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.network.chat.Component;
 import ro.mayacraft.client.core.Anim;
+import ro.mayacraft.client.core.Lang;
 
 /** Buton cu iconita si animatie la hover. ROW are textul la stanga, LINK este fara cadru. */
 public final class MayaButton extends AbstractButton {
@@ -19,9 +20,10 @@ public final class MayaButton extends AbstractButton {
     private final Runnable action;
     private final Anim hover = new Anim(0, 16);
     private Supplier<String> note;
+    private boolean cut;
 
     public MayaButton(int x, int y, int w, int h, String text, String icon, Style style, Runnable action) {
-        super(x, y, w, h, Component.literal(text));
+        super(x, y, w, h, Component.literal(Lang.t(text)));
         this.style = style;
         this.icon = icon;
         this.action = action;
@@ -82,7 +84,9 @@ public final class MayaButton extends AbstractButton {
             int gap = icon == null ? 0 : 5;
             boolean play = style == Style.PLAY;
             float scale = play ? 1.5f : 1f;
-            String shown = Ui.fit(font, text, (int) ((w - size - gap - 8) / scale));
+            int room = (int) ((w - size - gap - 8) / scale);
+            cut = font.width(text) > room;
+            String shown = Ui.fit(font, text, room);
             int total = Math.round(font.width(shown) * scale) + size + gap;
             int left = play ? x + 10 : style == Style.ROW ? x + 7 : x + (w - total) / 2;
             if (icon != null) Ui.icon(g, icon, left, y + (h - size) / 2, size);
@@ -96,6 +100,11 @@ public final class MayaButton extends AbstractButton {
             g.text(font, shown, 0, 0, color, !play);
         }
         g.pose().popMatrix();
+    }
+
+    /** Pentru teste: textul nu a incaput la ultima desenare. */
+    public boolean cut() {
+        return cut;
     }
 
     private static void shine(GuiGraphicsExtractor g, int x, int y, int w, int h) {

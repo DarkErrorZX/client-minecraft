@@ -1,5 +1,7 @@
 package ro.mayacraft.client.ui;
 
+import static ro.mayacraft.client.core.Lang.t;
+
 import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -52,14 +54,14 @@ public final class ModulesScreen extends MayaScreen {
         int mouseY = g.mouseY();
         hovered = null;
         super.extractRenderState(g);
-        if (hovered != null) g.centeredText(font, Ui.fit(font, hovered.description, pw - 20), px + pw / 2, py + ph - 39, Ui.MUTED);
+        if (hovered != null) g.centeredText(font, Ui.fit(font, t(hovered.description), pw - 20), px + pw / 2, py + ph - 39, Ui.MUTED);
     }
 
     private final class Card extends AbstractButton {
         private final Module module;
 
         Card(Module module, int x, int y, int w, int h) {
-            super(x, y, w, h, Component.literal(module.title));
+            super(x, y, w, h, Component.literal(t(module.title)));
             this.module = module;
         }
 
@@ -89,7 +91,7 @@ public final class ModulesScreen extends MayaScreen {
             int size = Math.min(20, h - 6);
             if (module == Module.COORDS && hot) Ui.compass(g, (int) (Ui.seconds() * 16), x + 5, y + (h - size) / 2, size);
             else Ui.icon(g, module.id, x + 5, y + (h - size) / 2 - (hot ? 1 : 0), size);
-            g.text(font, Ui.fit(font, module.title, w - size - 40), x + size + 10, y + (h - 8) / 2, on ? Ui.WHITE : 0xFF8C96A6);
+            g.text(font, Ui.fit(font, t(module.title), w - size - 40), x + size + 10, y + (h - 8) / 2, on ? Ui.WHITE : 0xFF8C96A6);
             int sx = x + w - 25;
             int sy = y + (h - 10) / 2;
             g.fill(sx, sy, sx + 19, sy + 10, 0xFF0C0F18);

@@ -15,6 +15,7 @@ import net.minecraft.client.gui.screens.worldselection.SelectWorldScreen;
 import ro.mayacraft.client.MayaCraftClient;
 import ro.mayacraft.client.ServerStatus;
 import ro.mayacraft.client.core.Anim;
+import ro.mayacraft.client.core.Lang;
 import ro.mayacraft.client.core.Season;
 import ro.mayacraft.client.desk.Desk;
 
@@ -22,7 +23,7 @@ import ro.mayacraft.client.desk.Desk;
 public final class MainMenu {
     private static final Season SEASON = Season.of(LocalDate.now());
     private static final int X = 14;
-    private static final int COL = 150;
+    private static final int COL = 160;
     private static final int PLAY_H = 32;
     private static final int GAP = 23;
     private static final int FOOTER = 16;
@@ -72,13 +73,14 @@ public final class MainMenu {
                 new Tool("Birou", "desk", () -> Desk.open(screen, null)),
                 new Tool("Host", "host", () -> mc.gui.setScreen(new HostScreen(screen))),
                 new Tool("Noutăți", "edit", () -> mc.gui.setScreen(new NewsScreen(screen))),
+                new Tool(Lang.code().toUpperCase(java.util.Locale.ROOT), "item/globe_banner_pattern", () -> mc.gui.setScreen(new LanguageScreen(screen))),
                 new Tool("Securitate", MayaCraftClient.modWarnings() > 0 ? "alert" : "security", () -> mc.gui.setScreen(new SecurityScreen(screen))));
-        int full = tools.stream().mapToInt(t -> mc.font.width(t.text()) + 29).sum();
+        int full = tools.stream().mapToInt(t -> mc.font.width(Lang.t(t.text())) + 29).sum();
         boolean words = full + X + COL + 20 < screen.width;
         barWidth = (words ? full : tools.size() * 22) + 6;
         int x = screen.width - 8 - barWidth + 3;
         for (Tool t : tools) {
-            int tw = words ? mc.font.width(t.text()) + 29 : 22;
+            int tw = words ? mc.font.width(Lang.t(t.text())) + 29 : 22;
             add.accept(new MayaButton(x, 11, tw, words ? 20 : 22, t.text(), t.icon(), MayaButton.Style.LINK, t.action()));
             x += tw;
         }
@@ -113,7 +115,7 @@ public final class MainMenu {
 
         Ui.panel(g, w - 8 - barWidth, 8, barWidth, 28);
 
-        g.text(font, Ui.fit(font, "MayaCraft " + MayaCraftClient.version() + "  Client neoficial", w - 130), X, h - 13, Ui.MUTED);
+        g.text(font, Ui.fit(font, "MayaCraft " + MayaCraftClient.version() + "  " + Lang.t("Client neoficial"), w - 130), X, h - 13, Ui.MUTED);
         String name = Ui.fit(font, Minecraft.getInstance().getUser().getName(), 110);
         g.text(font, name, w - 8 - font.width(name), h - 13, Ui.WHITE);
     }

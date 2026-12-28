@@ -1,5 +1,7 @@
 package ro.mayacraft.client.ui;
 
+import static ro.mayacraft.client.core.Lang.t;
+
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
@@ -21,7 +23,7 @@ public final class ServerScreen extends MayaScreen {
     protected void init() {
         layout(280, 120);
         String old = address == null ? MayaCraftClient.config().serverAddress : address.getValue();
-        address = new EditBox(font, px + 10, py + 46, pw - 20, 20, Component.literal("Adresa serverului"));
+        address = new EditBox(font, px + 10, py + 46, pw - 20, 20, Component.literal(t("Adresa serverului")));
         address.setMaxLength(255);
         address.setHint(Component.literal("mayacraft.biz"));
         address.setValue(old);
@@ -55,7 +57,7 @@ public final class ServerScreen extends MayaScreen {
         int mouseX = g.mouseX();
         int mouseY = g.mouseY();
         super.extractRenderState(g);
-        g.text(font, "Adresa (IP sau domeniu, cu port dacă e nevoie)", px + 10, py + 32, Ui.MUTED);
-        g.text(font, error, px + 10, py + 72, Ui.RED);
+        g.text(font, t("Adresa (IP sau domeniu, cu port dacă e nevoie)"), px + 10, py + 32, Ui.MUTED);
+        g.text(font, t(error), px + 10, py + 72, Ui.RED);
     }
 }

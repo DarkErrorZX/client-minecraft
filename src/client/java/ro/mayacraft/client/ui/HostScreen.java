@@ -1,5 +1,7 @@
 package ro.mayacraft.client.ui;
 
+import static ro.mayacraft.client.core.Lang.t;
+
 import java.io.IOException;
 import java.util.List;
 import java.util.Locale;
@@ -11,6 +13,7 @@ import net.minecraft.network.chat.Component;
 import ro.mayacraft.client.Host;
 import ro.mayacraft.client.MayaCraftClient;
 import ro.mayacraft.client.PanelStore;
+import ro.mayacraft.client.core.Lang;
 import ro.mayacraft.client.core.PanelClient;
 import ro.mayacraft.client.desk.Desk;
 
@@ -56,7 +59,7 @@ public final class HostScreen extends MayaScreen {
         g.fill(x + 18, y + 18, x + 32, y + 32, 0xD0080B12);
         Ui.icon(g, "host", x + 19, y + 19, 12);
         if (state.isEmpty()) return;
-        String text = state.equals("offline") ? "Oprit: intră ca să-l pornești" : stateText(state);
+        String text = state.equals("offline") ? t("Oprit: intră ca să-l pornești") : t(stateText(state));
         int tx = x + 35 + font.width(name) + 10;
         int room = x + w - 70 - tx;
         if (room < 20) return;
@@ -80,11 +83,11 @@ public final class HostScreen extends MayaScreen {
     private void form() {
         String oldUrl = url == null ? MayaCraftClient.setting("panel") : url.getValue();
         String oldKey = key == null ? "" : key.getValue();
-        url = new EditBox(font, px + 10, py + 44, pw - 20, 20, Component.literal("Adresa panelului"));
+        url = new EditBox(font, px + 10, py + 44, pw - 20, 20, Component.literal(t("Adresa panelului")));
         url.setMaxLength(255);
         url.setHint(Component.literal("https://panel.mayacraft.biz"));
         url.setValue(oldUrl);
-        key = new EditBox(font, px + 10, py + 84, pw - 20, 20, Component.literal("Cheia API"));
+        key = new EditBox(font, px + 10, py + 84, pw - 20, 20, Component.literal(t("Cheia API")));
         key.setMaxLength(255);
         key.setHint(Component.literal("ptlc_..."));
         key.setValue(oldKey);
@@ -143,18 +146,19 @@ public final class HostScreen extends MayaScreen {
         page = Math.clamp(page, 0, Math.max(0, (total - 1) / perPage()));
         int y = py + 28;
         for (PanelClient.Server s : visible()) {
-            int bx = px + pw - 12 - 5 * 24;
-            row(bx, y, "Consola ", "console", s, () -> Desk.open(this, s));
-            row(bx + 24, y, "Pornește ", "start", s, () -> power(s, PanelClient.Power.START));
-            row(bx + 48, y, "Repornește ", "restart", s, () -> power(s, PanelClient.Power.RESTART));
-            row(bx + 72, y, "Oprește ", "stop", s, () -> power(s, PanelClient.Power.STOP));
-            row(bx + 96, y, "Intră pe ", "play", s, () -> Host.join(parent, s)).active = Host.isMinecraft(s) && !s.address().isEmpty() && minecraft.level == null;
+            int bx = px + pw - 12 - 6 * 24;
+            row(bx, y, t("Consola {0}", s.name()), "console", s, () -> Desk.open(this, s));
+            row(bx + 24, y, t("Fișiere: {0}", s.name()), "folder", s, () -> Desk.openFiles(this, s));
+            row(bx + 48, y, t("Pornește {0}", s.name()), "start", s, () -> power(s, PanelClient.Power.START));
+            row(bx + 72, y, t("Repornește {0}", s.name()), "restart", s, () -> power(s, PanelClient.Power.RESTART));
+            row(bx + 96, y, t("Oprește {0}", s.name()), "stop", s, () -> power(s, PanelClient.Power.STOP));
+            row(bx + 120, y, t("Intră pe {0}", s.name()), "play", s, () -> Host.join(parent, s)).active = Host.isMinecraft(s) && !s.address().isEmpty() && minecraft.level == null;
             y += ROW;
         }
-        addRenderableWidget(new MayaButton(px + 10, py + ph - 26, 100, 20, "Deconectează", "quit", MayaButton.Style.DARK, this::logout));
+        addRenderableWidget(new MayaButton(px + 10, py + ph - 26, 112, 20, "Deconectează", "quit", MayaButton.Style.DARK, this::logout));
         int others = shown.size() - (int) shown.stream().filter(Host::isMinecraft).count();
         if (others > 0) {
-            addRenderableWidget(new MayaButton(px + 114, py + ph - 26, 130, 20, all ? "Doar Minecraft" : "Arată toate (" + shown.size() + ")", null, MayaButton.Style.DARK, () -> {
+            addRenderableWidget(new MayaButton(px + 126, py + ph - 26, 130, 20, all ? "Doar Minecraft" : t("Arată toate ({0})", shown.size()), null, MayaButton.Style.DARK, () -> {
                 all = !all;
                 page = 0;
                 rebuildWidgets();
@@ -169,7 +173,7 @@ public final class HostScreen extends MayaScreen {
     }
 
     private MayaButton row(int x, int y, String what, String icon, PanelClient.Server s, Runnable action) {
-        return addRenderableWidget(new MayaButton(x, y + 5, 22, 22, what + s.name(), icon, MayaButton.Style.ICON, action));
+        return addRenderableWidget(new MayaButton(x, y + 5, 22, 22, what, icon, MayaButton.Style.ICON, action));
     }
 
     private void power(PanelClient.Server s, PanelClient.Power p) {
@@ -182,7 +186,7 @@ public final class HostScreen extends MayaScreen {
             return true;
         }, ok -> {
             busy = false;
-            say("Comandă trimisă către " + s.name() + ".", false);
+            say(t("Comandă trimisă către {0}.", s.name()), false);
             Host.refreshStats(true);
         }, why -> {
             busy = false;
@@ -219,30 +223,30 @@ public final class HostScreen extends MayaScreen {
         super.extractRenderState(g);
         int color = failed ? Ui.RED : Ui.GREEN;
         if (Host.client() == null) {
-            g.text(font, "Adresa panelului Pterodactyl", px + 10, py + 32, Ui.MUTED);
-            g.text(font, "Cheia API a contului (Account > API Credentials)", px + 10, py + 72, Ui.MUTED);
+            g.text(font, t("Adresa panelului Pterodactyl"), px + 10, py + 32, Ui.MUTED);
+            g.text(font, t("Cheia API a contului (Account > API Credentials)"), px + 10, py + 72, Ui.MUTED);
             int y = py + 112;
-            for (var line : font.split(Component.literal("Serverele tale Minecraft apar apoi singure la Multiplayer. Cheia rămâne doar pe calculatorul tău. Nu o da nimănui."), pw - 20)) {
+            for (var line : font.split(Component.literal(t("Serverele tale Minecraft apar apoi singure la Multiplayer. Cheia rămâne doar pe calculatorul tău. Nu o da nimănui.")), pw - 20)) {
                 g.text(font, line, px + 10, y, Ui.MUTED);
                 y += 10;
             }
-            g.text(font, Ui.fit(font, message, pw - 20), px + 10, y + 4, color);
+            g.text(font, Ui.fit(font, Lang.error(message), pw - 20), px + 10, y + 4, color);
             return;
         }
         int y = py + 28;
         for (PanelClient.Server s : visible()) {
             PanelClient.Stats st = Host.stats(s.id());
-            int tw = pw - 176;
+            int tw = pw - 200;
             Ui.icon(g, Host.isMinecraft(s) ? "singleplayer" : "server", px + 10, y + 6, 20);
             g.fill(px + 26, y + 21, px + 32, y + 27, 0xFF0A0E16);
             g.fill(px + 27, y + 22, px + 31, y + 26, dot(st == null ? "" : st.state()));
             g.text(font, Ui.fit(font, s.name(), tw), px + 36, y + 6, Ui.WHITE);
-            String info = s.suspended() ? "Suspendat" : st == null ? "Se citește starea..." : stateText(st.state());
+            String info = s.suspended() ? t("Suspendat") : st == null ? t("Se citește starea...") : t(stateText(st.state()));
             if (st != null && st.state().equals("running")) info += String.format(Locale.ROOT, "  CPU %.0f%%  RAM %.1f GB", st.cpu(), st.memoryBytes() / 1073741824.0);
             g.text(font, Ui.fit(font, info, tw), px + 36, y + 17, Ui.MUTED);
             g.fill(px + 10, y + ROW - 2, px + pw - 10, y + ROW - 1, 0x30FFFFFF);
             y += ROW;
         }
-        g.text(font, Ui.fit(font, message, pw - 20), px + 10, py + ph - 37, color);
+        g.text(font, Ui.fit(font, Lang.error(message), pw - 20), px + 10, py + ph - 37, color);
     }
 }

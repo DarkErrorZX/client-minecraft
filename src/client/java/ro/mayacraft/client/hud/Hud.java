@@ -22,6 +22,7 @@ import net.minecraft.world.item.Items;
 import ro.mayacraft.client.MayaCraftClient;
 import ro.mayacraft.client.core.Anim;
 import ro.mayacraft.client.core.HudLayout;
+import ro.mayacraft.client.core.Lang;
 import ro.mayacraft.client.core.Module;
 import ro.mayacraft.client.ui.Ui;
 
@@ -128,7 +129,7 @@ public final class Hud {
             case DAY -> {
                 long t = mc.level == null ? 0 : mc.level.getDefaultClockTime();
                 long minutes = (t + 6000) % 24000 * 60 / 1000;
-                yield String.format("Ziua %d  %02d:%02d", t / 24000 + 1, minutes / 60, minutes % 60);
+                yield Lang.t("Ziua {0}", t / 24000 + 1) + String.format("  %02d:%02d", minutes / 60, minutes % 60);
             }
             case CLOCK -> LocalTime.now().format(CLOCK);
             case PING -> {
@@ -138,7 +139,7 @@ public final class Hud {
                 }
                 yield preview ? "24 ms" : "";
             }
-            case SERVER -> MayaCraftClient.config().on(Module.STREAMER) ? "Ascuns" : mc.getCurrentServer() != null ? mc.getCurrentServer().ip : preview ? "play.exemplu.ro" : "";
+            case SERVER -> MayaCraftClient.config().on(Module.STREAMER) ? Lang.t("Ascuns") : mc.getCurrentServer() != null ? mc.getCurrentServer().ip : preview ? "play.exemplu.ro" : "";
             default -> "";
         };
     }
@@ -146,9 +147,9 @@ public final class Hud {
     private static List<String> coords() {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer p = mc.player;
-        if (p == null || mc.level == null) return List.of("128 / 64 / -256", "Nord", "Junglă");
-        if (MayaCraftClient.config().on(Module.STREAMER)) return List.of("Ascuns", dir(p.getYRot()), "");
-        if (p.isReducedDebugInfo()) return List.of("Ascuns de server", dir(p.getYRot()), "");
+        if (p == null || mc.level == null) return List.of("128 / 64 / -256", Lang.t("Nord"), Lang.t("Junglă"));
+        if (MayaCraftClient.config().on(Module.STREAMER)) return List.of(Lang.t("Ascuns"), dir(p.getYRot()), "");
+        if (p.isReducedDebugInfo()) return List.of(Lang.t("Ascuns de server"), dir(p.getYRot()), "");
         BlockPos pos = p.blockPosition();
         String biome = mc.level.getBiome(pos).unwrapKey()
                 .map(k -> Component.translatable(k.identifier().toLanguageKey("biome")).getString()).orElse("?");
@@ -157,7 +158,7 @@ public final class Hud {
 
     private static String dir(float yaw) {
         String[] names = {"Sud", "Sud-Vest", "Vest", "Nord-Vest", "Nord", "Nord-Est", "Est", "Sud-Est"};
-        return names[Math.floorMod(Math.round(yaw / 45f), 8)];
+        return Lang.t(names[Math.floorMod(Math.round(yaw / 45f), 8)]);
     }
 
     private static void drawCoords(GuiGraphicsExtractor g) {
@@ -256,7 +257,7 @@ public final class Hud {
             String name = e.getEffect().value().getDisplayName().getString() + (e.getAmplifier() > 0 ? " " + (e.getAmplifier() + 1) : "");
             g.text(font(), Ui.fit(font(), name, 80), 22, y + 2, Ui.WHITE);
             int sec = e.getDuration() / 20;
-            String time = e.isInfiniteDuration() ? "infinit" : String.format("%d:%02d", sec / 60, sec % 60);
+            String time = e.isInfiniteDuration() ? Lang.t("infinit") : String.format("%d:%02d", sec / 60, sec % 60);
             g.text(font(), time, 22, y + 12, ending ? Ui.RED : Ui.MUTED);
         }
     }

@@ -88,9 +88,14 @@ final class FilesWindow extends Window {
         return true;
     }
 
+    /** Panelul ghiceste tipul dupa continut si greseste la unele configuratii; citirea refuza oricum ce nu este text. */
+    private static boolean text(PanelClient.Item i) {
+        return i.editable() || !i.folder() && i.name().toLowerCase(Locale.ROOT).matches(".*\\.(ya?ml|json5?|properties|txt|log|conf|cfg|ini|toml|sk|sh|bat|js|ts|py|lua|php|css|html|xml|lang|mcmeta|mcfunction|md|csv|sql|env)");
+    }
+
     private void open(PanelClient.Item i) {
         if (i.folder()) go(path(i.name()));
-        else if (!i.editable()) Desk.toast(t("Fișierul nu este text."), true);
+        else if (!text(i)) Desk.toast(t("Fișierul nu este text."), true);
         else if (i.size() > MAX_EDIT) Desk.toast(t("Fișierul e prea mare pentru editor."), true);
         else Desk.edit(server, path(i.name()));
     }
@@ -181,7 +186,7 @@ final class FilesWindow extends Window {
             boolean on = selected.equals(f.name());
             boolean hot = p.over(x, ry, w, ROW);
             p.g.fill(x, ry, x + w - 4, ry + ROW - 1, on ? 0x40FFCE6E : hot ? 0x30FFFFFF : i % 2 == 0 ? 0x10FFFFFF : 0);
-            p.icon(f.folder() ? "folder" : f.editable() ? "item/writable_book" : "item/redstone", x + 1, ry, 13);
+            p.icon(f.folder() ? "folder" : text(f) ? "item/writable_book" : "item/redstone", x + 1, ry, 13);
             int right = x + w - 8;
             boolean wide = w > 330;
             p.hit(x, ry, w - 4, ROW, f.title(), (e, twice) -> {
@@ -191,15 +196,16 @@ final class FilesWindow extends Window {
             if (on || hot) {
                 p.tool("item/lava_bucket", t("Șterge {0}", f.title()), right - 12, ry, 13, true, () -> delete(f));
                 p.tool("item/name_tag", t("Redenumește {0}", f.title()), right - 26, ry, 13, true, () -> rename(f));
+                if (text(f)) p.tool("item/writable_book", t("Editează {0}", f.title()), right - 40, ry, 13, true, () -> open(f));
             } else if (wide && f.modified().length() >= 16) {
                 String when = f.modified().substring(0, 16).replace('T', ' ');
                 p.g.text(p.font, when, right - p.font.width(when), ry + 3, Paint.DIM, false);
             }
             if (!f.folder()) {
                 String s = size(f.size());
-                p.g.text(p.font, s, right - (wide ? 96 : 32) - p.font.width(s), ry + 3, Paint.DIM, false);
+                p.g.text(p.font, s, right - (wide ? 96 : 46) - p.font.width(s), ry + 3, Paint.DIM, false);
             }
-            p.text(f.title(), x + 16, ry + 3, w - (wide ? 180 : 100), Ui.WHITE);
+            p.text(f.title(), x + 16, ry + 3, w - (wide ? 180 : 114), Ui.WHITE);
         }
         p.scrollbar(x + w - 2, top, visible * ROW, first, visible, all.size());
         p.text(message.isEmpty() ? t("{0} elemente. Dublu click deschide.", all.size()) : Lang.error(message), x + 1, y + h - 9, w - 2, Paint.DIM);

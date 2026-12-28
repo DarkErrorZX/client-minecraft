@@ -92,10 +92,16 @@ public final class MayaCraftClient implements ClientModInitializer {
         return ZOOM.get(System.nanoTime());
     }
 
+    public static void language(String code) {
+        Lang.use(code);
+        config.language = Lang.code();
+        saveConfig();
+    }
+
     @Override
     public void onInitializeClient() {
         config = ClientConfig.load(configDir().resolve("mayacraft.json"));
-        Lang.use(config.deskLanguage);
+        Lang.use(config.language);
         if (config.serverAddress.isBlank()) {
             config.serverAddress = setting("server");
         }

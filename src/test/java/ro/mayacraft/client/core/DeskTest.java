@@ -105,20 +105,27 @@ class DeskTest {
             assertEquals(Lang.CODES.size(), r.size(), r.getFirst());
             for (String s : r) for (String v : new String[] {"{0}", "{1}"}) assertEquals(r.getFirst().contains(v), s.contains(v), s);
         }
-        var texts = java.util.regex.Pattern.compile("(?:\\bt\\(|new Field\\(|new PanelException\\(|\\.link\\(|\\blost\\(|(?:message|error) = |case \\d+ -> )\"([^\"]*[a-z][^\"]*)\"");
+        var texts = java.util.regex.Pattern.compile("(?:\\bt\\(|new Field\\(|new PanelException\\(|new MayaButton\\([^\";]*|new Tool\\(|new Entry\\(|\\bsuper\\(|\\bsay\\([^\";]*|\\.link\\(|\\blost\\(|(?:message|error) = |case \\d+ -> )\"([^\"]*[a-z][^\"]*)\"");
         int seen = 0;
+        java.util.List<String> missing = new java.util.ArrayList<>();
         try (var files = java.nio.file.Files.walk(java.nio.file.Path.of("src/client/java/ro/mayacraft/client"))) {
-            for (var f : files.filter(f -> f.toString().contains("/desk/") || f.toString().matches(".*/Panel(Client|Socket)\\.java")).filter(f -> f.toString().endsWith(".java")).toList()) {
+            for (var f : files.filter(f -> f.toString().endsWith(".java")).toList()) {
                 var m = texts.matcher(java.nio.file.Files.readString(f));
                 while (m.find()) {
                     seen++;
-                    // Astea apar doar cand legi contul, in ecranul Host.
-                    if (m.group(1).matches("Adresa panelului.*|Cheia API lipsește.*|Panelul trebuie.*|ID de server.*")) continue;
-                    assertTrue(Lang.known(m.group(1)), f + ": lipseste din birou.txt: " + m.group(1));
+                    if (!Lang.known(m.group(1)) && !m.group(1).equals("on")) missing.add(f.getFileName() + ": " + m.group(1));
                 }
             }
         }
-        assertTrue(seen > 90, "texte gasite: " + seen);
+        assertEquals(java.util.List.of(), missing);
+        for (Module m : Module.values()) {
+            assertTrue(Lang.known(m.description), m.description);
+            assertTrue(Lang.known(m.title) || m.title.matches("FPS|CPS|Ping|Sprint|Zoom|FPS Boost|Streamer|Freecam|Discord"), m.title);
+        }
+        for (String s : new String[] {"Pornit", "Pornește...", "Se oprește...", "Oprit", "Sud", "Sud-Vest", "Vest", "Nord-Vest", "Nord", "Nord-Est", "Est", "Sud-Est"}) assertTrue(Lang.known(s), s);
+        // Discord refuza butoanele mai lungi de 32 de octeti.
+        for (var r : Lang.rows()) if (r.getFirst().equals("Cumpără host") || r.getFirst().equals("Intră pe server")) for (String s : r) assertTrue(s.getBytes(java.nio.charset.StandardCharsets.UTF_8).length <= 32, s);
+        assertTrue(seen > 170, "texte gasite: " + seen);
     }
 
     @Test void translates() {
