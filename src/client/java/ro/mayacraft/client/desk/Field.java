@@ -31,7 +31,13 @@ final class Field {
         p.box(x, y, w, h, 0xFF000000, box.isFocused() ? Ui.WHITE : 0xFFA0A0A0);
         box.setX(x + 4);
         box.setY(y + (h - 8) / 2 + h % 2);
-        box.setWidth(w - 8);
+        if (box.getWidth() != w - 8) {
+            box.setWidth(w - 8);
+            // Textul pus cat campul era mai ingust ramane derulat: il asezam din nou.
+            int at = box.getCursorPosition();
+            box.moveCursorToStart(false);
+            box.moveCursorTo(at, false);
+        }
         box.extractRenderState(p.g);
         p.hit(x, y, w, h, box.getMessage().getString(), (e, twice) -> {
             owner.focus(this);

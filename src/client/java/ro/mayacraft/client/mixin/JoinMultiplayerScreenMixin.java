@@ -1,5 +1,6 @@
 package ro.mayacraft.client.mixin;
 
+import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import net.minecraft.client.gui.screens.multiplayer.ServerSelectionList;
@@ -39,11 +40,17 @@ abstract class JoinMultiplayerScreenMixin extends Screen {
 
     @Inject(method = "repositionElements", at = @At("TAIL"))
     private void mayacraft$place(CallbackInfo ci) {
-        if (mayacraft$host != null) mayacraft$host.setX(width - 28);
+        if (mayacraft$host == null) return;
+        int x = width - 28;
+        // ViaFabricPlus isi pune butonul in acelasi colt: stam langa el, nu peste el.
+        for (var e : children())
+            if (e instanceof AbstractWidget w && w != mayacraft$host && w.getY() < 27 && w.getBottom() > 5 && w.getX() < x + 22 && w.getRight() > x) x = w.getX() - 26;
+        mayacraft$host.setX(x);
     }
 
     @Inject(method = "tick", at = @At("TAIL"))
     private void mayacraft$reload(CallbackInfo ci) {
+        mayacraft$place(ci);
         if (mayacraft$seen == Host.revision()) return;
         mayacraft$seen = Host.revision();
         servers.load();
