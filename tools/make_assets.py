@@ -15,7 +15,8 @@ ICONS = {
  'host': H+'dashboard', 'options': H+'settings', 'quit': F+'no_input', 'start': H+'power-start', 'stop': H+'power-stop',
  'restart': H+'power-restart', 'back': F+'back_button', 'on': F+'objective_button_complete',
  'off': F+'objective_button_incomplete', 'edit': H+'files', 'boost': I+'phoenix_feather', 'streamer': I+'shadow_cloak', 'freecam': I+'photo',
- 'security': H+'lock', 'alert': F+'objective_marker',
+ 'memory': I+'blue_crystal_shard', 'speed': I+'penguin_feather', 'day': F+'timer', 'reconnect': F+'next_button',
+ 'discord': F+'speech_bubble', 'console': H+'console', 'security': H+'lock', 'alert': F+'objective_marker',
 }
 def fit(p):
     a = Image.open(os.path.join(src, p + '.png')).convert('RGBA')

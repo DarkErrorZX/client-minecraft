@@ -3,65 +3,64 @@ package ro.mayacraft.client.ui;
 import java.io.IOException;
 import java.util.List;
 import java.util.Locale;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.screens.ConfirmLinkScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import ro.mayacraft.client.Host;
 import ro.mayacraft.client.MayaCraftClient;
 import ro.mayacraft.client.PanelStore;
-import ro.mayacraft.client.ServerStatus;
 import ro.mayacraft.client.core.PanelClient;
 
-/** Serverele din panelul Pterodactyl: stare, pornire, oprire, intrare directa. */
+/** Serverele din panelul Pterodactyl: stare, pornire, oprire, consola, intrare directa. */
 public final class HostScreen extends MayaScreen {
     private static final int ROW = 34;
-    private PanelClient client;
-    private List<PanelClient.Server> servers = List.of();
-    private final Map<String, PanelClient.Stats> stats = new ConcurrentHashMap<>();
     private EditBox url;
     private EditBox key;
     private String message = "";
     private boolean failed;
     private boolean busy;
-    private boolean started;
+    private boolean all;
     private int page;
-    private int ticks;
+    private List<PanelClient.Server> shown = List.of();
 
     public HostScreen(Screen parent) {
         super("Hostul meu", parent);
     }
 
-    private interface Job<T> {
-        T run() throws IOException, InterruptedException;
+    static int dot(String state) {
+        return switch (state) {
+            case "running" -> Ui.GREEN;
+            case "starting", "stopping" -> Ui.GOLD;
+            case "offline" -> Ui.RED;
+            default -> Ui.MUTED;
+        };
     }
 
-    private interface Done<T> {
-        void accept(T value);
+    static String stateText(String state) {
+        return switch (state) {
+            case "running" -> "Pornit";
+            case "starting" -> "Pornește...";
+            case "stopping" -> "Se oprește...";
+            case "offline" -> "Oprit";
+            default -> "...";
+        };
     }
 
-    /** Ruleaza pe alt fir si revine pe firul jocului, doar daca ecranul este inca deschis. */
-    private <T> void async(Job<T> job, Done<T> done) {
-        Thread.ofVirtual().start(() -> {
-            T value = null;
-            String error = null;
-            try {
-                value = job.run();
-            } catch (PanelClient.PanelException e) {
-                error = e.getMessage();
-            } catch (Exception e) {
-                error = "Nu mă pot conecta la panel.";
-            }
-            T v = value;
-            String err = error;
-            minecraft.execute(() -> {
-                if (minecraft.screen != this) return;
-                busy = false;
-                if (err != null) say(err, true);
-                else done.accept(v);
-            });
-        });
+    /** Randul din Multiplayer: iconita de host pe imaginea serverului si starea dupa nume. */
+    public static void badge(GuiGraphics g, net.minecraft.client.gui.Font font, PanelClient.Server s, int x, int y, int w, String name) {
+        PanelClient.Stats st = Host.stats(s.id());
+        String state = st == null ? "" : st.state();
+        g.fill(x + 18, y + 18, x + 32, y + 32, 0xD0080B12);
+        Ui.icon(g, "host", x + 19, y + 19, 12);
+        if (state.isEmpty()) return;
+        String text = state.equals("offline") ? "Oprit: intră ca să-l pornești" : stateText(state);
+        int tx = x + 35 + font.width(name) + 10;
+        int room = x + w - 70 - tx;
+        if (room < 20) return;
+        g.fill(tx - 6, y + 3, tx - 2, y + 7, dot(state));
+        g.drawString(font, Ui.fit(font, text, room), tx, y + 1, dot(state));
     }
 
     private void say(String text, boolean error) {
@@ -71,18 +70,14 @@ public final class HostScreen extends MayaScreen {
 
     @Override
     protected void init() {
-        layout(400, 220);
-        if (!started) {
-            started = true;
-            PanelStore.Login saved = PanelStore.load();
-            if (saved != null) login(saved, false);
-        }
-        if (client == null) form();
+        layout(420, 220);
+        shown = Host.servers();
+        if (Host.client() == null) form();
         else list();
     }
 
     private void form() {
-        String oldUrl = url == null ? "" : url.getValue();
+        String oldUrl = url == null ? MayaCraftClient.setting("panel") : url.getValue();
         String oldKey = key == null ? "" : key.getValue();
         url = new EditBox(font, px + 10, py + 44, pw - 20, 20, Component.literal("Adresa panelului"));
         url.setMaxLength(255);
@@ -96,36 +91,40 @@ public final class HostScreen extends MayaScreen {
         key.addFormatter((text, offset) -> Component.literal("*".repeat(text.length())).getVisualOrderText());
         addRenderableWidget(url);
         addRenderableWidget(key);
-        addRenderableWidget(new MayaButton(px + pw / 2 - 70, py + ph - 28, 140, 20, "Conectează", "host", MayaButton.Style.DARK,
-                () -> login(new PanelStore.Login(url.getValue().strip(), key.getValue().strip()), true)));
+        int bw = (pw - 26) / 2;
+        addRenderableWidget(new MayaButton(px + 10, py + ph - 28, bw, 20, "Fă o cheie", "keystrokes", MayaButton.Style.DARK, this::openKeys));
+        addRenderableWidget(new MayaButton(px + 16 + bw, py + ph - 28, bw, 20, "Conectează", "host", MayaButton.Style.DARK, this::login));
     }
 
-    private void login(PanelStore.Login login, boolean save) {
-        if (busy) return;
-        PanelClient c;
+    private void openKeys() {
         try {
-            c = new PanelClient(login.url(), login.key());
+            ConfirmLinkScreen.confirmLinkNow(this, new PanelClient(url.getValue(), "x").keysPage());
         } catch (IOException e) {
-            say(e.getMessage(), true);
-            return;
+            say("Scrie întâi adresa panelului.", true);
         }
+    }
+
+    private void login() {
+        if (busy) return;
         busy = true;
         say("Se conectează...", false);
-        async(c::servers, list -> {
-            client = c;
-            servers = list;
-            say(list.isEmpty() ? "Contul nu are servere." : "", false);
-            if (save) {
-                try {
-                    PanelStore.save(login);
-                } catch (IOException e) {
-                    say("Conectat, dar nu am putut salva datele.", true);
-                }
+        Host.login(new PanelStore.Login(url.getValue().strip(), key.getValue().strip()), true, why -> {
+            busy = false;
+            if (Host.client() == null) {
+                say(why, true);
+                return;
             }
-            page = 0;
-            refreshStats();
-            rebuildWidgets();
+            key = null;
+            Host.refreshStats(true);
+            long n = Host.servers().stream().filter(Host::isMinecraft).count();
+            if (why != null) say(why, true);
+            else say(n == 0 ? "Nu am găsit servere Minecraft în cont." : "Gata! Serverele Minecraft sunt acum și la Multiplayer.", false);
+            if (minecraft.screen == this) rebuildWidgets();
         });
+    }
+
+    private List<PanelClient.Server> chosen() {
+        return all ? shown : shown.stream().filter(Host::isMinecraft).toList();
     }
 
     private int perPage() {
@@ -133,97 +132,90 @@ public final class HostScreen extends MayaScreen {
     }
 
     private List<PanelClient.Server> visible() {
-        int from = Math.min(page * perPage(), servers.size());
-        return servers.subList(from, Math.min(from + perPage(), servers.size()));
+        List<PanelClient.Server> list = chosen();
+        int from = Math.min(page * perPage(), list.size());
+        return list.subList(from, Math.min(from + perPage(), list.size()));
     }
 
     private void list() {
-        page = Math.clamp(page, 0, Math.max(0, (servers.size() - 1) / perPage()));
+        int total = chosen().size();
+        page = Math.clamp(page, 0, Math.max(0, (total - 1) / perPage()));
         int y = py + 28;
         for (PanelClient.Server s : visible()) {
-            int bx = px + pw - 12 - 4 * 24;
-            addRenderableWidget(new MayaButton(bx, y + 5, 22, 22, "Pornește " + s.name(), "start", MayaButton.Style.ICON, () -> power(s, PanelClient.Power.START)));
-            addRenderableWidget(new MayaButton(bx + 24, y + 5, 22, 22, "Repornește " + s.name(), "restart", MayaButton.Style.ICON, () -> power(s, PanelClient.Power.RESTART)));
-            addRenderableWidget(new MayaButton(bx + 48, y + 5, 22, 22, "Oprește " + s.name(), "stop", MayaButton.Style.ICON, () -> power(s, PanelClient.Power.STOP)));
-            MayaButton join = new MayaButton(bx + 72, y + 5, 22, 22, "Intră pe " + s.name(), "play", MayaButton.Style.ICON, () -> join(s));
-            join.active = !s.address().isEmpty() && minecraft.level == null;
-            addRenderableWidget(join);
+            int bx = px + pw - 12 - 5 * 24;
+            row(bx, y, "Consola ", "console", s, () -> minecraft.setScreen(new ConsoleScreen(this, s)));
+            row(bx + 24, y, "Pornește ", "start", s, () -> power(s, PanelClient.Power.START));
+            row(bx + 48, y, "Repornește ", "restart", s, () -> power(s, PanelClient.Power.RESTART));
+            row(bx + 72, y, "Oprește ", "stop", s, () -> power(s, PanelClient.Power.STOP));
+            row(bx + 96, y, "Intră pe ", "play", s, () -> Host.join(parent, s)).active = Host.isMinecraft(s) && !s.address().isEmpty() && minecraft.level == null;
             y += ROW;
         }
         addRenderableWidget(new MayaButton(px + 10, py + ph - 26, 100, 20, "Deconectează", "quit", MayaButton.Style.DARK, this::logout));
-        if (servers.size() > perPage()) {
+        int others = shown.size() - (int) shown.stream().filter(Host::isMinecraft).count();
+        if (others > 0) {
+            addRenderableWidget(new MayaButton(px + 114, py + ph - 26, 130, 20, all ? "Doar Minecraft" : "Arată toate (" + shown.size() + ")", null, MayaButton.Style.DARK, () -> {
+                all = !all;
+                page = 0;
+                rebuildWidgets();
+            }));
+        }
+        if (total > perPage()) {
             addRenderableWidget(new MayaButton(px + pw - 110, py + ph - 26, 100, 20, "Mai multe", null, MayaButton.Style.DARK, () -> {
-                page = (page + 1) * perPage() >= servers.size() ? 0 : page + 1;
-                refreshStats();
+                page = (page + 1) * perPage() >= total ? 0 : page + 1;
                 rebuildWidgets();
             }));
         }
     }
 
-    private void join(PanelClient.Server s) {
-        var c = MayaCraftClient.config();
-        if (c.serverAddress.isBlank()) {
-            c.serverAddress = s.address();
-            MayaCraftClient.saveConfig();
-        }
-        ServerStatus.connect(parent, s.name(), s.address());
+    private MayaButton row(int x, int y, String what, String icon, PanelClient.Server s, Runnable action) {
+        return addRenderableWidget(new MayaButton(x, y + 5, 22, 22, what + s.name(), icon, MayaButton.Style.ICON, action));
     }
 
     private void power(PanelClient.Server s, PanelClient.Power p) {
         if (busy) return;
         busy = true;
-        PanelClient c = client;
+        PanelClient c = Host.client();
         say("Trimit comanda...", false);
-        async(() -> {
+        Host.async(() -> {
             c.power(s.id(), p);
             return true;
         }, ok -> {
+            busy = false;
             say("Comandă trimisă către " + s.name() + ".", false);
-            refreshStats();
+            Host.refreshStats(true);
+        }, why -> {
+            busy = false;
+            say(why, true);
         });
     }
 
     private void logout() {
         try {
-            PanelStore.clear();
+            Host.logout();
         } catch (IOException e) {
             say("Nu am putut șterge datele salvate.", true);
             return;
         }
-        client = null;
-        servers = List.of();
-        stats.clear();
         say("", false);
         rebuildWidgets();
     }
 
-    private void refreshStats() {
-        PanelClient c = client;
-        for (PanelClient.Server s : List.copyOf(visible())) {
-            Thread.ofVirtual().start(() -> {
-                try {
-                    stats.put(s.id(), c.stats(s.id()));
-                } catch (Exception e) {
-                    stats.remove(s.id());
-                }
-            });
-        }
-    }
-
     @Override
     public void tick() {
-        if (client != null && ++ticks % 100 == 0) refreshStats();
+        Host.refresh();
+        Host.refreshStats(false);
+        if (shown != Host.servers()) rebuildWidgets();
     }
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
         super.render(g, mouseX, mouseY, delta);
         int color = failed ? Ui.RED : Ui.GREEN;
-        if (client == null) {
+        if (Host.client() == null) {
             g.drawString(font, "Adresa panelului Pterodactyl", px + 10, py + 32, Ui.MUTED);
             g.drawString(font, "Cheia API a contului (Account > API Credentials)", px + 10, py + 72, Ui.MUTED);
             int y = py + 112;
-            for (var line : font.split(Component.literal("Cheia rămâne doar pe calculatorul tău. Nu o da nimănui."), pw - 20)) {
+            for (var line : font.split(Component.literal("Serverele tale Minecraft apar apoi singure la Multiplayer. Cheia rămâne doar pe calculatorul tău. Nu o da nimănui."), pw - 20)) {
                 g.drawString(font, line, px + 10, y, Ui.MUTED);
                 y += 10;
             }
@@ -232,25 +224,14 @@ public final class HostScreen extends MayaScreen {
         }
         int y = py + 28;
         for (PanelClient.Server s : visible()) {
-            PanelClient.Stats st = stats.get(s.id());
-            String state = st == null ? "" : st.state();
-            int dot = switch (state) {
-                case "running" -> Ui.GREEN;
-                case "starting", "stopping" -> Ui.GOLD;
-                case "offline" -> Ui.RED;
-                default -> Ui.MUTED;
-            };
-            int tw = pw - 150;
-            Ui.icon(g, "server", px + 10, y + 6, 20);
+            PanelClient.Stats st = Host.stats(s.id());
+            int tw = pw - 176;
+            Ui.icon(g, Host.isMinecraft(s) ? "singleplayer" : "server", px + 10, y + 6, 20);
             g.fill(px + 26, y + 21, px + 32, y + 27, 0xFF0A0E16);
-            g.fill(px + 27, y + 22, px + 31, y + 26, dot);
+            g.fill(px + 27, y + 22, px + 31, y + 26, dot(st == null ? "" : st.state()));
             g.drawString(font, Ui.fit(font, s.name(), tw), px + 36, y + 6, Ui.WHITE);
-            String info = st == null ? "Se citește starea..." : switch (state) {
-                case "running" -> String.format(Locale.ROOT, "Pornit  CPU %.0f%%  RAM %.1f GB", st.cpu(), st.memoryBytes() / 1073741824.0);
-                case "starting" -> "Pornește...";
-                case "stopping" -> "Se oprește...";
-                default -> "Oprit";
-            };
+            String info = s.suspended() ? "Suspendat" : st == null ? "Se citește starea..." : stateText(st.state());
+            if (st != null && st.state().equals("running")) info += String.format(Locale.ROOT, "  CPU %.0f%%  RAM %.1f GB", st.cpu(), st.memoryBytes() / 1073741824.0);
             g.drawString(font, Ui.fit(font, info, tw), px + 36, y + 17, Ui.MUTED);
             g.fill(px + 10, y + ROW - 2, px + pw - 10, y + ROW - 1, 0x30FFFFFF);
             y += ROW;

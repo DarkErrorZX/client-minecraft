@@ -5,7 +5,7 @@ Client pentru Minecraft Java 1.21.11 (Fabric). **Nu este un produs oficial Minec
 ## Instalare
 
 1. Instalează [Modrinth App](https://modrinth.com/app) sau [Prism Launcher](https://prismlauncher.org) și intră cu contul tău Microsoft.
-2. Importă `MayaCraft-Client-1.0.0.mrpack` (în Modrinth App: **+ → From file**; în Prism: **Add Instance → Import**).
+2. Importă `MayaCraft-Client-1.1.0.mrpack` (în Modrinth App: **+ → From file**; în Prism: **Add Instance → Import**).
 3. Pornește instanța. Launcherul descarcă singur Fabric și modurile de optimizare.
 
 ## Taste
@@ -21,8 +21,22 @@ Toate se schimbă din Setări → Controls → MayaCraft.
 ## Leagă serverul și hostul
 
 - **PLAY**: intră direct pe `mayacraft.biz`. Adresa implicită e la `server_address=` în `gradle.properties` (schimb-o și construiește iar). Din joc o schimbi apăsând pe statusul serverului, în dreapta sus.
-- **Host**: scrie adresa panelului Pterodactyl (cu `https`) și o cheie din **Account → API Credentials**. Vezi serverele, le pornești, repornești, oprești sau intri pe ele.
+- **Host**: scrie adresa panelului Pterodactyl (cu `https`) și o cheie din **Account → API Credentials** (butonul **Fă o cheie** deschide pagina). Adresa vine gata scrisă dacă o pui la `panel_address=` în `gradle.properties`.
+- **Multiplayer**: după legare, serverele Minecraft din cont apar singure în listă, primele. Boții, site-urile și restul nu apar. Clientul se uită la tipul serverului din panel; un program Java neclar apare doar dacă răspunde la ping ca un server Minecraft. Dacă greșește, deschide consola serverului și apasă bifa.
+- Serverele adăugate de tine rămân neatinse. Dacă ștergi din listă unul din host, nu mai este pus la loc. **Deconectează** le scoate pe cele din host.
+- **Server oprit**: când intri pe el, clientul îl pornește și intră singur când e gata.
+- **Consola**: jurnal live, comenzi, grafice CPU și RAM.
 - Cheia se păstrează necriptată, doar pe calculatorul tău, în `config/mayacraft-panel-SECRET.json`. Nu trimite nimănui fișierul. Butonul **Deconectează** îl șterge.
+
+## Discord
+
+Profilul arată că joci și are două butoane: **Intră pe server** și **Cumpără host**. Se pornește o singură dată, de cine construiește clientul:
+
+1. Fă o aplicație pe [Discord Developer Portal](https://discord.com/developers/applications), cu numele care să apară la „Playing”.
+2. La **Rich Presence → Art Assets** urcă `docs/discord-logo.png` cu numele `logo`.
+3. În `gradle.properties` scrie **Application ID** la `discord_app_id=` și linkurile la `discord_server_url=` și `discord_host_url=`, apoi construiește iar.
+
+Discord acceptă pe butoane doar linkuri web, nu adrese de Minecraft. Butoanele le văd ceilalți, nu tu pe propriul profil. Adresa altor servere nu se trimite. Fiecare jucător poate opri funcția din modulul **Discord**.
 
 ## Interfața
 
@@ -39,7 +53,7 @@ Ai nevoie de JDK 25.
 Jarul apare în `build/libs`. Pachetul `.mrpack` se face apoi cu:
 
 ```bash
-mkdir -p dist && python3 tools/pack.py tools/moduri.json build/libs/mayacraft-client-1.0.0.jar dist/MayaCraft-Client-1.0.0.mrpack
+mkdir -p dist && python3 tools/pack.py tools/moduri.json build/libs/mayacraft-client-1.1.0.jar dist/MayaCraft-Client-1.1.0.mrpack
 ```
 Testul care pornește jocul și încearcă toate ecranele:
 

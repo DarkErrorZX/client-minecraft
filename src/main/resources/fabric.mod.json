@@ -4,6 +4,9 @@
   "authors": ["MayaCraft"], "icon": "assets/mayacraft/icon.png", "environment": "client",
   "entrypoints": {"client": ["ro.mayacraft.client.MayaCraftClient"]},
   "mixins": [{"config": "mayacraft.client.mixins.json", "environment": "client"}],
-  "custom": {"mayacraft:server": "${server}"},
+  "custom": {
+    "mayacraft:server": "${server}", "mayacraft:panel": "${panel}",
+    "mayacraft:discord": "${discord}", "mayacraft:discord_server": "${discord_server}", "mayacraft:discord_host": "${discord_host}"
+  },
   "depends": {"fabricloader": ">=0.17.3", "minecraft": "~1.21.11", "java": ">=21", "fabric-api": "*"}
 }

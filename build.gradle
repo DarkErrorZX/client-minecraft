@@ -26,16 +26,17 @@ dependencies {
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 sourceSets.test {
+	java.srcDir 'src/mock/java'
 	compileClasspath += sourceSets.client.output + sourceSets.client.compileClasspath
 	runtimeClasspath += sourceSets.client.output + sourceSets.client.runtimeClasspath
 }
 test { useJUnitPlatform() }
 processResources {
 	def v = project.version
-	def addr = project.server_address
-	inputs.property 'version', v
-	inputs.property 'addr', addr
-	filesMatching('fabric.mod.json') { expand 'version': v, 'server': addr }
+	def values = ['version': v, 'server': project.server_address, 'panel': project.panel_address, 'discord': project.discord_app_id,
+		'discord_server': project.discord_server_url, 'discord_host': project.discord_host_url]
+	inputs.properties values
+	filesMatching('fabric.mod.json') { expand values }
 }
 tasks.withType(JavaCompile).configureEach { options.release = 21; options.encoding = 'UTF-8' }
 
@@ -48,3 +49,7 @@ if (project.hasProperty('mods')) {
 		if (project.hasProperty('world')) programArgs.addAll('--quickPlaySingleplayer', project.property('world'))
 	}
 }
+
+sourceSets.gametest.java.srcDir 'src/mock/java'
+// Testul raspunde la ping dintr-un server fals, pe care sincronizarea de retea a testelor nu il cunoaste.
+loom.runs.named('clientGameTest') { property 'fabric.client.gametest.disableNetworkSynchronizer', 'true' }

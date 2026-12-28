@@ -54,6 +54,11 @@ public final class MayaCraftClient implements ClientModInitializer {
         return FabricLoader.getInstance().getModContainer("mayacraft").orElseThrow().getMetadata().getVersion().getFriendlyString();
     }
 
+    /** Setarile puse in gradle.properties la construire: server, panel, discord... */
+    public static String setting(String name) {
+        return FabricLoader.getInstance().getModContainer("mayacraft").orElseThrow().getMetadata().getCustomValue("mayacraft:" + name).getAsString().strip();
+    }
+
     public static void saveConfig() {
         try {
             config.save();
@@ -88,8 +93,7 @@ public final class MayaCraftClient implements ClientModInitializer {
     public void onInitializeClient() {
         config = ClientConfig.load(configDir().resolve("mayacraft.json"));
         if (config.serverAddress.isBlank()) {
-            config.serverAddress = FabricLoader.getInstance().getModContainer("mayacraft").orElseThrow()
-                    .getMetadata().getCustomValue("mayacraft:server").getAsString().strip();
+            config.serverAddress = setting("server");
         }
         guard = new ModGuard(FabricLoader.getInstance().getGameDir().resolve("mods"), configDir().resolve("mayacraft-mods.json"));
         try {
@@ -107,11 +111,16 @@ public final class MayaCraftClient implements ClientModInitializer {
         HudElementRegistry.replaceElement(VanillaHudElements.STATUS_EFFECTS, vanilla -> (g, delta) -> {
             if (!config.on(Module.EFFECTS)) vanilla.render(g, delta);
         });
+        Reconnect.register();
+        Discord.start();
         ClientTickEvents.END_CLIENT_TICK.register(MayaCraftClient::tick);
     }
 
     private static void tick(Minecraft mc) {
         ServerStatus.tick();
+        Host.tick(mc);
+        Reconnect.tick(mc);
+        Discord.tick(mc);
         while (menuKey.consumeClick()) {
             if (mc.screen == null) mc.setScreen(new ModulesScreen(null));
         }

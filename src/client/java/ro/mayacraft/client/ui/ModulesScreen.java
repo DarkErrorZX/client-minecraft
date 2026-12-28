@@ -16,6 +16,7 @@ import ro.mayacraft.client.core.Module;
 public final class ModulesScreen extends MayaScreen {
     private final Map<Module, Anim> switches = new EnumMap<>(Module.class);
     private Module hovered;
+    private int page;
 
     public ModulesScreen(Screen parent) {
         super("Module MayaCraft", parent);
@@ -24,17 +25,25 @@ public final class ModulesScreen extends MayaScreen {
 
     @Override
     protected void init() {
-        layout(400, 224);
+        layout(400, 264);
         int cols = pw < 360 ? 2 : 3;
         Module[] all = Module.values();
-        int rows = (all.length + cols - 1) / cols;
+        int rows = Math.min((all.length + cols - 1) / cols, Math.max(1, (ph - 74) / 21));
+        int per = rows * cols;
+        page = page * per >= all.length ? 0 : page;
         int cw = (pw - 20 - (cols - 1) * 4) / cols;
         int ch = Math.min(36, (ph - 74) / rows - 3);
-        for (int i = 0; i < all.length; i++) {
-            addRenderableWidget(new Card(all[i], px + 10 + i % cols * (cw + 4), py + 28 + i / cols * (ch + 3), cw, ch));
+        for (int i = 0; i < per && page * per + i < all.length; i++) {
+            addRenderableWidget(new Card(all[page * per + i], px + 10 + i % cols * (cw + 4), py + 28 + i / cols * (ch + 3), cw, ch));
         }
         addRenderableWidget(new MayaButton(px + pw / 2 - 70, py + ph - 26, 140, 20, "Editează HUD", "edit", MayaButton.Style.DARK,
                 () -> minecraft.setScreen(new HudEditorScreen(this))));
+        if (per < all.length) {
+            addRenderableWidget(new MayaButton(px + pw - 80, py + ph - 26, 70, 20, "Altele", null, MayaButton.Style.DARK, () -> {
+                page++;
+                rebuildWidgets();
+            }));
+        }
     }
 
     @Override

@@ -27,6 +27,8 @@ public final class ClientConfig {
         String serverAddress = "";
         Map<String, ModuleState> modules = new LinkedHashMap<>();
         Map<String, String> boostBackup = new LinkedHashMap<>();
+        Map<String, HostList.Entry> hostServers = new LinkedHashMap<>();
+        Map<String, Boolean> hostShow = new LinkedHashMap<>();
     }
 
     private final Path file;
@@ -36,6 +38,12 @@ public final class ClientConfig {
 
     /** Setarile grafice dinainte de FPS Boost; gol cand este oprit. */
     public final Map<String, String> boostBackup = new LinkedHashMap<>();
+
+    /** Serverele din host puse de noi in lista Multiplayer, dupa ID. */
+    public final Map<String, HostList.Entry> hostServers = new LinkedHashMap<>();
+
+    /** Apare sau nu la Multiplayer: alegerea jucatorului sau raspunsul la ping. Lipsa = decide tipul serverului. */
+    public final Map<String, Boolean> hostShow = new LinkedHashMap<>();
 
     private ClientConfig(Path file) {
         this.file = file;
@@ -60,6 +68,10 @@ public final class ClientConfig {
         if (data.serverName != null) config.serverName = data.serverName;
         if (data.serverAddress != null) config.serverAddress = data.serverAddress;
         if (data.boostBackup != null) config.boostBackup.putAll(data.boostBackup);
+        if (data.hostServers != null) config.hostServers.putAll(data.hostServers);
+        if (data.hostShow != null) config.hostShow.putAll(data.hostShow);
+        config.hostServers.values().removeIf(e -> e == null || e.ip() == null || e.name() == null);
+        config.hostShow.values().removeIf(java.util.Objects::isNull);
         for (Module m : Module.values()) {
             ModuleState s = data.modules == null ? null : data.modules.get(m.id);
             if (s == null) {
@@ -107,6 +119,8 @@ public final class ClientConfig {
         data.serverName = serverName;
         data.serverAddress = serverAddress;
         data.boostBackup = boostBackup;
+        data.hostServers = hostServers;
+        data.hostShow = hostShow;
         modules.forEach((m, s) -> data.modules.put(m.id, s));
         Files.createDirectories(file.toAbsolutePath().getParent());
         Path tmp = file.resolveSibling(file.getFileName() + ".tmp");

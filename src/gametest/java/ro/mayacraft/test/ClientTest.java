@@ -1,35 +1,38 @@
 package ro.mayacraft.test;
 
-import com.sun.net.httpserver.HttpServer;
-import java.net.InetSocketAddress;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
-import java.util.List;
-import java.util.concurrent.CopyOnWriteArrayList;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.screens.DisconnectedScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import net.minecraft.client.gui.screens.options.OptionsScreen;
 import net.minecraft.client.gui.screens.worldselection.CreateWorldScreen;
+import net.minecraft.client.multiplayer.ServerData;
+import net.minecraft.client.multiplayer.ServerList;
+import net.minecraft.network.chat.Component;
 import org.lwjgl.glfw.GLFW;
 import ro.mayacraft.client.Freecam;
+import ro.mayacraft.client.Host;
 import ro.mayacraft.client.MayaCraftClient;
 import ro.mayacraft.client.core.Module;
 import ro.mayacraft.client.hud.Hud;
+import ro.mayacraft.client.ui.ConsoleScreen;
 import ro.mayacraft.client.ui.HostScreen;
 import ro.mayacraft.client.ui.HudEditorScreen;
 import ro.mayacraft.client.ui.ModulesScreen;
 import ro.mayacraft.client.ui.NewsScreen;
 import ro.mayacraft.client.ui.SecurityScreen;
 import ro.mayacraft.client.ui.ServerScreen;
+import ro.mayacraft.client.ui.StartServerScreen;
+import ro.mayacraft.mock.MockPanel;
 
 /** Porneste jocul real si foloseste clientul ca un jucator. */
 public final class ClientTest implements FabricClientGameTest {
-    private final List<String> requests = new CopyOnWriteArrayList<>();
-
     private static void check(boolean ok, String what) {
         if (!ok) throw new AssertionError(what);
     }
@@ -58,36 +61,16 @@ public final class ClientTest implements FabricClientGameTest {
         c.waitTicks(2);
     }
 
+    private static String serverNames(Minecraft mc) {
+        ServerList list = ((JoinMultiplayerScreen) mc.screen).getServers();
+        StringBuilder b = new StringBuilder();
+        for (int i = 0; i < list.size(); i++) b.append(list.get(i).name).append(',');
+        return b.toString();
+    }
+
     private static void shot(ClientGameTestContext c, String name) {
         c.waitTicks(16);
         c.takeScreenshot(name);
-    }
-
-    private HttpServer panel() throws Exception {
-        HttpServer s = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
-        s.createContext("/", x -> {
-            String path = x.getRequestURI().toString();
-            requests.add(x.getRequestMethod() + " " + path + " " + new String(x.getRequestBody().readAllBytes(), StandardCharsets.UTF_8));
-            String out = "";
-            if (path.startsWith("/api/client?")) {
-                StringBuilder b = new StringBuilder("{\"data\":[");
-                String[] names = {"MayaCraft Survival", "MayaCraft Lobby", "Test"};
-                for (int i = 0; i < names.length; i++) {
-                    b.append(i > 0 ? "," : "").append("{\"attributes\":{\"identifier\":\"srv").append(i).append("\",\"name\":\"").append(names[i])
-                            .append("\",\"relationships\":{\"allocations\":{\"data\":[{\"attributes\":{\"ip\":\"127.0.0.1\",\"port\":2556").append(i).append(",\"is_default\":true}}]}}}}");
-                }
-                out = b + "],\"meta\":{\"pagination\":{\"total_pages\":1}}}";
-            } else if (path.endsWith("/resources")) {
-                String st = path.contains("srv0") ? "running" : path.contains("srv1") ? "starting" : "offline";
-                out = "{\"attributes\":{\"current_state\":\"" + st + "\",\"resources\":{\"cpu_absolute\":37.4,\"memory_bytes\":3435973836,\"uptime\":1}}}";
-            }
-            byte[] b = out.getBytes(StandardCharsets.UTF_8);
-            x.sendResponseHeaders(b.length == 0 ? 204 : 200, b.length == 0 ? -1 : b.length);
-            x.getResponseBody().write(b);
-            x.close();
-        });
-        s.start();
-        return s;
     }
 
     @Override
@@ -140,26 +123,72 @@ public final class ClientTest implements FabricClientGameTest {
         c.waitForScreen(TitleScreen.class);
         check(MayaCraftClient.config().serverAddress.equals("127.0.0.1:1"), "adresa nu s-a salvat");
 
-        HttpServer panel = panel();
-        click(c, "Host");
+        c.runOnClient(mc -> {
+            mc.options.skipMultiplayerWarning = true;
+            ServerList own = new ServerList(mc);
+            own.load();
+            while (own.size() > 0) own.remove(own.get(0));
+            own.add(new ServerData("Prieteni", "127.0.0.1:9", ServerData.Type.OTHER), false);
+            own.save();
+        });
+        MockPanel panel = new MockPanel();
+        click(c, "Multiplayer");
+        c.waitForScreen(JoinMultiplayerScreen.class);
+        click(c, "Hostul meu");
         c.waitForScreen(HostScreen.class);
         c.runOnClient(mc -> {
             var boxes = mc.screen.children().stream().filter(EditBox.class::isInstance).map(EditBox.class::cast).toList();
-            boxes.get(0).setValue("http://127.0.0.1:" + panel.getAddress().getPort());
+            boxes.get(0).setValue(panel.url());
             boxes.get(1).setValue("ptlc_test");
         });
         shot(c, "04-host-login");
         click(c, "Conectează");
-        c.waitFor(mc -> mc.screen.children().size() > 6);
-        c.waitTicks(20);
+        c.waitFor(mc -> Host.client() != null && Host.stats("srv2") != null);
         shot(c, "05-host-servere");
-        click(c, "Pornește Test");
+        click(c, "Arată toate (5)");
+        shot(c, "05a-host-toate");
+        click(c, "Doar Minecraft");
+
+        click(c, "Consola MayaCraft Survival");
+        c.waitForScreen(ConsoleScreen.class);
         c.waitTicks(20);
-        check(requests.stream().anyMatch(r -> r.equals("POST /api/client/servers/srv2/power {\"signal\":\"start\"}")), "comanda start nu a ajuns: " + requests);
+        c.getInput().typeChars("say salut");
+        c.getInput().pressKey(GLFW.GLFW_KEY_ENTER);
+        c.waitTicks(10);
+        shot(c, "05b-consola");
+        check(panel.socketMessages.stream().anyMatch(m -> m.contains("\"send command\",\"args\":[\"say salut\"]")), "comanda nu a ajuns: " + panel.socketMessages);
+        c.getInput().pressKey(GLFW.GLFW_KEY_ESCAPE);
+        c.waitForScreen(HostScreen.class);
+        click(c, "Înapoi");
+        c.waitForScreen(JoinMultiplayerScreen.class);
+        c.waitTicks(5);
+        String names = c.computeOnClient(ClientTest::serverNames);
+        check(names.equals("MayaCraft Survival,MayaCraft Lobby,Test,Prieteni,"), "lista Multiplayer: " + names);
+        c.waitTicks(20);
+        shot(c, "05c-multiplayer");
+
+        c.runOnClient(mc -> ((JoinMultiplayerScreen) mc.screen).join(((JoinMultiplayerScreen) mc.screen).getServers().get(2)));
+        c.waitForScreen(StartServerScreen.class);
+        shot(c, "05d-oprit");
+        click(c, "Pornește și intră");
+        c.waitTicks(20);
+        check(panel.requests.stream().anyMatch(r -> r.equals("POST /api/client/servers/srv2/power {\"signal\":\"start\"}")), "comanda start nu a ajuns: " + panel.requests);
+        shot(c, "05e-porneste");
+        click(c, "Înapoi");
+        click(c, "Hostul meu");
         click(c, "Deconectează");
         check(!Files.exists(MayaCraftClient.configDir().resolve("mayacraft-panel-SECRET.json")), "cheia nu a fost stearsa");
         click(c, "Înapoi");
-        panel.stop(0);
+        c.waitTicks(5);
+        names = c.computeOnClient(ClientTest::serverNames);
+        check(names.equals("Prieteni,"), "dupa deconectare: " + names);
+        panel.close();
+
+        c.setScreen(() -> new DisconnectedScreen(new TitleScreen(), Component.literal("Conexiune pierdută"), Component.literal("Test")));
+        check(c.computeOnClient(mc -> mc.screen.children().stream().noneMatch(e -> e instanceof AbstractWidget w && w.getMessage().getString().startsWith("Reconectează"))),
+                "Reconectează apare fara un server anterior");
+        c.setScreen(TitleScreen::new);
+        c.waitForScreen(TitleScreen.class);
 
         // Fara placa video, o fereastra mare ia procesorul de la generarea lumii.
         c.getInput().resizeWindow(320, 240);
@@ -226,6 +255,9 @@ public final class ClientTest implements FabricClientGameTest {
             world.getServer().runCommand("execute at @p run setblock ~ ~ ~2 air");
             world.getServer().runCommand("execute as @p at @s run tp @s ~ ~ ~ 0 0");
             c.waitTicks(5);
+            c.runOnClient(mc -> { for (Module m : new Module[] {Module.MEMORY, Module.SPEED, Module.DAY}) MayaCraftClient.config().get(m).enabled = true; });
+            c.waitTicks(3);
+            c.takeScreenshot("07f-hud-nou");
             c.getInput().pressKey(GLFW.GLFW_KEY_RIGHT_SHIFT);
             c.waitForScreen(ModulesScreen.class);
             click(c, "Sprint");

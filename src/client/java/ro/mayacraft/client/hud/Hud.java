@@ -116,6 +116,21 @@ public final class Hud {
         return switch (m) {
             case FPS -> mc.getFps() + " FPS";
             case CPS -> MayaCraftClient.LEFT.count(now) + " | " + MayaCraftClient.RIGHT.count(now) + " CPS";
+            case MEMORY -> {
+                Runtime r = Runtime.getRuntime();
+                long used = r.totalMemory() - r.freeMemory();
+                yield used * 100 / r.maxMemory() + "% RAM";
+            }
+            case SPEED -> {
+                LocalPlayer p = mc.player;
+                double v = p == null ? 0 : Math.hypot(p.getX() - p.xo, p.getZ() - p.zo) * 20;
+                yield String.format(java.util.Locale.ROOT, "%.1f b/s", v);
+            }
+            case DAY -> {
+                long t = mc.level == null ? 0 : mc.level.getDayTime();
+                long minutes = (t + 6000) % 24000 * 60 / 1000;
+                yield String.format("Ziua %d  %02d:%02d", t / 24000 + 1, minutes / 60, minutes % 60);
+            }
             case CLOCK -> LocalTime.now().format(CLOCK);
             case PING -> {
                 if (mc.player != null && mc.getConnection() != null && !mc.isLocalServer()) {

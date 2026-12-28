@@ -8,13 +8,18 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.net.http.WebSocket;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ExecutionException;
 
 /** Client pentru API-ul "client" al panelului Pterodactyl. Apelurile blocheaza: se ruleaza pe alt fir. */
 public final class PanelClient {
-    public record Server(String id, String name, String description, String address) {}
+    /** memoryMb este 0 cand nu are limita. */
+    public record Server(String id, String name, String address, ServerKind kind, boolean suspended, int memoryMb) {}
+
+    public record SocketLogin(String token, URI url) {}
 
     public record Stats(String state, double cpu, long memoryBytes, long uptimeMs) {}
 
@@ -53,8 +58,7 @@ public final class PanelClient {
         if (host == null || uri.getUserInfo() != null || uri.getQuery() != null || uri.getFragment() != null) {
             throw new PanelException("Adresa panelului nu este validă.");
         }
-        boolean local = host.equals("localhost") || host.equals("127.0.0.1");
-        if (!"https".equals(uri.getScheme()) && !(local && "http".equals(uri.getScheme()))) {
+        if (!"https".equals(uri.getScheme()) && !(local(uri) && "http".equals(uri.getScheme()))) {
             throw new PanelException("Panelul trebuie să folosească https, altfel cheia poate fi interceptată.");
         }
         return uri;
@@ -69,7 +73,9 @@ public final class PanelClient {
             try {
                 for (JsonElement e : root.getAsJsonArray("data")) {
                     JsonObject a = e.getAsJsonObject().getAsJsonObject("attributes");
-                    out.add(new Server(a.get("identifier").getAsString(), a.get("name").getAsString(), text(a, "description"), address(a)));
+                    out.add(new Server(a.get("identifier").getAsString(), a.get("name").getAsString(), address(a),
+                            ServerKind.of(strings(a, "egg_features"), text(a, "docker_image"), text(a, "invocation")),
+                            a.has("is_suspended") && a.get("is_suspended").getAsBoolean(), memory(a)));
                 }
                 JsonObject meta = root.getAsJsonObject("meta");
                 pages = meta == null ? 1 : meta.getAsJsonObject("pagination").get("total_pages").getAsInt();
@@ -96,6 +102,39 @@ public final class PanelClient {
         JsonObject body = new JsonObject();
         body.addProperty("signal", signal.name().toLowerCase(java.util.Locale.ROOT));
         send("POST", "/api/client/servers/" + checkId(id) + "/power", body.toString());
+    }
+
+    public SocketLogin socketLogin(String id) throws IOException, InterruptedException {
+        JsonObject root = parse(send("GET", "/api/client/servers/" + checkId(id) + "/websocket", null));
+        URI url;
+        String token;
+        try {
+            JsonObject d = root.getAsJsonObject("data");
+            token = d.get("token").getAsString();
+            url = URI.create(d.get("socket").getAsString());
+        } catch (RuntimeException e) {
+            throw new PanelException("Răspuns neașteptat de la panel.");
+        }
+        if (!"wss".equals(url.getScheme()) && !(local(base) && local(url))) throw new PanelException("Consola nu folosește o legătură sigură (wss).");
+        return new SocketLogin(token, url);
+    }
+
+    WebSocket openSocket(URI url, WebSocket.Listener listener) throws IOException, InterruptedException {
+        // Wings primeste doar legaturi care vin "de pe" adresa panelului.
+        String origin = base.getScheme() + "://" + base.getRawAuthority();
+        try {
+            return http.newWebSocketBuilder().connectTimeout(Duration.ofSeconds(8)).header("Origin", origin).buildAsync(url, listener).get();
+        } catch (ExecutionException e) {
+            throw new IOException(e.getCause());
+        }
+    }
+
+    public URI keysPage() {
+        return URI.create(base + "/account/api");
+    }
+
+    private static boolean local(URI u) {
+        return "localhost".equals(u.getHost()) || "127.0.0.1".equals(u.getHost());
     }
 
     private static String checkId(String id) throws PanelException {
@@ -133,13 +172,30 @@ public final class PanelClient {
         return o.has(k) && !o.get(k).isJsonNull() ? o.get(k).getAsString() : "";
     }
 
-    private static String address(JsonObject a) {
+    private static List<String> strings(JsonObject o, String k) {
+        List<String> out = new ArrayList<>();
+        if (o.has(k) && o.get(k).isJsonArray()) for (JsonElement e : o.getAsJsonArray(k)) if (e.isJsonPrimitive()) out.add(e.getAsString());
+        return out;
+    }
+
+    private static int memory(JsonObject a) {
+        return a.has("limits") && a.getAsJsonObject("limits").has("memory") ? a.getAsJsonObject("limits").get("memory").getAsInt() : 0;
+    }
+
+    /** Adresele interne (Docker, retea locala) nu ajuta jucatorul; atunci luam numele nodului. */
+    private static boolean internal(String ip) {
+        return ip.matches("0\\.0\\.0\\.0|::|127\\..*|10\\..*|192\\.168\\..*|172\\.(1[6-9]|2\\d|3[01])\\..*");
+    }
+
+    private String address(JsonObject a) {
         try {
             for (JsonElement e : a.getAsJsonObject("relationships").getAsJsonObject("allocations").getAsJsonArray("data")) {
                 JsonObject x = e.getAsJsonObject().getAsJsonObject("attributes");
                 if (x.get("is_default").getAsBoolean()) {
                     String alias = text(x, "ip_alias");
-                    return (alias.isEmpty() ? x.get("ip").getAsString() : alias) + ":" + x.get("port").getAsInt();
+                    String host = alias.isEmpty() ? x.get("ip").getAsString() : alias;
+                    if (!local(base) && internal(host) && a.has("sftp_details")) host = a.getAsJsonObject("sftp_details").get("ip").getAsString();
+                    return host + ":" + x.get("port").getAsInt();
                 }
             }
         } catch (RuntimeException e) {
