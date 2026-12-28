@@ -4,8 +4,10 @@ Client pentru Minecraft Java 26.4.1 (Fabric). **Nu este un produs oficial Minecr
 
 ## Instalare
 
+Cel mai simplu pe Windows: [MayaCraft Launcher](launcher/CITESTE.md). Sau, cu alt launcher:
+
 1. Instalează [Modrinth App](https://modrinth.com/app) sau [Prism Launcher](https://prismlauncher.org) și intră cu contul tău Microsoft.
-2. Importă `MayaCraft-Client-2.6.1.mrpack` (în Modrinth App: **+ → Upload a modpack**; în Prism: **Add Instance → Import**).
+2. Importă `MayaCraft-Client-2.6.2.mrpack` (în Modrinth App: **+ → Upload a modpack**; în Prism: **Add Instance → Import**).
 3. Pornește instanța. Launcherul descarcă singur Fabric și modurile de optimizare.
 
 Minecraft 26.4.1 cere Java 25; launcherul o descarcă de obicei singur. Varianta pentru Minecraft 1.21.11 a rămas în [commitul 1.2.0](https://github.com/DarkErrorZX/client-minecraft/tree/d6bac7e).
@@ -100,7 +102,7 @@ Ai nevoie de JDK 25.
 Jarul apare în `build/libs`. Pachetul `.mrpack` se face apoi cu:
 
 ```bash
-mkdir -p dist && python3 tools/pack.py tools/moduri.json build/libs/mayacraft-client-2.6.1.jar dist/MayaCraft-Client-2.6.1.mrpack
+mkdir -p dist && python3 tools/pack.py tools/moduri.json build/libs/mayacraft-client-2.6.2.jar dist/MayaCraft-Client-2.6.2.mrpack
 ```
 Testul care pornește jocul și încearcă toate ecranele:
 

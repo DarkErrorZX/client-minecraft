@@ -1,0 +1,35 @@
+[package]
+name = "mayacraft-launcher"
+version = "1.0.0"
+edition = "2024"
+description = "Launcher pentru clientul MayaCraft. Nu este un produs oficial Minecraft."
+publish = false
+
+[features]
+# Doar pentru probe in spatele unui proxy: certificatele vin din fisierul MAYA_CA. Nu intra in kit.
+proba = []
+
+[dependencies]
+winit = "0.30"
+softbuffer = "0.4"
+ureq = { version = "3", default-features = false, features = ["rustls", "platform-verifier", "gzip"] }
+serde_json = "1"
+sha1 = "0.10"
+sha2 = "0.10"
+flate2 = "1"
+ab_glyph = "0.2"
+image = { version = "0.25", default-features = false, features = ["png", "webp"] }
+getrandom = "0.3"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Globalization", "Win32_Security_Cryptography", "Win32_System_SystemInformation", "Win32_UI_Shell", "Win32_UI_Controls_Dialogs", "Win32_UI_WindowsAndMessaging", "Wdk_System_SystemServices"] }
+
+[build-dependencies]
+embed-resource = "3"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

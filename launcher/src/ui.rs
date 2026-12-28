@@ -1,0 +1,455 @@
+use crate::app::{App, Kind, text};
+use crate::paint::{Canvas, Fonts, Image, Rect, mix};
+use std::sync::Arc;
+
+const SIDE: f32 = 206.0;
+const BAR: f32 = 84.0;
+const BG: u32 = 0x0B0E18;
+const PANEL: u32 = 0x111524;
+const BOX: u32 = 0x1A2036;
+const DIM: u32 = 0xA3ADCA;
+const GOLD: u32 = 0xFFC766;
+const GREEN: u32 = 0x3C8527;
+const RED: u32 = 0x8A2F2C;
+const GREY: u32 = 0x4A4F61;
+const WHITE: u32 = 0xFFFFFF;
+const TABS: [&str; 4] = ["tabPlay", "tabNews", "tabMods", "tabSet"];
+const LINKS: [&str; 4] = ["site", "discord", "youtube", "tiktok"];
+static ART: [&[u8]; 4] = [include_bytes!("../assets/fundal_1.webp"), include_bytes!("../assets/fundal_2.webp"), include_bytes!("../assets/fundal_3.webp"), include_bytes!("../assets/fundal_4.webp")];
+
+#[derive(Clone, PartialEq)]
+pub enum Act {
+    Tab(usize),
+    Account,
+    Go,
+    Open(&'static str),
+    CloseNote,
+    Repair,
+    AddMod,
+    Mod(String),
+    Memory,
+    Close,
+    Lang(bool),
+}
+
+pub struct Ui {
+    app: Arc<App>,
+    fonts: Fonts,
+    icons: Vec<Image>,
+    links: Vec<Image>,
+    /// Fundalul deja asezat pentru marimea ferestrei, ca un cadru sa coste doar o copiere.
+    back: Vec<u32>,
+    back_size: (usize, usize),
+    cards: Vec<Image>,
+    hits: Vec<(Rect, Act)>,
+    pub mouse: (f32, f32),
+    down: bool,
+    slide: bool,
+    focus: Option<Act>,
+    pub tab: usize,
+    scroll: f32,
+    height: f32,
+}
+
+impl Ui {
+    pub fn new(app: Arc<App>) -> Ui {
+        let load = |v: &[&[u8]]| v.iter().map(|b| Image::load(b)).collect();
+        Ui {
+            app,
+            fonts: Fonts::new(),
+            icons: load(&[include_bytes!("../assets/i_play.png"), include_bytes!("../assets/i_news.png"), include_bytes!("../assets/i_mods.png"), include_bytes!("../assets/i_options.png")]),
+            links: load(&[include_bytes!("../assets/i_site.png"), include_bytes!("../assets/i_discord.png"), include_bytes!("../assets/i_youtube.png"), include_bytes!("../assets/i_tiktok.png")]),
+            back: Vec::new(), back_size: (0, 0), cards: Vec::new(), hits: Vec::new(), mouse: (-1.0, -1.0), down: false, slide: false, focus: None, tab: 0, scroll: 0.0, height: 0.0,
+        }
+    }
+
+    /// Imaginea acopera zona, se intuneca in jos, iar logoul sta in mijloc.
+    fn backdrop(&mut self, w: usize, h: usize, s: f32) {
+        self.back_size = (w, h);
+        self.back = Vec::new();
+        let days = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs() / 86400) as usize;
+        let art = Image::load(ART[days % ART.len()]);
+        let k = (art.w as f32 / w as f32).min(art.h as f32 / h as f32);
+        let (ox, oy) = ((art.w as f32 - w as f32 * k) / 2.0, (art.h as f32 - h as f32 * k) / 2.0);
+        let mut back = Vec::with_capacity(w * h);
+        for y in 0..h {
+            let dark = (y as f32 / h as f32 - 0.5).max(0.0) * 380.0;
+            let v = oy + y as f32 * k;
+            back.extend((0..w).map(|x| {
+                let u = ox + x as f32 * k;
+                mix(art.area(u, v, u + k * 0.99, v + k * 0.99) & 0xFFFFFF, BG, 24 + dark as u32)
+            }));
+        }
+        drop(art);
+        let logo = Image::load(include_bytes!("../assets/logo.png"));
+        let lw = (w as f32 / s * 0.52).min(470.0);
+        let lh = lw * logo.h as f32 / logo.w as f32;
+        let r = Rect((w as f32 / s - lw) / 2.0, (h as f32 / s - lh) * 0.42, lw, lh);
+        Canvas { px: &mut back, w, h, s, fonts: &mut self.fonts, clip: Rect(0.0, 0.0, 1e5, 1e5) }.image(&logo, r, 255);
+        self.back = back;
+    }
+
+    fn hot(&self, r: Rect, a: &Act) -> bool {
+        r.has(self.mouse) || self.focus.as_ref() == Some(a)
+    }
+
+    pub fn draw(&mut self, px: &mut [u32], w: usize, h: usize, s: f32, time: f32) {
+        let (fw, fh) = (w as f32 / s, h as f32 / s);
+        let side = (SIDE * s).round() as usize;
+        let art = (w.saturating_sub(side).max(1), h.saturating_sub((BAR * s).round() as usize).max(1));
+        if self.tab == 0 && self.back_size != art {
+            self.backdrop(art.0, art.1, s);
+        }
+        let app = self.app.clone();
+        let st = app.lock();
+        let t = |k: &str| text(st.ro, k);
+        let mut hits: Vec<(Rect, Act)> = Vec::new();
+        let mut fonts = std::mem::replace(&mut self.fonts, Fonts::new());
+        px.fill(BG);
+        if self.tab == 0 {
+            for y in 0..art.1.min(h) {
+                px[y * w + side.min(w)..(y + 1) * w].copy_from_slice(&self.back[y * art.0..(y + 1) * art.0]);
+            }
+        }
+        let mut c = Canvas { px, w, h, s, fonts: &mut fonts, clip: Rect(0.0, 0.0, fw, fh) };
+
+        // Bara din stanga.
+        c.fill(Rect(0.0, 0.0, SIDE, fh), PANEL);
+        c.fill(Rect(SIDE - 2.0, 0.0, 2.0, fh), 0x05070D);
+        let r = Rect(0.0, 0.0, SIDE - 2.0, 66.0);
+        let can = app.direct() && !st.busy && !st.playing && !st.signing;
+        if can {
+            if self.hot(r, &Act::Account) {
+                c.fill(r, BOX);
+            }
+            hits.push((r, Act::Account));
+        }
+        let (who, sub) = match (&st.account, app.direct()) {
+            (_, false) => (t("officialName"), t("officialSub")),
+            (Some(a), _) => (a.name.as_str(), t("signoutSub")),
+            _ => (t("noAccount"), t(if st.signing { "signingSub" } else { "signinSub" })),
+        };
+        c.text(14.0, 14.0, 14.0, WHITE, who);
+        c.text(12.0, 14.0, 37.0, DIM, sub);
+        c.fill(Rect(0.0, 66.0, SIDE - 2.0, 2.0), 0x05070D);
+        for (i, k) in TABS.iter().enumerate() {
+            let (r, a) = (Rect(0.0, 78.0 + 50.0 * i as f32, SIDE - 2.0, 48.0), Act::Tab(i));
+            if self.tab == i || self.hot(r, &a) {
+                c.fill(r, BOX);
+            }
+            if self.tab == i {
+                c.fill(Rect(0.0, r.1, 4.0, r.3), GOLD);
+            }
+            c.image(&self.icons[i], Rect(16.0, r.1 + 8.0, 32.0, 32.0), 255);
+            c.text(14.0, 62.0, r.1 + 16.0, if self.tab == i { GOLD } else { WHITE }, t(k));
+            hits.push((r, a));
+        }
+        for (i, k) in LINKS.iter().enumerate() {
+            let (r, a) = (Rect(12.0 + 46.0 * i as f32, fh - 56.0, 42.0, 42.0), Act::Open(k));
+            if self.hot(r, &a) {
+                c.fill(r, BOX);
+            }
+            c.image(&self.links[i], r.grow(-7.0), 255);
+            hits.push((r, a));
+        }
+
+        let (x, mw) = (SIDE, fw - SIDE);
+        if self.tab == 0 {
+            // Ninsoare: puncte mici, fara nicio imagine.
+            c.clip = Rect(x, 0.0, mw, fh - BAR);
+            for i in 0..46 {
+                let r = |k: u32| ((i as u32 + 1).wrapping_mul(2654435761).rotate_left(k * 7) % 1000) as f32 / 1000.0;
+                let (fall, z) = (0.018 + r(2) * 0.05, if i % 3 == 0 { 3.0 } else { 2.0 });
+                let fx = x + ((r(0) + (time * 0.4 + r(1) * 9.0).sin() * 0.008) * mw).clamp(0.0, mw);
+                c.blend(Rect(fx.round(), ((r(1) + time * fall).fract() * (fh - BAR)).round(), z, z), WHITE, 150);
+            }
+            c.clip = Rect(0.0, 0.0, fw, fh);
+            let y = fh - BAR;
+            c.fill(Rect(x, y, mw, BAR), PANEL);
+            c.fill(Rect(x, y, mw, 2.0), 0x05070D);
+            let go = Rect(x + (mw - 290.0) / 2.0, y - 26.0, 290.0, 72.0);
+            let side_w = go.0 - x - 34.0;
+            let (a, b) = match st.progress {
+                Some((k, d, n)) if n > 0 => (t(k).to_string(), format!("{} / {} MB", d >> 20, n.div_ceil(1 << 20))),
+                Some((k, ..)) => (t(k).to_string(), "...".into()),
+                None => (format!("MayaCraft {}", st.client), format!("Minecraft {} - Fabric", st.minecraft)),
+            };
+            let lines = c.wrap(13.0, side_w, &a);
+            let mut ty = y + if lines.len() > 1 { 12.0 } else { 22.0 };
+            for l in lines.iter().take(2) {
+                c.text(13.0, x + 18.0, ty, WHITE, l);
+                ty += 19.0;
+            }
+            c.text(12.0, x + 18.0, ty + 2.0, DIM, &b);
+            let ram = format!("RAM {} GB", st.gb);
+            let rw = c.width(12.0, &ram);
+            c.text(12.0, fw - 18.0 - rw, y + 34.0, DIM, &ram);
+            if let Some((_, d, n)) = st.progress {
+                c.fill(Rect(x, y - 6.0, mw, 6.0), 0x05070D);
+                c.fill(Rect(x, y - 6.0, mw * if n > 0 { d as f32 / n as f32 } else { 0.0 }, 6.0), GOLD);
+            }
+            let stop = st.busy || st.signing;
+            let label = if stop { "cancel" } else if st.playing { "running" } else if app.direct() && st.account.is_none() { "signin" } else if st.installed { "play" } else { "install" };
+            let (color, on) = if stop { (RED, true) } else if st.playing { (GREY, false) } else { (GREEN, true) };
+            c.block(go, color, on && self.hot(go, &Act::Go));
+            let size = if c.width(26.0, t(label)) < 260.0 { 26.0 } else { 20.0 };
+            c.center(size, Rect(go.0 + 2.0, go.1 + 2.0, go.2, go.3 - 4.0), mix(color, 0, 140), t(label));
+            c.center(size, Rect(go.0, go.1, go.2, go.3 - 4.0), WHITE, t(label));
+            if on {
+                hits.push((go, Act::Go));
+            }
+        } else {
+            c.clip = Rect(x, 0.0, mw, fh);
+            let (px, pw) = (x + 32.0, mw - 64.0);
+            let mut y = 26.0 - self.scroll;
+            c.text(26.0, px, y, GOLD, t(TABS[self.tab]));
+            y += 50.0;
+            let mut button = |c: &mut Canvas, r: Rect, k: &str, a: Act, color: u32, on: bool, ui: &Ui| {
+                c.block(r, if on { color } else { GREY }, on && ui.hot(r, &a));
+                c.center(13.0, Rect(r.0, r.1, r.2, r.3 - 2.0), if on { WHITE } else { DIM }, t(k));
+                if on {
+                    hits.push((r, a));
+                }
+            };
+            let idle = !st.busy && !st.playing;
+            match self.tab {
+                1 => {
+                    if self.cards.is_empty() {
+                        // Miniaturi mici, nu imaginile intregi.
+                        self.cards = ART.iter().map(|b| {
+                            let i = Image::load(b);
+                            let (tw, th) = (480, 180);
+                            let k = i.w as f32 / tw as f32;
+                            let top = (i.h as f32 - th as f32 * k) / 2.0;
+                            let px = (0..tw * th).map(|n| i.area((n % tw) as f32 * k, top + (n / tw) as f32 * k, (n % tw + 1) as f32 * k, top + (n / tw + 1) as f32 * k)).collect();
+                            Image { w: tw, h: th, px }
+                        }).collect();
+                    }
+                    let cw = (pw - 18.0) / 2.0;
+                    let ih = cw * 180.0 / 480.0;
+                    for (i, card) in self.cards.iter().enumerate() {
+                        let r = Rect(px + (cw + 18.0) * (i % 2) as f32, y + (ih + 126.0) * (i / 2) as f32, cw, ih + 108.0);
+                        c.fill(r.grow(2.0), 0x05070D);
+                        c.fill(r, BOX);
+                        c.image(card, Rect(r.0, r.1, cw, ih), 255);
+                        c.text(15.0, r.0 + 14.0, r.1 + ih + 12.0, WHITE, t(&format!("news.{}", i + 1)));
+                        c.para(12.0, r.0 + 14.0, r.1 + ih + 38.0, cw - 28.0, DIM, t(&format!("news.{}.text", i + 1)));
+                    }
+                    y += (ih + 126.0) * 2.0;
+                }
+                2 => {
+                    y = c.para(13.0, px, y, pw, DIM, t("modsHelp")) + 12.0;
+                    if cfg!(windows) {
+                        button(&mut c, Rect(px, y, 190.0, 40.0), "addMods", Act::AddMod, GREEN, idle, self);
+                    }
+                    let bx = if cfg!(windows) { px + 204.0 } else { px };
+                    button(&mut c, Rect(bx, y, 210.0, 40.0), "openMods", Act::Open("mods"), 0x2B3452, true, self);
+                    y += 56.0;
+                    for m in &st.mods {
+                        c.fill(Rect(px, y, pw, 38.0), BOX);
+                        let tag = t(if m.pack { "inPack" } else { "yours" });
+                        let tw = c.width(12.0, tag);
+                        let right = if m.pack { 14.0 } else { 110.0 };
+                        let name = c.cut(13.0, pw - right - tw - 40.0, &m.file);
+                        c.text(13.0, px + 14.0, y + 11.0, if m.on { WHITE } else { DIM }, &name);
+                        c.text(12.0, px + pw - right - tw, y + 12.0, DIM, tag);
+                        if !m.pack {
+                            button(&mut c, Rect(px + pw - 96.0, y + 4.0, 90.0, 30.0), if m.on { "on" } else { "off" }, Act::Mod(m.file.clone()), if m.on { GREEN } else { 0x5A6078 }, idle, self);
+                        }
+                        y += 42.0;
+                    }
+                }
+                _ => {
+                    c.text(15.0, px, y, WHITE, t("ram"));
+                    let lw = c.width(15.0, t("ram"));
+                    c.text(15.0, px + lw + 14.0, y, GOLD, &format!("{} GB", st.gb));
+                    let r = Rect(px, y + 30.0, pw.min(480.0), 20.0);
+                    let k = (st.gb - 2) as f32 / (app.max_gb - 2).max(1) as f32;
+                    c.fill(Rect(r.0, r.1 + 6.0, r.2, 8.0), 0x05070D);
+                    c.fill(Rect(r.0, r.1 + 6.0, r.2 * k, 8.0), GREEN);
+                    c.block(Rect(r.0 + (r.2 - 14.0) * k, r.1 - 2.0, 14.0, 24.0), 0x8A93B0, self.hot(r, &Act::Memory));
+                    hits.push((r, Act::Memory));
+                    y = c.para(12.0, px, y + 62.0, pw, DIM, t("ramHelp")) + 18.0;
+                    let r = Rect(px, y, pw.min(560.0), 24.0);
+                    let b = Rect(px, y, 22.0, 22.0);
+                    c.fill(b, if self.hot(r, &Act::Close) { GOLD } else { DIM });
+                    c.fill(b.grow(-2.0), 0x05070D);
+                    if st.close {
+                        c.fill(b.grow(-5.0), 0x6CC349);
+                    }
+                    c.text(13.0, px + 34.0, y + 4.0, WHITE, t("hide"));
+                    hits.push((r, Act::Close));
+                    y += 44.0;
+                    c.text(13.0, px, y + 9.0, WHITE, t("lang"));
+                    for (i, (ro, n)) in [(true, "Română"), (false, "English")].iter().enumerate() {
+                        let (r, a) = (Rect(px + 90.0 + 124.0 * i as f32, y, 116.0, 34.0), Act::Lang(*ro));
+                        c.block(r, if st.ro == *ro { GREEN } else { 0x2B3452 }, self.hot(r, &a));
+                        c.center(13.0, Rect(r.0, r.1, r.2, r.3 - 2.0), WHITE, n);
+                        hits.push((r, a));
+                    }
+                    y += 60.0;
+                    let mut bx = px;
+                    let ready = idle && !st.signing && (!app.direct() || st.account.is_some());
+                    for (k, a, on) in [("repair", Act::Repair, ready), ("openGame", Act::Open("game"), true), ("openLog", Act::Open("log"), true)] {
+                        let bw = c.width(13.0, t(k)) + 34.0;
+                        if bx + bw > px + pw {
+                            (bx, y) = (px, y + 48.0);
+                        }
+                        let r = Rect(bx, y, bw, 40.0);
+                        c.block(r, if on { 0x2B3452 } else { GREY }, on && self.hot(r, &a));
+                        c.center(13.0, Rect(r.0, r.1, r.2, r.3 - 2.0), if on { WHITE } else { DIM }, t(k));
+                        if on {
+                            hits.push((r, a));
+                        }
+                        bx += bw + 12.0;
+                    }
+                    y = c.para(12.0, px, y + 52.0, pw, DIM, t("repairHelp")) + 24.0;
+                    y = c.para(12.0, px, y, pw, DIM, &format!("{} Launcher {}", t("legal"), env!("CARGO_PKG_VERSION")));
+                }
+            }
+            self.height = y + self.scroll + 20.0;
+            let max = (self.height - fh).max(0.0);
+            self.scroll = self.scroll.clamp(0.0, max);
+            if max > 0.0 {
+                let bh = fh * fh / self.height;
+                c.fill(Rect(fw - 8.0, 0.0, 8.0, fh), PANEL);
+                c.fill(Rect(fw - 8.0, (fh - bh) * self.scroll / max, 8.0, bh), 0x39456B);
+            }
+            c.clip = Rect(0.0, 0.0, fw, fh);
+        }
+
+        if let Some(n) = &st.note {
+            let nw = (mw - 40.0).min(620.0);
+            let btn = n.button.map(|(k, to)| (t(k), to, c.width(13.0, t(k)) + 28.0));
+            let tw = nw - 62.0 - btn.map_or(0.0, |b| b.2 + 16.0);
+            let lines = c.wrap(13.0, tw, &n.text);
+            let r = Rect(x + (mw - nw) / 2.0, 18.0, nw, (lines.len() as f32 * 19.5 + 26.0).max(62.0));
+            c.fill(r, match n.kind { Kind::Bad => 0xD5605A, Kind::Good => 0x6CC349, Kind::Info => GOLD });
+            c.fill(r.grow(-2.0), 0x171C2F);
+            let mut ty = r.1 + (r.3 - lines.len() as f32 * 19.5) / 2.0 + 2.0;
+            for l in &lines {
+                c.text(13.0, r.0 + 18.0, ty, WHITE, l);
+                ty += 19.5;
+            }
+            // Mesajul sta deasupra: clickurile pe el nu ajung dedesubt.
+            hits.retain(|h| !(h.0.1 < r.1 + r.3 && h.0.0 >= SIDE));
+            if let Some((label, to, bw)) = btn {
+                let (b, a) = (Rect(r.0 + r.2 - bw - 40.0, r.1 + (r.3 - 36.0) / 2.0, bw, 36.0), Act::Open(to));
+                c.block(b, GREEN, self.hot(b, &a));
+                c.center(13.0, Rect(b.0, b.1, b.2, b.3 - 2.0), WHITE, label);
+                hits.push((b, a));
+            }
+            let b = Rect(r.0 + r.2 - 32.0, r.1 + 6.0, 26.0, 26.0);
+            c.center(16.0, b, if self.hot(b, &Act::CloseNote) { WHITE } else { DIM }, "x");
+            hits.push((b, Act::CloseNote));
+        }
+        if let Some((r, _)) = self.focus.as_ref().and_then(|f| hits.iter().find(|h| h.1 == *f)) {
+            for e in [Rect(r.0, r.1, r.2, 2.0), Rect(r.0, r.1 + r.3 - 2.0, r.2, 2.0), Rect(r.0, r.1, 2.0, r.3), Rect(r.0 + r.2 - 2.0, r.1, 2.0, r.3)] {
+                c.fill(e, GOLD);
+            }
+        }
+        self.hits = hits;
+        self.fonts = fonts;
+    }
+
+    fn at_mouse(&self) -> Option<&(Rect, Act)> {
+        self.hits.iter().rev().find(|h| h.0.has(self.mouse))
+    }
+    pub fn pointer(&self) -> bool {
+        self.at_mouse().is_some()
+    }
+    fn slide_to_mouse(&mut self) {
+        if let Some((r, _)) = self.hits.iter().find(|h| h.1 == Act::Memory) {
+            let k = ((self.mouse.0 - r.0) / r.2).clamp(0.0, 1.0);
+            self.app.lock().gb = 2 + (k * (self.app.max_gb - 2) as f32).round() as u32;
+        }
+    }
+    pub fn moved(&mut self, p: (f32, f32)) {
+        self.mouse = p;
+        if self.slide {
+            self.slide_to_mouse();
+        }
+    }
+    pub fn button(&mut self, down: bool) {
+        self.focus = None;
+        if down {
+            self.slide = self.at_mouse().is_some_and(|h| h.1 == Act::Memory);
+            if self.slide {
+                self.slide_to_mouse();
+            }
+        } else if std::mem::take(&mut self.slide) {
+            self.app.save();
+        } else if self.down
+            && let Some(a) = self.at_mouse().map(|h| h.1.clone())
+        {
+            self.act(a);
+        }
+        self.down = down;
+    }
+    pub fn wheel(&mut self, dy: f32) {
+        self.scroll = (self.scroll - dy).max(0.0);
+    }
+    /// Tab trece prin butoane, sagetile schimba memoria, Enter sau spatiu apasa.
+    pub fn next(&mut self, back: bool) {
+        let n = self.hits.len();
+        if n > 0 {
+            let at = self.focus.as_ref().and_then(|f| self.hits.iter().position(|h| h.1 == *f));
+            let i = match at { None if back => n - 1, None => 0, Some(i) => (i + if back { n - 1 } else { 1 }) % n };
+            self.focus = Some(self.hits[i].1.clone());
+        }
+    }
+    pub fn enter(&mut self) {
+        if let Some(a) = self.focus.clone().filter(|f| self.hits.iter().any(|h| h.1 == *f)) {
+            self.act(a);
+        }
+    }
+    pub fn arrow(&mut self, d: i32) {
+        if self.focus == Some(Act::Memory) {
+            {
+                let mut s = self.app.lock();
+                s.gb = (s.gb as i32 + d).clamp(2, self.app.max_gb as i32) as u32;
+            }
+            self.app.save();
+        }
+    }
+    fn act(&mut self, a: Act) {
+        let app = self.app.clone();
+        match a {
+            Act::Tab(i) => {
+                (self.tab, self.scroll) = (i, 0.0);
+                // Tinem in memorie doar imaginile filei deschise.
+                if i != 0 {
+                    (self.back, self.back_size) = (Vec::new(), (0, 0));
+                }
+                if i != 1 {
+                    self.cards = Vec::new();
+                }
+                if i == 2 {
+                    app.refresh();
+                }
+            }
+            Act::Account => if app.lock().account.is_some() { app.logout() } else { app.login() },
+            Act::Go => {
+                let (stop, login) = { let s = app.lock(); (s.busy || s.signing, app.direct() && s.account.is_none()) };
+                if stop { app.cancel() } else if login { app.login() } else { app.play(false) }
+            }
+            Act::Open(k) => app.open(k),
+            Act::CloseNote => app.lock().note = None,
+            Act::Repair => {
+                self.act(Act::Tab(0));
+                app.play(true);
+            }
+            Act::AddMod => app.add_mod(),
+            Act::Mod(f) => app.toggle_mod(&f),
+            Act::Memory => {}
+            Act::Close => {
+                { let mut s = app.lock(); s.close = !s.close; }
+                app.save();
+            }
+            Act::Lang(ro) => {
+                { let mut s = app.lock(); (s.ro, s.note) = (ro, None); }
+                app.save();
+            }
+        }
+    }
+}

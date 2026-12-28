@@ -1,0 +1,74 @@
+tabPlay | Joacă | Play
+tabNews | Noutăți | News
+tabMods | Moduri | Mods
+tabSet | Setări | Settings
+play | JOACĂ | PLAY
+install | INSTALEAZĂ | INSTALL
+cancel | OPREȘTE | STOP
+running | ÎN JOC | IN GAME
+signin | CONECTEAZĂ-TE | SIGN IN
+noAccount | Fără cont | No account
+signinSub | Cont Microsoft | Microsoft account
+signingSub | Continuă în browser | Continue in browser
+signoutSub | Click ca să ieși | Click to sign out
+officialName | Minecraft Launcher | Minecraft Launcher
+officialSub | Contul de acolo | Uses its account
+version | Citesc versiunea | Reading the version
+update | Caut versiuni noi | Looking for updates
+game | Descarc Minecraft | Downloading Minecraft
+assets | Descarc sunetele și texturile | Downloading sounds and textures
+java | Descarc Java | Downloading Java
+mods | Descarc modurile | Downloading mods
+start | Pornesc jocul | Starting the game
+ram | Memorie pentru joc | Memory for the game
+ramHelp | 4 GB ajung pentru joc. Pune mai mult doar dacă adaugi multe moduri. | 4 GB is enough. Use more only if you add many mods.
+hide | Închide launcherul cât timp te joci (0 MB de RAM) | Close the launcher while you play (0 MB of RAM)
+lang | Limba | Language
+repair | Repară jocul | Repair the game
+repairHelp | Repară verifică toate fișierele și le descarcă din nou pe cele stricate. Lumile și setările rămân. | Repair checks every file and downloads broken ones again. Worlds and settings stay.
+openGame | Folderul jocului | Game folder
+openLog | Arată jurnalul | Show the log
+openMods | Deschide folderul | Open folder
+addMods | Adaugă un mod | Add a mod
+modsHelp | Modurile pachetului se actualizează singure. Poți adăuga moduri Fabric pentru aceeași versiune de Minecraft. | Pack mods update by themselves. You can add Fabric mods for the same Minecraft version.
+inPack | din pachet | from the pack
+yours | pus de tine | added by you
+on | Pornit | On
+off | Oprit | Off
+legal | Nu este un produs oficial Minecraft. Fără legătură cu Mojang sau Microsoft. | Not an official Minecraft product. Not associated with Mojang or Microsoft.
+okOfficial | Gata! În Minecraft Launcher alege profilul "MayaCraft" și apasă Play. Dacă nu îl vezi, închide și deschide din nou Minecraft Launcher. | Done! In Minecraft Launcher pick the "MayaCraft" profile and press Play. If you can't see it, close and reopen Minecraft Launcher.
+okOpen | Profilul "MayaCraft" este pus. Deschide Minecraft Launcher, alege-l și apasă Play. | The "MayaCraft" profile is ready. Open Minecraft Launcher, pick it and press Play.
+okRepaired | Fișierele sunt în regulă. | All files are fine.
+crash | Jocul s-a închis cu o eroare. Dacă ai adăugat moduri, oprește-le și încearcă din nou. | The game closed with an error. If you added mods, turn them off and try again.
+newLauncher | Există un launcher mai nou. | A newer launcher is available.
+download | Descarcă | Download
+buy | Cumpără jocul | Buy the game
+get | Descarcă-l | Download it
+showLog | Arată jurnalul | Show the log
+err.NET | Nu am putut descărca tot. Verifică internetul și încearcă din nou. Continuă de unde a rămas. | Could not download everything. Check your internet and try again. It continues where it stopped.
+err.DISK | Nu mai este loc pe disc. Ai nevoie de circa 1,5 GB. | The disk is full. You need about 1.5 GB.
+err.LOCKED | Un fișier este folosit de alt program. Închide jocul și încearcă din nou. | A file is used by another program. Close the game and try again.
+err.BROKEN | Un fișier este stricat. Apasă Repară jocul din Setări. | A file is broken. Press Repair the game in Settings.
+err.PLATFORM | Minecraft 26.4.1 nu are Java pentru acest calculator. | Minecraft 26.4.1 has no Java for this computer.
+err.EXPIRED | Conectarea a expirat. Intră din nou în cont. | Your sign-in expired. Sign in again.
+err.NOTOWNED | Contul acesta nu are Minecraft: Java Edition. Intră cu alt cont sau cumpără jocul. | This account doesn't own Minecraft: Java Edition. Use another account or buy the game.
+err.NONAME | Ai jocul, dar nu ți-ai ales un nume. Alege-l pe minecraft.net, apoi conectează-te din nou. | You own the game but have no name yet. Choose one on minecraft.net, then sign in again.
+err.NOXBOX | Contul nu are profil Xbox. Intră o dată pe xbox.com cu el, apoi încearcă din nou. | This account has no Xbox profile. Sign in once at xbox.com, then try again.
+err.COUNTRY | Xbox nu este disponibil în țara contului. | Xbox is not available in the account's country.
+err.ADULT | Contul cere verificarea vârstei pe xbox.com. | The account needs age verification at xbox.com.
+err.CHILD | Este un cont de copil. Un părinte trebuie să îl adauge într-o familie Microsoft. | This is a child account. A parent has to add it to a Microsoft family.
+err.XBOX | Xbox nu a răspuns cum trebuie. Încearcă din nou mai târziu. | Xbox did not answer as expected. Try again later.
+err.BUSY | Serverele Microsoft sunt ocupate. Încearcă peste câteva minute. | Microsoft's servers are busy. Try again in a few minutes.
+err.APP | Microsoft nu a acceptat launcherul. Anunță echipa MayaCraft. | Microsoft did not accept the launcher. Tell the MayaCraft team.
+err.NOLAUNCHER | Nu am găsit Minecraft Launcher. Instalează-l, deschide-l o dată și intră în cont, apoi apasă din nou. | Minecraft Launcher was not found. Install it, open it once and sign in, then press again.
+err.OTHER | Ceva nu a mers. Detaliile sunt în jurnal. | Something went wrong. Details are in the log.
+news.1 | Launcher MayaCraft | MayaCraft Launcher
+news.1.text | Instalezi o dată și apeși Joacă. Minecraft, Java și modurile se descarcă singure. | Install once and press Play. Minecraft, Java and the mods download by themselves.
+news.2 | MayaBill în joc | MayaBill in game
+news.2.text | Vezi serverele și facturile, reînnoiești și schimbi adresa serverului fără să ieși din joc. | See servers and invoices, renew and change the server address without leaving the game.
+news.3 | Biroul | The Desk
+news.3.text | Consolă, fișiere, pluginuri și versiunea serverului, direct din joc. Apasă B. | Console, files, plugins and server version, right in the game. Press B.
+news.4 | Orice versiune de server | Any server version
+news.4.text | Intri pe servere mai vechi sau mai noi cu același client. | Join older or newer servers with the same client.
+pageOk | Gata! Te poți întoarce în launcher. | Done! You can go back to the launcher.
+pageNo | Conectarea a fost anulată. | Sign-in was cancelled.
