@@ -24,7 +24,7 @@ public final class Reconnect {
         ScreenEvents.AFTER_INIT.register((mc, screen, w, h) -> {
             if (!(screen instanceof DisconnectedScreen) || last == null) return;
             MayaButton b = new MayaButton(w / 2 - 100, h - 28, 200, 20, "Reconectează", "restart", MayaButton.Style.DARK, () -> go(mc));
-            Screens.getButtons(screen).add(b);
+            Screens.getWidgets(screen).add(b);
             if (!MayaCraftClient.config().on(Module.RECONNECT) || tries >= MAX_TRIES) return;
             int[] left = {WAIT_TICKS};
             ScreenEvents.afterTick(screen).register(s -> {

@@ -1,7 +1,7 @@
 package ro.mayacraft.client.mixin;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.layouts.LayoutElement;
 import net.minecraft.client.multiplayer.ServerData;
 import org.spongepowered.asm.mixin.Final;
@@ -20,8 +20,8 @@ import ro.mayacraft.client.ui.Ui;
 abstract class OnlineServerEntryMixin {
     @Shadow @Final private ServerData serverData;
 
-    @Inject(method = "renderContent", at = @At("TAIL"))
-    private void mayacraft$badge(GuiGraphics g, int mouseX, int mouseY, boolean hovered, float delta, CallbackInfo ci) {
+    @Inject(method = "extractContent", at = @At("TAIL"))
+    private void mayacraft$badge(GuiGraphicsExtractor g, boolean hovered, CallbackInfo ci) {
         PanelClient.Server s = Host.byAddress(serverData.ip);
         if (s == null) return;
         LayoutElement e = (LayoutElement) this;

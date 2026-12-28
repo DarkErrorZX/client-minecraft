@@ -7,11 +7,10 @@ import java.util.List;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.Gui;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -46,9 +45,9 @@ public final class Hud {
 
     private Hud() {}
 
-    public static void renderAll(GuiGraphics g) {
+    public static void renderAll(GuiGraphicsExtractor g) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.options.hideGui || mc.getDebugOverlay().showDebugScreen() || mc.screen instanceof ro.mayacraft.client.ui.HudEditorScreen) return;
+        if (mc.player == null || mc.gui.hud.isHidden() || mc.getDebugOverlay().showDebugScreen() || mc.gui.screen() instanceof ro.mayacraft.client.ui.HudEditorScreen) return;
         for (Module m : Module.values()) {
             if (m.hud && MayaCraftClient.config().on(m)) draw(g, m, box(m, g.guiWidth(), g.guiHeight(), false), false);
         }
@@ -89,7 +88,7 @@ public final class Hud {
         };
     }
 
-    public static void draw(GuiGraphics g, Module m, Box b, boolean preview) {
+    public static void draw(GuiGraphicsExtractor g, Module m, Box b, boolean preview) {
         if (b.w() == 0) return;
         float scale = MayaCraftClient.config().get(m).scale;
         g.pose().pushMatrix();
@@ -104,7 +103,7 @@ public final class Hud {
                 String t = text(m, preview);
                 g.fill(0, 0, font().width(t) + 22, 15, BG);
                 Ui.icon(g, m.id, 2, 1, 13);
-                g.drawString(font(), t, 18, 4, Ui.WHITE);
+                g.text(font(), t, 18, 4, Ui.WHITE);
             }
         }
         g.pose().popMatrix();
@@ -127,7 +126,7 @@ public final class Hud {
                 yield String.format(java.util.Locale.ROOT, "%.1f b/s", v);
             }
             case DAY -> {
-                long t = mc.level == null ? 0 : mc.level.getDayTime();
+                long t = mc.level == null ? 0 : mc.level.getDefaultClockTime();
                 long minutes = (t + 6000) % 24000 * 60 / 1000;
                 yield String.format("Ziua %d  %02d:%02d", t / 24000 + 1, minutes / 60, minutes % 60);
             }
@@ -161,7 +160,7 @@ public final class Hud {
         return names[Math.floorMod(Math.round(yaw / 45f), 8)];
     }
 
-    private static void drawCoords(GuiGraphics g) {
+    private static void drawCoords(GuiGraphicsExtractor g) {
         List<String> lines = coords();
         int w = 0;
         for (String l : lines) w = Math.max(w, font().width(l));
@@ -171,11 +170,11 @@ public final class Hud {
         int frame = p == null ? (int) (Ui.seconds() * 6) : Math.round(-(p.getYRot() + 180) / 360f * 32);
         Ui.compass(g, frame, 3, 8, 18);
         for (int i = 0; i < lines.size(); i++) {
-            g.drawString(font(), lines.get(i), 24, 3 + i * 10, i == 0 ? Ui.WHITE : i == 1 ? Ui.GOLD : Ui.GREEN);
+            g.text(font(), lines.get(i), 24, 3 + i * 10, i == 0 ? Ui.WHITE : i == 1 ? Ui.GOLD : Ui.GREEN);
         }
     }
 
-    private static void drawKeys(GuiGraphics g) {
+    private static void drawKeys(GuiGraphicsExtractor g) {
         var o = Minecraft.getInstance().options;
         key(g, 0, o.keyUp, "W", 21, 0, 20, 20);
         key(g, 1, o.keyLeft, "A", 0, 21, 20, 20);
@@ -186,7 +185,7 @@ public final class Hud {
         key(g, 6, o.keyJump, "", 0, 62, 62, 13);
     }
 
-    private static void key(GuiGraphics g, int i, KeyMapping k, String mouse, int x, int y, int w, int h) {
+    private static void key(GuiGraphicsExtractor g, int i, KeyMapping k, String mouse, int x, int y, int w, int h) {
         KEYS[i].to(k.isDown() ? 1 : 0);
         float p = KEYS[i].get(System.nanoTime());
         g.fill(x, y, x + w, y + h, BG);
@@ -200,7 +199,7 @@ public final class Hud {
         }
         String t = i == 4 || i == 5 ? mouse : k.getTranslatedKeyMessage().getString();
         t = font().width(t) > w - 2 ? mouse : t;
-        g.drawString(font(), t, x + (w - font().width(t) + 1) / 2, y + (h - 7) / 2, Ui.WHITE);
+        g.text(font(), t, x + (w - font().width(t) + 1) / 2, y + (h - 7) / 2, Ui.WHITE);
     }
 
     private static List<ItemStack> armor(boolean preview) {
@@ -220,18 +219,18 @@ public final class Hud {
         return out;
     }
 
-    private static void drawArmor(GuiGraphics g, List<ItemStack> items) {
+    private static void drawArmor(GuiGraphicsExtractor g, List<ItemStack> items) {
         g.fill(0, 0, 48, items.size() * 17 + 3, BG);
         for (int i = 0; i < items.size(); i++) {
             ItemStack s = items.get(i);
             int y = 2 + i * 17;
-            g.renderItem(s, 2, y);
+            g.item(s, 2, y);
             if (s.isDamageableItem()) {
                 int left = s.getMaxDamage() - s.getDamageValue();
                 float f = left / (float) s.getMaxDamage();
-                g.drawString(font(), String.valueOf(left), 21, y + 4, f > 0.5f ? Ui.GREEN : f > 0.2f ? Ui.GOLD : Ui.RED);
+                g.text(font(), String.valueOf(left), 21, y + 4, f > 0.5f ? Ui.GREEN : f > 0.2f ? Ui.GOLD : Ui.RED);
             } else {
-                g.drawString(font(), "x" + s.getCount(), 21, y + 4, Ui.WHITE);
+                g.text(font(), "x" + s.getCount(), 21, y + 4, Ui.WHITE);
             }
         }
     }
@@ -245,20 +244,20 @@ public final class Hud {
         return out;
     }
 
-    private static void drawEffects(GuiGraphics g, List<MobEffectInstance> list) {
+    private static void drawEffects(GuiGraphicsExtractor g, List<MobEffectInstance> list) {
         for (int i = 0; i < list.size(); i++) {
             MobEffectInstance e = list.get(i);
             int y = i * 22;
             g.fill(0, y, 104, y + 21, BG);
-            Identifier sprite = Gui.getMobEffectSprite(e.getEffect());
+            Identifier sprite = net.minecraft.client.gui.Hud.getMobEffectSprite(e.getEffect());
             boolean ending = !e.isInfiniteDuration() && e.getDuration() < 200;
             float blink = ending ? 0.55f + 0.45f * (float) Math.sin(Ui.seconds() * 9) : 1f;
-            g.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, 2, y + 2, 17, 17, blink);
+            g.blitSprite(GuiPipeline.TEXTURED, sprite, 2, y + 2, 17, 17, blink);
             String name = e.getEffect().value().getDisplayName().getString() + (e.getAmplifier() > 0 ? " " + (e.getAmplifier() + 1) : "");
-            g.drawString(font(), Ui.fit(font(), name, 80), 22, y + 2, Ui.WHITE);
+            g.text(font(), Ui.fit(font(), name, 80), 22, y + 2, Ui.WHITE);
             int sec = e.getDuration() / 20;
             String time = e.isInfiniteDuration() ? "infinit" : String.format("%d:%02d", sec / 60, sec % 60);
-            g.drawString(font(), time, 22, y + 12, ending ? Ui.RED : Ui.MUTED);
+            g.text(font(), time, 22, y + 12, ending ? Ui.RED : Ui.MUTED);
         }
     }
 }

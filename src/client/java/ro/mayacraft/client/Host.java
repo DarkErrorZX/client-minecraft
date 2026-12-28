@@ -181,19 +181,19 @@ public final class Host {
     }
 
     public static void tick(Minecraft mc) {
-        if (!started && mc.screen instanceof TitleScreen) {
+        if (!started && mc.gui.screen() instanceof TitleScreen) {
             started = true;
             PanelStore.Login saved = PanelStore.load();
             if (saved != null && client == null) login(saved, false, why -> {
                 if (why != null) MayaCraftClient.LOG.warn("Hostul nu a putut fi citit: {}", why);
             });
         }
-        if (mc.screen instanceof JoinMultiplayerScreen) {
+        if (mc.gui.screen() instanceof JoinMultiplayerScreen) {
             refresh();
             refreshStats(false);
         }
         // Cat timp jucatorul editeaza un server, lista e tinuta in memorie de joc si ne-ar suprascrie.
-        if (pending && (mc.screen == null || mc.screen instanceof TitleScreen || mc.screen instanceof MayaScreen || mc.screen instanceof JoinMultiplayerScreen)) {
+        if (pending && (mc.gui.screen() == null || mc.gui.screen() instanceof TitleScreen || mc.gui.screen() instanceof MayaScreen || mc.gui.screen() instanceof JoinMultiplayerScreen)) {
             pending = false;
             sync(mc);
         }
@@ -246,7 +246,7 @@ public final class Host {
 
     /** Intra pe server; daca stim ca este oprit, propune intai pornirea. */
     public static void join(Screen parent, PanelClient.Server s) {
-        if (offline(s)) Minecraft.getInstance().setScreen(new StartServerScreen(parent, s));
+        if (offline(s)) Minecraft.getInstance().gui.setScreen(new StartServerScreen(parent, s));
         else ServerStatus.connect(parent, s.name(), s.address());
     }
 

@@ -4,7 +4,6 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import ro.mayacraft.client.core.Module;
 
@@ -49,17 +48,17 @@ public final class Freecam {
             return;
         }
         if (!allowed(mc, p)) {
-            p.displayClientMessage(Component.literal("Freecam merge doar în singleplayer, creative sau spectator."), true);
+            p.sendOverlayMessage(Component.literal("Freecam merge doar în singleplayer, creative sau spectator."));
             return;
         }
-        Camera camera = mc.gameRenderer.getMainCamera();
+        Camera camera = mc.gameRenderer.mainCamera();
         pos = camera.position();
         yaw = camera.yRot();
         pitch = camera.xRot();
         last = System.nanoTime();
         world = mc.level;
         active = true;
-        p.displayClientMessage(Component.literal("Freecam pornit. Apasă din nou tasta ca să ieși."), true);
+        p.sendOverlayMessage(Component.literal("Freecam pornit. Apasă din nou tasta ca să ieși."));
     }
 
     public static void tick(Minecraft mc) {
@@ -73,7 +72,7 @@ public final class Freecam {
 
     public static void turn(double dx, double dy) {
         yaw += (float) dx * 0.15f;
-        pitch = Mth.clamp(pitch + (float) dy * 0.15f, -90f, 90f);
+        pitch = Math.clamp(pitch + (float) dy * 0.15f, -90f, 90f);
     }
 
     /** Apelat o data pe cadru, ca miscarea sa fie lina la orice FPS. */
@@ -81,7 +80,7 @@ public final class Freecam {
         long now = System.nanoTime();
         double dt = Math.min(0.1, (now - last) / 1e9);
         last = now;
-        if (mc.screen != null) return;
+        if (mc.gui.screen() != null) return;
         var o = mc.options;
         double f = (o.keyUp.isDown() ? 1 : 0) - (o.keyDown.isDown() ? 1 : 0);
         double s = (o.keyLeft.isDown() ? 1 : 0) - (o.keyRight.isDown() ? 1 : 0);

@@ -2,7 +2,7 @@ package ro.mayacraft.client.ui;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.InputWithModifiers;
@@ -31,8 +31,10 @@ public final class MayaButton extends AbstractButton {
     }
 
     @Override
-    protected void renderContents(GuiGraphics g, int mouseX, int mouseY, float delta) {
-        boolean hot = active && isHoveredOrFocused();
+    protected void extractContents(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX();
+        int mouseY = g.mouseY();
+        boolean hot = active && (isHovered() || isFocused());
         hover.to(hot ? 1 : 0);
         float k = hover.get(System.nanoTime());
         Font font = Minecraft.getInstance().font;
@@ -77,12 +79,12 @@ public final class MayaButton extends AbstractButton {
             if (icon != null) Ui.icon(g, icon, left, y + (h - size) / 2 - 1 - Math.round(k), size);
             g.pose().translate(left + size + gap, y + (h - 8 * scale) / 2f - 0.5f);
             g.pose().scale(scale, scale);
-            g.drawString(font, shown, 0, 0, color, light);
+            g.text(font, shown, 0, 0, color, light);
         }
         g.pose().popMatrix();
     }
 
-    private static void shine(GuiGraphics g, int x, int y, int w, int h) {
+    private static void shine(GuiGraphicsExtractor g, int x, int y, int w, int h) {
         float t = Ui.seconds() % 3.5f / 0.9f;
         if (t >= 1) return;
         int sx = x + 2 + (int) (t * (w - 4 - h));

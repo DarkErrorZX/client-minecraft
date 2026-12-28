@@ -8,5 +8,5 @@
     "mayacraft:server": "${server}", "mayacraft:panel": "${panel}",
     "mayacraft:discord": "${discord}", "mayacraft:discord_server": "${discord_server}", "mayacraft:discord_host": "${discord_host}"
   },
-  "depends": {"fabricloader": ">=0.17.3", "minecraft": "~1.21.11", "java": ">=21", "fabric-api": "*"}
+  "depends": {"fabricloader": ">=0.17.3", "minecraft": "~26.4.1", "java": ">=25", "fabric-api": "*"}
 }

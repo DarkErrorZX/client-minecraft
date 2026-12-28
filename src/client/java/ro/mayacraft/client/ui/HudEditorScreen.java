@@ -1,6 +1,7 @@
 package ro.mayacraft.client.ui;
 
-import net.minecraft.client.gui.GuiGraphics;
+import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
@@ -31,7 +32,9 @@ public final class HudEditorScreen extends Screen {
     }
 
     @Override
-    public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float delta) {
+    public void extractBackground(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX();
+        int mouseY = g.mouseY();
         if (minecraft.level == null) Ui.background(g, width, height, width / 2, height / 2);
         g.fill(0, 0, width, height, 0x70080A10);
         g.fill(width / 2, 0, width / 2 + 1, height, 0x30FFFFFF);
@@ -43,7 +46,7 @@ public final class HudEditorScreen extends Screen {
             g.fill(b.x() - 2, b.y() - 2, b.x() + b.w() + 2, b.y() + b.h() + 2, m == hot ? 0x9028A87A : 0x40FFFFFF);
             Hud.draw(g, m, b, true);
         }
-        g.drawCenteredString(font, "Trage elementele. Rotița schimbă mărimea.", width / 2, height / 2 - 6, Ui.WHITE);
+        g.centeredText(font, "Trage elementele. Rotița schimbă mărimea.", width / 2, height / 2 - 6, Ui.WHITE);
     }
 
     private Module at(double mx, double my) {
@@ -57,7 +60,7 @@ public final class HudEditorScreen extends Screen {
     @Override
     public boolean mouseClicked(MouseButtonEvent e, boolean twice) {
         if (super.mouseClicked(e, twice)) return true;
-        dragged = e.button() == 0 ? at(e.x(), e.y()) : null;
+        dragged = e.button() == InputConstants.MOUSE_BUTTON_LEFT ? at(e.x(), e.y()) : null;
         if (dragged == null) return false;
         Hud.Box b = Hud.box(dragged, width, height, true);
         grabX = e.x() - b.x();
@@ -92,7 +95,7 @@ public final class HudEditorScreen extends Screen {
 
     @Override
     public void onClose() {
-        minecraft.setScreen(parent);
+        minecraft.gui.setScreen(parent);
     }
 
     @Override

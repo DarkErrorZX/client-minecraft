@@ -1,6 +1,7 @@
 package ro.mayacraft.client.mixin;
 
-import net.minecraft.client.gui.GuiGraphics;
+import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -29,20 +30,20 @@ abstract class TitleScreenMixin extends Screen {
         ci.cancel();
     }
 
-    @Inject(method = "render", at = @At("HEAD"), cancellable = true)
-    private void mayacraft$render(GuiGraphics g, int mouseX, int mouseY, float delta, CallbackInfo ci) {
-        super.render(g, mouseX, mouseY, delta);
+    @Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true)
+    private void mayacraft$render(GuiGraphicsExtractor g, CallbackInfo ci) {
+        super.extractRenderState(g);
         ci.cancel();
     }
 
-    @Inject(method = "renderBackground", at = @At("HEAD"), cancellable = true)
-    private void mayacraft$background(GuiGraphics g, int mouseX, int mouseY, float delta, CallbackInfo ci) {
-        if (mayacraft$menu != null) mayacraft$menu.renderBackground(g, mouseX, mouseY);
+    @Inject(method = "extractBackground", at = @At("HEAD"), cancellable = true)
+    private void mayacraft$background(GuiGraphicsExtractor g, CallbackInfo ci) {
+        if (mayacraft$menu != null) mayacraft$menu.renderBackground(g, g.mouseX(), g.mouseY());
         ci.cancel();
     }
 
     @Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)
     private void mayacraft$click(MouseButtonEvent e, boolean twice, CallbackInfoReturnable<Boolean> cir) {
-        cir.setReturnValue(super.mouseClicked(e, twice) || mayacraft$menu != null && e.button() == 0 && mayacraft$menu.click(e.x(), e.y()));
+        cir.setReturnValue(super.mouseClicked(e, twice) || mayacraft$menu != null && e.button() == InputConstants.MOUSE_BUTTON_LEFT && mayacraft$menu.click(e.x(), e.y()));
     }
 }

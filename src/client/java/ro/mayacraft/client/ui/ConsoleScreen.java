@@ -1,18 +1,18 @@
 package ro.mayacraft.client.ui;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
 import java.util.List;
 import java.util.Locale;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.FormattedCharSequence;
-import org.lwjgl.glfw.GLFW;
 import ro.mayacraft.client.Host;
 import ro.mayacraft.client.MayaCraftClient;
 import ro.mayacraft.client.core.Ansi;
@@ -160,7 +160,7 @@ public final class ConsoleScreen extends MayaScreen implements PanelSocket.Liste
     @Override
     public boolean keyPressed(KeyEvent e) {
         if (input.isFocused()) {
-            if (e.key() == GLFW.GLFW_KEY_ENTER || e.key() == GLFW.GLFW_KEY_KP_ENTER) {
+            if (e.key() == InputConstants.KEY_RETURN || e.key() == InputConstants.KEY_NUMPADENTER) {
                 String text = input.getValue().strip();
                 if (text.startsWith("/")) text = text.substring(1);
                 if (!text.isEmpty() && error.isEmpty()) {
@@ -172,8 +172,8 @@ public final class ConsoleScreen extends MayaScreen implements PanelSocket.Liste
                 }
                 return true;
             }
-            if ((e.key() == GLFW.GLFW_KEY_UP || e.key() == GLFW.GLFW_KEY_DOWN) && !history.isEmpty()) {
-                historyAt = Math.clamp(historyAt + (e.key() == GLFW.GLFW_KEY_UP ? -1 : 1), 0, history.size());
+            if ((e.key() == InputConstants.KEY_UP || e.key() == InputConstants.KEY_DOWN) && !history.isEmpty()) {
+                historyAt = Math.clamp(historyAt + (e.key() == InputConstants.KEY_UP ? -1 : 1), 0, history.size());
                 input.setValue(historyAt == history.size() ? "" : history.get(historyAt));
                 return true;
             }
@@ -182,10 +182,12 @@ public final class ConsoleScreen extends MayaScreen implements PanelSocket.Liste
     }
 
     @Override
-    public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
-        super.render(g, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX();
+        int mouseY = g.mouseY();
+        super.extractRenderState(g);
         g.fill(px + 10, py + 37, px + 16, py + 43, HostScreen.dot(state));
-        g.drawString(font, HostScreen.stateText(state), px + 20, py + 36, Ui.WHITE);
+        g.text(font, HostScreen.stateText(state), px + 20, py + 36, Ui.WHITE);
         PanelClient.Stats last = samples.peekLast();
         int gw = Math.min(110, (pw - 200) / 2);
         double cpuTop = 100;
@@ -202,7 +204,7 @@ public final class ConsoleScreen extends MayaScreen implements PanelSocket.Liste
         int end = lines.size() - Math.min(scroll, maxScroll());
         int start = Math.max(0, end - rows);
         g.enableScissor(px + 10, top, px + pw - 10, bottom);
-        for (int i = start; i < end; i++) g.drawString(font, lines.get(i), px + 14, top + 4 + (i - start) * LINE, 0xFF000000 | Ansi.PLAIN, false);
+        for (int i = start; i < end; i++) g.text(font, lines.get(i), px + 14, top + 4 + (i - start) * LINE, 0xFF000000 | Ansi.PLAIN, false);
         g.disableScissor();
         if (lines.size() > rows) {
             int h = bottom - top;
@@ -210,10 +212,10 @@ public final class ConsoleScreen extends MayaScreen implements PanelSocket.Liste
             int y = bottom - size - (h - size) * Math.min(scroll, maxScroll()) / maxScroll();
             g.fill(px + pw - 13, y, px + pw - 11, y + size, 0xFF6B7280);
         }
-        if (!error.isEmpty()) g.drawString(font, Ui.fit(font, error, pw - 32), px + 14, bottom - 12, Ui.RED);
+        if (!error.isEmpty()) g.text(font, Ui.fit(font, error, pw - 32), px + 14, bottom - 12, Ui.RED);
     }
 
-    private void graph(GuiGraphics g, int x, int w, int color, double max, boolean cpu, String label) {
+    private void graph(GuiGraphicsExtractor g, int x, int w, int color, double max, boolean cpu, String label) {
         int y = py + 30;
         int h = 24;
         g.fill(x, y, x + w, y + h, 0xF0080B12);
@@ -226,6 +228,6 @@ public final class ConsoleScreen extends MayaScreen implements PanelSocket.Liste
             if (bar > 0) g.fill(from, y + h - bar, x + (i + 1) * w / SAMPLES, y + h - bar + 1, color);
             i++;
         }
-        g.drawString(font, Ui.fit(font, label, w - 6), x + 3, y + 3, Ui.WHITE);
+        g.text(font, Ui.fit(font, label, w - 6), x + 3, y + 3, Ui.WHITE);
     }
 }

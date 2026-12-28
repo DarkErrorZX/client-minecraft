@@ -1,6 +1,6 @@
 package ro.mayacraft.client.ui;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import ro.mayacraft.client.core.Anim;
@@ -28,19 +28,21 @@ public abstract class MayaScreen extends Screen {
     }
 
     @Override
-    public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float delta) {
+    public void extractBackground(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX();
+        int mouseY = g.mouseY();
         if (minecraft.level == null) Ui.background(g, width, height, mouseX, mouseY);
-        else renderBlurredBackground(g);
+        else extractBlurredBackground(g);
         float k = Anim.easeOutCubic((System.nanoTime() - opened) / 2.2e8f);
         g.fill(0, 0, width, height, Ui.alpha(0x080A10, 0.45f * k));
         int slide = Math.round((1 - k) * 14);
         Ui.panel(g, px, py + slide, pw, ph - slide);
-        g.drawString(font, title, px + 10, py + 10 + slide, Ui.GOLD);
+        g.text(font, title, px + 10, py + 10 + slide, Ui.GOLD);
     }
 
     @Override
     public void onClose() {
-        minecraft.setScreen(parent);
+        minecraft.gui.setScreen(parent);
     }
 
     @Override

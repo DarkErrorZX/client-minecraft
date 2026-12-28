@@ -65,6 +65,6 @@ public final class FpsBoost {
             else e.restore(old.get(e.id()));
         }
         mc.options.save();
-        if (mc.level != null) mc.levelRenderer.allChanged();
+        if (mc.level != null) mc.levelRenderer.invalidateCompiledGeometry(mc.level, mc.options, mc.gameRenderer.mainCamera(), mc.getBlockColors());
     }
 }

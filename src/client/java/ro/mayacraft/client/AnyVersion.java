@@ -17,9 +17,11 @@ public final class AnyVersion {
     public static void useAutoDetect() {
         if (!installed()) return;
         try {
-            Class<?> translator = Class.forName("com.viaversion.viafabricplus.protocoltranslator.ProtocolTranslator");
+            Object api = Class.forName("com.viaversion.viafabricplus.ViaFabricPlus").getMethod("api").invoke(null);
+            Class<?> type = Class.forName("com.viaversion.viafabricplus.api.protocoltranslator.ProtocolTranslation");
             Class<?> version = Class.forName("com.viaversion.viaversion.api.protocol.version.ProtocolVersion");
-            translator.getMethod("setTargetVersion", version).invoke(null, translator.getField("AUTO_DETECT_PROTOCOL").get(null));
+            Class.forName("com.viaversion.viafabricplus.api.ViaFabricPlusAPI").getMethod("setTargetVersion", version)
+                    .invoke(api, type.getField("AUTO_DETECT_VERSION").get(null));
         } catch (ReflectiveOperationException | LinkageError e) {
             MayaCraftClient.LOG.warn("Nu am putut porni detectarea versiunii: {}", e.toString());
         }

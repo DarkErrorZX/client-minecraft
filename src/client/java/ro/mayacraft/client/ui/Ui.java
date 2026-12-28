@@ -2,8 +2,8 @@ package ro.mayacraft.client.ui;
 
 import java.time.LocalDate;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import ro.mayacraft.client.core.Season;
 
@@ -33,7 +33,7 @@ public final class Ui {
     }
 
     /** Imaginile se schimba lin una in alta, cu miscare lenta de camera. */
-    public static void background(GuiGraphics g, int w, int h, int mouseX, int mouseY) {
+    public static void background(GuiGraphicsExtractor g, int w, int h, int mouseX, int mouseY) {
         float t = seconds();
         int slide = (int) (t / SLIDE);
         float into = t - slide * SLIDE;
@@ -46,7 +46,7 @@ public final class Ui {
         else falling(g, w, h, t);
     }
 
-    private static void photo(GuiGraphics g, int slide, float into, int w, int h, float mx, float my, float alpha) {
+    private static void photo(GuiGraphicsExtractor g, int slide, float into, int w, int h, float mx, float my, float alpha) {
         float zoom = 1.05f + 0.07f * (into + FADE) / (SLIDE + FADE);
         float scale = Math.max(w / 1280f, h / 720f) * zoom;
         float side = slide % 2 == 0 ? 1 : -1;
@@ -56,12 +56,12 @@ public final class Ui {
         g.pose().pushMatrix();
         g.pose().translate(-slackX + pan * slackX, -slackY - my * 0.9f * slackY);
         g.pose().scale(scale, scale);
-        g.blit(RenderPipelines.GUI_TEXTURED, PHOTOS[Math.floorMod(slide, PHOTOS.length)], 0, 0, 0, 0, 1280, 720, 1280, 720, alpha(0xFFFFFF, alpha));
+        g.blit(GuiPipeline.TEXTURED, PHOTOS[Math.floorMod(slide, PHOTOS.length)], 0, 0, 0, 0, 1280, 720, 1280, 720, alpha(0xFFFFFF, alpha));
         g.pose().popMatrix();
     }
 
     /** Umbra care se stinge spre dreapta, ca textul sa se citeasca pe orice imagine. */
-    public static void shadeLeft(GuiGraphics g, int w, int h) {
+    public static void shadeLeft(GuiGraphicsExtractor g, int w, int h) {
         int steps = 48;
         for (int i = 0; i < steps; i++) {
             float k = 1 - i / (float) steps;
@@ -70,7 +70,7 @@ public final class Ui {
     }
 
     /** Ninsoare, petale sau frunze, dupa anotimp. */
-    private static void falling(GuiGraphics g, int w, int h, float t) {
+    private static void falling(GuiGraphicsExtractor g, int w, int h, float t) {
         for (int i = 0; i < 70; i++) {
             float r1 = (float) (Math.sin(i * 12.9898) * 43758.547 % 1 + 1) % 1;
             float r2 = (float) (Math.sin(i * 78.233) * 12543.123 % 1 + 1) % 1;
@@ -83,7 +83,7 @@ public final class Ui {
         }
     }
 
-    private static void fireflies(GuiGraphics g, int w, int h, float t) {
+    private static void fireflies(GuiGraphicsExtractor g, int w, int h, float t) {
         for (int i = 0; i < 26; i++) {
             float seed = i * 12.9898f;
             float x = (float) ((Math.sin(seed) * 0.5 + 0.5) * w + Math.sin(t * 0.35 + seed) * 18);
@@ -96,7 +96,7 @@ public final class Ui {
     }
 
     /** Panou 9-slice din textura de 24x24 cu colturi de 4. */
-    public static void slice(GuiGraphics g, Identifier id, int x, int y, int w, int h, int color) {
+    public static void slice(GuiGraphicsExtractor g, Identifier id, int x, int y, int w, int h, int color) {
         int c = 4;
         int m = 24 - 2 * c;
         int[] dx = {x, x + c, x + w - c};
@@ -108,27 +108,27 @@ public final class Ui {
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
                 if (dw[i] > 0 && dh[j] > 0) {
-                    g.blit(RenderPipelines.GUI_TEXTURED, id, dx[i], dy[j], s[i], s[j], dw[i], dh[j], sw[i], sw[j], 24, 24, color);
+                    g.blit(GuiPipeline.TEXTURED, id, dx[i], dy[j], s[i], s[j], dw[i], dh[j], sw[i], sw[j], 24, 24, color);
                 }
             }
         }
     }
 
-    public static void panel(GuiGraphics g, int x, int y, int w, int h) {
+    public static void panel(GuiGraphicsExtractor g, int x, int y, int w, int h) {
         slice(g, gui("panel"), x, y, w, h, WHITE);
     }
 
-    public static void icon(GuiGraphics g, String name, int x, int y, int size) {
-        g.blit(RenderPipelines.GUI_TEXTURED, gui("icons/" + name), x, y, 0, 0, size, size, 32, 32, 32, 32);
+    public static void icon(GuiGraphicsExtractor g, String name, int x, int y, int size) {
+        g.blit(GuiPipeline.TEXTURED, gui("icons/" + name), x, y, 0, 0, size, size, 32, 32, 32, 32);
     }
 
     /** Busola cu 32 de cadre; frame = directia sau timpul. */
-    public static void compass(GuiGraphics g, int frame, int x, int y, int size) {
-        g.blit(RenderPipelines.GUI_TEXTURED, COMPASS, x, y, 0, Math.floorMod(frame, 32) * 32, size, size, 32, 32, 32, 1024);
+    public static void compass(GuiGraphicsExtractor g, int frame, int x, int y, int size) {
+        g.blit(GuiPipeline.TEXTURED, COMPASS, x, y, 0, Math.floorMod(frame, 32) * 32, size, size, 32, 32, 32, 1024);
     }
 
-    public static void image(GuiGraphics g, Identifier id, int x, int y, int w, int h, int tw, int th) {
-        g.blit(RenderPipelines.GUI_TEXTURED, id, x, y, 0, 0, w, h, tw, th, tw, th);
+    public static void image(GuiGraphicsExtractor g, Identifier id, int x, int y, int w, int h, int tw, int th) {
+        g.blit(GuiPipeline.TEXTURED, id, x, y, 0, 0, w, h, tw, th, tw, th);
     }
 
     public static String fit(Font font, String text, int width) {

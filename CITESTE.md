@@ -1,12 +1,14 @@
 # MayaCraft Client
 
-Client pentru Minecraft Java 1.21.11 (Fabric). **Nu este un produs oficial Minecraft. Nu este aprobat de sau asociat cu Mojang ori Microsoft.**
+Client pentru Minecraft Java 26.4.1 (Fabric). **Nu este un produs oficial Minecraft. Nu este aprobat de sau asociat cu Mojang ori Microsoft.**
 
 ## Instalare
 
 1. Instalează [Modrinth App](https://modrinth.com/app) sau [Prism Launcher](https://prismlauncher.org) și intră cu contul tău Microsoft.
-2. Importă `MayaCraft-Client-1.2.0.mrpack` (în Modrinth App: **+ → From file**; în Prism: **Add Instance → Import**).
+2. Importă `MayaCraft-Client-2.0.0.mrpack` (în Modrinth App: **+ → From file**; în Prism: **Add Instance → Import**).
 3. Pornește instanța. Launcherul descarcă singur Fabric și modurile de optimizare.
+
+Minecraft 26.4.1 cere Java 25; launcherul o descarcă de obicei singur. Varianta pentru Minecraft 1.21.11 a rămas în [commitul 1.2.0](https://github.com/DarkErrorZX/client-minecraft/tree/d6bac7e).
 
 ## Taste
 
@@ -30,9 +32,9 @@ Toate se schimbă din Setări → Controls → MayaCraft.
 
 ## Orice versiune de server
 
-Pachetul include **ViaFabricPlus**: clientul află singur versiunea serverului. Intră pe versiunile mai vechi decât 1.21.11 și pe cele mai noi până la 26.2. Probat pe servere originale 1.8.8, 1.12.2, 1.16.5, 1.20.4 și 26.2.
+Pachetul include **ViaFabricPlus**: clientul află singur versiunea serverului. Probat pe servere originale 1.8.8, 1.12.2, 1.16.5, 1.20.4, 26.2 și 26.4.1.
 
-- **26.3 și mai noi** nu merg din client. Pe serverul tău pui pluginurile ViaVersion și ViaBackwards și intri normal.
+- Când apare un Minecraft mai nou decât 26.4.1, serverele de acea versiune merg abia după ce actualizezi clientul sau pui ViaVersion și ViaBackwards pe server.
 - Versiunea se poate fixa pentru un singur server, din **Edit** la Multiplayer.
 - Unele servere cu anticheat nu acceptă clienți de altă versiune; regula este a lor.
 - Merge doar cu `.mrpack`. Dacă instalezi numai jarul, pune și ViaFabricPlus în `mods`.
@@ -69,7 +71,7 @@ Ai nevoie de JDK 25.
 Jarul apare în `build/libs`. Pachetul `.mrpack` se face apoi cu:
 
 ```bash
-mkdir -p dist && python3 tools/pack.py tools/moduri.json build/libs/mayacraft-client-1.2.0.jar dist/MayaCraft-Client-1.2.0.mrpack
+mkdir -p dist && python3 tools/pack.py tools/moduri.json build/libs/mayacraft-client-2.0.0.jar dist/MayaCraft-Client-2.0.0.mrpack
 ```
 Testul care pornește jocul și încearcă toate ecranele:
 

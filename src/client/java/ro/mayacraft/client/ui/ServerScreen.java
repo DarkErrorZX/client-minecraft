@@ -1,6 +1,6 @@
 package ro.mayacraft.client.ui;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.multiplayer.resolver.ServerAddress;
@@ -51,9 +51,11 @@ public final class ServerScreen extends MayaScreen {
     }
 
     @Override
-    public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
-        super.render(g, mouseX, mouseY, delta);
-        g.drawString(font, "Adresa (IP sau domeniu, cu port dacă e nevoie)", px + 10, py + 32, Ui.MUTED);
-        g.drawString(font, error, px + 10, py + 72, Ui.RED);
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX();
+        int mouseY = g.mouseY();
+        super.extractRenderState(g);
+        g.text(font, "Adresa (IP sau domeniu, cu port dacă e nevoie)", px + 10, py + 32, Ui.MUTED);
+        g.text(font, error, px + 10, py + 72, Ui.RED);
     }
 }

@@ -2,7 +2,7 @@ package ro.mayacraft.client.ui;
 
 import java.util.EnumMap;
 import java.util.Map;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.Screen;
@@ -37,7 +37,7 @@ public final class ModulesScreen extends MayaScreen {
             addRenderableWidget(new Card(all[page * per + i], px + 10 + i % cols * (cw + 4), py + 28 + i / cols * (ch + 3), cw, ch));
         }
         addRenderableWidget(new MayaButton(px + pw / 2 - 70, py + ph - 26, 140, 20, "Editează HUD", "edit", MayaButton.Style.DARK,
-                () -> minecraft.setScreen(new HudEditorScreen(this))));
+                () -> minecraft.gui.setScreen(new HudEditorScreen(this))));
         if (per < all.length) {
             addRenderableWidget(new MayaButton(px + pw - 80, py + ph - 26, 70, 20, "Altele", null, MayaButton.Style.DARK, () -> {
                 page++;
@@ -47,10 +47,12 @@ public final class ModulesScreen extends MayaScreen {
     }
 
     @Override
-    public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX();
+        int mouseY = g.mouseY();
         hovered = null;
-        super.render(g, mouseX, mouseY, delta);
-        if (hovered != null) g.drawCenteredString(font, Ui.fit(font, hovered.description, pw - 20), px + pw / 2, py + ph - 39, Ui.MUTED);
+        super.extractRenderState(g);
+        if (hovered != null) g.centeredText(font, Ui.fit(font, hovered.description, pw - 20), px + pw / 2, py + ph - 39, Ui.MUTED);
     }
 
     private final class Card extends AbstractButton {
@@ -70,12 +72,14 @@ public final class ModulesScreen extends MayaScreen {
         }
 
         @Override
-        protected void renderContents(GuiGraphics g, int mouseX, int mouseY, float delta) {
+        protected void extractContents(GuiGraphicsExtractor g) {
+            int mouseX = g.mouseX();
+            int mouseY = g.mouseY();
             boolean on = MayaCraftClient.config().on(module);
             Anim a = switches.get(module);
             a.to(on ? 1 : 0);
             float k = a.get(System.nanoTime());
-            boolean hot = isHoveredOrFocused();
+            boolean hot = (isHovered() || isFocused());
             if (hot) hovered = module;
             int x = getX();
             int y = getY();
@@ -85,7 +89,7 @@ public final class ModulesScreen extends MayaScreen {
             int size = Math.min(20, h - 6);
             if (module == Module.COORDS && hot) Ui.compass(g, (int) (Ui.seconds() * 16), x + 5, y + (h - size) / 2, size);
             else Ui.icon(g, module.id, x + 5, y + (h - size) / 2 - (hot ? 1 : 0), size);
-            g.drawString(font, Ui.fit(font, module.title, w - size - 34), x + size + 9, y + (h - 8) / 2 - 1, on ? Ui.INK : 0xFF8A6E5A, false);
+            g.text(font, Ui.fit(font, module.title, w - size - 34), x + size + 9, y + (h - 8) / 2 - 1, on ? Ui.INK : 0xFF8A6E5A, false);
             int box = Math.min(16, h - 6);
             Ui.icon(g, "off", x + w - box - 6, y + (h - box) / 2 - 1, box);
             if (k > 0.02f) {

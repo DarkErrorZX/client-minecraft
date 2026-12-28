@@ -7,7 +7,7 @@ import java.util.List;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
@@ -17,7 +17,6 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ro.mayacraft.client.core.Anim;
@@ -105,12 +104,12 @@ public final class MayaCraftClient implements ClientModInitializer {
         ResourceLoader.registerBuiltinPack(Identifier.fromNamespaceAndPath("mayacraft", "mayacraft_ui"),
                 FabricLoader.getInstance().getModContainer("mayacraft").orElseThrow(), Component.literal("MayaCraft UI"), PackActivationType.DEFAULT_ENABLED);
         KeyMapping.Category category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("mayacraft", "main"));
-        menuKey = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.mayacraft.menu", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_SHIFT, category));
-        zoomKey = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.mayacraft.zoom", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_C, category));
-        freecamKey = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.mayacraft.freecam", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_V, category));
-        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, Identifier.fromNamespaceAndPath("mayacraft", "hud"), (g, delta) -> Hud.renderAll(g));
-        HudElementRegistry.replaceElement(VanillaHudElements.STATUS_EFFECTS, vanilla -> (g, delta) -> {
-            if (!config.on(Module.EFFECTS)) vanilla.render(g, delta);
+        menuKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.mayacraft.menu", InputConstants.Type.KEYBOARD, InputConstants.KEY_RSHIFT, category));
+        zoomKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.mayacraft.zoom", InputConstants.Type.KEYBOARD, InputConstants.KEY_C, category));
+        freecamKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.mayacraft.freecam", InputConstants.Type.KEYBOARD, InputConstants.KEY_V, category));
+        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, Identifier.fromNamespaceAndPath("mayacraft", "hud"), Hud::renderAll);
+        HudElementRegistry.replaceElement(VanillaHudElements.MOB_EFFECTS, vanilla -> g -> {
+            if (!config.on(Module.EFFECTS)) vanilla.extractRenderState(g);
         });
         Reconnect.register();
         ClientLifecycleEvents.CLIENT_STARTED.register(mc -> AnyVersion.useAutoDetect());
@@ -124,16 +123,16 @@ public final class MayaCraftClient implements ClientModInitializer {
         Reconnect.tick(mc);
         Discord.tick(mc);
         while (menuKey.consumeClick()) {
-            if (mc.screen == null) mc.setScreen(new ModulesScreen(null));
+            if (mc.gui.screen() == null) mc.gui.setScreen(new ModulesScreen(null));
         }
         while (freecamKey.consumeClick()) Freecam.toggle(mc);
         Freecam.tick(mc);
-        boolean sprint = config.on(Module.SPRINT) && mc.player != null && mc.screen == null;
+        boolean sprint = config.on(Module.SPRINT) && mc.player != null && mc.gui.screen() == null;
         if (sprint) mc.options.keySprint.setDown(true);
         else if (holdingSprint) mc.options.keySprint.setDown(false);
         holdingSprint = sprint;
 
-        boolean zoom = config.on(Module.ZOOM) && mc.player != null && mc.screen == null && zoomKey.isDown();
+        boolean zoom = config.on(Module.ZOOM) && mc.player != null && mc.gui.screen() == null && zoomKey.isDown();
         if (zoom && !zooming) {
             smoothBefore = mc.options.smoothCamera;
             mc.options.smoothCamera = true;

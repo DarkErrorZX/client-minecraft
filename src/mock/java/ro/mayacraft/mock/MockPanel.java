@@ -104,7 +104,7 @@ public final class MockPanel implements AutoCloseable {
 
     private void status(Socket s) throws IOException {
         s.getInputStream().read(new byte[256]);
-        byte[] json = "{\"version\":{\"name\":\"1.21.11\",\"protocol\":774},\"players\":{\"max\":50,\"online\":3},\"description\":\"Lobby\"}".getBytes(StandardCharsets.UTF_8);
+        byte[] json = "{\"version\":{\"name\":\"26.4.1\",\"protocol\":779},\"players\":{\"max\":50,\"online\":3},\"description\":\"Lobby\"}".getBytes(StandardCharsets.UTF_8);
         ByteArrayOutputStream b = new ByteArrayOutputStream();
         b.write(json.length + 2); // sub 126 de octeti: un singur octet de lungime
         b.write(0);
@@ -138,7 +138,7 @@ public final class MockPanel implements AutoCloseable {
                 send(out, "auth success", null);
                 send(out, "status", "running");
             } else if (text.contains("send logs")) {
-                send(out, "console output", "\\u001b[36m[12:00:01 INFO]\\u001b[0m: Starting minecraft server version 1.21.11");
+                send(out, "console output", "\\u001b[36m[12:00:01 INFO]\\u001b[0m: Starting minecraft server version 26.4.1");
                 send(out, "console output", "\\u001b[33m[12:00:03 WARN]\\u001b[0m: Can't keep up! Is the server overloaded?");
                 send(out, "console output", "\\u001b[32m[12:00:09 INFO]\\u001b[0m: Done (8.214s)! For help, type help");
                 for (int i = 0; i < 40; i++) send(out, "stats", usage(30 + 45 * Math.abs(Math.sin(i / 5.0))).replace("\"", "\\\"").replace("{", "{\\\"state\\\":\\\"running\\\","));

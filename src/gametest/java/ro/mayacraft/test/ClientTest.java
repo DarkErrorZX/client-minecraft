@@ -1,5 +1,6 @@
 package ro.mayacraft.test;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import java.nio.file.Files;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -15,7 +16,6 @@ import net.minecraft.client.gui.screens.worldselection.CreateWorldScreen;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.client.multiplayer.ServerList;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
 import ro.mayacraft.client.Freecam;
 import ro.mayacraft.client.Host;
 import ro.mayacraft.client.MayaCraftClient;
@@ -45,7 +45,7 @@ public final class ClientTest implements FabricClientGameTest {
 
     private static double[] find(ClientGameTestContext c, String text) {
         return c.computeOnClient(mc -> {
-            for (var e : mc.screen.children()) {
+            for (var e : mc.gui.screen().children()) {
                 if (e instanceof AbstractWidget w && w.getMessage().getString().equals(text)) {
                     return new double[] {w.getX() + w.getWidth() / 2.0, w.getY() + w.getHeight() / 2.0};
                 }
@@ -57,12 +57,12 @@ public final class ClientTest implements FabricClientGameTest {
     private static void click(ClientGameTestContext c, String text) {
         double[] p = find(c, text);
         cursor(c, p[0], p[1]);
-        c.getInput().pressMouse(GLFW.GLFW_MOUSE_BUTTON_LEFT);
+        c.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
         c.waitTicks(2);
     }
 
     private static String serverNames(Minecraft mc) {
-        ServerList list = ((JoinMultiplayerScreen) mc.screen).getServers();
+        ServerList list = ((JoinMultiplayerScreen) mc.gui.screen()).getServers();
         StringBuilder b = new StringBuilder();
         for (int i = 0; i < list.size(); i++) b.append(list.get(i).name).append(',');
         return b.toString();
@@ -89,7 +89,7 @@ public final class ClientTest implements FabricClientGameTest {
             mc.options.guiScale().set(3);
             mc.options.renderDistance().set(3);
             mc.options.simulationDistance().set(5);
-            mc.resizeDisplay();
+            mc.resizeGui();
         });
         cursor(c, 200, 120);
         c.waitTicks(15);
@@ -106,18 +106,18 @@ public final class ClientTest implements FabricClientGameTest {
         click(c, "Setări");
         c.waitForScreen(OptionsScreen.class);
         shot(c, "02c-setari");
-        c.getInput().pressKey(GLFW.GLFW_KEY_ESCAPE);
+        c.getInput().pressKey(InputConstants.KEY_ESCAPE);
         c.waitForScreen(TitleScreen.class);
 
         check(MayaCraftClient.config().serverAddress.equals("mayacraft.biz"), "adresa implicita lipseste");
-        cursor(c, c.computeOnClient(mc -> mc.screen.width) - 14, 45);
-        c.getInput().pressMouse(GLFW.GLFW_MOUSE_BUTTON_LEFT);
+        cursor(c, c.computeOnClient(mc -> mc.gui.screen().width) - 14, 45);
+        c.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
         c.waitForScreen(ServerScreen.class);
-        c.runOnClient(mc -> mc.screen.children().forEach(e -> { if (e instanceof EditBox b) b.setValue(""); }));
+        c.runOnClient(mc -> mc.gui.screen().children().forEach(e -> { if (e instanceof EditBox b) b.setValue(""); }));
         c.getInput().typeChars("nu e adresa!!");
         click(c, "Salvează");
-        check(c.computeOnClient(mc -> mc.screen instanceof ServerScreen), "adresa gresita a fost acceptata");
-        c.runOnClient(mc -> mc.screen.children().forEach(e -> { if (e instanceof EditBox b) b.setValue("127.0.0.1:1"); }));
+        check(c.computeOnClient(mc -> mc.gui.screen() instanceof ServerScreen), "adresa gresita a fost acceptata");
+        c.runOnClient(mc -> mc.gui.screen().children().forEach(e -> { if (e instanceof EditBox b) b.setValue("127.0.0.1:1"); }));
         shot(c, "03-server");
         click(c, "Salvează");
         c.waitForScreen(TitleScreen.class);
@@ -137,7 +137,7 @@ public final class ClientTest implements FabricClientGameTest {
         click(c, "Hostul meu");
         c.waitForScreen(HostScreen.class);
         c.runOnClient(mc -> {
-            var boxes = mc.screen.children().stream().filter(EditBox.class::isInstance).map(EditBox.class::cast).toList();
+            var boxes = mc.gui.screen().children().stream().filter(EditBox.class::isInstance).map(EditBox.class::cast).toList();
             boxes.get(0).setValue(panel.url());
             boxes.get(1).setValue("ptlc_test");
         });
@@ -153,11 +153,11 @@ public final class ClientTest implements FabricClientGameTest {
         c.waitForScreen(ConsoleScreen.class);
         c.waitTicks(20);
         c.getInput().typeChars("say salut");
-        c.getInput().pressKey(GLFW.GLFW_KEY_ENTER);
+        c.getInput().pressKey(InputConstants.KEY_RETURN);
         c.waitTicks(10);
         shot(c, "05b-consola");
         check(panel.socketMessages.stream().anyMatch(m -> m.contains("\"send command\",\"args\":[\"say salut\"]")), "comanda nu a ajuns: " + panel.socketMessages);
-        c.getInput().pressKey(GLFW.GLFW_KEY_ESCAPE);
+        c.getInput().pressKey(InputConstants.KEY_ESCAPE);
         c.waitForScreen(HostScreen.class);
         click(c, "Înapoi");
         c.waitForScreen(JoinMultiplayerScreen.class);
@@ -167,7 +167,7 @@ public final class ClientTest implements FabricClientGameTest {
         c.waitTicks(20);
         shot(c, "05c-multiplayer");
 
-        c.runOnClient(mc -> ((JoinMultiplayerScreen) mc.screen).join(((JoinMultiplayerScreen) mc.screen).getServers().get(2)));
+        c.runOnClient(mc -> ((JoinMultiplayerScreen) mc.gui.screen()).join(((JoinMultiplayerScreen) mc.gui.screen()).getServers().get(2)));
         c.waitForScreen(StartServerScreen.class);
         shot(c, "05d-oprit");
         click(c, "Pornește și intră");
@@ -185,7 +185,7 @@ public final class ClientTest implements FabricClientGameTest {
         panel.close();
 
         c.setScreen(() -> new DisconnectedScreen(new TitleScreen(), Component.literal("Conexiune pierdută"), Component.literal("Test")));
-        check(c.computeOnClient(mc -> mc.screen.children().stream().noneMatch(e -> e instanceof AbstractWidget w && w.getMessage().getString().startsWith("Reconectează"))),
+        check(c.computeOnClient(mc -> mc.gui.screen().children().stream().noneMatch(e -> e instanceof AbstractWidget w && w.getMessage().getString().startsWith("Reconectează"))),
                 "Reconectează apare fara un server anterior");
         c.setScreen(TitleScreen::new);
         c.waitForScreen(TitleScreen.class);
@@ -193,9 +193,9 @@ public final class ClientTest implements FabricClientGameTest {
         // Fara placa video, o fereastra mare ia procesorul de la generarea lumii.
         c.getInput().resizeWindow(320, 240);
         try (TestSingleplayerContext world = c.worldBuilder().create()) {
-            world.getClientWorld().waitForChunksRender();
+            world.getConnection().waitForChunksRender();
             c.getInput().resizeWindow(1280, 720);
-            c.runOnClient(mc -> mc.resizeDisplay());
+            c.runOnClient(mc -> mc.resizeGui());
             world.getServer().runCommand("item replace entity @a armor.head with diamond_helmet[damage=300]");
             world.getServer().runCommand("item replace entity @a armor.chest with iron_chestplate");
             world.getServer().runCommand("item replace entity @a weapon.mainhand with diamond_sword[damage=700]");
@@ -203,23 +203,24 @@ public final class ClientTest implements FabricClientGameTest {
             world.getServer().runCommand("effect give @a night_vision infinite");
             c.waitTicks(20);
             c.getInput().holdKey(o -> o.keyUp);
-            for (int i = 0; i < 4; i++) c.getInput().pressMouse(GLFW.GLFW_MOUSE_BUTTON_LEFT);
+            for (int i = 0; i < 4; i++) c.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
             check(MayaCraftClient.LEFT.count(System.currentTimeMillis()) >= 1, "CPS nu numara");
             c.waitTicks(5);
             c.takeScreenshot("06-hud");
             c.getInput().releaseKey(o -> o.keyUp);
 
-            c.getInput().holdKey(GLFW.GLFW_KEY_C);
+            c.getInput().holdKey(InputConstants.KEY_C);
             c.waitTicks(25);
             check(MayaCraftClient.zoomFactor() < 0.3f, "zoom nu merge");
+            check(c.computeOnClient(mc -> mc.gameRenderer.mainCamera().getFov()) < 30, "zoomul nu mareste imaginea");
             c.takeScreenshot("07-zoom");
-            c.getInput().releaseKey(GLFW.GLFW_KEY_C);
+            c.getInput().releaseKey(InputConstants.KEY_C);
             c.waitTicks(25);
             check(MayaCraftClient.zoomFactor() > 0.95f, "zoom nu revine");
             check(!c.computeOnClient(mc -> mc.options.smoothCamera), "camera a ramas lenta");
 
             var body = c.computeOnClient(mc -> mc.player.position());
-            c.getInput().pressKey(GLFW.GLFW_KEY_V);
+            c.getInput().pressKey(InputConstants.KEY_V);
             c.waitTick();
             check(Freecam.active(), "freecam nu porneste");
             c.getInput().holdKey(o -> o.keyDown);
@@ -232,24 +233,28 @@ public final class ClientTest implements FabricClientGameTest {
             c.takeScreenshot("07b-freecam");
             check(c.computeOnClient(mc -> mc.player.position().distanceTo(body)) < 0.01, "jucatorul s-a miscat in freecam");
             check(Freecam.position().distanceTo(body) > 3, "camera nu s-a miscat");
-            c.getInput().pressKey(GLFW.GLFW_KEY_V);
+            check(c.computeOnClient(mc -> mc.gameRenderer.mainCamera().position().distanceTo(Freecam.position())) < 0.01, "imaginea nu urmeaza freecam");
+            float pitch = Freecam.pitch();
+            c.runOnClient(mc -> mc.player.turn(0, 100));
+            check(Freecam.pitch() > pitch + 10, "freecam nu se roteste");
+            c.getInput().pressKey(InputConstants.KEY_V);
             c.waitTick();
             check(!Freecam.active(), "freecam nu se opreste");
             world.getServer().runCommand("gamemode survival @a");
             c.getInput().pressKey(o -> o.keyInventory);
             shot(c, "07c-inventar");
-            c.getInput().pressKey(GLFW.GLFW_KEY_ESCAPE);
+            c.getInput().pressKey(InputConstants.KEY_ESCAPE);
             c.runOnClient(mc -> mc.pauseGame(false));
             shot(c, "07d-pauza");
-            c.getInput().pressKey(GLFW.GLFW_KEY_ESCAPE);
+            c.getInput().pressKey(InputConstants.KEY_ESCAPE);
             for (String block : new String[] {"chest", "crafting_table", "furnace"}) {
                 world.getServer().runCommand("execute at @p run setblock ~ ~ ~2 " + block);
                 world.getServer().runCommand("execute as @p at @s run tp @s ~ ~ ~ 0 30");
                 c.waitTicks(10);
                 c.getInput().pressKey(o -> o.keyUse);
-                c.waitFor(mc -> mc.screen != null);
+                c.waitFor(mc -> mc.gui.screen() != null);
                 shot(c, "07e-" + block);
-                c.getInput().pressKey(GLFW.GLFW_KEY_ESCAPE);
+                c.getInput().pressKey(InputConstants.KEY_ESCAPE);
                 c.waitTicks(2);
             }
             world.getServer().runCommand("execute at @p run setblock ~ ~ ~2 air");
@@ -258,7 +263,7 @@ public final class ClientTest implements FabricClientGameTest {
             c.runOnClient(mc -> { for (Module m : new Module[] {Module.MEMORY, Module.SPEED, Module.DAY}) MayaCraftClient.config().get(m).enabled = true; });
             c.waitTicks(3);
             c.takeScreenshot("07f-hud-nou");
-            c.getInput().pressKey(GLFW.GLFW_KEY_RIGHT_SHIFT);
+            c.getInput().pressKey(InputConstants.KEY_RSHIFT);
             c.waitForScreen(ModulesScreen.class);
             click(c, "Sprint");
             check(MayaCraftClient.config().on(Module.SPRINT), "comutatorul nu merge");
@@ -271,19 +276,19 @@ public final class ClientTest implements FabricClientGameTest {
             check(before.equals(after), "boost nu reface setarile: " + before + " / " + after);
             click(c, "Editează HUD");
             c.waitForScreen(HudEditorScreen.class);
-            Hud.Box b = c.computeOnClient(mc -> Hud.box(Module.KEYSTROKES, mc.screen.width, mc.screen.height, true));
+            Hud.Box b = c.computeOnClient(mc -> Hud.box(Module.KEYSTROKES, mc.gui.screen().width, mc.gui.screen().height, true));
             cursor(c, b.x() + 10, b.y() + 5);
-            c.getInput().holdMouse(GLFW.GLFW_MOUSE_BUTTON_LEFT);
+            c.getInput().holdMouse(InputConstants.MOUSE_BUTTON_LEFT);
             c.waitTick();
             cursor(c, b.x() + 130, b.y() - 20);
-            c.getInput().releaseMouse(GLFW.GLFW_MOUSE_BUTTON_LEFT);
+            c.getInput().releaseMouse(InputConstants.MOUSE_BUTTON_LEFT);
             c.waitTick();
-            Hud.Box moved = c.computeOnClient(mc -> Hud.box(Module.KEYSTROKES, mc.screen.width, mc.screen.height, true));
+            Hud.Box moved = c.computeOnClient(mc -> Hud.box(Module.KEYSTROKES, mc.gui.screen().width, mc.gui.screen().height, true));
             check(Math.abs(moved.x() - b.x() - 120) <= 6, "tragerea nu merge: " + b + " -> " + moved);
             c.getInput().scroll(1);
             shot(c, "09-editor");
             click(c, "Gata");
-            c.getInput().pressKey(GLFW.GLFW_KEY_ESCAPE);
+            c.getInput().pressKey(InputConstants.KEY_ESCAPE);
             c.waitTicks(5);
             c.getInput().holdKeyFor(o -> o.keyUp, 15);
             c.getInput().holdKey(o -> o.keyUp);
@@ -294,10 +299,10 @@ public final class ClientTest implements FabricClientGameTest {
         c.waitForScreen(TitleScreen.class);
         // Ferestre mici si mari: totul trebuie sa incapa.
         c.getInput().resizeWindow(854, 480);
-        c.runOnClient(mc -> { mc.options.guiScale().set(2); mc.resizeDisplay(); });
+        c.runOnClient(mc -> { mc.options.guiScale().set(2); mc.resizeGui(); });
         shot(c, "10-meniu-mic");
         c.getInput().resizeWindow(640, 480);
-        c.runOnClient(mc -> mc.resizeDisplay());
+        c.runOnClient(mc -> mc.resizeGui());
         shot(c, "11-meniu-minim");
         c.setScreen(() -> new ModulesScreen(null));
         shot(c, "12-module-minim");

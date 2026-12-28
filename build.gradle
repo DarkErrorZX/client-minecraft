@@ -1,5 +1,5 @@
 plugins {
-	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
 }
 repositories {
 	maven { url = 'https://maven-central.storage-download.googleapis.com/maven2/' }
@@ -19,9 +19,8 @@ fabricApi {
 }
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
-	mappings loom.officialMojangMappings()
-	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
-	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 	testImplementation 'org.junit.jupiter:junit-jupiter:5.13.4'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
@@ -38,7 +37,7 @@ processResources {
 	inputs.properties values
 	filesMatching('fabric.mod.json') { expand values }
 }
-tasks.withType(JavaCompile).configureEach { options.release = 21; options.encoding = 'UTF-8' }
+tasks.withType(JavaCompile).configureEach { options.release = 25; options.encoding = 'UTF-8'; options.compilerArgs.addAll('-Xmaxerrs', '1000') }
 
 // Porneste jarul final ca un launcher real: ./gradlew prodClient -Pmods=<folder cu moduri>
 if (project.hasProperty('mods')) {

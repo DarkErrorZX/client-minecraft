@@ -1,6 +1,6 @@
 package ro.mayacraft.client.ui;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import ro.mayacraft.client.Host;
@@ -47,7 +47,7 @@ public final class StartServerScreen extends MayaScreen {
         }, ok -> Host.refreshStats(true), why -> {
             waiting = false;
             say(why, true);
-            if (minecraft.screen == this) rebuildWidgets();
+            if (minecraft.gui.screen() == this) rebuildWidgets();
         });
     }
 
@@ -70,16 +70,18 @@ public final class StartServerScreen extends MayaScreen {
         Host.async(() -> McPing.isMinecraft(server.address(), 2500), up -> {
             asking = false;
             // Ecranul inchis intre timp inseamna ca jucatorul s-a razgandit.
-            if (up && waiting && minecraft.screen == this) ServerStatus.connect(parent, server.name(), server.address());
+            if (up && waiting && minecraft.gui.screen() == this) ServerStatus.connect(parent, server.name(), server.address());
         }, why -> asking = false);
     }
 
     @Override
-    public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
-        super.render(g, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX();
+        int mouseY = g.mouseY();
+        super.extractRenderState(g);
         int y = py + 34;
         for (var line : font.split(Component.literal(message), pw - 20)) {
-            g.drawString(font, line, px + 10, y, failed ? Ui.RED : Ui.WHITE);
+            g.text(font, line, px + 10, y, failed ? Ui.RED : Ui.WHITE);
             y += 11;
         }
         if (!waiting) return;

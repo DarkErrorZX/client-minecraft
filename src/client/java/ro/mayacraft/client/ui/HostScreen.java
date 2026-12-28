@@ -3,7 +3,7 @@ package ro.mayacraft.client.ui;
 import java.io.IOException;
 import java.util.List;
 import java.util.Locale;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.ConfirmLinkScreen;
 import net.minecraft.client.gui.screens.Screen;
@@ -49,7 +49,7 @@ public final class HostScreen extends MayaScreen {
     }
 
     /** Randul din Multiplayer: iconita de host pe imaginea serverului si starea dupa nume. */
-    public static void badge(GuiGraphics g, net.minecraft.client.gui.Font font, PanelClient.Server s, int x, int y, int w, String name) {
+    public static void badge(GuiGraphicsExtractor g, net.minecraft.client.gui.Font font, PanelClient.Server s, int x, int y, int w, String name) {
         PanelClient.Stats st = Host.stats(s.id());
         String state = st == null ? "" : st.state();
         g.fill(x + 18, y + 18, x + 32, y + 32, 0xD0080B12);
@@ -60,7 +60,7 @@ public final class HostScreen extends MayaScreen {
         int room = x + w - 70 - tx;
         if (room < 20) return;
         g.fill(tx - 6, y + 3, tx - 2, y + 7, dot(state));
-        g.drawString(font, Ui.fit(font, text, room), tx, y + 1, dot(state));
+        g.text(font, Ui.fit(font, text, room), tx, y + 1, dot(state));
     }
 
     private void say(String text, boolean error) {
@@ -119,7 +119,7 @@ public final class HostScreen extends MayaScreen {
             long n = Host.servers().stream().filter(Host::isMinecraft).count();
             if (why != null) say(why, true);
             else say(n == 0 ? "Nu am găsit servere Minecraft în cont." : "Gata! Serverele Minecraft sunt acum și la Multiplayer.", false);
-            if (minecraft.screen == this) rebuildWidgets();
+            if (minecraft.gui.screen() == this) rebuildWidgets();
         });
     }
 
@@ -143,7 +143,7 @@ public final class HostScreen extends MayaScreen {
         int y = py + 28;
         for (PanelClient.Server s : visible()) {
             int bx = px + pw - 12 - 5 * 24;
-            row(bx, y, "Consola ", "console", s, () -> minecraft.setScreen(new ConsoleScreen(this, s)));
+            row(bx, y, "Consola ", "console", s, () -> minecraft.gui.setScreen(new ConsoleScreen(this, s)));
             row(bx + 24, y, "Pornește ", "start", s, () -> power(s, PanelClient.Power.START));
             row(bx + 48, y, "Repornește ", "restart", s, () -> power(s, PanelClient.Power.RESTART));
             row(bx + 72, y, "Oprește ", "stop", s, () -> power(s, PanelClient.Power.STOP));
@@ -208,18 +208,20 @@ public final class HostScreen extends MayaScreen {
     }
 
     @Override
-    public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
-        super.render(g, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX();
+        int mouseY = g.mouseY();
+        super.extractRenderState(g);
         int color = failed ? Ui.RED : Ui.GREEN;
         if (Host.client() == null) {
-            g.drawString(font, "Adresa panelului Pterodactyl", px + 10, py + 32, Ui.MUTED);
-            g.drawString(font, "Cheia API a contului (Account > API Credentials)", px + 10, py + 72, Ui.MUTED);
+            g.text(font, "Adresa panelului Pterodactyl", px + 10, py + 32, Ui.MUTED);
+            g.text(font, "Cheia API a contului (Account > API Credentials)", px + 10, py + 72, Ui.MUTED);
             int y = py + 112;
             for (var line : font.split(Component.literal("Serverele tale Minecraft apar apoi singure la Multiplayer. Cheia rămâne doar pe calculatorul tău. Nu o da nimănui."), pw - 20)) {
-                g.drawString(font, line, px + 10, y, Ui.MUTED);
+                g.text(font, line, px + 10, y, Ui.MUTED);
                 y += 10;
             }
-            g.drawString(font, Ui.fit(font, message, pw - 20), px + 10, y + 4, color);
+            g.text(font, Ui.fit(font, message, pw - 20), px + 10, y + 4, color);
             return;
         }
         int y = py + 28;
@@ -229,13 +231,13 @@ public final class HostScreen extends MayaScreen {
             Ui.icon(g, Host.isMinecraft(s) ? "singleplayer" : "server", px + 10, y + 6, 20);
             g.fill(px + 26, y + 21, px + 32, y + 27, 0xFF0A0E16);
             g.fill(px + 27, y + 22, px + 31, y + 26, dot(st == null ? "" : st.state()));
-            g.drawString(font, Ui.fit(font, s.name(), tw), px + 36, y + 6, Ui.WHITE);
+            g.text(font, Ui.fit(font, s.name(), tw), px + 36, y + 6, Ui.WHITE);
             String info = s.suspended() ? "Suspendat" : st == null ? "Se citește starea..." : stateText(st.state());
             if (st != null && st.state().equals("running")) info += String.format(Locale.ROOT, "  CPU %.0f%%  RAM %.1f GB", st.cpu(), st.memoryBytes() / 1073741824.0);
-            g.drawString(font, Ui.fit(font, info, tw), px + 36, y + 17, Ui.MUTED);
+            g.text(font, Ui.fit(font, info, tw), px + 36, y + 17, Ui.MUTED);
             g.fill(px + 10, y + ROW - 2, px + pw - 10, y + ROW - 1, 0x30FFFFFF);
             y += ROW;
         }
-        g.drawString(font, Ui.fit(font, message, pw - 20), px + 10, py + ph - 37, color);
+        g.text(font, Ui.fit(font, message, pw - 20), px + 10, py + ph - 37, color);
     }
 }

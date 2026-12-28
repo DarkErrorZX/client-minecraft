@@ -4,13 +4,13 @@ import java.time.LocalDate;
 import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import net.minecraft.client.gui.screens.multiplayer.SafetyScreen;
 import net.minecraft.client.gui.screens.options.OptionsScreen;
 import net.minecraft.client.gui.screens.worldselection.SelectWorldScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import ro.mayacraft.client.MayaCraftClient;
 import ro.mayacraft.client.ServerStatus;
@@ -53,20 +53,20 @@ public final class MainMenu {
         play.active = online;
         add.accept(play);
         y += PLAY_H + 5;
-        add.accept(new MayaButton(X, y, COL, 20, "Singleplayer", "singleplayer", MayaButton.Style.WOOD, () -> mc.setScreen(new SelectWorldScreen(screen))));
-        MayaButton multi = new MayaButton(X, y + GAP, COL, 20, "Multiplayer", "multiplayer", MayaButton.Style.WOOD, () -> mc.setScreen(
+        add.accept(new MayaButton(X, y, COL, 20, "Singleplayer", "singleplayer", MayaButton.Style.WOOD, () -> mc.gui.setScreen(new SelectWorldScreen(screen))));
+        MayaButton multi = new MayaButton(X, y + GAP, COL, 20, "Multiplayer", "multiplayer", MayaButton.Style.WOOD, () -> mc.gui.setScreen(
                 mc.options.skipMultiplayerWarning ? new JoinMultiplayerScreen(screen) : new SafetyScreen(screen)));
         multi.active = online;
         add.accept(multi);
         int half = (COL - 4) / 2;
-        add.accept(new MayaButton(X, y + 2 * GAP, half, 20, "Setări", "options", MayaButton.Style.WOOD, () -> mc.setScreen(new OptionsScreen(screen, mc.options))));
+        add.accept(new MayaButton(X, y + 2 * GAP, half, 20, "Setări", "options", MayaButton.Style.WOOD, () -> mc.gui.setScreen(new OptionsScreen(screen, mc.options))));
         add.accept(new MayaButton(X + half + 4, y + 2 * GAP, half, 20, "Ieșire", "quit", MayaButton.Style.WOOD, mc::stop));
 
         int x = screen.width - 8;
-        x = tool(add, x, "Securitate", MayaCraftClient.modWarnings() > 0 ? "alert" : "security", () -> mc.setScreen(new SecurityScreen(screen)));
-        x = tool(add, x, "Noutăți", "edit", () -> mc.setScreen(new NewsScreen(screen)));
-        x = tool(add, x, "Host", "host", () -> mc.setScreen(new HostScreen(screen)));
-        tool(add, x, "Module", "mods", () -> mc.setScreen(new ModulesScreen(screen)));
+        x = tool(add, x, "Securitate", MayaCraftClient.modWarnings() > 0 ? "alert" : "security", () -> mc.gui.setScreen(new SecurityScreen(screen)));
+        x = tool(add, x, "Noutăți", "edit", () -> mc.gui.setScreen(new NewsScreen(screen)));
+        x = tool(add, x, "Host", "host", () -> mc.gui.setScreen(new HostScreen(screen)));
+        tool(add, x, "Module", "mods", () -> mc.gui.setScreen(new ModulesScreen(screen)));
         ServerStatus.refresh();
     }
 
@@ -77,7 +77,7 @@ public final class MainMenu {
 
     private void play() {
         var c = MayaCraftClient.config();
-        if (c.serverAddress.isBlank()) Minecraft.getInstance().setScreen(new ServerScreen(screen));
+        if (c.serverAddress.isBlank()) Minecraft.getInstance().gui.setScreen(new ServerScreen(screen));
         else ServerStatus.connect(screen, c.serverName, c.serverAddress);
     }
 
@@ -93,7 +93,7 @@ public final class MainMenu {
         return screen.height - FOOTER - 20 - cardWidth() * 9 / 16;
     }
 
-    public void renderBackground(GuiGraphics g, int mouseX, int mouseY) {
+    public void renderBackground(GuiGraphicsExtractor g, int mouseX, int mouseY) {
         ServerStatus.refresh();
         int w = screen.width;
         int h = screen.height;
@@ -109,7 +109,7 @@ public final class MainMenu {
         int frame = (int) (Ui.seconds() * 11.1f) % 36;
         g.pose().pushMatrix();
         g.pose().translate(X + (COL - lw) / 2f - (1 - k) * 60, buttonsTop() - 4 - lh + bob);
-        g.blit(RenderPipelines.GUI_TEXTURED, Ui.gui(SEASON.logo()), 0, 0, frame % 6 * 380, frame / 6 * 260, lw, lh, 380, 260, 2280, 1560,
+        g.blit(GuiPipeline.TEXTURED, Ui.gui(SEASON.logo()), 0, 0, frame % 6 * 380, frame / 6 * 260, lw, lh, 380, 260, 2280, 1560,
                 Ui.alpha(0xFFFFFF, k));
         g.pose().popMatrix();
 
@@ -124,7 +124,7 @@ public final class MainMenu {
             Ui.panel(g, cx - 3, cy - 3 - up, cw + 6, ch + 18);
             if (hot) g.fill(cx - 1, cy - 1 - up, cx + cw + 1, cy + ch + 1 - up, Ui.GOLD);
             Ui.image(g, Ui.gui(e.image()), cx, cy - up, cw, ch, 384, 216);
-            g.drawCenteredString(font, Ui.fit(font, e.title(), cw), cx + cw / 2, cy + ch + 3 - up, hot ? Ui.GOLD : Ui.WHITE);
+            g.centeredText(font, Ui.fit(font, e.title(), cw), cx + cw / 2, cy + ch + 3 - up, hot ? Ui.GOLD : Ui.WHITE);
         }
 
         int dot = switch (ServerStatus.state()) {
@@ -138,11 +138,11 @@ public final class MainMenu {
         if (overStatus) g.setTooltipForNextFrame(font, Component.literal("Schimbă serverul"), mouseX, mouseY);
         Ui.panel(g, w - 8 - sw, 37, sw, 16);
         g.fill(w - 8 - sw + 6, 43, w - 8 - sw + 11, 48, dot);
-        g.drawString(font, status, w - 8 - sw + 15, 41, overStatus ? Ui.GOLD : Ui.WHITE);
+        g.text(font, status, w - 8 - sw + 15, 41, overStatus ? Ui.GOLD : Ui.WHITE);
 
-        g.drawString(font, Ui.fit(font, "MayaCraft " + MayaCraftClient.version() + "  Client neoficial", w - 130), X, h - 13, Ui.MUTED);
+        g.text(font, Ui.fit(font, "MayaCraft " + MayaCraftClient.version() + "  Client neoficial", w - 130), X, h - 13, Ui.MUTED);
         String name = Ui.fit(font, Minecraft.getInstance().getUser().getName(), 110);
-        g.drawString(font, name, w - 8 - font.width(name), h - 13, Ui.WHITE);
+        g.text(font, name, w - 8 - font.width(name), h - 13, Ui.WHITE);
     }
 
     private static String statusText() {
@@ -165,11 +165,11 @@ public final class MainMenu {
 
     public boolean click(double mx, double my) {
         if (statusAt(mx, my)) {
-            Minecraft.getInstance().setScreen(new ServerScreen(screen));
+            Minecraft.getInstance().gui.setScreen(new ServerScreen(screen));
             return true;
         }
         if (cardAt(mx, my) < 0) return false;
-        Minecraft.getInstance().setScreen(new NewsScreen(screen));
+        Minecraft.getInstance().gui.setScreen(new NewsScreen(screen));
         return true;
     }
 }

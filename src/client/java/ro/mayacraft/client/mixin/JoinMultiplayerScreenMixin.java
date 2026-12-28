@@ -34,7 +34,7 @@ abstract class JoinMultiplayerScreenMixin extends Screen {
     private void mayacraft$init(CallbackInfo ci) {
         mayacraft$seen = Host.revision();
         mayacraft$host = addRenderableWidget(new MayaButton(width - 28, 5, 22, 22, "Hostul meu", "host", MayaButton.Style.ICON,
-                () -> minecraft.setScreen(new HostScreen(this))));
+                () -> minecraft.gui.setScreen(new HostScreen(this))));
     }
 
     @Inject(method = "repositionElements", at = @At("TAIL"))
@@ -54,7 +54,7 @@ abstract class JoinMultiplayerScreenMixin extends Screen {
     private void mayacraft$start(ServerData data, CallbackInfo ci) {
         PanelClient.Server s = Host.byAddress(data.ip);
         if (s == null || !Host.offline(s)) return;
-        minecraft.setScreen(new StartServerScreen(this, s));
+        minecraft.gui.setScreen(new StartServerScreen(this, s));
         ci.cancel();
     }
 }

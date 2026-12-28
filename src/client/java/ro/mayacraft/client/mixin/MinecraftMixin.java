@@ -16,7 +16,7 @@ abstract class MinecraftMixin {
         if (Freecam.active()) cir.setReturnValue(false);
     }
 
-    @Inject(method = {"startUseItem", "pickBlock"}, at = @At("HEAD"), cancellable = true)
+    @Inject(method = {"startUseItem", "pickBlockOrEntity"}, at = @At("HEAD"), cancellable = true)
     private void mayacraft$use(CallbackInfo ci) {
         if (Freecam.active()) ci.cancel();
     }
