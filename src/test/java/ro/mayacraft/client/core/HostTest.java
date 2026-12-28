@@ -111,6 +111,67 @@ class HostTest {
         }
     }
 
+    @Test void blocksLocalDownloads() throws Exception {
+        for (String h : new String[] {"127.0.0.1", "10.1.2.3", "192.168.1.1", "172.20.0.1", "169.254.1.1", "0.0.0.0", "100.64.0.1", "2130706433", "[::1]", "[fd00::1]", "[::ffff:127.0.0.1]", "LOCALHOST", "a.localhost"})
+            assertTrue(NetGuard.literalLocal(h), h);
+        for (String h : new String[] {"1.1.1.1", "172.32.0.1", "100.128.0.1", "[2606:4700::1111]", "example.com", "10.example.com"}) assertFalse(NetGuard.literalLocal(h), h);
+        assertEquals("1.2.3.4", NetGuard.host("1.2.3.4:25565"));
+        assertEquals("::1", NetGuard.host("[::1]:25565"));
+        var url = java.net.URI.create("http://127.0.0.1:8080/x.zip").toURL();
+        NetGuard.serverIs("mayacraft.biz");
+        assertThrows(java.io.IOException.class, () -> NetGuard.check(url));
+        NetGuard.serverIs("192.168.1.5:25565");
+        assertDoesNotThrow(() -> NetGuard.check(url));
+    }
+
+    @Test void checksEveryRedirect() throws Exception {
+        var hits = new java.util.concurrent.atomic.AtomicInteger();
+        var s = com.sun.net.httpserver.HttpServer.create(new java.net.InetSocketAddress("127.0.0.1", 0), 0);
+        s.createContext("/", x -> {
+            hits.incrementAndGet();
+            x.sendResponseHeaders(200, -1);
+            x.close();
+        });
+        s.start();
+        // Joaca rolul unei adrese publice care trimite spre calculatorul jucatorului.
+        var proxy = com.sun.net.httpserver.HttpServer.create(new java.net.InetSocketAddress("127.0.0.1", 0), 0);
+        proxy.createContext("/", x -> {
+            x.getResponseHeaders().add("Location", "http://127.0.0.1:" + s.getAddress().getPort() + "/secret");
+            x.sendResponseHeaders(302, -1);
+            x.close();
+        });
+        proxy.start();
+        try {
+            NetGuard.serverIs("mayacraft.biz");
+            var via = new java.net.Proxy(java.net.Proxy.Type.HTTP, new java.net.InetSocketAddress("127.0.0.1", proxy.getAddress().getPort()));
+            var e = assertThrows(java.io.IOException.class, () -> NetGuard.open(java.net.URI.create("http://1.1.1.1/p.zip").toURL(), via, java.util.Map.of()));
+            assertTrue(e.getMessage().contains("blocata"), e.getMessage());
+            assertEquals(0, hits.get());
+        } finally {
+            s.stop(0);
+            proxy.stop(0);
+        }
+    }
+
+    @Test void hostilePanel() throws Exception {
+        assertEquals("Server bun", PanelClient.label("\u00a7cServer\u202e \nbun\u0000"));
+        assertEquals(64, PanelClient.label("x".repeat(500)).length());
+        var s = com.sun.net.httpserver.HttpServer.create(new java.net.InetSocketAddress("127.0.0.1", 0), 0);
+        s.createContext("/", x -> {
+            x.sendResponseHeaders(200, 0);
+            try (var out = x.getResponseBody()) {
+                for (int i = 0; i < 2000; i++) out.write(new byte[65536]);
+            }
+        });
+        s.start();
+        try {
+            var e = assertThrows(java.io.IOException.class, () -> new PanelClient("http://127.0.0.1:" + s.getAddress().getPort(), "k").servers());
+            assertTrue(e.getMessage().contains("prea mare"), e.getMessage());
+        } finally {
+            s.stop(0);
+        }
+    }
+
     @Test void parsesColors() {
         assertEquals(List.of(new Ansi.Run("a", Ansi.PLAIN), new Ansi.Run("b", 0xF87171), new Ansi.Run("c", 0x010203), new Ansi.Run("d", Ansi.PLAIN)),
                 Ansi.parse("a\u001b[1;31mb\u001b[38;2;1;2;3mc\u001b[m\u001b[Kd"));

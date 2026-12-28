@@ -9,10 +9,16 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.net.http.WebSocket;
+import java.nio.ByteBuffer;
+import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CompletionStage;
 import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Flow;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 
 /** Client pentru API-ul "client" al panelului Pterodactyl. Apelurile blocheaza: se ruleaza pe alt fir. */
 public final class PanelClient {
@@ -73,7 +79,7 @@ public final class PanelClient {
             try {
                 for (JsonElement e : root.getAsJsonArray("data")) {
                     JsonObject a = e.getAsJsonObject().getAsJsonObject("attributes");
-                    out.add(new Server(a.get("identifier").getAsString(), a.get("name").getAsString(), address(a),
+                    out.add(new Server(a.get("identifier").getAsString(), label(a.get("name").getAsString()), address(a),
                             ServerKind.of(strings(a, "egg_features"), text(a, "docker_image"), text(a, "invocation")),
                             a.has("is_suspended") && a.get("is_suspended").getAsBoolean(), memory(a)));
                 }
@@ -147,9 +153,21 @@ public final class PanelClient {
                 .header("Authorization", "Bearer " + key).header("Accept", "application/json");
         if (body == null) b.GET();
         else b.header("Content-Type", "application/json").method(method, HttpRequest.BodyPublishers.ofString(body));
-        HttpResponse<String> res = http.send(b.build(), HttpResponse.BodyHandlers.ofString());
-        int s = res.statusCode();
-        if (s >= 200 && s < 300) return res.body();
+        int s;
+        byte[] reply;
+        // Limita de timp acopera si corpul raspunsului, iar cea de marime opreste un raspuns fara sfarsit.
+        var pending = http.sendAsync(b.build(), info -> new Limited());
+        try {
+            HttpResponse<byte[]> res = pending.get(20, TimeUnit.SECONDS);
+            s = res.statusCode();
+            reply = res.body();
+        } catch (TimeoutException e) {
+            pending.cancel(true);
+            throw new PanelException("Panelul răspunde prea greu.");
+        } catch (ExecutionException e) {
+            throw e.getCause() instanceof IOException io ? io : new IOException(e.getCause());
+        }
+        if (s >= 200 && s < 300) return new String(reply, StandardCharsets.UTF_8);
         throw new PanelException(switch (s) {
             case 401 -> "Cheia API nu este acceptată de panel.";
             case 403 -> "Cheia API nu are acces la acțiunea asta.";
@@ -158,6 +176,51 @@ public final class PanelClient {
             case 429 -> "Prea multe cereri. Așteaptă puțin.";
             default -> s >= 300 && s < 400 ? "Panelul redirecționează. Folosește adresa finală." : "Eroare de la panel: " + s;
         });
+    }
+
+    private static final class Limited implements HttpResponse.BodySubscriber<byte[]> {
+        private static final int MAX = 4 << 20;
+        private final HttpResponse.BodySubscriber<byte[]> all = HttpResponse.BodySubscribers.ofByteArray();
+        private Flow.Subscription source;
+        private long size;
+
+        @Override
+        public CompletionStage<byte[]> getBody() {
+            return all.getBody();
+        }
+
+        @Override
+        public void onSubscribe(Flow.Subscription s) {
+            source = s;
+            all.onSubscribe(s);
+        }
+
+        @Override
+        public void onNext(List<ByteBuffer> part) {
+            for (ByteBuffer b : part) size += b.remaining();
+            if (size > MAX) {
+                source.cancel();
+                all.onError(new PanelException("Răspunsul panelului este prea mare."));
+            } else {
+                all.onNext(part);
+            }
+        }
+
+        @Override
+        public void onError(Throwable e) {
+            all.onError(e);
+        }
+
+        @Override
+        public void onComplete() {
+            if (size <= MAX) all.onComplete();
+        }
+    }
+
+    /** Text de la panel pentru ecran: fara coduri de culoare, caractere ascunse sau inversate. */
+    static String label(String s) {
+        String clean = s.replaceAll("\u00a7.?", "").replaceAll("[\\p{Cntrl}\\p{Cf}]", "").strip();
+        return clean.length() > 64 ? clean.substring(0, 64) : clean;
     }
 
     private static JsonObject parse(String s) throws PanelException {
@@ -195,7 +258,8 @@ public final class PanelClient {
                     String alias = text(x, "ip_alias");
                     String host = alias.isEmpty() ? x.get("ip").getAsString() : alias;
                     if (!local(base) && internal(host) && a.has("sftp_details")) host = a.getAsJsonObject("sftp_details").get("ip").getAsString();
-                    return host + ":" + x.get("port").getAsInt();
+                    int port = x.get("port").getAsInt();
+                    return host.matches("[\\p{L}\\p{N}._:\\[\\]-]{1,255}") && port > 0 && port < 65536 ? host + ":" + port : "";
                 }
             }
         } catch (RuntimeException e) {

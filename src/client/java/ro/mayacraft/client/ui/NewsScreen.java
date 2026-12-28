@@ -9,7 +9,7 @@ public final class NewsScreen extends MayaScreen {
     public record Entry(String title, String image, String text) {}
 
     public static final List<Entry> ENTRIES = List.of(
-            new Entry("Client 1.1", "news_1", "Reconectare după deconectare, Discord pe profil și module noi: memorie, viteză, ziua din joc. Apasă Right Shift în joc."),
+            new Entry("Client 1.2", "news_1", "Intri pe servere vechi și noi, până la 26.2: versiunea se alege singură. Cheia hostului este mai bine protejată."),
             new Entry("Hostul tău", "news_2", "Leagă-ți contul din Host și serverele tale Minecraft apar singure la Multiplayer. Ai și consolă live, iar pe cele oprite le pornești dintr-un click."));
 
     public NewsScreen(Screen parent) {

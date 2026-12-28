@@ -1,7 +1,7 @@
 """Face pachetul .mrpack. Folosire: python3 -I tools/pack.py tools/moduri.json <jar client> <iesire>"""
 import json, sys, zipfile
 idx, jar, out = sys.argv[1:4]
-keep = ('fabric-api-', 'sodium-', 'lithium-', 'ferritecore-', 'entityculling-', 'immediatelyfast-', 'dynamic-fps-')
+keep = ('fabric-api-', 'sodium-', 'lithium-', 'ferritecore-', 'entityculling-', 'immediatelyfast-', 'dynamic-fps-', 'viafabricplus-')
 files = [f for f in json.load(open(idx)) if f['path'].split('/')[-1].lower().startswith(keep)]
 assert len(files) == len(keep), [f['path'] for f in files]
 v = jar.rsplit('-', 1)[1][:-4]

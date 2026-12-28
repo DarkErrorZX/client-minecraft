@@ -24,6 +24,8 @@ public final class PanelSocket implements AutoCloseable {
     }
 
     private static final int MAX_MESSAGE = 1 << 20;
+    private static final int MAX_LINES = 500;
+    private static final int MAX_LINE = 2000;
     private static final long RETRY_MS = 4000;
     private final PanelClient client;
     private final String id;
@@ -95,7 +97,8 @@ public final class PanelSocket implements AutoCloseable {
                 send("send logs", null);
             }
             case "console output", "install output", "daemon message" -> {
-                for (String l : arg.split("\r?\n")) listener.line(l);
+                String[] all = arg.split("\r?\n");
+                for (int i = Math.max(0, all.length - MAX_LINES); i < all.length; i++) listener.line(all[i].length() > MAX_LINE ? all[i].substring(0, MAX_LINE) : all[i]);
             }
             case "daemon error" -> listener.line("\u001b[31m" + arg);
             case "status" -> listener.status(arg);

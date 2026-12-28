@@ -178,5 +178,20 @@
    "https://cdn.modrinth.com/data/g96Z4WVZ/versions/v0MMPMmh/BadOptimizations-3.0.1-1.21.10-11.jar"
   ],
   "fileSize": 130191
+ },
+ {
+  "path": "mods/ViaFabricPlus-4.4.15.jar",
+  "hashes": {
+   "sha1": "2ff9bda49d86f08dbb8b469c34c5ef9bca85fd25",
+   "sha512": "6762685c0243a9c7ec43321f2bc011030fd6566797a647219ed275d956c2272777dae0ff43ebd82a77368350494394f5b0c1d98284ffd762a4876fcfd68958c4"
+  },
+  "env": {
+   "client": "required",
+   "server": "unsupported"
+  },
+  "downloads": [
+   "https://cdn.modrinth.com/data/rIC2XJV4/versions/RM6hveoK/ViaFabricPlus-4.4.15.jar"
+  ],
+  "fileSize": 27015009
  }
 ]

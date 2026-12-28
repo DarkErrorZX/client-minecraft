@@ -5,7 +5,7 @@ Client pentru Minecraft Java 1.21.11 (Fabric). **Nu este un produs oficial Minec
 ## Instalare
 
 1. Instalează [Modrinth App](https://modrinth.com/app) sau [Prism Launcher](https://prismlauncher.org) și intră cu contul tău Microsoft.
-2. Importă `MayaCraft-Client-1.1.0.mrpack` (în Modrinth App: **+ → From file**; în Prism: **Add Instance → Import**).
+2. Importă `MayaCraft-Client-1.2.0.mrpack` (în Modrinth App: **+ → From file**; în Prism: **Add Instance → Import**).
 3. Pornește instanța. Launcherul descarcă singur Fabric și modurile de optimizare.
 
 ## Taste
@@ -26,7 +26,23 @@ Toate se schimbă din Setări → Controls → MayaCraft.
 - Serverele adăugate de tine rămân neatinse. Dacă ștergi din listă unul din host, nu mai este pus la loc. **Deconectează** le scoate pe cele din host.
 - **Server oprit**: când intri pe el, clientul îl pornește și intră singur când e gata.
 - **Consola**: jurnal live, comenzi, grafice CPU și RAM.
-- Cheia se păstrează necriptată, doar pe calculatorul tău, în `config/mayacraft-panel-SECRET.json`. Nu trimite nimănui fișierul. Butonul **Deconectează** îl șterge.
+- Cheia stă doar pe calculatorul tău, în `config/mayacraft-panel-SECRET.json`. Pe Windows este criptată cu contul tău Windows; pe Linux și macOS fișierul poate fi citit doar de utilizatorul tău. Nu trimite nimănui fișierul. **Deconectează** îl șterge.
+
+## Orice versiune de server
+
+Pachetul include **ViaFabricPlus**: clientul află singur versiunea serverului. Intră pe versiunile mai vechi decât 1.21.11 și pe cele mai noi până la 26.2. Probat pe servere originale 1.8.8, 1.12.2, 1.16.5, 1.20.4 și 26.2.
+
+- **26.3 și mai noi** nu merg din client. Pe serverul tău pui pluginurile ViaVersion și ViaBackwards și intri normal.
+- Versiunea se poate fixa pentru un singur server, din **Edit** la Multiplayer.
+- Unele servere cu anticheat nu acceptă clienți de altă versiune; regula este a lor.
+- Merge doar cu `.mrpack`. Dacă instalezi numai jarul, pune și ViaFabricPlus în `mods`.
+
+## Securitate
+
+- Cheia API se trimite numai panelului tău, numai prin `https`, și nu urmează redirecționări.
+- Un server de pe internet nu poate trimite jocul să descarce de pe calculatorul sau din rețeaua ta locală prin pachetul de resurse.
+- Modurile din pachet au amprentă SHA-512, verificată de launcher. În joc, **Securitate** semnalează orice mod nou sau schimbat.
+- Niciun client nu te apără de un mod rău instalat de tine: modurile au aceleași drepturi ca jocul.
 
 ## Discord
 
@@ -53,7 +69,7 @@ Ai nevoie de JDK 25.
 Jarul apare în `build/libs`. Pachetul `.mrpack` se face apoi cu:
 
 ```bash
-mkdir -p dist && python3 tools/pack.py tools/moduri.json build/libs/mayacraft-client-1.1.0.jar dist/MayaCraft-Client-1.1.0.mrpack
+mkdir -p dist && python3 tools/pack.py tools/moduri.json build/libs/mayacraft-client-1.2.0.jar dist/MayaCraft-Client-1.2.0.mrpack
 ```
 Testul care pornește jocul și încearcă toate ecranele:
 

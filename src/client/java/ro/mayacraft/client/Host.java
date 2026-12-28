@@ -6,6 +6,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.Semaphore;
 import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
@@ -118,10 +119,16 @@ public final class Host {
         async(() -> {
             List<PanelClient.Server> list = c.servers();
             List<Thread> pings = new ArrayList<>();
+            Semaphore slots = new Semaphore(8);
             for (PanelClient.Server s : list) {
-                if (s.kind() != ServerKind.UNKNOWN || known.containsKey(s.id()) || s.address().isEmpty()) continue;
+                if (s.kind() != ServerKind.UNKNOWN || known.containsKey(s.id()) || s.address().isEmpty() || pings.size() >= MAX_POLLED) continue;
                 pings.add(Thread.ofVirtual().start(() -> {
-                    if (McPing.isMinecraft(s.address(), 2500)) found.put(s.id(), true);
+                    slots.acquireUninterruptibly();
+                    try {
+                        if (McPing.isMinecraft(s.address(), 2500)) found.put(s.id(), true);
+                    } finally {
+                        slots.release();
+                    }
                 }));
             }
             for (Thread t : pings) t.join();

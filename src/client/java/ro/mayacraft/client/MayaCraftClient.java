@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
@@ -112,6 +113,7 @@ public final class MayaCraftClient implements ClientModInitializer {
             if (!config.on(Module.EFFECTS)) vanilla.render(g, delta);
         });
         Reconnect.register();
+        ClientLifecycleEvents.CLIENT_STARTED.register(mc -> AnyVersion.useAutoDetect());
         Discord.start();
         ClientTickEvents.END_CLIENT_TICK.register(MayaCraftClient::tick);
     }

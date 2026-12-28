@@ -44,9 +44,10 @@ tasks.withType(JavaCompile).configureEach { options.release = 21; options.encodi
 if (project.hasProperty('mods')) {
 	tasks.register('prodClient', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
 		mods.from fileTree(project.property('mods')) { include '*.jar' }
-		runDir = file('run/prod')
+		runDir = file(project.findProperty('prodDir') ?: 'run/prod')
 		programArgs.addAll('--width', '1280', '--height', '720')
 		if (project.hasProperty('world')) programArgs.addAll('--quickPlaySingleplayer', project.property('world'))
+		if (project.hasProperty('server')) programArgs.addAll('--quickPlayMultiplayer', project.property('server'))
 	}
 }
 

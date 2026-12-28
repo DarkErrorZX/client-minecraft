@@ -137,7 +137,7 @@ public final class ConsoleScreen extends MayaScreen implements PanelSocket.Liste
 
     private void wrap(String text) {
         // Pe stream nu aratam adresele IP ale jucatorilor.
-        if (MayaCraftClient.config().on(Module.STREAMER)) text = text.replaceAll("\\b\\d{1,3}(\\.\\d{1,3}){3}\\b", "***");
+        if (MayaCraftClient.config().on(Module.STREAMER)) text = text.replaceAll("\\b\\d{1,3}(\\.\\d{1,3}){3}\\b|(?i)\\b([0-9a-f]{1,4}:){4,7}[0-9a-f]{0,4}\\b", "***");
         MutableComponent c = Component.empty();
         for (Ansi.Run r : Ansi.parse(text)) c.append(Component.literal(r.text()).withColor(r.rgb()));
         lines.addAll(font.split(c, pw - 28));
