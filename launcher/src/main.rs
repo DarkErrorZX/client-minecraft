@@ -6,6 +6,7 @@ mod fail;
 mod minecraft;
 mod net;
 mod pack;
+mod site;
 mod paint;
 mod sys;
 mod ui;
@@ -145,7 +146,7 @@ mod tests {
 
     #[test]
     fn every_text_has_both_languages_and_glyphs() {
-        let (f, src) = (Fonts::new(), concat!(include_str!("app.rs"), include_str!("ui.rs"), include_str!("minecraft.rs"), include_str!("auth.rs"), include_str!("net.rs")));
+        let (f, src) = (Fonts::new(), concat!(include_str!("app.rs"), include_str!("ui.rs"), include_str!("minecraft.rs"), include_str!("auth.rs"), include_str!("net.rs"), include_str!("site.rs")));
         let mut keys = Vec::new();
         for l in include_str!("../assets/texte.txt").lines() {
             let p: Vec<&str> = l.split(" | ").collect();

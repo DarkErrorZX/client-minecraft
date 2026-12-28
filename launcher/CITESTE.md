@@ -4,13 +4,19 @@ Program nativ de Windows (Rust, fără browser înăuntru). Descarcă Minecraft,
 
 ## Pentru jucători
 
-1. Rulează `MayaCraft-Launcher-Setup-1.1.0.exe`. Nu cere drepturi de administrator.
+1. Rulează `MayaCraft-Launcher-Setup-1.2.0.exe`. Nu cere drepturi de administrator.
 2. Apasă **CONECTEAZĂ-TE** și intră cu contul Microsoft în browser.
 3. Apasă **INSTALEAZĂ**. Jocul se descarcă și pornește singur; nu trebuie alt launcher.
 
 Trebuie un cont cu Minecraft: Java Edition cumpărat. Kitul nu este semnat, așa că Windows poate arăta „Windows v-a protejat computerul”.
 
 Jocul stă în `%APPDATA%\MayaCraft Launcher`. Dezinstalarea lasă acolo lumile și setările.
+
+## Fila Servere, fără Minecraft
+
+Cine nu are jocul poate folosi launcherul pentru serverele lui MayaCraft: stare, pornire, oprire, repornire, reînnoire, facturi și planuri. Se leagă cu un cod confirmat pe site. Fila nu pornește jocul.
+
+Are nevoie de modulul MayaClient 1.1 pe site; cu 1.0 lipsesc starea și butoanele de pornire. Adresa site-ului este `SITE` din `src/site.rs`.
 
 ## Aplicația Microsoft
 

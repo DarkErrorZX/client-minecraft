@@ -13,7 +13,7 @@ const GREEN: u32 = 0x3C8527;
 const RED: u32 = 0x8A2F2C;
 const GREY: u32 = 0x4A4F61;
 const WHITE: u32 = 0xFFFFFF;
-const TABS: [&str; 4] = ["tabPlay", "tabNews", "tabMods", "tabSet"];
+const TABS: [&str; 5] = ["tabPlay", "tabHost", "tabNews", "tabMods", "tabSet"];
 const LINKS: [&str; 4] = ["site", "discord", "youtube", "tiktok"];
 static ART: [&[u8]; 4] = [include_bytes!("../assets/fundal_1.webp"), include_bytes!("../assets/fundal_2.webp"), include_bytes!("../assets/fundal_3.webp"), include_bytes!("../assets/fundal_4.webp")];
 
@@ -30,6 +30,14 @@ pub enum Act {
     Memory,
     Close,
     Lang(bool),
+    Link,
+    StopLink,
+    Unlink,
+    Reload,
+    Page(String),
+    Power(u64, &'static str),
+    Renew(u64),
+    Pay(u64),
 }
 
 pub struct Ui {
@@ -46,6 +54,8 @@ pub struct Ui {
     down: bool,
     slide: bool,
     focus: Option<Act>,
+    /// Butonul apasat o data, care cere inca un click ca sa fie sigur.
+    sure: Option<Act>,
     pub tab: usize,
     scroll: f32,
     height: f32,
@@ -57,9 +67,9 @@ impl Ui {
         Ui {
             app,
             fonts: Fonts::new(),
-            icons: load(&[include_bytes!("../assets/i_play.png"), include_bytes!("../assets/i_news.png"), include_bytes!("../assets/i_mods.png"), include_bytes!("../assets/i_options.png")]),
+            icons: load(&[include_bytes!("../assets/i_play.png"), include_bytes!("../assets/i_host.png"), include_bytes!("../assets/i_news.png"), include_bytes!("../assets/i_mods.png"), include_bytes!("../assets/i_options.png")]),
             links: load(&[include_bytes!("../assets/i_site.png"), include_bytes!("../assets/i_discord.png"), include_bytes!("../assets/i_youtube.png"), include_bytes!("../assets/i_tiktok.png")]),
-            back: Vec::new(), back_size: (0, 0), cards: Vec::new(), hits: Vec::new(), mouse: (-1.0, -1.0), down: false, slide: false, focus: None, tab: 0, scroll: 0.0, height: 0.0,
+            back: Vec::new(), back_size: (0, 0), cards: Vec::new(), hits: Vec::new(), mouse: (-1.0, -1.0), down: false, slide: false, focus: None, sure: None, tab: 0, scroll: 0.0, height: 0.0,
         }
     }
 
@@ -212,7 +222,143 @@ impl Ui {
             };
             let idle = !st.busy && !st.playing;
             match self.tab {
-                1 => {
+                1 => match (&st.key, &st.link, &st.host) {
+                    (None, None, _) => {
+                        y = c.para(14.0, px, y, pw, WHITE, t("hostHelp")) + 8.0;
+                        y = c.para(13.0, px, y, pw, DIM, t("hostHow")) + 16.0;
+                        button(&mut c, Rect(px, y, 230.0, 44.0), if st.wait { "wait" } else { "link" }, Act::Link, GREEN, !st.wait, self);
+                        button(&mut c, Rect(px + 244.0, y, 230.0, 44.0), "register", Act::Page(format!("{}/register", crate::site::SITE)), 0x2B3452, true, self);
+                        y += 60.0;
+                    }
+                    (None, Some(l), _) => {
+                        y = c.para(14.0, px, y, pw, WHITE, t("linkHelp")) + 12.0;
+                        let r = Rect(px, y, 300.0, 70.0);
+                        c.fill(r, BOX);
+                        c.center(32.0, r, GOLD, &l.code);
+                        y += 88.0;
+                        button(&mut c, Rect(px, y, 230.0, 40.0), "openPage", Act::Page(l.page.clone()), GREEN, true, self);
+                        button(&mut c, Rect(px + 244.0, y, 150.0, 40.0), "cancel", Act::StopLink, RED, true, self);
+                        y += 56.0;
+                    }
+                    (Some(_), _, None) => {
+                        c.text(14.0, px, y, DIM, t(if st.wait { "wait" } else { "noData" }));
+                        y += 34.0;
+                        button(&mut c, Rect(px, y, 180.0, 36.0), "reload", Act::Reload, GREEN, !st.wait, self);
+                        button(&mut c, Rect(px + 194.0, y, 180.0, 36.0), "unlink", Act::Unlink, 0x2B3452, !st.wait, self);
+                        y += 52.0;
+                    }
+                    (Some(_), _, Some(h)) => {
+                        let on = !st.wait;
+                        let sure = |a: &Act, k: &'static str| if self.sure.as_ref() == Some(a) { "sure" } else { k };
+                        // Butoane unul langa altul, cat textul lor.
+                        let mut row = |c: &mut Canvas, x: f32, y: f32, all: Vec<(&'static str, Act, u32, bool)>| {
+                            let mut bx = x;
+                            for (k, a, color, on) in all {
+                                // "Sigur?" pastreaza latimea butonului, ca al doilea click sa nu nimereasca vecinul.
+                                let wide = match (k, &a) { ("sure", Act::Pay(_)) => "payCredit", ("sure", Act::Power(_, s)) => s, _ => k };
+                                let bw = c.width(13.0, t(wide)).max(c.width(13.0, t(k))) + 26.0;
+                                button(c, Rect(bx, y, bw, 32.0), k, a, color, on, self);
+                                bx += bw + 8.0;
+                            }
+                        };
+                        let who = if h.me.credit.is_empty() { h.me.name.clone() } else { format!("{} - {}: {}", h.me.name, t("credit"), h.me.credit) };
+                        let who = c.cut(14.0, pw - 270.0, &who);
+                        c.text(14.0, px, y + 8.0, WHITE, &who);
+                        let bw = c.width(13.0, t("reload")) + c.width(13.0, t("unlink")) + 60.0;
+                        row(&mut c, px + pw - bw, y, vec![("reload", Act::Reload, 0x2B3452, on), ("unlink", Act::Unlink, 0x2B3452, on)]);
+                        y += 48.0;
+                        if h.servers.is_empty() {
+                            y = c.para(13.0, px, y, pw, DIM, t("noServers")) + 14.0;
+                        }
+                        for v in &h.servers {
+                            c.fill(Rect(px, y, pw, 122.0), BOX);
+                            let state = match (v.status.as_str(), v.live.as_ref().map(|l| l.state.as_str())) {
+                                ("Suspended", _) | (_, Some("suspended")) => "st.suspended",
+                                ("Pending", _) => "st.pending",
+                                (_, Some("running")) => "st.running",
+                                (_, Some("starting")) => "st.starting",
+                                (_, Some("stopping")) => "st.stopping",
+                                (_, Some("offline")) => "st.offline",
+                                (_, Some("installing" | "restoring")) => "st.installing",
+                                _ => "",
+                            };
+                            let color = match state { "st.running" => 0x6CC349, "st.offline" | "st.suspended" => 0xD5605A, _ => GOLD };
+                            let mut right = if state.is_empty() { String::new() } else { t(state).to_string() };
+                            if let Some((n, max)) = v.live.as_ref().and_then(|l| l.players).filter(|_| state == "st.running") {
+                                right += &format!(" - {n}/{max}");
+                            }
+                            let rw = c.width(13.0, &right);
+                            c.text(13.0, px + pw - 14.0 - rw, y + 13.0, color, &right);
+                            let title = if v.label.is_empty() { v.name.clone() } else { format!("{} ({})", v.name, v.label) };
+                            let title = c.cut(15.0, pw - rw - 50.0, &title);
+                            c.text(15.0, px + 14.0, y + 11.0, WHITE, &title);
+                            let address = v.live.as_ref().map_or("", |l| l.address.as_str());
+                            let address = c.cut(13.0, pw - 28.0, address);
+                            c.text(13.0, px + 14.0, y + 35.0, GOLD, &address);
+                            let mut due = if v.due.is_empty() { String::new() } else { format!("{} {}", t("due"), v.due) };
+                            if !v.price.is_empty() {
+                                due += &format!("{}{}", if due.is_empty() { "" } else { " - " }, v.price);
+                            }
+                            c.text(12.0, px + 14.0, y + 56.0, DIM, &due);
+                            let mut all = Vec::new();
+                            if v.power {
+                                let up = matches!(state, "st.running" | "st.starting" | "st.stopping");
+                                if up {
+                                    let (a, b) = (Act::Power(v.id, "stop"), Act::Power(v.id, "restart"));
+                                    all.push((sure(&a, "stop"), a, RED, on && state != "st.stopping"));
+                                    all.push((sure(&b, "restart"), b, 0x2B3452, on && state == "st.running"));
+                                } else {
+                                    all.push(("turnOn", Act::Power(v.id, "start"), GREEN, on && state == "st.offline"));
+                                }
+                            }
+                            if v.renew {
+                                all.push(("renew", Act::Renew(v.id), 0x2B3452, on));
+                            }
+                            all.push(("manage", Act::Page(v.page.clone()), 0x2B3452, true));
+                            row(&mut c, px + 14.0, y + 80.0, all);
+                            y += 132.0;
+                        }
+                        if !h.invoices.is_empty() {
+                            c.text(18.0, px, y + 8.0, GOLD, t("invoices"));
+                            y += 42.0;
+                        }
+                        for i in &h.invoices {
+                            c.fill(Rect(px, y, pw, 98.0), BOX);
+                            let rw = c.width(15.0, &i.left);
+                            c.text(15.0, px + pw - 14.0 - rw, y + 11.0, GOLD, &i.left);
+                            c.text(14.0, px + 14.0, y + 11.0, WHITE, &format!("#{}{}", i.number, if i.due.is_empty() { String::new() } else { format!(" - {} {}", t("due"), i.due) }));
+                            let text = c.cut(12.0, pw - 28.0, &i.text);
+                            c.text(12.0, px + 14.0, y + 34.0, DIM, &text);
+                            let mut all = Vec::new();
+                            if i.credit {
+                                let a = Act::Pay(i.id);
+                                all.push((sure(&a, "payCredit"), a, GREEN, on));
+                            }
+                            all.push(("paySite", Act::Page(i.page.clone()), 0x2B3452, true));
+                            row(&mut c, px + 14.0, y + 56.0, all);
+                            y += 108.0;
+                        }
+                        if !h.plans.is_empty() {
+                            c.text(18.0, px, y + 8.0, GOLD, t("shop"));
+                            y += 42.0;
+                        }
+                        for p in &h.plans {
+                            c.fill(Rect(px, y, pw, 62.0), BOX);
+                            let price = if p.price.is_empty() { t("free").to_string() } else if p.months > 0 { format!("{} / {} {}", p.price, p.months, t(if p.months == 1 { "month" } else { "months" })) } else { p.price.clone() };
+                            let k = if p.open { "order" } else { "noStock" };
+                            let bw = c.width(13.0, t(k)) + 26.0;
+                            let rw = c.width(14.0, &price);
+                            let name = c.cut(15.0, pw - bw - rw - 70.0, &p.name);
+                            c.text(15.0, px + 14.0, y + 11.0, WHITE, &name);
+                            c.text(14.0, px + pw - bw - rw - 28.0, y + 12.0, GOLD, &price);
+                            let lines = c.cut(12.0, pw - bw - 50.0, &p.lines);
+                            c.text(12.0, px + 14.0, y + 36.0, DIM, &lines);
+                            row(&mut c, px + pw - bw - 14.0, y + 15.0, vec![(k, Act::Page(p.page.clone()), GREEN, p.open)]);
+                            y += 72.0;
+                        }
+                    }
+                },
+                2 => {
                     if self.cards.is_empty() {
                         // Miniaturi mici, nu imaginile intregi.
                         self.cards = ART.iter().map(|b| {
@@ -236,7 +382,7 @@ impl Ui {
                     }
                     y += (ih + 126.0) * 2.0;
                 }
-                2 => {
+                3 => {
                     y = c.para(13.0, px, y, pw, DIM, t("modsHelp")) + 12.0;
                     if cfg!(windows) {
                         button(&mut c, Rect(px, y, 190.0, 40.0), "addMods", Act::AddMod, GREEN, idle, self);
@@ -413,18 +559,36 @@ impl Ui {
     }
     fn act(&mut self, a: Act) {
         let app = self.app.clone();
+        // Oprirea scoate jucatorii, iar plata ia bani: cer doua clickuri.
+        if matches!(a, Act::Pay(_) | Act::Power(_, "stop" | "restart")) && self.sure.as_ref() != Some(&a) {
+            self.sure = Some(a);
+            return;
+        }
+        self.sure = None;
         match a {
+            Act::Link => app.link(),
+            Act::StopLink => app.stop_link(),
+            Act::Unlink => app.unlink(),
+            Act::Reload => app.reload(),
+            Act::Page(u) => app.open(&u),
+            Act::Power(id, s) => app.power(id, s),
+            Act::Renew(id) => app.renew(id),
+            Act::Pay(id) => app.pay(id),
             Act::Tab(i) => {
                 (self.tab, self.scroll) = (i, 0.0);
                 // Tinem in memorie doar imaginile filei deschise.
                 if i != 0 {
                     (self.back, self.back_size) = (Vec::new(), (0, 0));
                 }
-                if i != 1 {
+                self.sure = None;
+                if i != 2 {
                     self.cards = Vec::new();
                 }
-                if i == 2 {
+                if i == 3 {
                     app.refresh();
+                }
+                if i == 1 {
+                    app.reload();
                 }
             }
             Act::Account => if app.lock().account.is_some() { app.logout() } else { app.login() },

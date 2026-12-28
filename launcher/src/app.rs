@@ -1,6 +1,7 @@
 use crate::auth::{Account, Auth};
 use crate::fail::{Fail, Res};
 use crate::net::Ctx;
+use crate::site::{All, SITE, Site, Start};
 use crate::pack::{self, Pack, newer, read_json, write};
 use crate::{minecraft, net, sys};
 use serde_json::json;
@@ -54,6 +55,13 @@ pub struct State {
     pub minecraft: String,
     pub note: Option<Note>,
     pub mods: Vec<Mod>,
+    /// Cheia contului de pe site; None = nelegat.
+    pub key: Option<String>,
+    pub link: Option<Start>,
+    /// Asteptam site-ul.
+    pub wait: bool,
+    /// None = inca nu am citit contul.
+    pub host: Option<All>,
 }
 pub struct App {
     pub max_gb: u32,
@@ -61,6 +69,7 @@ pub struct App {
     state: Mutex<State>,
     stop: AtomicBool,
     auth: Auth,
+    site: Site,
     wake: EventLoopProxy<Event>,
 }
 
@@ -79,14 +88,16 @@ impl App {
                 gb: (s["gb"].as_u64().unwrap_or(4) as u32).clamp(2, max_gb),
                 ro: s["lang"].as_str().map_or_else(sys::romanian, |l| l == "ro"),
                 close: s["close"].as_bool().unwrap_or(true),
-                account: None, progress: None, busy: false, signing: false, playing: false, installed: false, client: String::new(), minecraft: String::new(), note: None, mods: Vec::new(),
+                account: None, progress: None, busy: false, signing: false, playing: false, installed: false, client: String::new(), minecraft: String::new(), note: None, mods: Vec::new(), key: None, link: None, wait: false, host: None,
             }),
             stop: AtomicBool::new(false),
             auth: Auth::new(CLIENT_ID),
+            site: Site { base: SITE.into() },
             wake,
             root,
         };
         app.lock().account = fs::read(app.root.join("cont.bin")).ok().and_then(|b| sys::unlock(&b)).and_then(|b| Account::from_json(&b));
+        app.lock().key = fs::read(app.root.join("site.bin")).ok().and_then(|b| sys::unlock(&b)).and_then(|b| String::from_utf8(b).ok());
         app.refresh();
         Arc::new(app)
     }
@@ -234,6 +245,179 @@ impl App {
         });
     }
 
+    fn save_key(&self, k: Option<String>) {
+        let f = self.root.join("site.bin");
+        match k.as_ref().map(|k| sys::lock(k.as_bytes())) {
+            Some(Some(b)) => drop(write(&f, &b)),
+            _ => drop(fs::remove_file(&f)),
+        }
+        let mut s = self.lock();
+        (s.key, s.host) = (k, None);
+    }
+    fn site_failed(&self, e: &Fail) {
+        self.log(e);
+        if e.0 == "UNLINKED" {
+            self.save_key(None);
+        }
+        self.note(Kind::Bad, &format!("err.{}", e.0), None);
+        // Site-ul explica singur de ce nu se poate.
+        if e.0 == "SITE" && !e.1.is_empty()
+            && let Some(n) = &mut self.lock().note
+        {
+            n.text = e.1.clone();
+        }
+    }
+
+    /// Leaga launcherul de contul de pe site: omul confirma codul in browser.
+    pub fn link(self: &Arc<Self>) {
+        {
+            let mut s = self.lock();
+            if s.wait || s.link.is_some() || s.key.is_some() {
+                return;
+            }
+            (s.wait, s.note) = (true, None);
+        }
+        let app = self.clone();
+        std::thread::spawn(move || {
+            let r = app.site.start("MayaCraft Launcher").and_then(|l| {
+                {
+                    let mut s = app.lock();
+                    (s.link, s.wait) = (Some(l.clone()), false);
+                }
+                app.redraw();
+                sys::open(&l.page);
+                let start = Instant::now();
+                loop {
+                    for _ in 0..l.every * 4 {
+                        std::thread::sleep(Duration::from_millis(250));
+                        // Oprit, sau inlocuit de o cerere mai noua.
+                        if app.lock().link.as_ref().is_none_or(|x| x.device != l.device) {
+                            return Ok(None);
+                        }
+                    }
+                    if start.elapsed() > Duration::from_secs(l.seconds) {
+                        return Err(Fail("LATE", String::new()));
+                    }
+                    match app.site.poll(&l) {
+                        Ok(None) => {}
+                        Err(e) if e.0 == "SITENET" => {}
+                        r => return r,
+                    }
+                }
+            });
+            let linked = match r {
+                Ok(None) => return,
+                Ok(k) => {
+                    app.save_key(k);
+                    true
+                }
+                Err(e) => {
+                    app.site_failed(&e);
+                    false
+                }
+            };
+            {
+                let mut s = app.lock();
+                (s.link, s.wait) = (None, false);
+            }
+            app.redraw();
+            if linked {
+                app.reload();
+                sys::raise();
+            }
+        });
+    }
+    pub fn stop_link(&self) {
+        self.lock().link = None;
+    }
+    pub fn unlink(self: &Arc<Self>) {
+        let key = self.lock().key.clone();
+        self.save_key(None);
+        let app = self.clone();
+        std::thread::spawn(move || key.map(|k| app.site.logout(&k)));
+    }
+
+    /// O cerere catre site, pe alt fir; apoi contul se citeste din nou.
+    fn ask(self: &Arc<Self>, done: Option<&'static str>, work: impl FnOnce(&Site, &str) -> Res<()> + Send + 'static) {
+        let key = {
+            let mut s = self.lock();
+            let Some(k) = s.key.clone().filter(|_| !s.wait) else { return };
+            (s.wait, s.note) = (true, None);
+            k
+        };
+        let app = self.clone();
+        std::thread::spawn(move || {
+            let r = work(&app.site, &key).and_then(|_| app.site.all(&key));
+            let mut watch = Vec::new();
+            match r {
+                Ok(mut all) => {
+                    let mut s = app.lock();
+                    watch = all.servers.iter().filter(|v| v.watch).take(40).map(|v| v.id).collect();
+                    // Starea veche ramane pe ecran pana vine cea noua.
+                    for v in &mut all.servers {
+                        v.live = s.host.as_ref().and_then(|h| h.servers.iter().find(|o| o.id == v.id)).and_then(|o| o.live.clone());
+                    }
+                    s.host = Some(all);
+                    drop(s);
+                    if let Some(k) = done {
+                        app.note(Kind::Good, k, None);
+                    }
+                }
+                Err(e) => app.site_failed(&e),
+            }
+            app.lock().wait = false;
+            app.redraw();
+            for ids in watch.chunks(4) {
+                std::thread::scope(|t| ids.iter().for_each(|id| drop(t.spawn(|| app.look(&key, *id)))));
+            }
+        });
+    }
+    /// Citeste starea unui server. Intoarce true cat timp porneste sau se opreste.
+    fn look(&self, key: &str, id: u64) -> bool {
+        let Ok(l) = self.site.live(key, id) else { return false };
+        let moving = matches!(l.state.as_str(), "starting" | "stopping");
+        if let Some(v) = self.lock().host.as_mut().and_then(|h| h.servers.iter_mut().find(|v| v.id == id)) {
+            v.live = Some(l);
+        }
+        self.redraw();
+        moving
+    }
+    pub fn reload(self: &Arc<Self>) {
+        self.ask(None, |_, _| Ok(()));
+    }
+    pub fn renew(self: &Arc<Self>, id: u64) {
+        self.ask(Some("okRenew"), move |s, k| s.renew(k, id));
+    }
+    pub fn pay(self: &Arc<Self>, id: u64) {
+        self.ask(Some("okPaid"), move |s, k| s.pay(k, id));
+    }
+    pub fn power(self: &Arc<Self>, id: u64, signal: &'static str) {
+        let key = {
+            let mut s = self.lock();
+            let Some(k) = s.key.clone().filter(|_| !s.wait) else { return };
+            (s.wait, s.note) = (true, None);
+            k
+        };
+        let app = self.clone();
+        std::thread::spawn(move || {
+            let r = app.site.power(&key, id, signal);
+            let ok = r.is_ok();
+            if let Err(e) = r {
+                app.site_failed(&e);
+            }
+            app.lock().wait = false;
+            app.redraw();
+            // Urmarim serverul pana porneste sau se opreste, cel mult trei minute.
+            for i in 0..if ok { 36 } else { 1 } {
+                let moving = app.look(&key, id);
+                if (!moving && i > 1) || app.lock().key.as_deref() != Some(&key) {
+                    break;
+                }
+                std::thread::sleep(Duration::from_secs(if i < 2 { 2 } else { 5 }));
+            }
+        });
+    }
+
     /// Ia de pe GitHub un pachet mai nou, daca exista. Fara internet mergem cu ce avem.
     fn update(&self, c: &Ctx) {
         let tmp = self.root.join("client-nou.mrpack");
@@ -307,6 +491,7 @@ impl App {
 
     pub fn open(&self, what: &str) {
         let url = match what {
+            u if u.starts_with("https://") || u.starts_with(&self.site.base) => u,
             "site" => "https://mayacraft.biz/",
             "discord" => "https://discord.gg/WFgXzdTuhj",
             "youtube" => "https://www.youtube.com/@darkerrorz",

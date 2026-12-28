@@ -1,4 +1,5 @@
 tabPlay | Joacă | Play
+tabHost | Servere | Servers
 tabNews | Noutăți | News
 tabMods | Moduri | Mods
 tabSet | Setări | Settings
@@ -46,7 +47,7 @@ err.LOCKED | Un fișier este folosit de alt program. Închide jocul și încearc
 err.BROKEN | Un fișier este stricat. Apasă Repară jocul din Setări. | A file is broken. Press Repair the game in Settings.
 err.PLATFORM | Minecraft 26.4.1 nu are Java pentru acest calculator. | Minecraft 26.4.1 has no Java for this computer.
 err.EXPIRED | Conectarea a expirat. Intră din nou în cont. | Your sign-in expired. Sign in again.
-err.NOTOWNED | Contul acesta nu are Minecraft: Java Edition. Intră cu alt cont sau cumpără jocul. | This account doesn't own Minecraft: Java Edition. Use another account or buy the game.
+err.NOTOWNED | Contul acesta nu are Minecraft: Java Edition. Intră cu alt cont sau cumpără jocul. Serverele tale merg și fără el, din fila Servere. | This account doesn't own Minecraft: Java Edition. Use another account or buy the game. You can still manage your servers in the Servers tab.
 err.NONAME | Ai jocul, dar nu ți-ai ales un nume. Alege-l pe minecraft.net, apoi conectează-te din nou. | You own the game but have no name yet. Choose one on minecraft.net, then sign in again.
 err.NOXBOX | Contul nu are profil Xbox. Intră o dată pe xbox.com cu el, apoi încearcă din nou. | This account has no Xbox profile. Sign in once at xbox.com, then try again.
 err.COUNTRY | Xbox nu este disponibil în țara contului. | Xbox is not available in the account's country.
@@ -67,3 +68,46 @@ news.4 | Orice versiune de server | Any server version
 news.4.text | Intri pe servere mai vechi sau mai noi cu același client. | Join older or newer servers with the same client.
 pageOk | Gata! Te poți întoarce în launcher. | Done! You can go back to the launcher.
 pageNo | Conectarea a fost anulată. | Sign-in was cancelled.
+hostHelp | Vezi și administrezi serverele tale MayaCraft direct de aici. Nu ai nevoie de Minecraft cumpărat. | See and manage your MayaCraft servers right here. You don't need to own Minecraft.
+hostHow | Apasă Leagă contul, intră pe site și confirmă codul. Parola o scrii doar pe site. | Press Link account, sign in on the site and confirm the code. You type your password only on the site.
+link | Leagă contul | Link account
+register | Fă-ți cont pe site | Create an account
+linkHelp | Pe pagina deschisă în browser verifică dacă vezi același cod, apoi confirmă. Launcherul se leagă singur. | On the page that opened in your browser, check that the code is the same and confirm. The launcher links by itself.
+openPage | Deschide pagina | Open the page
+wait | Se încarcă... | Loading...
+noData | Nu am putut citi contul. | Could not read your account.
+reload | Reîncarcă | Reload
+unlink | Dezleagă | Unlink
+credit | Credit | Credit
+noServers | Nu ai încă niciun server. Alege un plan de mai jos sau de pe site. | You have no servers yet. Pick a plan below or on the site.
+due | Scadență: | Due:
+stop | Oprește | Stop
+restart | Repornește | Restart
+turnOn | Pornește | Start
+sure | Sigur? | Sure?
+renew | Reînnoiește | Renew
+manage | Pe site | On the site
+invoices | Facturi neplătite | Unpaid invoices
+payCredit | Plătește din credit | Pay with credit
+paySite | Plătește pe site | Pay on the site
+shop | Cumpără un server | Buy a server
+order | Comandă | Order
+noStock | Indisponibil | Unavailable
+free | Gratuit | Free
+month | lună | month
+months | luni | months
+okRenew | Factura pentru reînnoire este gata. O găsești mai jos, la facturi. | The renewal invoice is ready. Find it below, under invoices.
+okPaid | Factura este plătită. | The invoice is paid.
+st.running | Pornit | Running
+st.starting | Pornește... | Starting...
+st.stopping | Se oprește... | Stopping...
+st.offline | Oprit | Stopped
+st.installing | Se instalează | Installing
+st.suspended | Suspendat | Suspended
+st.pending | În așteptare | Pending
+err.SITE | Site-ul a dat un răspuns neașteptat. Încearcă mai târziu. | The site gave an unexpected answer. Try again later.
+err.SITENET | Nu mă pot conecta la mayacraft.biz. Verifică internetul și încearcă din nou. | Can't reach mayacraft.biz. Check your internet and try again.
+err.NOMODULE | Site-ul nu este încă pregătit pentru launcher. Anunță echipa MayaCraft. | The site is not ready for the launcher yet. Tell the MayaCraft team.
+err.UNLINKED | Contul nu mai este legat. Leagă-l din nou. | The account is no longer linked. Link it again.
+err.DENIED | Cererea a fost refuzată pe site. | The request was denied on the site.
+err.LATE | Codul a expirat. Apasă din nou Leagă contul. | The code expired. Press Link account again.
