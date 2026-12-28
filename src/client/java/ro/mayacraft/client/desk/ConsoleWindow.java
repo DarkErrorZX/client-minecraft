@@ -1,5 +1,7 @@
 package ro.mayacraft.client.desk;
 
+import static ro.mayacraft.client.core.Lang.t;
+
 import com.mojang.blaze3d.platform.InputConstants;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -15,6 +17,7 @@ import net.minecraft.util.FormattedCharSequence;
 import ro.mayacraft.client.Host;
 import ro.mayacraft.client.MayaCraftClient;
 import ro.mayacraft.client.core.Ansi;
+import ro.mayacraft.client.core.Lang;
 import ro.mayacraft.client.core.Module;
 import ro.mayacraft.client.core.PanelClient;
 import ro.mayacraft.client.core.PanelSocket;
@@ -56,7 +59,7 @@ final class ConsoleWindow extends Window implements PanelSocket.Listener {
     private int tabAt;
 
     ConsoleWindow(PanelClient client, PanelClient.Server server) {
-        super(client, server, "console");
+        super(client, server, "item/command_block_minecart");
         PanelClient.Stats st = Host.stats(server.id());
         if (st != null) state = st.state();
         focus(input);
@@ -65,7 +68,7 @@ final class ConsoleWindow extends Window implements PanelSocket.Listener {
 
     @Override
     String title() {
-        return "Consolă: " + server.name();
+        return t("Consolă: {0}", server.name());
     }
 
     @Override
@@ -201,18 +204,18 @@ final class ConsoleWindow extends Window implements PanelSocket.Listener {
     @Override
     void body(Paint p, int x, int y, int w, int h) {
         boolean stopped = state.equals("offline");
-        if (stopped) p.button("Pornește", "power_on", x, y, 66, 16, Ui.GREEN, true, () -> Desk.power(server, PanelClient.Power.START));
-        else p.button("Oprește", "power_off", x, y, 66, 16, Ui.RED, !state.isEmpty(), () -> Desk.power(server, PanelClient.Power.STOP));
-        p.tool("restart", "Repornește", x + 69, y, 16, Ui.GOLD, !stopped, () -> Desk.power(server, PanelClient.Power.RESTART));
-        p.text(HostScreen.stateText(state), x + 90, y + 4, 60, HostScreen.dot(state));
+        if (stopped) p.button(t("Pornește"), "power_on", x, y, 92, 18, Ui.GREEN, true, () -> Desk.power(server, PanelClient.Power.START));
+        else p.button(t("Oprește"), "power_off", x, y, 92, 18, Ui.RED, !state.isEmpty(), () -> Desk.power(server, PanelClient.Power.STOP));
+        p.tool("restart", t("Repornește"), x + 94, y, 18, !stopped, () -> Desk.power(server, PanelClient.Power.RESTART));
+        p.text(t(HostScreen.stateText(state)), x + 116, y + 5, 74, HostScreen.dot(state));
         boolean listed = Host.isMinecraft(server);
-        p.tool("folder", "Fișiere", x + w - 16, y, 16, Paint.EDGE, true, () -> Desk.files(server));
-        p.tool("players", "Jucători", x + w - 34, y, 16, Paint.EDGE, listed, () -> Desk.players(server));
-        p.tool(listed ? "on" : "off", listed ? "Apare la Multiplayer" : "Nu apare la Multiplayer", x + w - 52, y, 16, Paint.EDGE, true, () -> Host.show(server, !listed));
-        int sx = x + 148;
-        if (x + w - 56 - sx > 40) search.draw(p, this, sx, y, x + w - 56 - sx, 16);
+        p.tool("folder", t("Fișiere"), x + w - 18, y, 18, true, () -> Desk.files(server));
+        p.tool("item/totem_of_undying", t("Jucători"), x + w - 37, y, 18, listed, () -> Desk.players(server));
+        p.tool(listed ? "on" : "off", listed ? t("Apare la Multiplayer") : t("Nu apare la Multiplayer"), x + w - 56, y, 18, true, () -> Host.show(server, !listed));
+        int sx = x + 192;
+        if (x + w - 59 - sx > 40) search.draw(p, this, sx, y + 1, x + w - 59 - sx, 16);
 
-        int top = y + 19;
+        int top = y + 21;
         int bottom = y + h - 33;
         boolean hide = MayaCraftClient.config().on(Module.STREAMER);
         if (wrapWidth != w - 10 || streamer != hide) {
@@ -221,7 +224,7 @@ final class ConsoleWindow extends Window implements PanelSocket.Listener {
             rows.clear();
             raw.forEach(this::wrap);
         }
-        p.g.fill(x, top, x + w, bottom, 0xB0080B12);
+        p.g.fill(x, top, x + w, bottom, 0xFF08080A);
         visible = Math.max(1, (bottom - top - 4) / LINE);
         scroll = Math.clamp(scroll, 0, Math.max(0, rows.size() - visible));
         int end = rows.size() - scroll;
@@ -235,11 +238,11 @@ final class ConsoleWindow extends Window implements PanelSocket.Listener {
                 focus(input);
                 if (!e.isRightMouse()) return;
                 Minecraft.getInstance().keyboardHandler.setClipboard(r.source());
-                Desk.toast("Rândul a fost copiat", false);
+                Desk.toast(t("Rândul a fost copiat"), false);
             });
         }
         p.scrollbar(x + w - 3, top, bottom - top, start, visible, rows.size());
-        if (!error.isEmpty()) p.text(error, x + 4, bottom - 11, w - 8, Ui.RED);
+        if (!error.isEmpty()) p.text(Lang.error(error), x + 4, bottom - 11, w - 8, Ui.RED);
         input.draw(p, this, x, y + h - 31, w, 15);
         if (typingIn(input) && p.live) suggestions(p, x, bottom, w);
         footer(p, x, y + h - 13, w);
@@ -270,13 +273,13 @@ final class ConsoleWindow extends Window implements PanelSocket.Listener {
         graph(p, x + w - gw, y, gw, Ui.GREEN, memTop, false, last == null ? "RAM" : String.format(Locale.ROOT, "RAM %.1f", last.memoryBytes() / 1073741824.0)
                 + (server.memoryMb() > 0 ? String.format(Locale.ROOT, "/%.0f GB", server.memoryMb() / 1024.0) : " GB"));
         graph(p, x + w - 2 * gw - 4, y, gw, Ui.GOLD, cpuTop, true, last == null ? "CPU" : String.format(Locale.ROOT, "CPU %.0f%%", last.cpu()));
-        String up = last == null || last.uptimeMs() < 60_000 ? "" : "Pornit de " + (last.uptimeMs() / 3_600_000 > 0 ? last.uptimeMs() / 3_600_000 + "h " : "") + last.uptimeMs() / 60_000 % 60 + "m";
+        String up = last == null || last.uptimeMs() < 60_000 ? "" : t("Pornit de {0}", (last.uptimeMs() / 3_600_000 > 0 ? last.uptimeMs() / 3_600_000 + "h " : "") + last.uptimeMs() / 60_000 % 60 + "m");
         p.text(up.isEmpty() ? streamer ? "" : server.address() : up, x + 1, y + 3, w - 2 * gw - 10, Paint.DIM);
     }
 
     private void graph(Paint p, int x, int y, int w, int color, double max, boolean cpu, String label) {
         int h = 13;
-        p.g.fill(x, y, x + w, y + h, 0xB0080B12);
+        p.g.fill(x, y, x + w, y + h, 0xFF08080A);
         int i = SAMPLES - samples.size();
         for (PanelClient.Stats s : samples) {
             double v = max <= 0 ? 0 : (cpu ? s.cpu() : s.memoryBytes()) / max;

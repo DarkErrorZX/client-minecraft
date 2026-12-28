@@ -1,5 +1,7 @@
 package ro.mayacraft.client.desk;
 
+import static ro.mayacraft.client.core.Lang.t;
+
 import com.mojang.blaze3d.platform.InputConstants;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -13,7 +15,9 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import ro.mayacraft.client.Host;
+import ro.mayacraft.client.MayaCraftClient;
 import ro.mayacraft.client.core.Anim;
+import ro.mayacraft.client.core.Lang;
 import ro.mayacraft.client.core.PanelClient;
 import ro.mayacraft.client.ui.HostScreen;
 import ro.mayacraft.client.ui.MayaScreen;
@@ -21,17 +25,19 @@ import ro.mayacraft.client.ui.Ui;
 
 /** Biroul MayaCraft: serverele tale ca iconite, ferestre si widgeturi, peste joc sau din meniu. */
 public final class DeskScreen extends MayaScreen {
-    static final int TASKBAR = 20;
-    private static final int CELL_W = 72;
-    private static final int CELL_H = 58;
+    static final int TASKBAR = 24;
+    private static final int CELL_W = 76;
+    private static final int CELL_H = 64;
     private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("HH:mm");
-    private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("EEEE, d MMMM", Locale.forLanguageTag("ro"));
+    private static final String[] BLOCKS = {"grass_block_side", "crafting_table_front", "furnace_front_on", "bookshelf", "tnt_side", "diamond_ore", "amethyst_block"};
     private final long opened = System.nanoTime();
     private List<Paint.Hit> hits = new ArrayList<>();
     private String selected = "";
     private Window moving;
     private Window sizing;
     private Window holding;
+    /** Lista de limbi, cat timp este deschisa: x, y, latime, inaltime. */
+    private int[] menu;
     private double grabX;
     private double grabY;
 
@@ -63,8 +69,8 @@ public final class DeskScreen extends MayaScreen {
         Paint p = new Paint(g, mx, my);
         hits = p.hits;
         for (Window o : Desk.WINDOWS) Desk.keepInside(o);
-        Window over = at(mx, my);
-        p.live = over == null;
+        Window over = onMenu(mx, my) ? null : at(mx, my);
+        p.live = over == null && !onMenu(mx, my);
         if (Host.client() == null) {
             welcome(p, w, h);
         } else {
@@ -81,8 +87,9 @@ public final class DeskScreen extends MayaScreen {
         g.nextStratum();
         if (moving != null) preview(g, mx, my, w, h);
         p.hits = hits;
-        p.live = my >= h - TASKBAR;
+        p.live = my >= h - TASKBAR || onMenu(mx, my);
         taskbar(p, w, h);
+        languages(p, w, h);
         toasts(p, w, h);
         g.pose().popMatrix();
         if (p.tip != null) g.setTooltipForNextFrame(font, Component.literal(p.tip), g.mouseX(), g.mouseY());
@@ -91,10 +98,10 @@ public final class DeskScreen extends MayaScreen {
     private void welcome(Paint p, int w, int h) {
         int x = w / 2 - 110;
         int y = h / 2 - 40;
-        p.box(x, y, 220, 70, Paint.BODY, Ui.GOLD);
-        p.g.centeredText(font, "Biroul serverelor tale", w / 2, y + 10, Ui.GOLD);
-        p.g.centeredText(font, "Leagă întâi contul de host.", w / 2, y + 26, Ui.MUTED);
-        p.button("Leagă hostul", "host", x + 50, y + 44, 120, 16, Ui.GREEN, true, () -> minecraft.gui.setScreen(new HostScreen(this)));
+        p.toast(x, y, 220, 70, Paint.SHADE);
+        p.g.centeredText(font, t("Biroul serverelor tale"), w / 2, y + 10, Ui.GOLD);
+        p.g.centeredText(font, t("Leagă întâi contul de host."), w / 2, y + 26, Ui.MUTED);
+        p.button(t("Leagă hostul"), "host", x + 45, y + 42, 130, 18, Ui.GREEN, true, () -> minecraft.gui.setScreen(new HostScreen(this)));
     }
 
     private void tiles(Paint p, int h) {
@@ -111,17 +118,20 @@ public final class DeskScreen extends MayaScreen {
             i++;
             boolean on = selected.equals(s.id());
             boolean hot = p.over(x, y, CELL_W - 4, CELL_H - 2);
-            p.box(x + 18, y, 32, 32, hot ? Paint.HOVER : 0xE0141926, on ? Ui.GOLD : Desk.stateColor(s));
-            Ui.icon(p.g, Host.isMinecraft(s) ? "singleplayer" : "server", x + 24, y + 6, 20);
+            if (on) p.g.outline(x + 17, y - 1, 38, 38, Ui.WHITE);
+            p.slot(x + 18, y, 36, 36, hot ? 0xFFB5B5B5 : Paint.SLOT);
+            p.icon("block/" + (Host.isMinecraft(s) ? BLOCKS[Math.floorMod(s.id().hashCode(), BLOCKS.length)] : "observer_front"), x + 20, y + 2, 32);
+            p.g.fill(x + 45, y + 27, x + 53, y + 35, 0xFF000000);
+            p.g.fill(x + 46, y + 28, x + 52, y + 34, Desk.stateColor(s));
             var lines = font.split(Component.literal(s.name()), CELL_W - 4);
-            for (int k = 0; k < Math.min(2, lines.size()); k++) p.g.text(font, lines.get(k), x + 34 - font.width(lines.get(k)) / 2, y + 35 + 9 * k, on ? Ui.GOLD : Ui.WHITE);
+            for (int k = 0; k < Math.min(2, lines.size()); k++) p.g.text(font, lines.get(k), x + 36 - font.width(lines.get(k)) / 2, y + 40 + 9 * k, on ? Ui.GOLD : Ui.WHITE);
             p.hit(x, y, CELL_W - 4, CELL_H - 2, "Server " + s.name(), (e, twice) -> {
                 selected = on && !twice && !e.isRightMouse() ? "" : s.id();
                 if (twice) Desk.console(s);
             });
             if (on) {
                 open = s;
-                ox = x + 53;
+                ox = x + 57;
                 oy = y + 6;
             }
         }
@@ -134,85 +144,108 @@ public final class DeskScreen extends MayaScreen {
         PanelClient.Stats st = Host.stats(s.id());
         boolean stopped = st != null && st.state().equals("offline");
         p.g.nextStratum();
-        p.box(x, y, 7 * 19 + 3, 22, Paint.BODY, Ui.GOLD);
+        p.container(x, y, 7 * 19 + 7, 26, 0xFF);
         // Un click gresit in bara nu trebuie sa ajunga la iconita de dedesubt.
-        p.hit(x, y, 7 * 19 + 3, 22, "Acțiuni", (e, twice) -> { });
-        x += 2;
-        y += 2;
-        p.tool("console", "Consolă", x, y, 18, Paint.EDGE, true, () -> Desk.console(s));
-        p.tool("folder", "Fișiere", x + 19, y, 18, Paint.EDGE, true, () -> Desk.files(s));
-        p.tool("players", "Jucători", x + 38, y, 18, Paint.EDGE, mine, () -> Desk.players(s));
-        p.tool("power_on", "Pornește", x + 57, y, 18, Ui.GREEN, stopped, () -> Desk.power(s, PanelClient.Power.START));
-        p.tool("restart", "Repornește", x + 76, y, 18, Ui.GOLD, !stopped, () -> Desk.power(s, PanelClient.Power.RESTART));
-        p.tool("power_off", "Oprește", x + 95, y, 18, Ui.RED, !stopped, () -> Desk.power(s, PanelClient.Power.STOP));
-        p.tool("play", "Intră pe server", x + 114, y, 18, Paint.EDGE, mine && !s.address().isEmpty() && minecraft.level == null, () -> Host.join(this, s));
+        p.hit(x, y, 7 * 19 + 7, 26, "Acțiuni", (e, twice) -> { });
+        x += 4;
+        y += 4;
+        p.tool("item/command_block_minecart", t("Consolă"), x, y, 18, true, () -> Desk.console(s));
+        p.tool("folder", t("Fișiere"), x + 19, y, 18, true, () -> Desk.files(s));
+        p.tool("item/totem_of_undying", t("Jucători"), x + 38, y, 18, mine, () -> Desk.players(s));
+        p.tool("power_on", t("Pornește"), x + 57, y, 18, stopped, () -> Desk.power(s, PanelClient.Power.START));
+        p.tool("restart", t("Repornește"), x + 76, y, 18, !stopped, () -> Desk.power(s, PanelClient.Power.RESTART));
+        p.tool("power_off", t("Oprește"), x + 95, y, 18, !stopped, () -> Desk.power(s, PanelClient.Power.STOP));
+        p.tool("play", t("Intră pe server"), x + 114, y, 18, mine && !s.address().isEmpty() && minecraft.level == null, () -> Host.join(this, s));
     }
 
     private void widgets(Paint p, int w, int h) {
-        int ww = 126;
+        int ww = 132;
         int x = w - ww - 6;
         LocalDateTime now = LocalDateTime.now();
-        p.box(x, 6, ww, 44, 0xE0121620, Paint.EDGE);
+        p.toast(x, 6, ww, 48, Paint.SHADE);
+        // Ceasul din joc: soarele este sus la pranz.
+        p.icon(String.format(Locale.ROOT, "item/clock_%02d", Math.floorMod((now.getHour() * 60 + now.getMinute() - 720) * 64 / 1440, 64)), x + 8, 11, 24);
         String time = TIME.format(now);
         p.g.pose().pushMatrix();
-        p.g.pose().translate(x + (ww - font.width(time) * 3) / 2f, 12);
-        p.g.pose().scale(3, 3);
+        p.g.pose().translate(x + 39, 13);
+        p.g.pose().scale(2.5f, 2.5f);
         p.g.text(font, time, 0, 0, Ui.WHITE);
         p.g.pose().popMatrix();
-        p.g.centeredText(font, Ui.fit(font, DATE.format(now), ww - 6), x + ww / 2, 38, Ui.MUTED);
-        int y = 55;
+        p.g.centeredText(font, Ui.fit(font, DateTimeFormatter.ofPattern("EEE, d MMMM", Locale.forLanguageTag(Lang.code())).format(now), ww - 8), x + ww / 2, 40, Ui.MUTED);
+        int y = 58;
         for (PanelClient.Server s : Host.servers()) {
             if (!Host.isMinecraft(s)) continue;
-            if (y + 50 > h - TASKBAR) break;
+            if (y + 54 > h - TASKBAR) break;
             PanelClient.Stats st = Host.stats(s.id());
             String state = st == null ? "" : st.state();
             boolean stopped = state.equals("offline");
-            boolean hot = p.over(x, y, ww, 48);
-            p.box(x, y, ww, 48, hot ? 0xF01B2130 : 0xE0121620, Desk.stateColor(s) & 0xFFFFFF | 0xA0000000);
-            p.hit(x, y, ww, 48, "Card " + s.name(), (e, twice) -> Desk.console(s));
-            p.text(s.name(), x + 6, y + 5, ww - 30, Ui.WHITE);
-            p.text(HostScreen.stateText(state), x + 6, y + 15, ww - 30, Desk.stateColor(s));
-            if (stopped) p.tool("power_on", "Pornește " + s.name(), x + ww - 21, y + 4, 17, Ui.GREEN, true, () -> Desk.power(s, PanelClient.Power.START));
-            else p.tool("power_off", "Oprește " + s.name(), x + ww - 21, y + 4, 17, Ui.RED, st != null, () -> Desk.power(s, PanelClient.Power.STOP));
+            boolean hot = p.over(x, y, ww, 52);
+            p.toast(x, y, ww, 52, hot ? Paint.SLOT : Paint.SHADE);
+            p.hit(x, y, ww, 52, "Card " + s.name(), (e, twice) -> Desk.console(s));
+            p.text(s.name(), x + 7, y + 7, ww - 36, Ui.WHITE);
+            p.text(t(HostScreen.stateText(state)), x + 7, y + 17, ww - 36, Desk.stateColor(s));
+            if (stopped) p.tool("power_on", t("Pornește {0}", s.name()), x + ww - 21, y + 4, 17, true, () -> Desk.power(s, PanelClient.Power.START));
+            else p.tool("power_off", t("Oprește {0}", s.name()), x + ww - 21, y + 4, 17, st != null, () -> Desk.power(s, PanelClient.Power.STOP));
             double cpu = st == null || stopped ? 0 : st.cpu();
             double ram = st == null || stopped ? 0 : st.memoryBytes() / 1048576.0;
-            bar(p, x + 6, y + 27, ww - 12, cpu / 100, Ui.GOLD, String.format(Locale.ROOT, "CPU %.0f%%", cpu));
-            bar(p, x + 6, y + 37, ww - 12, s.memoryMb() > 0 ? ram / s.memoryMb() : 0, Ui.GREEN, String.format(Locale.ROOT, "RAM %.1f GB", ram / 1024));
-            y += 53;
+            int half = (ww - 18) / 2;
+            p.text(String.format(Locale.ROOT, "CPU %.0f%%", cpu), x + 7, y + 30, half, Ui.MUTED);
+            p.bar(x + 7, y + 40, half, cpu / 100, 0xFFFFB13B);
+            p.text(String.format(Locale.ROOT, "RAM %.1fG", ram / 1024), x + 11 + half, y + 30, half, Ui.MUTED);
+            p.bar(x + 11 + half, y + 40, half, s.memoryMb() > 0 ? ram / s.memoryMb() : 0, 0xFF80FF20);
+            y += 55;
         }
     }
 
-    private void bar(Paint p, int x, int y, int w, double k, int color, String label) {
-        p.g.fill(x, y, x + w, y + 9, Paint.FIELD);
-        p.g.fill(x, y, x + (int) (w * Math.clamp(k, 0, 1)), y + 9, color & 0xFFFFFF | 0x60000000);
-        p.text(label, x + 3, y + 1, w - 6, Ui.WHITE);
+    private boolean onMenu(double mx, double my) {
+        return menu != null && mx >= menu[0] && mx < menu[0] + menu[2] && my >= menu[1] && my < menu[1] + menu[3];
+    }
+
+    private void languages(Paint p, int w, int h) {
+        if (menu == null) return;
+        int n = Lang.CODES.size();
+        menu = new int[] {w - 102, h - TASKBAR - n * 16 - 10, 98, n * 16 + 8};
+        p.container(menu[0], menu[1], menu[2], menu[3], 0xFF);
+        for (int i = 0; i < n; i++) {
+            String code = Lang.CODES.get(i);
+            p.button(Lang.NAMES.get(i), null, menu[0] + 4, menu[1] + 4 + i * 16, menu[2] - 8, 16, code.equals(Lang.code()) ? Ui.GREEN : Paint.EDGE, true, () -> {
+                Lang.use(code);
+                MayaCraftClient.config().deskLanguage = code;
+                MayaCraftClient.saveConfig();
+                menu = null;
+            });
+        }
     }
 
     private void taskbar(Paint p, int w, int h) {
         int y = h - TASKBAR;
-        p.g.fill(0, y, w, h, 0xF6121620);
-        p.g.fill(0, y, w, y + 1, Paint.EDGE);
+        p.g.fill(0, y, w, h, 0xFF000000);
+        p.g.fill(0, y + 1, w, h, Ui.WHITE);
+        p.g.fill(0, y + 3, w, h, Paint.STONE);
         p.hit(0, y, w, TASKBAR, "Bara", (e, twice) -> { });
-        p.tool("back", "Înapoi", 3, y + 2, 17, Paint.EDGE, true, this::onClose);
-        p.tool("host", "Hostul meu", 22, y + 2, 17, Paint.EDGE, true, () -> minecraft.gui.setScreen(new HostScreen(this)));
+        p.tool("back", t("Înapoi"), 3, y + 5, 18, true, this::onClose);
+        p.tool("host", t("Hostul meu"), 23, y + 5, 18, true, () -> minecraft.gui.setScreen(new HostScreen(this)));
         int right = w - 40;
-        p.tool("minus", "Mai mic", right, y + 2, 17, Paint.EDGE, Desk.fits(Desk.scale() - 1), () -> Desk.zoom(-1));
-        p.tool("plus", "Mai mare", right + 19, y + 2, 17, Paint.EDGE, Desk.fits(Desk.scale() + 1), () -> Desk.zoom(1));
+        p.tool("minus", t("Mai mic"), right, y + 5, 18, Desk.fits(Desk.scale() - 1), () -> Desk.zoom(-1));
+        p.tool("plus", t("Mai mare"), right + 19, y + 5, 18, Desk.fits(Desk.scale() + 1), () -> Desk.zoom(1));
+        p.button(Lang.code().toUpperCase(Locale.ROOT), "item/globe_banner_pattern", right - 46, y + 5, 44, 18, menu == null ? Paint.EDGE : Ui.GREEN, true, () -> menu = menu == null ? new int[4] : null);
+        if (menu == null && p.over(right - 46, y + 5, 44, 18)) p.tip = t("Limba");
         int n = Desk.WINDOWS.size();
         if (n == 0) return;
         List<Window> stable = new ArrayList<>(Desk.WINDOWS);
         stable.sort(java.util.Comparator.comparingInt(System::identityHashCode));
-        int each = Math.min(110, (right - 48) / n);
-        int x = 44;
+        int each = Math.min(118, (right - 94) / n);
+        int x = 45;
         Window top = Desk.top();
         for (Window o : stable) {
             boolean on = o == top;
-            boolean hot = p.over(x, y + 2, each - 2, 17);
-            p.box(x, y + 2, each - 2, 17, hot ? Paint.HOVER : Paint.BAR, on ? Ui.GOLD : Paint.EDGE);
-            Ui.icon(p.g, o.icon, x + 3, y + 5, 11);
-            if (each > 34) p.text(o.title(), x + 17, y + 7, each - 22, o.minimized ? Paint.DIM : on ? Ui.GOLD : Ui.WHITE);
+            boolean hot = p.over(x, y + 5, each - 2, 18);
+            p.slot(x, y + 5, each - 2, 18, hot ? 0xFFA0A0A0 : on ? 0xFF5E5E5E : Paint.SLOT);
+            if (on) p.g.outline(x, y + 5, each - 2, 18, Ui.WHITE);
+            p.icon(o.icon, x + 1, y + 6, 16);
+            if (each > 34) p.g.text(font, Ui.fit(font, o.title(), each - 24), x + 19, y + 10, o.minimized ? 0xFFD0D0D0 : Ui.WHITE);
             if (hot) p.tip = o.title();
-            p.hit(x, y + 2, each - 2, 17, "Fereastra " + o.title(), (e, twice) -> {
+            p.hit(x, y + 5, each - 2, 18, "Fereastra " + o.title(), (e, twice) -> {
                 if (on) o.minimized = true;
                 else Desk.front(o);
             });
@@ -221,7 +254,7 @@ public final class DeskScreen extends MayaScreen {
     }
 
     private void toasts(Paint p, int w, int h) {
-        int y = h - TASKBAR - 22;
+        int y = h - TASKBAR - 25;
         for (int i = Desk.TOASTS.size() - 1; i >= 0; i--) {
             Desk.Toast t = Desk.TOASTS.get(i);
             float age = System.currentTimeMillis() - t.at();
@@ -229,9 +262,9 @@ public final class DeskScreen extends MayaScreen {
             String text = Ui.fit(font, t.text(), 230);
             int tw = font.width(text) + 16;
             int x = w - Math.round((tw + 6) * k);
-            p.box(x, y, tw, 18, t.bad() ? 0xF03A1418 : 0xF0123022, t.bad() ? Ui.RED : Ui.GREEN);
-            p.g.text(font, text, x + 8, y + 5, Ui.WHITE, false);
-            y -= 21;
+            p.toast(x, y, tw, 22, t.bad() ? 0xFFA33A32 : 0xFF3C8527);
+            p.g.text(font, text, x + 8, y + 7, Ui.WHITE, false);
+            y -= 24;
         }
     }
 
@@ -257,7 +290,9 @@ public final class DeskScreen extends MayaScreen {
     public boolean mouseClicked(MouseButtonEvent real, boolean twice) {
         float f = Desk.factor();
         MouseButtonEvent e = new MouseButtonEvent(real.x() / f, real.y() / f, real.buttonInfo());
-        Window o = at(e.x(), e.y());
+        boolean listed = onMenu(e.x(), e.y());
+        if (menu != null && !listed && e.y() < Desk.height() - TASKBAR) menu = null;
+        Window o = listed ? null : at(e.x(), e.y());
         if (o == null) {
             for (int i = hits.size() - 1; i >= 0; i--) {
                 if (hits.get(i).contains(e.x(), e.y())) {
@@ -272,7 +307,7 @@ public final class DeskScreen extends MayaScreen {
         grabX = e.x() - o.x;
         grabY = e.y() - o.y;
         boolean left = e.isLeftMouse();
-        if (left && grabX > o.w - 9 && grabY > o.h - 7) {
+        if (left && grabX > o.w - 12 && grabY > o.h - 6) {
             sizing = o;
         } else if (left && grabY < Window.TITLE && o.hits.stream().noneMatch(k -> k.contains(e.x(), e.y()))) {
             if (twice) Desk.maximize(o);

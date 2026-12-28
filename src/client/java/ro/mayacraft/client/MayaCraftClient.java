@@ -23,6 +23,7 @@ import ro.mayacraft.client.core.Anim;
 import ro.mayacraft.client.core.ClickCounter;
 import ro.mayacraft.client.core.ClientConfig;
 import ro.mayacraft.client.core.ModGuard;
+import ro.mayacraft.client.core.Lang;
 import ro.mayacraft.client.core.Module;
 import ro.mayacraft.client.desk.Desk;
 import ro.mayacraft.client.hud.Hud;
@@ -94,6 +95,7 @@ public final class MayaCraftClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         config = ClientConfig.load(configDir().resolve("mayacraft.json"));
+        Lang.use(config.deskLanguage);
         if (config.serverAddress.isBlank()) {
             config.serverAddress = setting("server");
         }

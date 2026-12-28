@@ -95,6 +95,7 @@ Testul care pornește jocul și încearcă toate ecranele:
 
 - **Iconițele Biroului** (foldere, fișiere, jucători și celelalte) sunt desenate pentru acest proiect, din `tools/desk_icons.py`.
 - **Origin Realms**: iconițele din `assets/mayacraft/textures/gui/icons`. Păstrează acordul lor scris și asigură-te că acoperă și clientul distribuit, nu doar site-ul.
+- **Limbile Biroului**: `assets/mayacraft/limbi/birou.txt`, un rând de text pe linie și o coloană pentru fiecare limbă. Limba se alege din bara de jos a Biroului.
 - **Fundalul animat**: `assets/mayacraft/clip/meniu.mjpg`. Îl schimbi cu `sh tools/make_clip.sh clip.mp4` (cere ffmpeg).
 - **Imaginile de rezervă și cardurile**: capturile din `art/`; imaginile apar în locul filmului când FPS Boost e pornit. Ca să le schimbi, înlocuiește `art/fundal_1..4.webp` și rulează `python3 tools/make_backgrounds.py`.
 - **Logoul**: animațiile MayaCraft. Se schimbă singur după anotimp (iarnă, primăvară, vară, toamnă), la fel și particulele din fundal.

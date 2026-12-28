@@ -1,5 +1,7 @@
 package ro.mayacraft.client.desk;
 
+import static ro.mayacraft.client.core.Lang.t;
+
 import com.mojang.blaze3d.platform.InputConstants;
 import java.util.ArrayList;
 import java.util.List;
@@ -13,9 +15,9 @@ import ro.mayacraft.client.ui.Ui;
 
 /** O fereastra din birou. Ramane deschisa si dupa ce inchizi biroul. */
 abstract class Window {
-    static final int TITLE = 14;
-    static final int MIN_W = 220;
-    static final int MIN_H = 120;
+    static final int TITLE = 17;
+    static final int MIN_W = 240;
+    static final int MIN_H = 140;
 
     private record Dialog(String question, String yes, Field field, Consumer<String> done) {}
 
@@ -90,30 +92,28 @@ abstract class Window {
     }
 
     void requestClose() {
-        if (dirty()) ask("Închizi fără să salvezi?", "Închide", () -> Desk.close(this));
+        if (dirty()) ask(t("Închizi fără să salvezi?"), t("Închide"), () -> Desk.close(this));
         else Desk.close(this);
     }
 
     void draw(Paint p, boolean top, boolean glass) {
         hits = new ArrayList<>();
         p.hits = hits;
-        int alpha = glass ? 0xB0000000 : 0xF6000000;
-        p.g.fill(x + 2, y + 2, x + w + 3, y + h + 3, 0x50000000);
-        p.g.fill(x, y, x + w, y + h, top ? 0xFF56657F : Paint.EDGE);
-        p.g.fill(x + 1, y + 1, x + w - 1, y + TITLE, top ? 0xFF242C3F : Paint.BAR);
-        if (top) p.g.fill(x + 1, y + 1, x + w - 1, y + 2, Ui.GOLD);
-        Ui.icon(p.g, icon, x + 3, y + 3, 10);
-        p.text(title() + (dirty() ? " *" : ""), x + 16, y + 4, w - 70, top ? Ui.WHITE : Ui.MUTED);
-        int cx = x + w - 12;
-        cx = control(p, cx, "Închide fereastra", Ui.RED, false, this::requestClose);
-        cx = control(p, cx, "Mărește", Ui.GREEN, before != null, () -> Desk.maximize(this));
-        cx = control(p, cx, "Ascunde", Ui.GOLD, false, () -> minimized = true);
-        control(p, cx, "Ține pe ecran când joci", Paint.BLUE, pinned, () -> pinned = !pinned);
-        int bx = x + 1;
+        p.g.fill(x + 3, y + 3, x + w + 3, y + h + 3, 0x50000000);
+        p.container(x, y, w, h, glass ? 0xA0 : 0xFF);
+        p.icon(icon, x + 5, y + 4, 12);
+        p.text(title() + (dirty() ? " *" : ""), x + 20, y + 6, w - 76, top ? Paint.INK : 0xFF7A7A7A);
+        int cx = x + w - 16;
+        cx = control(p, cx, t("Închide fereastra"), 'x', false, this::requestClose);
+        cx = control(p, cx, t("Mărește"), '+', before != null, () -> Desk.maximize(this));
+        cx = control(p, cx, t("Ascunde"), '-', false, () -> minimized = true);
+        control(p, cx, t("Ține pe ecran când joci"), '.', pinned, () -> pinned = !pinned);
+        int bx = x + 5;
         int by = y + TITLE;
-        int bw = w - 2;
-        int bh = h - TITLE - 1;
-        p.g.fill(bx, by, bx + bw, by + bh, Paint.BODY & 0xFFFFFF | alpha);
+        int bw = w - 10;
+        int bh = h - TITLE - 6;
+        if (glass) p.g.fill(bx, by, bx + bw, by + bh, 0x90101014);
+        else p.slot(bx - 1, by - 1, bw + 2, bh + 2, Paint.BODY);
         p.g.enableScissor(bx, by, bx + bw, by + bh);
         boolean live = p.live;
         if (dialog != null) p.live = false;
@@ -121,15 +121,31 @@ abstract class Window {
         p.live = live;
         if (dialog != null) dialog(p, bx, by, bw, bh);
         p.g.disableScissor();
-        for (int i = 0; i < 3; i++) p.g.fill(x + w - 3 - 2 * i, y + h - 3, x + w - 2 - 2 * i, y + h - 2, Paint.DIM);
+        for (int i = 0; i < 3; i++) p.g.fill(x + w - 5 - 2 * i, y + h - 4, x + w - 4 - 2 * i, y + h - 3, Paint.INK);
     }
 
-    private int control(Paint p, int cx, String label, int color, boolean on, Runnable action) {
-        boolean hot = p.over(cx, y + 3, 9, 9);
-        p.box(cx, y + 4, 9, 7, hot || on ? color : color & 0xFFFFFF | 0x40000000, color);
+    private int control(Paint p, int cx, String label, char glyph, boolean on, Runnable action) {
+        int cy = y + 4;
+        boolean hot = p.over(cx, cy, 11, 11);
+        p.raised(cx, cy, 11, 11, on ? 0xFF3C8527 : glyph == 'x' && hot ? 0xFFA33A32 : 0xFF6C6C6C, hot, true);
+        int c = Ui.WHITE;
+        switch (glyph) {
+            case 'x' -> {
+                for (int i = 0; i < 5; i++) {
+                    p.g.fill(cx + 3 + i, cy + 3 + i, cx + 4 + i, cy + 4 + i, c);
+                    p.g.fill(cx + 7 - i, cy + 3 + i, cx + 8 - i, cy + 4 + i, c);
+                }
+            }
+            case '+' -> p.g.outline(cx + 3, cy + 3, 5, 5, c);
+            case '-' -> p.g.fill(cx + 3, cy + 6, cx + 8, cy + 7, c);
+            default -> {
+                p.g.fill(cx + 4, cy + 3, cx + 7, cy + 6, c);
+                p.g.fill(cx + 5, cy + 6, cx + 6, cy + 8, c);
+            }
+        }
         if (hot) p.tip = label;
-        p.hit(cx, y + 3, 9, 9, label, (e, twice) -> action.run());
-        return cx - 12;
+        p.hit(cx, cy, 11, 11, label, (e, twice) -> action.run());
+        return cx - 13;
     }
 
     private void dialog(Paint p, int bx, int by, int bw, int bh) {
@@ -142,7 +158,7 @@ abstract class Window {
         int dh = 34 + lines.size() * 10 + (d.field() == null ? 0 : 18);
         int dx = bx + (bw - dw) / 2;
         int dy = by + (bh - dh) / 2;
-        p.box(dx, dy, dw, dh, Paint.BAR, Ui.GOLD);
+        p.toast(dx, dy, dw, dh, Ui.GOLD);
         int ty = dy + 7;
         for (var l : lines) {
             p.g.text(p.font, l, dx + 8, ty, Ui.WHITE, false);
@@ -150,7 +166,7 @@ abstract class Window {
         }
         if (d.field() != null) d.field().draw(p, this, dx + 8, ty + 1, dw - 16, 14);
         int half = (dw - 20) / 2;
-        p.button("Renunță", null, dx + 8, dy + dh - 20, half, 14, Paint.EDGE, true, this::cancel);
+        p.button(t("Renunță"), null, dx + 8, dy + dh - 20, half, 14, Paint.EDGE, true, this::cancel);
         p.button(d.yes(), null, dx + 12 + half, dy + dh - 20, half, 14, Ui.GOLD, true, this::accept);
     }
 

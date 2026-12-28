@@ -69,8 +69,8 @@ class DeskTest {
     }
 
     @Test void colorsKeepEveryCharacter() {
-        for (String l : new String[] {"motd=\u00a7aSalut # nu", "# comentariu", "  - cheie: 'a: b' # c", "\"k\": [1, true, \"x\"],", "http://x.y/z", "", "\"neinchis", "\t x"}) {
-            for (String f : new String[] {"a.yml", "a.properties", "a.json", "fara"}) {
+        for (String l : new String[] {"motd=\u00a7aSalut # nu", "# comentariu", "  - cheie: 'a: b' # c", "\"k\": [1, true, \"x\"],", "http://x.y/z", "", "\"neinchis", "\t x", "[sectiune] # c", "int x = 0x1F; // 'a", "<a b=\"c\">&amp;</a> <!-- x"}) {
+            for (String f : new String[] {"a.yml", "a.properties", "a.json", "fara", "a.java", "a.py", "a.lua", "a.sh", "a.sk", "a.sql", "a.mcfunction", "a.xml", "a.toml"}) {
                 StringBuilder b = new StringBuilder();
                 Syntax.color(f, l).forEach(r -> b.append(r.text()));
                 assertEquals(l, b.toString());
@@ -79,6 +79,60 @@ class DeskTest {
         assertEquals("  b", Syntax.color("a.yml", "  b: 2").getFirst().text());
         assertNotEquals(Syntax.color("a.json", "\"k\": \"v\"").getFirst().rgb(), Syntax.color("a.json", "\"k\": \"v\"").getLast().rgb());
         assertTimeout(java.time.Duration.ofSeconds(2), () -> Syntax.color("a.yml", "\"\\".repeat(2000)));
+    }
+
+    private static int colorOf(String file, String line, String word) {
+        return Syntax.color(file, line).stream().filter(r -> r.text().equals(word)).findFirst().orElseThrow(() -> new AssertionError(word + " in " + line)).rgb();
+    }
+
+    @Test void colorsCode() {
+        int word = colorOf("a.java", "public class A {}", "class");
+        assertEquals(word, colorOf("a.py", "def x():", "def"));
+        assertEquals(word, colorOf("a.lua", "local a = 1", "local"));
+        assertEquals(word, colorOf("a.sk", "    send \"salut\" to player", "send"));
+        assertEquals(word, colorOf("a.sql", "select * FROM x", "FROM"));
+        assertEquals(word, colorOf("a.toml", "[mods.server]", "[mods.server]"));
+        int comment = colorOf("a.java", "x(); // if", "// if");
+        assertEquals(comment, colorOf("a.py", "x # if", "# if"));
+        assertEquals(comment, colorOf("a.lua", "x -- if", "-- if"));
+        assertTimeout(java.time.Duration.ofSeconds(2), () -> {
+            for (String f : new String[] {"a.java", "a.py", "a.sh", "a.sk", "a.sql", "a.xml", "a.toml"}) for (String s : new String[] {"\"\\", "/*", "<!--", " ", "[", "'"}) Syntax.color(f, s.repeat(2000));
+        });
+    }
+
+    @Test void everyTextIsTranslated() throws Exception {
+        for (var r : Lang.rows()) {
+            assertEquals(Lang.CODES.size(), r.size(), r.getFirst());
+            for (String s : r) for (String v : new String[] {"{0}", "{1}"}) assertEquals(r.getFirst().contains(v), s.contains(v), s);
+        }
+        var texts = java.util.regex.Pattern.compile("(?:\\bt\\(|new Field\\(|new PanelException\\(|\\.link\\(|\\blost\\(|(?:message|error) = |case \\d+ -> )\"([^\"]*[a-z][^\"]*)\"");
+        int seen = 0;
+        try (var files = java.nio.file.Files.walk(java.nio.file.Path.of("src/client/java/ro/mayacraft/client"))) {
+            for (var f : files.filter(f -> f.toString().contains("/desk/") || f.toString().matches(".*/Panel(Client|Socket)\\.java")).filter(f -> f.toString().endsWith(".java")).toList()) {
+                var m = texts.matcher(java.nio.file.Files.readString(f));
+                while (m.find()) {
+                    seen++;
+                    // Astea apar doar cand legi contul, in ecranul Host.
+                    if (m.group(1).matches("Adresa panelului.*|Cheia API lipsește.*|Panelul trebuie.*|ID de server.*")) continue;
+                    assertTrue(Lang.known(m.group(1)), f + ": lipseste din birou.txt: " + m.group(1));
+                }
+            }
+        }
+        assertTrue(seen > 90, "texte gasite: " + seen);
+    }
+
+    @Test void translates() {
+        try {
+            Lang.use("en");
+            assertEquals("Delete a{1}.txt", Lang.t("Șterge {0}", "a{1}.txt"));
+            assertEquals("Line 3, column 7", Lang.t("Rând {0}, coloana {1}", 3, 7));
+            assertEquals("Panel error: 500", Lang.error("Eroare de la panel: 500"));
+            assertEquals("Ceva necunoscut", Lang.error("Ceva necunoscut"));
+            Lang.use("nu exista");
+            assertEquals("ro", Lang.code());
+        } finally {
+            Lang.use("ro");
+        }
     }
 
     @Test void readsPlayersFromConsole() {

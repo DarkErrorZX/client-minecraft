@@ -1,5 +1,7 @@
 package ro.mayacraft.client.desk;
 
+import static ro.mayacraft.client.core.Lang.t;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -15,6 +17,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ResolvableProfile;
 import ro.mayacraft.client.MayaCraftClient;
+import ro.mayacraft.client.core.Lang;
 import ro.mayacraft.client.core.Module;
 import ro.mayacraft.client.core.PanelClient;
 import ro.mayacraft.client.core.PanelSocket;
@@ -43,13 +46,13 @@ final class PlayersWindow extends Window implements PanelSocket.Listener {
     private Slot[] items = new Slot[36];
 
     PlayersWindow(PanelClient client, PanelClient.Server server) {
-        super(client, server, "players");
+        super(client, server, "item/totem_of_undying");
         socket = new PanelSocket(client, server.id(), this);
     }
 
     @Override
     String title() {
-        return "Jucători: " + server.name();
+        return t("Jucători: {0}", server.name());
     }
 
     @Override
@@ -87,7 +90,7 @@ final class PlayersWindow extends Window implements PanelSocket.Listener {
     private void run(String command) {
         if (!PlayerLog.valid(selected) || !ready) return;
         socket.command(command.replace("{}", selected));
-        Desk.toast("Trimis: " + command.replace("{}", selected), false);
+        Desk.toast(t("Trimis: {0}", command.replace("{}", selected)), false);
     }
 
     @Override
@@ -105,7 +108,7 @@ final class PlayersWindow extends Window implements PanelSocket.Listener {
     void body(Paint p, int x, int y, int w, int h) {
         int lw = Math.min(120, w / 3);
         search.draw(p, this, x, y, lw - 18, 15);
-        p.tool("restart", "Reîncarcă lista", x + lw - 16, y, 15, Paint.EDGE, ready, () -> socket.command("list"));
+        p.tool("restart", t("Reîncarcă lista"), x + lw - 16, y, 15, ready, () -> socket.command("list"));
         String need = search.get().strip().toLowerCase(Locale.ROOT);
         List<String> all = new ArrayList<>(log.names());
         all.removeIf(n -> !n.toLowerCase(Locale.ROOT).contains(need));
@@ -120,12 +123,12 @@ final class PlayersWindow extends Window implements PanelSocket.Listener {
             p.text(n, x + 15, ry + 3, lw - 18, on ? Ui.GOLD : Ui.WHITE);
             p.hit(x, ry, lw, ROW - 2, "Jucător " + n, (e, twice) -> selected = n);
         }
-        p.text(error.isEmpty() ? log.names().size() + (log.max() > 0 ? "/" + log.max() : "") + " online" : error, x + 1, y + h - 8, lw, error.isEmpty() ? Ui.GREEN : Ui.RED);
+        p.text(error.isEmpty() ? log.names().size() + (log.max() > 0 ? "/" + log.max() : "") + " online" : Lang.error(error), x + 1, y + h - 8, lw, error.isEmpty() ? Ui.GREEN : Ui.RED);
         int dx = x + lw + 6;
         int dw = w - lw - 6;
         p.g.fill(dx - 3, y, dx - 2, y + h, Paint.EDGE);
         if (!log.names().contains(selected)) {
-            p.text(log.names().isEmpty() ? "Nu e nimeni pe server." : "Alege un jucător.", dx + 4, y + 6, dw - 8, Ui.MUTED);
+            p.text(log.names().isEmpty() ? t("Nu e nimeni pe server.") : t("Alege un jucător."), dx + 4, y + 6, dw - 8, Ui.MUTED);
             return;
         }
         details(p, dx, y, dw, h);
@@ -136,40 +139,38 @@ final class PlayersWindow extends Window implements PanelSocket.Listener {
         face(p, selected, x + 2, y, 24);
         p.text(selected, x + 32, y + 2, w - 110, Ui.GOLD);
         int mode = (int) number(d, "playerGameType", -1);
-        p.text(mode >= 0 && mode < 4 ? MODES[mode] : "Apasă pe Citește date", x + 32, y + 13, w - 110, Ui.MUTED);
-        p.button("Citește date", "restart", x + w - 82, y + 3, 82, 15, Paint.BLUE, ready, () -> log.ask(selected, KEYS).forEach(socket::command));
-        int cy = y + 29;
-        int cw = (w - 6) / 3;
-        meter(p, x, cy, cw, number(d, "Health", 0) / 20, Ui.RED, "Viață " + shown(d, "Health"));
-        meter(p, x + cw + 3, cy, cw, number(d, "foodLevel", 0) / 20, Ui.GOLD, "Foame " + shown(d, "foodLevel"));
-        meter(p, x + 2 * cw + 6, cy, cw, 0, Ui.GREEN, "Nivel " + shown(d, "XpLevel"));
+        p.text(mode >= 0 && mode < 4 ? MODES[mode] : t("Apasă pe Citește date"), x + 32, y + 13, w - 110, Ui.MUTED);
+        p.button(t("Citește date"), "restart", x + w - 100, y + 3, 100, 16, Paint.BLUE, ready, () -> log.ask(selected, KEYS).forEach(socket::command));
+        int cy = y + 28;
+        hearts(p, x + 2, cy, "heart/", number(d, "Health", 0), t("Viață {0}", shown(d, "Health")));
+        hearts(p, x + 90, cy, "food_", number(d, "foodLevel", 0), t("Foame {0}", shown(d, "foodLevel")));
+        if (w > 220) p.text(t("Nivel {0}", shown(d, "XpLevel")), x + 180, cy + 1, w - 182, 0xFF80FF20);
         boolean hide = MayaCraftClient.config().on(Module.STREAMER);
         String pos = d.getOrDefault("Pos", "").replaceAll("(-?\\d+)(?:\\.\\d+)?d", "$1").replaceAll("[\\[\\],]", "");
         String world = d.getOrDefault("Dimension", "").replaceAll("\"|minecraft:", "");
-        p.text(pos.isEmpty() ? "" : world + "  " + (hide ? "poziție ascunsă" : pos), x + 1, cy + 14, w - 2, Ui.MUTED);
+        p.text(pos.isEmpty() ? "" : world + "  " + (hide ? t("poziție ascunsă") : pos), x + 2, cy + 12, w - 4, Ui.MUTED);
 
         inventory(d.getOrDefault("Inventory", ""));
-        int size = 14;
+        int size = 18;
         int gx = x + (w - 9 * size) / 2;
-        int gy = cy + 26;
+        int gy = cy + 24;
         for (int i = 0; i < 36; i++) {
             // Sloturile 0-8 sunt bara de jos, ca in joc.
             int col = i % 9;
             int row = i < 9 ? 3 : i / 9 - 1;
             int sx = gx + col * size;
             int sy = gy + row * size + (i < 9 ? 3 : 0);
-            p.box(sx, sy, size, size, Paint.FIELD, Paint.EDGE);
+            p.slot(sx, sy, size, size, p.over(sx, sy, size, size) ? 0xFFB5B5B5 : Paint.SLOT);
             Slot s = items[i];
             if (s == null) continue;
             p.g.pose().pushMatrix();
             p.g.pose().translate(sx + 1, sy + 1);
-            p.g.pose().scale(0.75f, 0.75f);
             if (s.stack() != null) p.g.item(s.stack(), 0, 0);
             else Ui.image(p.g, s.texture(), 0, 0, 16, 16, 16, 16);
             p.g.pose().popMatrix();
             if (s.count() > 1) {
                 String n = String.valueOf(s.count());
-                p.g.text(p.font, n, sx + size - p.font.width(n), sy + size - 8, Ui.WHITE);
+                p.g.text(p.font, n, sx + size - p.font.width(n), sy + size - 9, Ui.WHITE);
             }
             String label = s.name() + (s.count() > 1 ? " x" + s.count() : "");
             if (p.over(sx, sy, size, size)) p.tip = label;
@@ -179,22 +180,31 @@ final class PlayersWindow extends Window implements PanelSocket.Listener {
         Minecraft mc = Minecraft.getInstance();
         String me = mc.getUser().getName();
         boolean here = mc.player != null && log.names().contains(me) && !me.equals(selected);
-        int by = gy + 4 * size + 9;
+        int by = gy + 4 * size + 7;
         int bw = (w - 6) / 3;
         p.button("Creative", null, x, by, bw, 14, Paint.EDGE, ready, () -> run("gamemode creative {}"));
         p.button("Survival", null, x + bw + 3, by, bw, 14, Paint.EDGE, ready, () -> run("gamemode survival {}"));
-        p.button("Adu la mine", null, x + 2 * bw + 6, by, bw, 14, Paint.BLUE, ready && here, () -> run("tp {} " + me));
-        p.button("Dă OP", null, x, by + 17, bw, 14, Ui.GOLD, ready, () -> ask("Dai drepturi de operator lui " + selected + "?", "Dă OP", () -> run("op {}")));
-        p.button("Scoate OP", null, x + bw + 3, by + 17, bw, 14, Paint.EDGE, ready, () -> run("deop {}"));
-        p.button("Vindecă", null, x + 2 * bw + 6, by + 17, bw, 14, Ui.GREEN, ready, () -> run("effect give {} minecraft:instant_health 1 10"));
-        p.button("Kick", null, x, by + 34, bw, 14, Ui.RED, ready, () -> prompt("Motiv pentru kick (poate fi gol)", "Kick", "", why -> run("kick {} " + why)));
-        p.button("Ban", null, x + bw + 3, by + 34, bw, 14, Ui.RED, ready, () -> prompt("Motiv pentru ban (poate fi gol)", "Ban", "", why -> run("ban {} " + why)));
+        p.button(t("Adu la mine"), null, x + 2 * bw + 6, by, bw, 14, Paint.BLUE, ready && here, () -> run("tp {} " + me));
+        p.button(t("Dă OP"), null, x, by + 17, bw, 14, Ui.GOLD, ready, () -> ask(t("Dai drepturi de operator lui {0}?", selected), t("Dă OP"), () -> run("op {}")));
+        p.button(t("Scoate OP"), null, x + bw + 3, by + 17, bw, 14, Paint.EDGE, ready, () -> run("deop {}"));
+        p.button(t("Vindecă"), null, x + 2 * bw + 6, by + 17, bw, 14, Ui.GREEN, ready, () -> run("effect give {} minecraft:instant_health 1 10"));
+        p.button("Kick", null, x, by + 34, bw, 14, Ui.RED, ready, () -> prompt(t("Motiv pentru kick (poate fi gol)"), "Kick", "", why -> run("kick {} " + why)));
+        p.button("Ban", null, x + bw + 3, by + 34, bw, 14, Ui.RED, ready, () -> prompt(t("Motiv pentru ban (poate fi gol)"), "Ban", "", why -> run("ban {} " + why)));
     }
 
-    private static void meter(Paint p, int x, int y, int w, double k, int color, String label) {
-        p.g.fill(x, y, x + w, y + 11, Paint.FIELD);
-        p.g.fill(x, y, x + (int) (w * Math.clamp(k, 0, 1)), y + 11, color & 0xFFFFFF | 0x68000000);
-        p.text(label, x + 3, y + 2, w - 6, Ui.WHITE);
+    /** Inimi sau pulpe, cu texturile jocului; 20 de puncte inseamna 10 bucati. */
+    private static void hearts(Paint p, int x, int y, String kind, double value, String label) {
+        int points = (int) Math.ceil(value);
+        boolean heart = kind.equals("heart/");
+        for (int i = 0; i < 10; i++) {
+            sprite(p, kind + (heart ? "container" : "empty"), x + i * 8, y);
+            if (points > 2 * i) sprite(p, kind + (points > 2 * i + 1 ? "full" : "half"), x + i * 8, y);
+        }
+        if (p.over(x, y, 82, 9)) p.tip = label;
+    }
+
+    private static void sprite(Paint p, String name, int x, int y) {
+        Ui.image(p.g, Identifier.withDefaultNamespace("textures/gui/sprites/hud/" + name + ".png"), x, y, 9, 9, 9, 9);
     }
 
     private static double number(Map<String, String> d, String key, double fallback) {
@@ -237,7 +247,7 @@ final class PlayersWindow extends Window implements PanelSocket.Listener {
             }
         } catch (Exception e) {
             MayaCraftClient.LOG.warn("Inventar necitit", e);
-            Desk.toast("Inventarul nu a putut fi citit.", true);
+            Desk.toast(t("Inventarul nu a putut fi citit."), true);
         }
     }
 }

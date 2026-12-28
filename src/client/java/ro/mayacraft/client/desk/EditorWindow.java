@@ -1,5 +1,7 @@
 package ro.mayacraft.client.desk;
 
+import static ro.mayacraft.client.core.Lang.t;
+
 import com.mojang.blaze3d.platform.InputConstants;
 import java.util.ArrayList;
 import java.util.List;
@@ -10,6 +12,7 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.util.FormattedCharSequence;
 import ro.mayacraft.client.Host;
 import ro.mayacraft.client.core.Ansi;
+import ro.mayacraft.client.core.Lang;
 import ro.mayacraft.client.core.PanelClient;
 import ro.mayacraft.client.core.Syntax;
 import ro.mayacraft.client.core.TextBuffer;
@@ -37,7 +40,7 @@ final class EditorWindow extends Window {
     private int textW = 100;
 
     EditorWindow(PanelClient client, PanelClient.Server server, String path) {
-        super(client, server, "file");
+        super(client, server, "item/writable_book");
         this.path = path;
         this.file = path.substring(path.lastIndexOf('/') + 1);
         load();
@@ -71,10 +74,10 @@ final class EditorWindow extends Window {
             busy = false;
             message = "";
             if (now.equals(original)) write();
-            else ask("Fișierul s-a schimbat pe server între timp. Îl înlocuiești cu varianta ta?", "Înlocuiește", this::write);
+            else ask(t("Fișierul s-a schimbat pe server între timp. Îl înlocuiești cu varianta ta?"), t("Înlocuiește"), this::write);
         }, why -> {
             busy = false;
-            message = "Nu s-a salvat: " + why;
+            message = t("Nu s-a salvat: {0}", Lang.error(why));
             Desk.toast(message, true);
         });
     }
@@ -92,16 +95,16 @@ final class EditorWindow extends Window {
             original = now;
             savedVersion = version;
             message = "";
-            Desk.toast("Salvat: " + title(), false);
+            Desk.toast(t("Salvat: {0}", title()), false);
         }, why -> {
             busy = false;
-            message = "Nu s-a salvat: " + why;
+            message = t("Nu s-a salvat: {0}", Lang.error(why));
             Desk.toast(message, true);
         });
     }
 
     private void find() {
-        if (text != null && !text.find(search.get())) Desk.toast("Nu am găsit textul.", true);
+        if (text != null && !text.find(search.get())) Desk.toast(t("Nu am găsit textul."), true);
         reveal();
     }
 
@@ -217,15 +220,15 @@ final class EditorWindow extends Window {
     @Override
     void body(Paint p, int x, int y, int w, int h) {
         Font font = p.font;
-        p.button("Salvează", "save", x, y, 70, 16, Ui.GREEN, dirty() && !busy, this::save);
+        p.button(t("Salvează"), "save", x, y, 84, 18, Ui.GREEN, dirty() && !busy, this::save);
         int sw = Math.min(140, w / 3);
-        search.draw(p, this, x + w - sw, y, sw, 16);
-        p.g.text(font, PanelTexts.end(font, path, w - sw - 84), x + 76, y + 4, Paint.DIM, false);
-        int top = y + 19;
+        search.draw(p, this, x + w - sw, y + 1, sw, 16);
+        p.g.text(font, PanelTexts.end(font, path, w - sw - 96), x + 89, y + 5, Paint.DIM, false);
+        int top = y + 21;
         int bottom = y + h - 12;
-        p.g.fill(x, top, x + w, bottom, 0xB0080B12);
+        p.g.fill(x, top, x + w, bottom, 0xFF08080A);
         if (text == null) {
-            p.text(message, x + 6, top + 6, w - 12, Ui.MUTED);
+            p.text(Lang.error(message), x + 6, top + 6, w - 12, Ui.MUTED);
             return;
         }
         int gutter = font.width(String.valueOf(text.size())) + 8;
@@ -234,7 +237,7 @@ final class EditorWindow extends Window {
         textX = x + gutter + 3;
         textY = top + 2;
         textW = w - gutter - 8;
-        p.g.fill(x, top, x + gutter, bottom, 0xFF10141D);
+        p.g.fill(x, top, x + gutter, bottom, 0xFF232328);
         p.hit(x, top, w, bottom - top, "Text", (e, twice) -> {
             cursorTo(e.x(), e.y(), e.hasShiftDown());
             if (twice) word();
@@ -272,9 +275,9 @@ final class EditorWindow extends Window {
         }
         p.g.disableScissor();
         p.scrollbar(x + w - 3, top, bottom - top, first, visible, text.size());
-        String pos = "Rând " + (text.row() + 1) + ", coloana " + (text.col() + 1);
+        String pos = t("Rând {0}, coloana {1}", text.row() + 1, text.col() + 1);
         p.g.text(font, pos, x + w - font.width(pos), y + h - 8, Paint.DIM, false);
-        p.text(message.isEmpty() ? dirty() ? "Nesalvat. Ctrl+S salvează." : "Salvat pe server." : message, x + 1, y + h - 8, w - font.width(pos) - 10, dirty() ? Ui.GOLD : Paint.DIM);
+        p.text(message.isEmpty() ? dirty() ? t("Nesalvat. Ctrl+S salvează.") : t("Salvat pe server.") : t(message), x + 1, y + h - 8, w - font.width(pos) - 10, dirty() ? Ui.GOLD : Paint.DIM);
     }
 
     private void word() {

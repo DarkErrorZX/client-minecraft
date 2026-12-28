@@ -26,6 +26,7 @@ public final class ClientConfig {
         String serverName = "MayaCraft";
         String serverAddress = "";
         int deskScale;
+        String deskLanguage;
         Map<String, ModuleState> modules = new LinkedHashMap<>();
         Map<String, String> boostBackup = new LinkedHashMap<>();
         Map<String, HostList.Entry> hostServers = new LinkedHashMap<>();
@@ -38,6 +39,8 @@ public final class ClientConfig {
     public String serverAddress = "";
     /** Pixeli pe punct in Birou; 0 = se alege singur. */
     public int deskScale;
+    /** Limba Biroului, din Lang.CODES. */
+    public String deskLanguage = "ro";
 
     /** Setarile grafice dinainte de FPS Boost; gol cand este oprit. */
     public final Map<String, String> boostBackup = new LinkedHashMap<>();
@@ -70,6 +73,7 @@ public final class ClientConfig {
         if (data == null) data = new Data();
         if (data.serverName != null) config.serverName = data.serverName;
         if (data.serverAddress != null) config.serverAddress = data.serverAddress;
+        if (data.deskLanguage != null && Lang.CODES.contains(data.deskLanguage)) config.deskLanguage = data.deskLanguage;
         config.deskScale = Math.clamp(data.deskScale, 0, 16);
         if (data.boostBackup != null) config.boostBackup.putAll(data.boostBackup);
         if (data.hostServers != null) config.hostServers.putAll(data.hostServers);
@@ -123,6 +127,7 @@ public final class ClientConfig {
         data.serverName = serverName;
         data.serverAddress = serverAddress;
         data.deskScale = deskScale;
+        data.deskLanguage = deskLanguage;
         data.boostBackup = boostBackup;
         data.hostServers = hostServers;
         data.hostShow = hostShow;

@@ -184,6 +184,20 @@ public final class ClientTest implements FabricClientGameTest {
         press(c, "Ascunde", 1);
         press(c, "Server MayaCraft Lobby", 1);
         shot(c, "05k-birou");
+        press(c, "RO", 1);
+        shot(c, "05n-limbi");
+        press(c, "Русский", 1);
+        press(c, "Fereastra Консоль: MayaCraft Survival", 1);
+        shot(c, "05o-rusa");
+        press(c, "RU", 1);
+        press(c, "English", 1);
+        check(MayaCraftClient.config().deskLanguage.equals("en"), "limba nu s-a salvat");
+        press(c, "Players", 1);
+        shot(c, "05p-engleza");
+        press(c, "Close window", 1);
+        press(c, "EN", 1);
+        press(c, "Română", 1);
+        press(c, "Ascunde", 1);
         press(c, "Fereastra Consolă: MayaCraft Survival", 1);
         press(c, "Ține pe ecran când joci", 1);
     }

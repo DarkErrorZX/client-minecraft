@@ -1,5 +1,7 @@
 package ro.mayacraft.client.desk;
 
+import static ro.mayacraft.client.core.Lang.t;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
@@ -9,6 +11,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import ro.mayacraft.client.Host;
 import ro.mayacraft.client.MayaCraftClient;
+import ro.mayacraft.client.core.Lang;
 import ro.mayacraft.client.core.PanelClient;
 import ro.mayacraft.client.ui.HostScreen;
 
@@ -70,7 +73,7 @@ public final class Desk {
         n.w = Math.min(w, width() - 8);
         n.h = Math.min(h, height() - DeskScreen.TASKBAR - 8);
         int step = WINDOWS.size() % 6 * 14;
-        n.x = Math.min(82 + step, width() - n.w - 4);
+        n.x = Math.min(86 + step, width() - n.w - 4);
         n.y = Math.min(10 + step, height() - DeskScreen.TASKBAR - n.h - 4);
         WINDOWS.add(n);
     }
@@ -80,19 +83,19 @@ public final class Desk {
     }
 
     public static void console(PanelClient.Server s) {
-        show(w -> same(w, ConsoleWindow.class, s), () -> new ConsoleWindow(Host.client(), s), 430, 250);
+        show(w -> same(w, ConsoleWindow.class, s), () -> new ConsoleWindow(Host.client(), s), 450, 262);
     }
 
     static void files(PanelClient.Server s) {
-        show(w -> same(w, FilesWindow.class, s), () -> new FilesWindow(Host.client(), s), 390, 240);
+        show(w -> same(w, FilesWindow.class, s), () -> new FilesWindow(Host.client(), s), 410, 266);
     }
 
     static void players(PanelClient.Server s) {
-        show(w -> same(w, PlayersWindow.class, s), () -> new PlayersWindow(Host.client(), s), 390, 240);
+        show(w -> same(w, PlayersWindow.class, s), () -> new PlayersWindow(Host.client(), s), 410, 266);
     }
 
     static void edit(PanelClient.Server s, String path) {
-        show(w -> same(w, EditorWindow.class, s) && ((EditorWindow) w).path.equals(path), () -> new EditorWindow(Host.client(), s, path), 420, 250);
+        show(w -> same(w, EditorWindow.class, s) && ((EditorWindow) w).path.equals(path), () -> new EditorWindow(Host.client(), s, path), 440, 262);
     }
 
     /** Editorul deschis pentru calea asta sau pentru ceva din folderul ei. */
@@ -150,13 +153,13 @@ public final class Desk {
             c.power(s.id(), p);
             return true;
         }, ok -> {
-            toast(s.name() + ": " + switch (p) {
-                case START -> "pornește";
-                case STOP -> "se oprește";
-                case RESTART -> "repornește";
+            toast(switch (p) {
+                case START -> t("{0}: pornește", s.name());
+                case STOP -> t("{0}: se oprește", s.name());
+                case RESTART -> t("{0}: repornește", s.name());
             }, false);
             Host.refreshStats(true);
-        }, why -> toast(why, true));
+        }, why -> toast(Lang.error(why), true));
     }
 
     public static boolean dirty() {
