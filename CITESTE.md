@@ -5,7 +5,7 @@ Client pentru Minecraft Java 26.4.1 (Fabric). **Nu este un produs oficial Minecr
 ## Instalare
 
 1. Instalează [Modrinth App](https://modrinth.com/app) sau [Prism Launcher](https://prismlauncher.org) și intră cu contul tău Microsoft.
-2. Importă `MayaCraft-Client-2.5.0.mrpack` (în Modrinth App: **+ → From file**; în Prism: **Add Instance → Import**).
+2. Importă `MayaCraft-Client-2.5.1.mrpack` (în Modrinth App: **+ → From file**; în Prism: **Add Instance → Import**).
 3. Pornește instanța. Launcherul descarcă singur Fabric și modurile de optimizare.
 
 Minecraft 26.4.1 cere Java 25; launcherul o descarcă de obicei singur. Varianta pentru Minecraft 1.21.11 a rămas în [commitul 1.2.0](https://github.com/DarkErrorZX/client-minecraft/tree/d6bac7e).
@@ -90,7 +90,7 @@ Ai nevoie de JDK 25.
 Jarul apare în `build/libs`. Pachetul `.mrpack` se face apoi cu:
 
 ```bash
-mkdir -p dist && python3 tools/pack.py tools/moduri.json build/libs/mayacraft-client-2.5.0.jar dist/MayaCraft-Client-2.5.0.mrpack
+mkdir -p dist && python3 tools/pack.py tools/moduri.json build/libs/mayacraft-client-2.5.1.jar dist/MayaCraft-Client-2.5.1.mrpack
 ```
 Testul care pornește jocul și încearcă toate ecranele:
 
@@ -104,6 +104,6 @@ Testul care pornește jocul și încearcă toate ecranele:
 - **Origin Realms**: iconițele din `assets/mayacraft/textures/gui/icons`. Păstrează acordul lor scris și asigură-te că acoperă și clientul distribuit, nu doar site-ul.
 - **Limbile clientului**: `assets/mayacraft/limbi/texte.txt`, un rând de text pe linie și o coloană pentru fiecare limbă. Limba se alege din bara de sus a meniului sau din bara de jos a Biroului.
 - **Fundalul animat**: `assets/mayacraft/clip/meniu.mjpg`. Îl schimbi cu `sh tools/make_clip.sh clip.mp4` (cere ffmpeg).
-- **Imaginile de rezervă și cardurile**: capturile din `art/`; imaginile apar în locul filmului când FPS Boost e pornit. Ca să le schimbi, înlocuiește `art/fundal_1..4.webp` și rulează `python3 tools/make_backgrounds.py`.
+- **Imaginile de rezervă și cardurile**: capturile din `art/`; imaginile apar în locul filmului doar dacă acesta nu poate fi redat. Ca să le schimbi, înlocuiește `art/fundal_1..4.webp` și rulează `python3 tools/make_backgrounds.py`.
 - **Logoul**: animațiile MayaCraft. Se schimbă singur după anotimp (iarnă, primăvară, vară, toamnă), la fel și particulele din fundal.
 - Inventarul, cufărul, craftingul, cuptorul și hotbarul sunt desenate pentru acest proiect.

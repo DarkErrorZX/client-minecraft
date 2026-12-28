@@ -225,6 +225,8 @@ public final class ClientTest implements FabricClientGameTest {
         c.getInput().pressKey(InputConstants.KEY_DOWN);
         c.getInput().pressKey(InputConstants.KEY_END);
         for (int i = 0; i < 4; i++) c.getInput().pressKey(InputConstants.KEY_BACKSPACE);
+        // typeChars ocoleste sistemul de operare: verificam si ca fereastra chiar primeste litere.
+        check(c.computeOnClient(mc -> org.lwjgl.sdl.SDLKeyboard.SDL_TextInputActive(mc.getWindow().handle())), "editorul nu cere litere de la tastatura");
         c.getInput().typeChars("hard");
         shot(c, "05f-editor");
         // Serverul schimba fisierul intre timp: trebuie sa intrebe inainte.
@@ -338,7 +340,8 @@ public final class ClientTest implements FabricClientGameTest {
         c.runOnClient(mc -> MayaCraftClient.config().get(Module.BOOST).enabled = true);
         int stopped = c.computeOnClient(mc -> Clip.uploads());
         shot(c, "01c-meniu-boost");
-        check(Clip.uploads() <= stopped + 1, "filmul merge si cu FPS Boost");
+        c.waitTicks(60);
+        check(Clip.uploads() > stopped + 5, "filmul se opreste cu FPS Boost");
         c.runOnClient(mc -> MayaCraftClient.config().get(Module.BOOST).enabled = false);
 
         click(c, "Noutăți");

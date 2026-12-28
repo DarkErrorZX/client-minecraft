@@ -191,6 +191,11 @@ final class ConsoleWindow extends Window implements PanelSocket.Listener {
     }
 
     @Override
+    boolean writes() {
+        return true;
+    }
+
+    @Override
     void typed(String s) {
         focus(input);
         input.box.insertText(s);

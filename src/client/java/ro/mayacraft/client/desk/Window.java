@@ -57,6 +57,11 @@ abstract class Window {
 
     void typed(String s) {}
 
+    /** Primeste litere si fara un camp activ. Jocul le trimite doar daca le cere cineva. */
+    boolean writes() {
+        return false;
+    }
+
     void drag(double mx, double my) {}
 
     void dispose() {}

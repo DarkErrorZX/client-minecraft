@@ -162,6 +162,11 @@ final class EditorWindow extends Window {
     }
 
     @Override
+    boolean writes() {
+        return text != null;
+    }
+
+    @Override
     void typed(String s) {
         if (text == null) return;
         text.insert(s);

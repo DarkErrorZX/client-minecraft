@@ -35,7 +35,9 @@ public final class Clip {
     private static volatile List<int[]> frames = List.of();
     private static volatile Frame ready;
     private static volatile boolean busy;
-    private static volatile boolean failed;
+    private static final int MAX_FAILS = 5;
+    /** Un cadru gresit se sare; dupa cateva renuntam la film. */
+    private static volatile int fails;
     private static GpuTexture texture;
     private static GpuTextureView view;
     private static long started;
@@ -46,7 +48,7 @@ public final class Clip {
 
     /** False daca filmul nu poate fi redat; atunci raman imaginile. */
     static boolean draw(GuiGraphicsExtractor g, int w, int h, float mx, float my) {
-        if (failed) return false;
+        if (fails >= MAX_FAILS) return false;
         long now = System.nanoTime();
         if (started == 0) started = now;
         Frame f = ready;
@@ -99,9 +101,10 @@ public final class Clip {
             } finally {
                 MemoryUtil.memFree(jpeg);
             }
-        } catch (IOException | RuntimeException e) {
-            failed = true;
-            MayaCraftClient.LOG.warn("Fundalul animat nu poate fi redat, raman imaginile", e);
+        } catch (IOException | RuntimeException | LinkageError | OutOfMemoryError e) {
+            fails++;
+            busy = false;
+            MayaCraftClient.LOG.warn("Un cadru din fundalul animat nu poate fi redat ({} din {})", fails, MAX_FAILS, e);
         }
     }
 

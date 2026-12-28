@@ -46,6 +46,11 @@ public final class DeskScreen extends MayaScreen {
     }
 
     @Override
+    public void removed() {
+        minecraft.textInputManager().stopTextInput(this);
+    }
+
+    @Override
     public void tick() {
         Host.refresh();
         Host.refreshStats(false);
@@ -59,6 +64,10 @@ public final class DeskScreen extends MayaScreen {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor g) {
+        // Campurile cer si opresc singure literele; aici le cerem pentru editor si consola, cand niciun camp nu este activ.
+        Window writer = Desk.top();
+        if (writer != null && writer.writes() && !writer.typing()) minecraft.textInputManager().startTextInput(this);
+        else minecraft.textInputManager().stopTextInput(this);
         float f = Desk.factor();
         int mx = (int) (g.mouseX() / f);
         int my = (int) (g.mouseY() / f);
