@@ -7,6 +7,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.screens.ConfirmLinkScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import net.minecraft.client.gui.screens.multiplayer.SafetyScreen;
@@ -17,6 +18,7 @@ import ro.mayacraft.client.ServerStatus;
 import ro.mayacraft.client.core.Anim;
 import ro.mayacraft.client.core.Lang;
 import ro.mayacraft.client.core.Season;
+import ro.mayacraft.client.core.Social;
 import ro.mayacraft.client.desk.Desk;
 
 /** Continutul meniului principal; TitleScreenMixin il pune peste ecranul de titlu original. */
@@ -83,6 +85,12 @@ public final class MainMenu {
             int tw = words ? mc.font.width(Lang.t(t.text())) + 29 : 22;
             add.accept(new MayaButton(x, 11, tw, words ? 20 : 22, t.text(), t.icon(), MayaButton.Style.LINK, t.action()));
             x += tw;
+        }
+        List<Social> social = Social.of(MayaCraftClient.setting("social"));
+        int n = Math.min(6, social.size());
+        for (int i = 0; i < n; i++) {
+            Social s = social.get(i);
+            add.accept(new MayaButton(screen.width - 6 - (n - i) * 22, screen.height - 40, 22, 22, s.name(), s.icon(), MayaButton.Style.LINK, () -> ConfirmLinkScreen.confirmLinkNow(screen, s.url())));
         }
         ServerStatus.refresh();
     }

@@ -5,7 +5,7 @@
   "entrypoints": {"client": ["ro.mayacraft.client.MayaCraftClient"]},
   "mixins": [{"config": "mayacraft.client.mixins.json", "environment": "client"}],
   "custom": {
-    "mayacraft:server": "${server}", "mayacraft:panel": "${panel}",
+    "mayacraft:server": "${server}", "mayacraft:panel": "${panel}", "mayacraft:social": "${social}",
     "mayacraft:discord": "${discord}", "mayacraft:discord_server": "${discord_server}", "mayacraft:discord_host": "${discord_host}"
   },
   "depends": {"fabricloader": ">=0.17.3", "minecraft": "~26.4.1", "java": ">=25", "fabric-api": "*"}

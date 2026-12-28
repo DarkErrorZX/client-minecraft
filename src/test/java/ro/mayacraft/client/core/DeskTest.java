@@ -184,4 +184,12 @@ class DeskTest {
             assertThrows(java.io.IOException.class, () -> c.list("../x", "/"));
         }
     }
+
+    @Test
+    void picksSocialIcons() {
+        var all = Social.of("https://mayacraft.biz, https://discord.gg/abc,http://nesigur.ro,,javascript:alert(1),https://www.youtube.com/@a,https://notx.com,https://a@rau.ro");
+        assertEquals(java.util.List.of("social_domain", "social_discord", "social_youtube", "social_domain"), all.stream().map(Social::icon).toList());
+        for (var s : all) assertTrue(java.nio.file.Files.exists(java.nio.file.Path.of("src/main/resources/assets/mayacraft/textures/gui/icons/" + s.icon() + ".png")));
+        assertEquals("mayacraft.biz", all.getFirst().name());
+    }
 }
