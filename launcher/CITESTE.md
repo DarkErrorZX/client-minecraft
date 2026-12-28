@@ -4,22 +4,22 @@ Program nativ de Windows (Rust, fără browser înăuntru). Descarcă Minecraft,
 
 ## Pentru jucători
 
-1. Rulează `MayaCraft-Launcher-Setup-1.0.0.exe`. Nu cere drepturi de administrator.
-2. Apasă **INSTALEAZĂ**.
-3. În Minecraft Launcher alege profilul **MayaCraft** și apasă **Play**.
+1. Rulează `MayaCraft-Launcher-Setup-1.1.0.exe`. Nu cere drepturi de administrator.
+2. Apasă **CONECTEAZĂ-TE** și intră cu contul Microsoft în browser.
+3. Apasă **INSTALEAZĂ**. Jocul se descarcă și pornește singur; nu trebuie alt launcher.
 
 Trebuie un cont cu Minecraft: Java Edition cumpărat. Kitul nu este semnat, așa că Windows poate arăta „Windows v-a protejat computerul”.
 
 Jocul stă în `%APPDATA%\MayaCraft Launcher`. Dezinstalarea lasă acolo lumile și setările.
 
-## Pornire directă, cu cont Microsoft în launcher
+## Aplicația Microsoft
 
-Fără un ID de aplicație Microsoft, launcherul pune profilul în Minecraft Launcher și îl deschide. Ca să pornească jocul singur:
+Conectarea folosește ID-ul din `CLIENT_ID` (`src/app.rs`). ID-ul nu este secret; nu folosi niciun *client secret*. În [Azure](https://portal.azure.com), aplicația are nevoie de:
 
-1. Fă o aplicație în [Azure](https://portal.azure.com) → **App registrations**, pentru conturi personale Microsoft (*Personal Microsoft accounts only*).
-2. La **Authentication** adaugă platforma **Mobile and desktop applications** cu adresa `http://localhost` și pornește **Allow public client flows**.
-3. Cere acces la API-ul Minecraft prin [formularul Mojang](https://aka.ms/mce-reviewappid). Fără aprobare, conectarea se oprește cu „Microsoft nu a acceptat launcherul”.
-4. Pune *Application (client) ID* în `CLIENT_ID` din `src/app.rs` și fă din nou kitul. ID-ul nu este secret; nu folosi niciun *client secret*.
+- **Personal Microsoft accounts only**;
+- platforma **Mobile and desktop applications** cu adresa `http://localhost`;
+- **Allow public client flows** pornit;
+- acces la API-ul Minecraft, cerut prin [formularul Mojang](https://aka.ms/mce-reviewappid). Până la aprobare, conectarea se oprește cu „Mojang nu a aprobat încă MayaCraft Launcher”.
 
 Parola se scrie doar pe pagina Microsoft. Jetonul primit se ține criptat de Windows (DPAPI).
 

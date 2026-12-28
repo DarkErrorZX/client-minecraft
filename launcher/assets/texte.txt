@@ -11,8 +11,6 @@ noAccount | Fără cont | No account
 signinSub | Cont Microsoft | Microsoft account
 signingSub | Continuă în browser | Continue in browser
 signoutSub | Click ca să ieși | Click to sign out
-officialName | Minecraft Launcher | Minecraft Launcher
-officialSub | Contul de acolo | Uses its account
 version | Citesc versiunea | Reading the version
 update | Caut versiuni noi | Looking for updates
 game | Descarc Minecraft | Downloading Minecraft
@@ -36,14 +34,11 @@ yours | pus de tine | added by you
 on | Pornit | On
 off | Oprit | Off
 legal | Nu este un produs oficial Minecraft. Fără legătură cu Mojang sau Microsoft. | Not an official Minecraft product. Not associated with Mojang or Microsoft.
-okOfficial | Gata! În Minecraft Launcher alege profilul "MayaCraft" și apasă Play. Dacă nu îl vezi, închide și deschide din nou Minecraft Launcher. | Done! In Minecraft Launcher pick the "MayaCraft" profile and press Play. If you can't see it, close and reopen Minecraft Launcher.
-okOpen | Profilul "MayaCraft" este pus. Deschide Minecraft Launcher, alege-l și apasă Play. | The "MayaCraft" profile is ready. Open Minecraft Launcher, pick it and press Play.
 okRepaired | Fișierele sunt în regulă. | All files are fine.
 crash | Jocul s-a închis cu o eroare. Dacă ai adăugat moduri, oprește-le și încearcă din nou. | The game closed with an error. If you added mods, turn them off and try again.
 newLauncher | Există un launcher mai nou. | A newer launcher is available.
 download | Descarcă | Download
 buy | Cumpără jocul | Buy the game
-get | Descarcă-l | Download it
 showLog | Arată jurnalul | Show the log
 err.NET | Nu am putut descărca tot. Verifică internetul și încearcă din nou. Continuă de unde a rămas. | Could not download everything. Check your internet and try again. It continues where it stopped.
 err.DISK | Nu mai este loc pe disc. Ai nevoie de circa 1,5 GB. | The disk is full. You need about 1.5 GB.
@@ -60,7 +55,7 @@ err.CHILD | Este un cont de copil. Un părinte trebuie să îl adauge într-o fa
 err.XBOX | Xbox nu a răspuns cum trebuie. Încearcă din nou mai târziu. | Xbox did not answer as expected. Try again later.
 err.BUSY | Serverele Microsoft sunt ocupate. Încearcă peste câteva minute. | Microsoft's servers are busy. Try again in a few minutes.
 err.APP | Microsoft nu a acceptat launcherul. Anunță echipa MayaCraft. | Microsoft did not accept the launcher. Tell the MayaCraft team.
-err.NOLAUNCHER | Nu am găsit Minecraft Launcher. Instalează-l, deschide-l o dată și intră în cont, apoi apasă din nou. | Minecraft Launcher was not found. Install it, open it once and sign in, then press again.
+err.APPROVAL | Mojang nu a aprobat încă MayaCraft Launcher. Contul tău este în regulă. Încearcă din nou mai târziu. | Mojang has not approved MayaCraft Launcher yet. Your account is fine. Try again later.
 err.OTHER | Ceva nu a mers. Detaliile sunt în jurnal. | Something went wrong. Details are in the log.
 news.1 | Launcher MayaCraft | MayaCraft Launcher
 news.1.text | Instalezi o dată și apeși Joacă. Minecraft, Java și modurile se descarcă singure. | Install once and press Play. Minecraft, Java and the mods download by themselves.

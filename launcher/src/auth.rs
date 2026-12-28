@@ -111,7 +111,7 @@ impl Auth {
         let (verifier, state) = (secret(), secret());
         let l = TcpListener::bind("127.0.0.1:0")?;
         l.set_nonblocking(true)?;
-        let redirect = format!("http://localhost:{}/", l.local_addr()?.port());
+        let redirect = format!("http://localhost:{}", l.local_addr()?.port());
         let challenge = base64url(&Sha256::digest(&verifier));
         open(&format!("{}/authorize?{}", self.ms, form(&[("client_id", &self.client), ("response_type", "code"), ("redirect_uri", &redirect), ("scope", SCOPE), ("state", &state), ("prompt", "select_account"), ("code_challenge", &challenge), ("code_challenge_method", "S256")])));
         let start = Instant::now();
@@ -136,7 +136,10 @@ impl Auth {
             let code = get("code");
             let html = page(code.is_some());
             let _ = write!(s, "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: {}\r\nCache-Control: no-store\r\nReferrer-Policy: no-referrer\r\nConnection: close\r\n\r\n{html}", html.len());
-            break code.ok_or_else(|| fail("CANCEL", get("error").unwrap_or_default()))?;
+            break code.ok_or_else(|| {
+                let e = get("error").unwrap_or_default();
+                fail(if e == "access_denied" { "CANCEL" } else { "APP" }, e)
+            })?;
         };
         self.token(&[("grant_type", "authorization_code"), ("code", &code), ("redirect_uri", &redirect), ("code_verifier", &verifier)], "")
     }
@@ -170,7 +173,7 @@ impl Auth {
         }
         let hash = x["DisplayClaims"]["xui"][0]["uhs"].as_str().unwrap_or("");
         let (s, m) = Self::post(&format!("{}/authentication/login_with_xbox", self.mc), &json!({"identityToken": format!("XBL3.0 x={hash};{}", x["Token"].as_str().unwrap_or(""))}))?;
-        let Some(token) = m["access_token"].as_str().filter(|_| s == 200) else { return Err(fail("APP", format!("login_with_xbox {s}"))) };
+        let Some(token) = m["access_token"].as_str().filter(|_| s == 200) else { return Err(fail(if s == 403 { "APPROVAL" } else { "APP" }, format!("login_with_xbox {s}"))) };
         let (s, p) = Self::get(&format!("{}/minecraft/profile", self.mc), token)?;
         if s == 404 {
             let (_, own) = Self::get(&format!("{}/entitlements/mcstore", self.mc), token)?;
@@ -267,5 +270,6 @@ mod tests {
         assert_eq!(login(&fake(true, false, 0).0, "code=bun").err().unwrap().0, "NONAME");
         assert_eq!(login(&fake(true, true, 2148916238).0, "code=bun").err().unwrap().0, "CHILD");
         assert_eq!(login(&fake(true, true, 0).0, "error=access_denied").err().unwrap().0, "CANCEL");
+        assert_eq!(login(&fake(true, true, 0).0, "error=server_error").err().unwrap().0, "APP");
     }
 }

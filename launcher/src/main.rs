@@ -5,7 +5,6 @@ mod auth;
 mod fail;
 mod minecraft;
 mod net;
-mod official;
 mod pack;
 mod paint;
 mod sys;
@@ -158,7 +157,7 @@ mod tests {
             assert!(used, "nefolosit: {}", p[0]);
             keys.push(p[0]);
         }
-        for k in ["CHILD", "NOLAUNCHER", "PLATFORM", "NOTOWNED"] {
+        for k in ["APPROVAL", "CHILD", "PLATFORM", "NOTOWNED"] {
             assert!(keys.contains(&format!("err.{k}").as_str()), "{k}");
         }
     }

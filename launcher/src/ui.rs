@@ -117,16 +117,15 @@ impl Ui {
         c.fill(Rect(0.0, 0.0, SIDE, fh), PANEL);
         c.fill(Rect(SIDE - 2.0, 0.0, 2.0, fh), 0x05070D);
         let r = Rect(0.0, 0.0, SIDE - 2.0, 66.0);
-        let can = app.direct() && !st.busy && !st.playing && !st.signing;
+        let can = !st.busy && !st.playing && !st.signing;
         if can {
             if self.hot(r, &Act::Account) {
                 c.fill(r, BOX);
             }
             hits.push((r, Act::Account));
         }
-        let (who, sub) = match (&st.account, app.direct()) {
-            (_, false) => (t("officialName"), t("officialSub")),
-            (Some(a), _) => (a.name.as_str(), t("signoutSub")),
+        let (who, sub) = match &st.account {
+            Some(a) => (a.name.as_str(), t("signoutSub")),
             _ => (t("noAccount"), t(if st.signing { "signingSub" } else { "signinSub" })),
         };
         c.text(14.0, 14.0, 14.0, WHITE, who);
@@ -189,7 +188,7 @@ impl Ui {
                 c.fill(Rect(x, y - 6.0, mw * if n > 0 { d as f32 / n as f32 } else { 0.0 }, 6.0), GOLD);
             }
             let stop = st.busy || st.signing;
-            let label = if stop { "cancel" } else if st.playing { "running" } else if app.direct() && st.account.is_none() { "signin" } else if st.installed { "play" } else { "install" };
+            let label = if stop { "cancel" } else if st.playing { "running" } else if st.account.is_none() { "signin" } else if st.installed { "play" } else { "install" };
             let (color, on) = if stop { (RED, true) } else if st.playing { (GREY, false) } else { (GREEN, true) };
             c.block(go, color, on && self.hot(go, &Act::Go));
             let size = if c.width(26.0, t(label)) < 260.0 { 26.0 } else { 20.0 };
@@ -289,7 +288,7 @@ impl Ui {
                     }
                     y += 60.0;
                     let mut bx = px;
-                    let ready = idle && !st.signing && (!app.direct() || st.account.is_some());
+                    let ready = idle && !st.signing && st.account.is_some();
                     for (k, a, on) in [("repair", Act::Repair, ready), ("openGame", Act::Open("game"), true), ("openLog", Act::Open("log"), true)] {
                         let bw = c.width(13.0, t(k)) + 34.0;
                         if bx + bw > px + pw {
@@ -430,7 +429,7 @@ impl Ui {
             }
             Act::Account => if app.lock().account.is_some() { app.logout() } else { app.login() },
             Act::Go => {
-                let (stop, login) = { let s = app.lock(); (s.busy || s.signing, app.direct() && s.account.is_none()) };
+                let (stop, login) = { let s = app.lock(); (s.busy || s.signing, s.account.is_none()) };
                 if stop { app.cancel() } else if login { app.login() } else { app.play(false) }
             }
             Act::Open(k) => app.open(k),

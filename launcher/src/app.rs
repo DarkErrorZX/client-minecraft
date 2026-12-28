@@ -2,7 +2,7 @@ use crate::auth::{Account, Auth};
 use crate::fail::{Fail, Res};
 use crate::net::Ctx;
 use crate::pack::{self, Pack, newer, read_json, write};
-use crate::{minecraft, net, official, sys};
+use crate::{minecraft, net, sys};
 use serde_json::json;
 use std::fs;
 use std::path::PathBuf;
@@ -11,8 +11,8 @@ use std::sync::{Arc, Mutex, MutexGuard};
 use std::time::{Duration, Instant};
 use winit::event_loop::EventLoopProxy;
 
-/// ID-ul aplicatiei Microsoft (Azure). Gol = jocul se porneste prin Minecraft Launcher, cu contul de acolo.
-pub const CLIENT_ID: &str = "";
+/// ID-ul aplicatiei Microsoft (Azure). Este public, nu este un secret.
+const CLIENT_ID: &str = "4c8f81a2-95bb-44e9-9ea4-a7046d21486e";
 const REPO: &str = "DarkErrorZX/client-minecraft";
 pub static PACK: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/client.mrpack"));
 const TEXTS: &str = include_str!("../assets/texte.txt");
@@ -86,16 +86,11 @@ impl App {
             wake,
             root,
         };
-        if app.direct() {
-            app.lock().account = fs::read(app.root.join("cont.bin")).ok().and_then(|b| sys::unlock(&b)).and_then(|b| Account::from_json(&b));
-        }
+        app.lock().account = fs::read(app.root.join("cont.bin")).ok().and_then(|b| sys::unlock(&b)).and_then(|b| Account::from_json(&b));
         app.refresh();
         Arc::new(app)
     }
 
-    pub fn direct(&self) -> bool {
-        !CLIENT_ID.is_empty()
-    }
     pub fn lock(&self) -> MutexGuard<'_, State> {
         self.state.lock().unwrap_or_else(|e| e.into_inner())
     }
@@ -187,7 +182,6 @@ impl App {
                 }
                 self.note(Kind::Bad, &format!("err.{}", e.0), match e.0 {
                     "NOTOWNED" => Some(("buy", "buy")),
-                    "NOLAUNCHER" => Some(("get", "official")),
                     "OTHER" => Some(("showLog", "log")),
                     _ => None,
                 });
@@ -198,7 +192,7 @@ impl App {
     pub fn login(self: &Arc<Self>) {
         {
             let mut s = self.lock();
-            if s.busy || s.signing || !self.direct() {
+            if s.busy || s.signing {
                 return;
             }
             (s.signing, s.note) = (true, None);
@@ -221,7 +215,7 @@ impl App {
     pub fn play(self: &Arc<Self>, full: bool) {
         {
             let mut s = self.lock();
-            if s.busy || s.playing || s.signing || (self.direct() && s.account.is_none()) {
+            if s.busy || s.playing || s.signing || s.account.is_none() {
                 return;
             }
             (s.busy, s.note, s.progress) = (true, None, Some(("update", 0, 0)));
@@ -271,47 +265,20 @@ impl App {
         self.update(&c);
         c.alive()?;
         let (data, game, gb) = (self.root.join("minecraft"), self.game(), self.lock().gb);
-        if self.direct() {
-            let a = self.lock().account.clone().ok_or(Fail("EXPIRED", String::new()))?;
-            let a = self.auth.fresh(&a)?;
-            self.save_account(Some(a));
-        }
+        let a = self.lock().account.clone().ok_or(Fail("EXPIRED", String::new()))?;
+        let a = self.auth.fresh(&a)?;
+        self.save_account(Some(a.clone()));
         let state = self.root.join("pachet.json");
         let install = self.with_pack(|p| {
-            if !self.direct() {
-                let fab = minecraft::fabric(&data, &p.minecraft, &p.loader, &c)?;
-                p.sync(&game, &state, &c)?;
-                return Ok(Err(fab));
-            }
             let i = minecraft::install(&data, &game, &p.minecraft, &p.loader, gb, &c)?;
             p.sync(&game, &state, &c)?;
-            Ok(Ok(i))
+            Ok(i)
         })?;
         c.alive()?;
         if full {
             return Ok(Some("okRepaired"));
         }
         step("start", 0, 0);
-        let install = match install {
-            Err(fab) => {
-                official::add_profile(&official::home(), &fab, &game, gb)?;
-                if !official::start() {
-                    return Ok(Some("okOpen"));
-                }
-                // Lasam timp de citit mesajul, apoi launcherul se inchide si nu mai ocupa memorie.
-                let app = self.clone();
-                std::thread::spawn(move || {
-                    std::thread::sleep(Duration::from_secs(20));
-                    let s = app.lock();
-                    if s.close && !s.busy {
-                        let _ = app.wake.send_event(Event::Quit);
-                    }
-                });
-                return Ok(Some("okOfficial"));
-            }
-            Ok(i) => i,
-        };
-        let a = self.lock().account.clone().ok_or(Fail("EXPIRED", String::new()))?;
         let mut child = minecraft::launch(&install, &minecraft::Player { name: &a.name, id: &a.id, token: &a.token }, &self.auth.client, &game, &self.root.join("jurnal-joc.txt"))?;
         self.lock().playing = true;
         let app = self.clone();
@@ -345,7 +312,6 @@ impl App {
             "youtube" => "https://www.youtube.com/@darkerrorz",
             "tiktok" => "https://www.tiktok.com/@darkerrrorz",
             "buy" => "https://www.minecraft.net/store/minecraft-java-bedrock-edition-pc",
-            "official" => "https://www.minecraft.net/download",
             "releases" => "https://github.com/DarkErrorZX/client-minecraft/releases",
             "mods" => return sys::open_dir(&self.game().join("mods")),
             "log" => return sys::open_dir(&self.root),
