@@ -5,6 +5,8 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
+import ro.mayacraft.client.MayaCraftClient;
+import ro.mayacraft.client.core.Module;
 import ro.mayacraft.client.core.Season;
 
 /** Desenarea comuna: fundal animat, panouri, iconite. */
@@ -32,16 +34,18 @@ public final class Ui {
         return (System.nanoTime() / 1_000_000L % 3_600_000L) / 1000f;
     }
 
-    /** Imaginile se schimba lin una in alta, cu miscare lenta de camera. */
+    /** Filmul din meniu; cu FPS Boost pornit raman imaginile, care nu cer procesor. */
     public static void background(GuiGraphicsExtractor g, int w, int h, int mouseX, int mouseY) {
         float t = seconds();
         int slide = (int) (t / SLIDE);
         float into = t - slide * SLIDE;
         float mx = mouseX / (float) Math.max(1, w) - 0.5f;
         float my = mouseY / (float) Math.max(1, h) - 0.5f;
-        photo(g, slide, into, w, h, mx, my, 1f);
-        float fade = (into - (SLIDE - FADE)) / FADE;
-        if (fade > 0) photo(g, slide + 1, into - SLIDE, w, h, mx, my, fade * fade * (3 - 2 * fade));
+        if (MayaCraftClient.config().on(Module.BOOST) || !Clip.draw(g, w, h, mx, my)) {
+            photo(g, slide, into, w, h, mx, my, 1f);
+            float fade = (into - (SLIDE - FADE)) / FADE;
+            if (fade > 0) photo(g, slide + 1, into - SLIDE, w, h, mx, my, fade * fade * (3 - 2 * fade));
+        }
         if (SEASON == Season.VARA) fireflies(g, w, h, t);
         else falling(g, w, h, t);
     }

@@ -42,6 +42,20 @@ class DeskTest {
         assertEquals(1, t.col());
     }
 
+    @Test void playsClip() throws Exception {
+        byte[] b;
+        try (var in = java.nio.file.Files.newInputStream(java.nio.file.Path.of("src/main/resources/assets/mayacraft/clip/meniu.mjpg"))) {
+            b = in.readAllBytes();
+        }
+        var f = Mjpeg.frames(b);
+        assertTrue(f.size() > 150, "cadre: " + f.size());
+        for (int[] a : f) assertTrue((b[a[0]] & 255) == 0xFF && (b[a[0] + 1] & 255) == 0xD8);
+        assertEquals(b.length, f.getLast()[0] + f.getLast()[1]);
+        assertEquals(99, Mjpeg.at(0, 9, 100));
+        assertEquals(0, Mjpeg.at(9, 9, 100));
+        assertEquals(99, Mjpeg.at(18, 9, 100));
+    }
+
     @Test void findsText() {
         TextBuffer t = new TextBuffer("Unu\ndoi unu\ntrei");
         assertTrue(t.find("UNU"));

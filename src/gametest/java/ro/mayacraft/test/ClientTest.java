@@ -25,6 +25,7 @@ import ro.mayacraft.client.MayaCraftClient;
 import ro.mayacraft.client.core.Module;
 import ro.mayacraft.client.desk.DeskScreen;
 import ro.mayacraft.client.hud.Hud;
+import ro.mayacraft.client.ui.Clip;
 import ro.mayacraft.client.ui.HostScreen;
 import ro.mayacraft.client.ui.HudEditorScreen;
 import ro.mayacraft.client.ui.ModulesScreen;
@@ -208,6 +209,15 @@ public final class ClientTest implements FabricClientGameTest {
         cursor(c, 200, 120);
         c.waitTicks(15);
         shot(c, "01-meniu");
+        int before0 = Clip.uploads();
+        c.waitTicks(60);
+        check(Clip.uploads() > before0 + 5, "fundalul nu se misca: " + (Clip.uploads() - before0));
+        c.takeScreenshot("01b-meniu-miscat");
+        c.runOnClient(mc -> MayaCraftClient.config().get(Module.BOOST).enabled = true);
+        int stopped = c.computeOnClient(mc -> Clip.uploads());
+        shot(c, "01c-meniu-boost");
+        check(Clip.uploads() <= stopped + 1, "filmul merge si cu FPS Boost");
+        c.runOnClient(mc -> MayaCraftClient.config().get(Module.BOOST).enabled = false);
 
         click(c, "Noutăți");
         c.waitForScreen(NewsScreen.class);
