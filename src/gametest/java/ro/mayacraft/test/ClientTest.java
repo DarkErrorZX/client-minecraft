@@ -334,6 +334,9 @@ public final class ClientTest implements FabricClientGameTest {
         shot(c, "01-meniu");
         check(c.computeOnClient(mc -> mc.getResourcePackRepository().getSelectedIds().stream().anyMatch(id -> id.contains("mayacraft_ui"))), "pachetul de texturi nu e pornit");
         find(c, "mayacraft.biz");
+        find(c, "Discord");
+        find(c, "YouTube");
+        find(c, "TikTok");
         int before0 = Clip.uploads();
         c.waitTicks(60);
         check(Clip.uploads() > before0 + 5, "fundalul nu se misca: " + (Clip.uploads() - before0));
