@@ -1,6 +1,7 @@
 package ro.mayacraft.client.ui;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -11,7 +12,6 @@ import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import net.minecraft.client.gui.screens.multiplayer.SafetyScreen;
 import net.minecraft.client.gui.screens.options.OptionsScreen;
 import net.minecraft.client.gui.screens.worldselection.SelectWorldScreen;
-import net.minecraft.network.chat.Component;
 import ro.mayacraft.client.MayaCraftClient;
 import ro.mayacraft.client.ServerStatus;
 import ro.mayacraft.client.core.Anim;
@@ -23,19 +23,22 @@ public final class MainMenu {
     private static final Season SEASON = Season.of(LocalDate.now());
     private static final int X = 14;
     private static final int COL = 150;
-    private static final int PLAY_H = 26;
+    private static final int PLAY_H = 32;
     private static final int GAP = 23;
     private static final int FOOTER = 16;
     private final Screen screen;
+    private int barWidth;
     private final long opened = System.nanoTime();
+
+    private record Tool(String text, String icon, Runnable action) {}
 
     public MainMenu(Screen screen) {
         this.screen = screen;
     }
 
-    /** Logo-ul ia inaltimea ramasa deasupra butoanelor. */
+    /** Logo-ul ia inaltimea ramasa deasupra butoanelor, dar nu iese din ecran in stanga. */
     private int logoHeight() {
-        return Math.clamp(screen.height - FOOTER - 12 - buttonsHeight(), 40, 150);
+        return Math.clamp(screen.height - FOOTER - 12 - buttonsHeight(), 40, 116);
     }
 
     private static int buttonsHeight() {
@@ -50,49 +53,42 @@ public final class MainMenu {
         Minecraft mc = Minecraft.getInstance();
         boolean online = mc.allowsMultiplayer();
         int y = buttonsTop();
-        MayaButton play = new MayaButton(X, y, COL, PLAY_H, "PLAY", null, MayaButton.Style.PLAY, this::play);
+        MayaButton play = new MayaButton(X, y, COL - PLAY_H - 3, PLAY_H, "PLAY", null, MayaButton.Style.PLAY, this::play).note(ServerStatus::label);
         play.active = online;
         add.accept(play);
+        add.accept(new MayaButton(X + COL - PLAY_H, y, PLAY_H, PLAY_H, "Schimbă serverul", "server", MayaButton.Style.ICON, () -> mc.gui.setScreen(new ServerScreen(screen))));
         y += PLAY_H + 5;
-        add.accept(new MayaButton(X, y, COL, 20, "Singleplayer", "singleplayer", MayaButton.Style.WOOD, () -> mc.gui.setScreen(new SelectWorldScreen(screen))));
-        MayaButton multi = new MayaButton(X, y + GAP, COL, 20, "Multiplayer", "multiplayer", MayaButton.Style.WOOD, () -> mc.gui.setScreen(
+        add.accept(new MayaButton(X, y, COL, 20, "Singleplayer", "singleplayer", MayaButton.Style.ROW, () -> mc.gui.setScreen(new SelectWorldScreen(screen))));
+        MayaButton multi = new MayaButton(X, y + GAP, COL, 20, "Multiplayer", "multiplayer", MayaButton.Style.ROW, () -> mc.gui.setScreen(
                 mc.options.skipMultiplayerWarning ? new JoinMultiplayerScreen(screen) : new SafetyScreen(screen)));
         multi.active = online;
         add.accept(multi);
         int half = (COL - 4) / 2;
-        add.accept(new MayaButton(X, y + 2 * GAP, half, 20, "Setări", "options", MayaButton.Style.WOOD, () -> mc.gui.setScreen(new OptionsScreen(screen, mc.options))));
-        add.accept(new MayaButton(X + half + 4, y + 2 * GAP, half, 20, "Ieșire", "quit", MayaButton.Style.WOOD, mc::stop));
+        add.accept(new MayaButton(X, y + 2 * GAP, half, 20, "Setări", "options", MayaButton.Style.ROW, () -> mc.gui.setScreen(new OptionsScreen(screen, mc.options))));
+        add.accept(new MayaButton(X + half + 4, y + 2 * GAP, half, 20, "Ieșire", "quit", MayaButton.Style.ROW, mc::stop));
 
-        int x = screen.width - 8;
-        x = tool(add, x, "Securitate", MayaCraftClient.modWarnings() > 0 ? "alert" : "security", () -> mc.gui.setScreen(new SecurityScreen(screen)));
-        x = tool(add, x, "Noutăți", "edit", () -> mc.gui.setScreen(new NewsScreen(screen)));
-        x = tool(add, x, "Host", "host", () -> mc.gui.setScreen(new HostScreen(screen)));
-        x = tool(add, x, "Birou", "desk", () -> Desk.open(screen, null));
-        tool(add, x, "Module", "mods", () -> mc.gui.setScreen(new ModulesScreen(screen)));
+        List<Tool> tools = List.of(
+                new Tool("Module", "mods", () -> mc.gui.setScreen(new ModulesScreen(screen))),
+                new Tool("Birou", "desk", () -> Desk.open(screen, null)),
+                new Tool("Host", "host", () -> mc.gui.setScreen(new HostScreen(screen))),
+                new Tool("Noutăți", "edit", () -> mc.gui.setScreen(new NewsScreen(screen))),
+                new Tool("Securitate", MayaCraftClient.modWarnings() > 0 ? "alert" : "security", () -> mc.gui.setScreen(new SecurityScreen(screen))));
+        int full = tools.stream().mapToInt(t -> mc.font.width(t.text()) + 29).sum();
+        boolean words = full + X + COL + 20 < screen.width;
+        barWidth = (words ? full : tools.size() * 22) + 6;
+        int x = screen.width - 8 - barWidth + 3;
+        for (Tool t : tools) {
+            int tw = words ? mc.font.width(t.text()) + 29 : 22;
+            add.accept(new MayaButton(x, 11, tw, words ? 20 : 22, t.text(), t.icon(), MayaButton.Style.LINK, t.action()));
+            x += tw;
+        }
         ServerStatus.refresh();
-    }
-
-    private int tool(Consumer<MayaButton> add, int right, String text, String icon, Runnable action) {
-        add.accept(new MayaButton(right - 24, 8, 24, 24, text, icon, MayaButton.Style.ICON, action));
-        return right - 28;
     }
 
     private void play() {
         var c = MayaCraftClient.config();
         if (c.serverAddress.isBlank()) Minecraft.getInstance().gui.setScreen(new ServerScreen(screen));
         else ServerStatus.connect(screen, c.serverName, c.serverAddress);
-    }
-
-    private int cardWidth() {
-        return Math.min(104, (screen.width - X - COL - 40) / 2);
-    }
-
-    private int cardX(int i) {
-        return screen.width - 8 - (NewsScreen.ENTRIES.size() - i) * (cardWidth() + 8) + 4;
-    }
-
-    private int cardY() {
-        return screen.height - FOOTER - 20 - cardWidth() * 9 / 16;
     }
 
     public void renderBackground(GuiGraphicsExtractor g, int mouseX, int mouseY) {
@@ -115,63 +111,10 @@ public final class MainMenu {
                 Ui.alpha(0xFFFFFF, k));
         g.pose().popMatrix();
 
-        int cw = cardWidth();
-        int ch = cw * 9 / 16;
-        int cy = cardY() + Math.round((1 - k) * 40);
-        for (int i = 0; i < NewsScreen.ENTRIES.size(); i++) {
-            NewsScreen.Entry e = NewsScreen.ENTRIES.get(i);
-            boolean hot = cardAt(mouseX, mouseY) == i;
-            int cx = cardX(i);
-            int up = hot ? 2 : 0;
-            Ui.panel(g, cx - 3, cy - 3 - up, cw + 6, ch + 18);
-            if (hot) g.fill(cx - 1, cy - 1 - up, cx + cw + 1, cy + ch + 1 - up, Ui.GOLD);
-            Ui.image(g, Ui.gui(e.image()), cx, cy - up, cw, ch, 384, 216);
-            g.centeredText(font, Ui.fit(font, e.title(), cw), cx + cw / 2, cy + ch + 3 - up, hot ? Ui.GOLD : Ui.WHITE);
-        }
-
-        int dot = switch (ServerStatus.state()) {
-            case ONLINE -> Ui.GREEN;
-            case OFFLINE -> Ui.RED;
-            default -> Ui.GOLD;
-        };
-        String status = statusText();
-        int sw = font.width(status) + 20;
-        boolean overStatus = statusAt(mouseX, mouseY);
-        if (overStatus) g.setTooltipForNextFrame(font, Component.literal("Schimbă serverul"), mouseX, mouseY);
-        Ui.panel(g, w - 8 - sw, 37, sw, 16);
-        g.fill(w - 8 - sw + 6, 43, w - 8 - sw + 11, 48, dot);
-        g.text(font, status, w - 8 - sw + 15, 41, overStatus ? Ui.GOLD : Ui.WHITE);
+        Ui.panel(g, w - 8 - barWidth, 8, barWidth, 28);
 
         g.text(font, Ui.fit(font, "MayaCraft " + MayaCraftClient.version() + "  Client neoficial", w - 130), X, h - 13, Ui.MUTED);
         String name = Ui.fit(font, Minecraft.getInstance().getUser().getName(), 110);
         g.text(font, name, w - 8 - font.width(name), h - 13, Ui.WHITE);
-    }
-
-    private static String statusText() {
-        return Ui.fit(Minecraft.getInstance().font, ServerStatus.label(), 120);
-    }
-
-    private boolean statusAt(double mx, double my) {
-        int right = screen.width - 8;
-        return my >= 37 && my < 53 && mx < right && mx >= right - Minecraft.getInstance().font.width(statusText()) - 20;
-    }
-
-    private int cardAt(double mx, double my) {
-        int cw = cardWidth();
-        if (my < cardY() - 3 || my >= cardY() + cw * 9 / 16 + 15) return -1;
-        for (int i = 0; i < NewsScreen.ENTRIES.size(); i++) {
-            if (mx >= cardX(i) && mx < cardX(i) + cw) return i;
-        }
-        return -1;
-    }
-
-    public boolean click(double mx, double my) {
-        if (statusAt(mx, my)) {
-            Minecraft.getInstance().gui.setScreen(new ServerScreen(screen));
-            return true;
-        }
-        if (cardAt(mx, my) < 0) return false;
-        Minecraft.getInstance().gui.setScreen(new NewsScreen(screen));
-        return true;
     }
 }

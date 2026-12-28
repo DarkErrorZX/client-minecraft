@@ -209,6 +209,7 @@ public final class ClientTest implements FabricClientGameTest {
         cursor(c, 200, 120);
         c.waitTicks(15);
         shot(c, "01-meniu");
+        check(c.computeOnClient(mc -> mc.getResourcePackRepository().getSelectedIds().stream().anyMatch(id -> id.contains("mayacraft_ui"))), "pachetul de texturi nu e pornit");
         int before0 = Clip.uploads();
         c.waitTicks(60);
         check(Clip.uploads() > before0 + 5, "fundalul nu se misca: " + (Clip.uploads() - before0));
@@ -234,8 +235,7 @@ public final class ClientTest implements FabricClientGameTest {
         c.waitForScreen(TitleScreen.class);
 
         check(MayaCraftClient.config().serverAddress.equals("mayacraft.biz"), "adresa implicita lipseste");
-        cursor(c, c.computeOnClient(mc -> mc.gui.screen().width) - 14, 45);
-        c.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+        click(c, "Schimbă serverul");
         c.waitForScreen(ServerScreen.class);
         c.runOnClient(mc -> mc.gui.screen().children().forEach(e -> { if (e instanceof EditBox b) b.setValue(""); }));
         c.getInput().typeChars("nu e adresa!!");

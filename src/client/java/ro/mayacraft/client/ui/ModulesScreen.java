@@ -89,16 +89,14 @@ public final class ModulesScreen extends MayaScreen {
             int size = Math.min(20, h - 6);
             if (module == Module.COORDS && hot) Ui.compass(g, (int) (Ui.seconds() * 16), x + 5, y + (h - size) / 2, size);
             else Ui.icon(g, module.id, x + 5, y + (h - size) / 2 - (hot ? 1 : 0), size);
-            g.text(font, Ui.fit(font, module.title, w - size - 34), x + size + 9, y + (h - 8) / 2 - 1, on ? Ui.INK : 0xFF8A6E5A, false);
-            int box = Math.min(16, h - 6);
-            Ui.icon(g, "off", x + w - box - 6, y + (h - box) / 2 - 1, box);
-            if (k > 0.02f) {
-                g.pose().pushMatrix();
-                g.pose().translate(x + w - box / 2f - 6, y + h / 2f - 1);
-                g.pose().scale(k, k);
-                Ui.icon(g, "on", -box / 2, -box / 2, box);
-                g.pose().popMatrix();
-            }
+            g.text(font, Ui.fit(font, module.title, w - size - 40), x + size + 10, y + (h - 8) / 2, on ? Ui.WHITE : 0xFF8C96A6);
+            int sx = x + w - 25;
+            int sy = y + (h - 10) / 2;
+            g.fill(sx, sy, sx + 19, sy + 10, 0xFF0C0F18);
+            g.fill(sx + 1, sy + 1, sx + 18, sy + 9, 0xFF3A4358);
+            g.fill(sx + 1, sy + 1, sx + 18, sy + 9, Ui.alpha(0x2FA87A, k));
+            int knob = sx + 2 + Math.round(8 * k);
+            g.fill(knob, sy + 2, knob + 7, sy + 8, on ? Ui.WHITE : Ui.MUTED);
         }
 
         @Override

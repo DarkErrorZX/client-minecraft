@@ -1,5 +1,6 @@
 package ro.mayacraft.client.ui;
 
+import java.util.function.Supplier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -9,20 +10,27 @@ import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.network.chat.Component;
 import ro.mayacraft.client.core.Anim;
 
-/** Buton cu iconita si animatie la hover. */
+/** Buton cu iconita si animatie la hover. ROW are textul la stanga, LINK este fara cadru. */
 public final class MayaButton extends AbstractButton {
-    public enum Style { WOOD, PLAY, LINK, DARK, ICON }
+    public enum Style { ROW, PLAY, LINK, DARK, ICON }
 
     private final Style style;
     private final String icon;
     private final Runnable action;
     private final Anim hover = new Anim(0, 16);
+    private Supplier<String> note;
 
     public MayaButton(int x, int y, int w, int h, String text, String icon, Style style, Runnable action) {
         super(x, y, w, h, Component.literal(text));
         this.style = style;
         this.icon = icon;
         this.action = action;
+    }
+
+    /** Un rand mic sub text, folosit de PLAY. */
+    public MayaButton note(Supplier<String> note) {
+        this.note = note;
+        return this;
     }
 
     @Override
@@ -46,12 +54,12 @@ public final class MayaButton extends AbstractButton {
         String texture = !active ? "button_off" : hot ? "button_hover" : "button";
         g.pose().pushMatrix();
         switch (style) {
-            case WOOD -> {
-                g.pose().translate(-3 * k, 0);
+            case ROW -> {
+                g.pose().translate(3 * k, 0);
                 Ui.slice(g, Ui.gui(texture), x, y, w, h, Ui.WHITE);
             }
             case PLAY -> {
-                float pulse = 1 + 0.012f * (float) Math.sin(Ui.seconds() * 3) + 0.05f * k;
+                float pulse = 1 + 0.03f * k;
                 g.pose().translate(x + w / 2f, y + h / 2f);
                 g.pose().scale(pulse, pulse);
                 g.pose().translate(-x - w / 2f, -y - h / 2f);
@@ -64,22 +72,28 @@ public final class MayaButton extends AbstractButton {
                 g.fill(x + (w - len) / 2, y + h - 3, x + (w + len) / 2, y + h - 2, Ui.GOLD);
             }
         }
-        int size = style == Style.ICON ? Math.min(w, h) - 6 : icon == null ? 0 : Math.min(16, h - 4);
-        boolean light = style == Style.PLAY || style == Style.LINK || !active;
-        int color = !active ? 0xFFB4AAA0 : style == Style.LINK && hot ? Ui.GOLD : light ? Ui.WHITE : Ui.INK;
-        if (style == Style.ICON) {
-            Ui.icon(g, icon, x + (w - size) / 2, y + (h - size) / 2 - 1, size);
+        boolean bare = style == Style.ICON || style == Style.LINK && w <= h;
+        int size = bare ? Math.min(20, Math.min(w, h) - 6) : icon == null ? 0 : Math.min(style == Style.LINK ? 12 : 16, h - 4);
+        int color = !active ? 0xFF7C8698 : style == Style.PLAY ? Ui.INK : hot ? Ui.GOLD : Ui.WHITE;
+        if (bare) {
+            Ui.icon(g, icon, x + (w - size) / 2, y + (h - size) / 2, size);
             if (isHovered()) g.setTooltipForNextFrame(font, getMessage(), mouseX, mouseY);
         } else {
-            int gap = icon == null ? 0 : 4;
-            String shown = Ui.fit(font, text, w - size - gap - 8);
-            float scale = style == Style.PLAY ? 1.5f : 1f;
+            int gap = icon == null ? 0 : 5;
+            boolean play = style == Style.PLAY;
+            float scale = play ? 1.5f : 1f;
+            String shown = Ui.fit(font, text, (int) ((w - size - gap - 8) / scale));
             int total = Math.round(font.width(shown) * scale) + size + gap;
-            int left = style == Style.WOOD ? x + 6 : x + (w - total) / 2;
-            if (icon != null) Ui.icon(g, icon, left, y + (h - size) / 2 - 1 - Math.round(k), size);
-            g.pose().translate(left + size + gap, y + (h - 8 * scale) / 2f - 0.5f);
+            int left = play ? x + 10 : style == Style.ROW ? x + 7 : x + (w - total) / 2;
+            if (icon != null) Ui.icon(g, icon, left, y + (h - size) / 2, size);
+            float top = y + (h - 8 * scale) / 2f;
+            if (note != null) {
+                top -= 5;
+                g.text(font, Ui.fit(font, note.get(), w - 18), left, y + h - 13, color, false);
+            }
+            g.pose().translate(left + size + gap, top);
             g.pose().scale(scale, scale);
-            g.text(font, shown, 0, 0, color, light);
+            g.text(font, shown, 0, 0, color, !play);
         }
         g.pose().popMatrix();
     }

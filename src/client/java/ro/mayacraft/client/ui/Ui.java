@@ -13,8 +13,8 @@ import ro.mayacraft.client.core.Season;
 public final class Ui {
     public static final int WHITE = 0xFFFFFFFF;
     public static final int MUTED = 0xFFB4BECE;
-    /** Maro inchis, pentru text pe butoanele crem. */
-    public static final int INK = 0xFF4A2E1C;
+    /** Maro inchis, pentru textul de pe PLAY. */
+    public static final int INK = 0xFF3A1A08;
     public static final int GOLD = 0xFFFFCE6E;
     public static final int GREEN = 0xFF78E2AA;
     public static final int RED = 0xFFFF7A6E;

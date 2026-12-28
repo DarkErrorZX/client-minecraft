@@ -1,5 +1,5 @@
 """Genereaza texturile clientului. Folosire: python3 -I tools/make_assets.py <folder OR-MayaCraft>
-Iconitele vin din pachetul Origin Realms; panourile si butoanele sunt originale."""
+Iconitele vin din pachetul Origin Realms; panourile si butoanele sunt desenate aici."""
 import sys, os, math, random
 from PIL import Image, ImageDraw, ImageFilter
 src = sys.argv[1]
@@ -31,13 +31,13 @@ for x in range(16):
     for y in range(16):
         if a.getpixel((x, y))[3] < 200: a.putpixel((x, y), (0, 0, 0, 0))
 a.resize((32, 32), Image.NEAREST).save(f'{icons}/security.png')
-# start/stop: doar simbolul, mai inchis; cadrul il da butonul
-for n, p in (('start', 'power-start'), ('stop', 'power-stop')):
+# start/stop: doar simbolul, verde si rosu; cadrul il da butonul
+for n, tint in (('start', (120, 226, 170, 255)), ('stop', (255, 122, 110, 255))):
     a = Image.open(f'{icons}/{n}.png')
     for x in range(32):
         for y in range(32):
             r, g, b, al = a.getpixel((x, y))
-            a.putpixel((x, y), (r*6//10, g*5//10, b*5//10, 255) if al > 200 and b < 105 else (0, 0, 0, 0))
+            a.putpixel((x, y), tint if al > 200 and b < 105 else (0, 0, 0, 0))
     a = a.crop(a.getbbox()); a = a.resize((a.width*2, a.height*2), Image.NEAREST); a.thumbnail((26, 26), Image.NEAREST)
     o = Image.new('RGBA', (32, 32)); o.paste(a, ((32-a.width)//2, (32-a.height)//2)); o.save(f'{icons}/{n}.png')
 strip = Image.new('RGBA', (32, 32*32))     # busola animata, 32 de cadre pe verticala
@@ -54,22 +54,19 @@ def panel(name, fill, edge, hi):
     im.save(f'{gui}/{name}.png')
 panel('panel',(20,24,36,224),(8,10,16,255),(64,78,98,255))
 
-# --- butoane: cadrul quest_button din Origin Realms, fara simbol, intins la 24x24 (colt 4) ---
-b = Image.open(os.path.join(root, 'art/or_buton.png')).convert('RGBA').resize((16, 16), Image.NEAREST).crop((2, 0, 14, 12))
-order = [0, 1, 2, 3] + [6] * 16 + [8, 9, 10, 11]; rows = [0, 1, 2, 3] + [5] * 16 + [8, 9, 10, 11]
-base = Image.new('RGBA', (24, 24))
-for y, sy in enumerate(rows):
-    for x, sx in enumerate(order): base.putpixel((x, y), b.getpixel((sx, sy)))
-TONES = [(0xd8,0xc2,0xa2), (0xcf,0xba,0x9b), (0xc3,0xab,0x8b), (0xb8,0x99,0x83)]
-def button(name, tones):
-    im = base.copy()
+# --- butoane: sticla inchisa cu contur subtire; PLAY este singurul plin, ca sa iasa in fata ---
+def button(name, top, bottom, edge, light):
+    im = Image.new('RGBA', (24, 24)); q = ImageDraw.Draw(im)
     for y in range(24):
-        for x in range(24):
-            q = im.getpixel((x, y))
-            if q[3]: im.putpixel((x, y), tones[min(range(4), key=lambda i: sum(abs(u-v) for u, v in zip(q, TONES[i])))] + (255,))
+        k = y / 23; q.line((0, y, 23, y), fill=tuple(round(u + (v - u) * k) for u, v in zip(top, bottom)))
+    q.rectangle((0, 0, 23, 23), outline=edge); q.line((2, 1, 21, 1), fill=light)
+    for x in (0, 23):
+        for y in (0, 23): im.putpixel((x, y), (0, 0, 0, 0))
+    for x in (1, 22):
+        for y in (1, 22): im.putpixel((x, y), edge)
     im.save(f'{gui}/{name}.png')
-button('button', TONES)
-button('button_hover', [(255,240,208), (244,222,184), (230,202,160), (214,160,96)])
-button('button_off', [(118,108,96), (106,97,86), (95,86,76), (80,72,64)])
-button('play', [(255,170,98), (240,122,58), (222,92,36), (176,62,22)])
-button('play_hover', [(255,206,140), (255,152,82), (240,116,52), (204,80,30)])
+button('button', (32,38,56,214), (32,38,56,214), (92,106,136,255), (62,72,98,230))
+button('button_hover', (62,54,52,236), (62,54,52,236), (255,206,110,255), (104,88,70,240))
+button('button_off', (20,24,34,150), (20,24,34,150), (50,58,76,200), (28,33,46,160))
+button('play', (255,190,84,255), (242,128,44,255), (120,52,14,255), (255,226,158,255))
+button('play_hover', (255,214,122,255), (255,156,66,255), (255,240,200,255), (255,240,200,255))
