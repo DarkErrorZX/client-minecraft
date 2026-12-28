@@ -25,7 +25,7 @@ public final class PanelSocket implements AutoCloseable {
 
     private static final int MAX_MESSAGE = 1 << 20;
     private static final int MAX_LINES = 500;
-    private static final int MAX_LINE = 2000;
+    private static final int MAX_LINE = 32_000; // un inventar plin incape
     private static final long RETRY_MS = 4000;
     private final PanelClient client;
     private final String id;

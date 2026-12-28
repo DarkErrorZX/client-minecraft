@@ -25,6 +25,7 @@ public final class ClientConfig {
     private static final class Data {
         String serverName = "MayaCraft";
         String serverAddress = "";
+        int deskScale;
         Map<String, ModuleState> modules = new LinkedHashMap<>();
         Map<String, String> boostBackup = new LinkedHashMap<>();
         Map<String, HostList.Entry> hostServers = new LinkedHashMap<>();
@@ -35,6 +36,8 @@ public final class ClientConfig {
     private final Map<Module, ModuleState> modules = new EnumMap<>(Module.class);
     public String serverName = "MayaCraft";
     public String serverAddress = "";
+    /** Pixeli pe punct in Birou; 0 = se alege singur. */
+    public int deskScale;
 
     /** Setarile grafice dinainte de FPS Boost; gol cand este oprit. */
     public final Map<String, String> boostBackup = new LinkedHashMap<>();
@@ -67,6 +70,7 @@ public final class ClientConfig {
         if (data == null) data = new Data();
         if (data.serverName != null) config.serverName = data.serverName;
         if (data.serverAddress != null) config.serverAddress = data.serverAddress;
+        config.deskScale = Math.clamp(data.deskScale, 0, 16);
         if (data.boostBackup != null) config.boostBackup.putAll(data.boostBackup);
         if (data.hostServers != null) config.hostServers.putAll(data.hostServers);
         if (data.hostShow != null) config.hostShow.putAll(data.hostShow);
@@ -118,6 +122,7 @@ public final class ClientConfig {
         Data data = new Data();
         data.serverName = serverName;
         data.serverAddress = serverAddress;
+        data.deskScale = deskScale;
         data.boostBackup = boostBackup;
         data.hostServers = hostServers;
         data.hostShow = hostShow;

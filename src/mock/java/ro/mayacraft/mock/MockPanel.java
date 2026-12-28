@@ -22,6 +22,10 @@ public final class MockPanel implements AutoCloseable {
     public final List<String> requests = new CopyOnWriteArrayList<>();
     public final List<String> socketMessages = new CopyOnWriteArrayList<>();
     public final Map<String, String> states = new ConcurrentHashMap<>(Map.of("srv0", "running", "srv1", "running", "srv2", "offline", "bot0", "running", "site", "offline"));
+    /** Cale -> continut; folderele se termina cu "/". */
+    public final Map<String, String> files = new ConcurrentHashMap<>(Map.of("/plugins/", "", "/world/", "", "/plugins/LuckPerms/", "", "/plugins/chat.yml", "# Chat\nformat: '&7{name}'\ncooldown: 3\nlinks: false\n",
+            "/server.properties", "#Minecraft server properties\r\ndifficulty=easy\r\ngamemode=survival\r\nmax-players=20\r\nmotd=\u00a76MayaCraft \u00a7aSurvival\r\nonline-mode=true\r\nview-distance=10\r\n",
+            "/ops.json", "[\n  {\n    \"name\": \"Radu\",\n    \"level\": 4,\n    \"bypassesPlayerLimit\": false\n  }\n]\n", "/server.jar", "PK\0"));
     private final HttpServer http;
     private final ServerSocket ws;
     private final ServerSocket minecraft;
@@ -34,12 +38,14 @@ public final class MockPanel implements AutoCloseable {
         http = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
         http.createContext("/", x -> {
             String path = x.getRequestURI().toString();
-            requests.add(x.getRequestMethod() + " " + path + " " + new String(x.getRequestBody().readAllBytes(), StandardCharsets.UTF_8));
+            String body = new String(x.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
+            requests.add(x.getRequestMethod() + " " + path + " " + body);
             String id = path.replaceAll("/api/client/servers/([^/]+).*", "$1");
             String out = "";
             if (path.startsWith("/api/client?")) out = list();
             else if (path.endsWith("/resources")) out = "{\"attributes\":{\"current_state\":\"" + states.get(id) + "\",\"resources\":" + usage(37.4) + "}}";
             else if (path.endsWith("/websocket")) out = "{\"data\":{\"token\":\"jwt-" + id + "\",\"socket\":\"ws://127.0.0.1:" + ws.getLocalPort() + "/api/servers/" + id + "/ws\"}}";
+            else if (path.contains("/files/")) out = files(x.getRequestURI().getPath().replaceAll(".*/files/", ""), x.getRequestURI().getQuery(), body);
             else if (path.endsWith("/power")) states.put(id, "starting");
             byte[] b = out.getBytes(StandardCharsets.UTF_8);
             x.sendResponseHeaders(b.length == 0 ? 204 : 200, b.length == 0 ? -1 : b.length);
@@ -47,6 +53,35 @@ public final class MockPanel implements AutoCloseable {
             x.close();
         });
         http.start();
+    }
+
+    private String files(String what, String query, String body) {
+        String arg = query == null ? "" : query.substring(query.indexOf('=') + 1);
+        if (what.equals("contents")) return files.get(arg);
+        if (what.equals("write")) files.put(arg, body);
+        if (what.equals("list")) {
+            String in = arg.endsWith("/") ? arg : arg + "/";
+            return "{\"data\":[" + String.join(",", files.entrySet().stream().filter(e -> e.getKey().startsWith(in) && e.getKey().length() > in.length()
+                    && !e.getKey().substring(in.length()).replaceAll("/$", "").contains("/")).map(e -> {
+                        boolean dir = e.getKey().endsWith("/");
+                        String name = e.getKey().substring(in.length()).replace("/", "");
+                        return "{\"attributes\":{\"name\":\"" + name + "\",\"size\":" + (name.endsWith(".jar") ? 61_500_000 : e.getValue().length()) + ",\"is_file\":" + !dir + ",\"is_editable\":" + (!dir && !name.endsWith(".jar"))
+                                + ",\"modified_at\":\"2026-12-20T18:04:11+00:00\"}}";
+                    }).toList()) + "]}";
+        }
+        if (what.isEmpty() || query != null) return "";
+        var o = com.google.gson.JsonParser.parseString(body).getAsJsonObject();
+        String root = o.get("root").getAsString() + (o.get("root").getAsString().endsWith("/") ? "" : "/");
+        switch (what) {
+            case "create-folder" -> files.put(root + o.get("name").getAsString() + "/", "");
+            case "delete" -> o.getAsJsonArray("files").forEach(f -> files.keySet().removeIf(k -> (k + "/").startsWith(root + f.getAsString() + "/")));
+            case "rename" -> {
+                var f = o.getAsJsonArray("files").get(0).getAsJsonObject();
+                files.put(root + f.get("to").getAsString(), files.remove(root + f.get("from").getAsString()));
+            }
+            default -> { }
+        }
+        return "";
     }
 
     public String url() {
@@ -58,7 +93,7 @@ public final class MockPanel implements AutoCloseable {
     }
 
     private static String usage(double cpu) {
-        return "{\"cpu_absolute\":" + cpu + ",\"memory_bytes\":3435973836,\"uptime\":1}";
+        return "{\"cpu_absolute\":" + cpu + ",\"memory_bytes\":3435973836,\"uptime\":9240000}";
     }
 
     private static String server(String id, String name, int port, String features, String image, String run) {
@@ -142,10 +177,29 @@ public final class MockPanel implements AutoCloseable {
                 send(out, "console output", "\\u001b[33m[12:00:03 WARN]\\u001b[0m: Can't keep up! Is the server overloaded?");
                 send(out, "console output", "\\u001b[32m[12:00:09 INFO]\\u001b[0m: Done (8.214s)! For help, type help");
                 for (int i = 0; i < 40; i++) send(out, "stats", usage(30 + 45 * Math.abs(Math.sin(i / 5.0))).replace("\"", "\\\"").replace("{", "{\\\"state\\\":\\\"running\\\","));
+            } else if (text.contains("send command") && text.contains("[\"list\"]")) {
+                game(out, "There are 3 of a max of 20 players online: Notch, jeb_, Player0");
+            } else if (text.contains("data get entity ")) {
+                // Raspunsurile unui server adevarat 26.4.1.
+                String[] a = text.replaceAll(".*data get entity (\\S+) (\\w+).*", "$1 $2").split(" ");
+                game(out, a[0] + " has the following entity data: " + switch (a[1]) {
+                    case "Health" -> "14.0f";
+                    case "foodLevel" -> "17";
+                    case "XpLevel" -> "7";
+                    case "Pos" -> "[-9.5d, -60.0d, 1.5d]";
+                    case "Dimension" -> "\\\"minecraft:overworld\\\"";
+                    case "Inventory" -> ("[{components: {'minecraft:damage': 5}, count: 1, Slot: 0b, id: 'minecraft:diamond_sword'}, {count: 64, Slot: 1b, id: 'minecraft:stone'}, "
+                            + "{count: 12, Slot: 9b, id: 'minecraft:golden_apple'}, {count: 3, Slot: 22b, id: 'minecraft:ender_pearl'}]").replace("'", "\\\"");
+                    default -> "0";
+                });
             } else if (text.contains("send command")) {
                 send(out, "console output", "[12:01:00 INFO]: Comanda primita");
             }
         }
+    }
+
+    private static void game(OutputStream out, String text) throws IOException {
+        send(out, "console output", "[03:17:21] [Server thread/INFO]: System chat: " + text);
     }
 
     private static void send(OutputStream out, String event, String arg) throws IOException {

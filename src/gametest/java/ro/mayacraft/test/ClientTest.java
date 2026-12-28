@@ -13,15 +13,18 @@ import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import net.minecraft.client.gui.screens.options.OptionsScreen;
 import net.minecraft.client.gui.screens.worldselection.CreateWorldScreen;
+import net.minecraft.client.input.InputQuirks;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.client.multiplayer.ServerList;
 import net.minecraft.network.chat.Component;
+import org.lwjgl.sdl.SDLKeyboard;
 import ro.mayacraft.client.Freecam;
 import ro.mayacraft.client.Host;
 import ro.mayacraft.client.MayaCraftClient;
 import ro.mayacraft.client.core.Module;
+import ro.mayacraft.client.desk.DeskScreen;
 import ro.mayacraft.client.hud.Hud;
-import ro.mayacraft.client.ui.ConsoleScreen;
 import ro.mayacraft.client.ui.HostScreen;
 import ro.mayacraft.client.ui.HudEditorScreen;
 import ro.mayacraft.client.ui.ModulesScreen;
@@ -71,6 +74,117 @@ public final class ClientTest implements FabricClientGameTest {
     private static void shot(ClientGameTestContext c, String name) {
         c.waitTicks(16);
         c.takeScreenshot(name);
+    }
+
+    private static void press(ClientGameTestContext c, String label, int times) {
+        double[] p = c.computeOnClient(mc -> ((DeskScreen) mc.gui.screen()).find(label));
+        cursor(c, p[0], p[1]);
+        for (int i = 0; i < times; i++) c.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+        c.waitTicks(4);
+    }
+
+    private static boolean present(ClientGameTestContext c, String label) {
+        return c.computeOnClient(mc -> {
+            try {
+                return ((DeskScreen) mc.gui.screen()).find(label) != null;
+            } catch (AssertionError e) {
+                return false;
+            }
+        });
+    }
+
+    private static void control(ClientGameTestContext c, int key) {
+        // Unealta de test trimite tastele fara modificatori, asa ca facem evenimentul cum il face jocul.
+        c.runOnClient(mc -> mc.gui.screen().keyPressed(new KeyEvent(key, SDLKeyboard.SDL_GetKeyFromScancode(key, (short) 0, false), InputQuirks.EDIT_SHORTCUT_KEY_MODIFIER, false)));
+        c.waitTicks(4);
+    }
+
+    /** Biroul: consola, fisiere, editor, jucatori si ferestre. */
+    private static void desk(ClientGameTestContext c, MockPanel panel) {
+        c.waitTicks(20);
+        c.getInput().typeChars("say salut");
+        c.getInput().pressKey(InputConstants.KEY_RETURN);
+        c.waitTicks(10);
+        check(panel.socketMessages.stream().anyMatch(m -> m.contains("\"send command\",\"args\":[\"say salut\"]")), "comanda nu a ajuns: " + panel.socketMessages);
+        c.getInput().typeChars("gam");
+        shot(c, "05b-consola");
+        c.getInput().pressKey(InputConstants.KEY_TAB);
+        c.getInput().pressKey(InputConstants.KEY_TAB);
+        c.getInput().pressKey(InputConstants.KEY_RETURN);
+        c.waitTicks(5);
+        check(panel.socketMessages.stream().anyMatch(m -> m.contains("[\"gamerule\"]")), "Tab nu completeaza: " + panel.socketMessages);
+
+        press(c, "Fișiere", 1);
+        c.waitTicks(10);
+        press(c, "server.properties", 2);
+        c.waitTicks(10);
+        check(present(c, "Text"), "editorul nu s-a deschis");
+        c.getInput().pressKey(InputConstants.KEY_DOWN);
+        c.getInput().pressKey(InputConstants.KEY_END);
+        for (int i = 0; i < 4; i++) c.getInput().pressKey(InputConstants.KEY_BACKSPACE);
+        c.getInput().typeChars("hard");
+        shot(c, "05f-editor");
+        // Serverul schimba fisierul intre timp: trebuie sa intrebe inainte.
+        String old = panel.files.get("/server.properties");
+        panel.files.put("/server.properties", old + "nou=1\r\n");
+        control(c, InputConstants.KEY_S);
+        c.waitTicks(10);
+        check(!panel.files.get("/server.properties").contains("hard"), "a inlocuit fisierul fara sa intrebe");
+        shot(c, "05g-conflict");
+        press(c, "Înlocuiește", 1);
+        c.waitTicks(10);
+        check(panel.files.get("/server.properties").equals(old.replace("easy", "hard")), "salvarea a stricat fisierul: " + panel.files.get("/server.properties"));
+        c.getInput().typeChars("x");
+        press(c, "Închide fereastra", 1);
+        check(present(c, "Închide"), "editorul nesalvat s-a inchis fara intrebare");
+        press(c, "Închide", 1);
+        check(!present(c, "Text"), "editorul nu s-a inchis");
+
+        press(c, "Fișier nou", 1);
+        c.getInput().typeChars("nota.txt");
+        c.getInput().pressKey(InputConstants.KEY_RETURN);
+        c.waitTicks(15);
+        check(panel.files.containsKey("/nota.txt"), "fisierul nu s-a creat");
+        press(c, "nota.txt", 1);
+        press(c, "Șterge nota.txt", 1);
+        check(panel.files.containsKey("/nota.txt"), "a sters fara sa intrebe");
+        press(c, "Șterge", 1);
+        c.waitTicks(15);
+        check(!panel.files.containsKey("/nota.txt"), "fisierul nu s-a sters");
+        press(c, "plugins", 2);
+        c.waitTicks(10);
+        shot(c, "05h-fisiere");
+        press(c, "Închide fereastra", 1);
+
+        press(c, "Jucători", 1);
+        c.waitTicks(15);
+        press(c, "Jucător Notch", 1);
+        press(c, "Citește date", 1);
+        c.waitTicks(15);
+        shot(c, "05i-jucatori");
+        for (String item : new String[] {"Diamond Sword", "Stone x64", "Golden Apple x12", "Ender Pearl x3"}) check(present(c, item), "lipseste din inventar: " + item);
+        press(c, "Kick", 1);
+        c.getInput().typeChars("test");
+        c.getInput().pressKey(InputConstants.KEY_RETURN);
+        c.waitTicks(5);
+        check(panel.socketMessages.stream().anyMatch(m -> m.contains("[\"kick Notch test\"]")), "kick nu a ajuns: " + panel.socketMessages);
+
+        // Lipirea de marginea stanga si iconitele de dedesubt.
+        double[] title = c.computeOnClient(mc -> ((DeskScreen) mc.gui.screen()).find("Ascunde"));
+        cursor(c, title[0] - 60, title[1]);
+        c.getInput().holdMouse(InputConstants.MOUSE_BUTTON_LEFT);
+        c.waitTick();
+        cursor(c, 100, 60);
+        cursor(c, 0, 60);
+        c.getInput().releaseMouse(InputConstants.MOUSE_BUTTON_LEFT);
+        c.waitTicks(3);
+        shot(c, "05j-lipit");
+        press(c, "Închide fereastra", 1);
+        press(c, "Ascunde", 1);
+        press(c, "Server MayaCraft Lobby", 1);
+        shot(c, "05k-birou");
+        press(c, "Fereastra Consolă: MayaCraft Survival", 1);
+        press(c, "Ține pe ecran când joci", 1);
     }
 
     @Override
@@ -150,13 +264,8 @@ public final class ClientTest implements FabricClientGameTest {
         click(c, "Doar Minecraft");
 
         click(c, "Consola MayaCraft Survival");
-        c.waitForScreen(ConsoleScreen.class);
-        c.waitTicks(20);
-        c.getInput().typeChars("say salut");
-        c.getInput().pressKey(InputConstants.KEY_RETURN);
-        c.waitTicks(10);
-        shot(c, "05b-consola");
-        check(panel.socketMessages.stream().anyMatch(m -> m.contains("\"send command\",\"args\":[\"say salut\"]")), "comanda nu a ajuns: " + panel.socketMessages);
+        c.waitForScreen(DeskScreen.class);
+        desk(c, panel);
         c.getInput().pressKey(InputConstants.KEY_ESCAPE);
         c.waitForScreen(HostScreen.class);
         click(c, "Înapoi");
@@ -175,6 +284,33 @@ public final class ClientTest implements FabricClientGameTest {
         check(panel.requests.stream().anyMatch(r -> r.equals("POST /api/client/servers/srv2/power {\"signal\":\"start\"}")), "comanda start nu a ajuns: " + panel.requests);
         shot(c, "05e-porneste");
         click(c, "Înapoi");
+        c.setScreen(TitleScreen::new);
+        c.waitForScreen(TitleScreen.class);
+        // In joc: tasta B deschide biroul, iar consola fixata ramane pe ecran.
+        c.getInput().resizeWindow(320, 240);
+        try (TestSingleplayerContext world = c.worldBuilder().create()) {
+            world.getConnection().waitForChunksRender();
+            c.getInput().resizeWindow(1280, 720);
+            c.runOnClient(mc -> mc.resizeGui());
+            shot(c, "05l-fixat");
+            c.getInput().pressKey(InputConstants.KEY_B);
+            c.waitForScreen(DeskScreen.class);
+            press(c, "Server MayaCraft Lobby", 1);
+            press(c, "Jucători", 1);
+            c.waitTicks(15);
+            press(c, "Jucător Notch", 1);
+            press(c, "Citește date", 1);
+            c.waitTicks(15);
+            check(present(c, "Stone x64"), "inventarul nu se citeste in joc");
+            shot(c, "05m-birou-joc");
+            press(c, "Închide fereastra", 1);
+            c.getInput().pressKey(InputConstants.KEY_ESCAPE);
+            c.waitTicks(2);
+            check(c.computeOnClient(mc -> mc.gui.screen() == null), "biroul nu se inchide in joc");
+        }
+        c.waitForScreen(TitleScreen.class);
+        click(c, "Multiplayer");
+        c.waitForScreen(JoinMultiplayerScreen.class);
         click(c, "Hostul meu");
         click(c, "Deconectează");
         check(!Files.exists(MayaCraftClient.configDir().resolve("mayacraft-panel-SECRET.json")), "cheia nu a fost stearsa");

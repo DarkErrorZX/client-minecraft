@@ -29,6 +29,13 @@ public final class Ansi {
         return out;
     }
 
+    /** Textul fara culori. */
+    public static String plain(String line) {
+        StringBuilder b = new StringBuilder();
+        for (Run r : parse(line)) b.append(r.text());
+        return b.toString();
+    }
+
     private static void add(List<Run> out, String s, int color) {
         String clean = s.replace("\t", "  ").replaceAll("\\p{Cntrl}", "");
         if (!clean.isEmpty()) out.add(new Run(clean, color));

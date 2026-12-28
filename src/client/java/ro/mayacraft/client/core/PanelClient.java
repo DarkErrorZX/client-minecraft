@@ -1,18 +1,22 @@
 package ro.mayacraft.client.core;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.io.IOException;
 import java.net.URI;
+import java.net.URLEncoder;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.net.http.WebSocket;
 import java.nio.ByteBuffer;
+import java.nio.charset.CharacterCodingException;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.concurrent.CompletionStage;
 import java.util.concurrent.ExecutionException;
@@ -28,6 +32,13 @@ public final class PanelClient {
     public record SocketLogin(String token, URI url) {}
 
     public record Stats(String state, double cpu, long memoryBytes, long uptimeMs) {}
+
+    /** name este exact numele din panel, bun pentru cereri; pe ecran se arata label(name). */
+    public record Item(String name, boolean folder, boolean editable, long size, String modified) {
+        public String title() {
+            return label(name);
+        }
+    }
 
     public enum Power { START, STOP, RESTART }
 
@@ -135,6 +146,76 @@ public final class PanelClient {
         }
     }
 
+    private static String enc(String s) {
+        return URLEncoder.encode(s, StandardCharsets.UTF_8).replace("+", "%20");
+    }
+
+    private static String files(String id, String what) throws PanelException {
+        return "/api/client/servers/" + checkId(id) + "/files/" + what;
+    }
+
+    /** Intai folderele, apoi fisierele, dupa nume. */
+    public List<Item> list(String id, String folder) throws IOException, InterruptedException {
+        List<Item> out = new ArrayList<>();
+        try {
+            for (JsonElement e : parse(send("GET", files(id, "list?directory=" + enc(folder)), null)).getAsJsonArray("data")) {
+                JsonObject a = e.getAsJsonObject().getAsJsonObject("attributes");
+                String name = a.get("name").getAsString();
+                if (name.isEmpty() || name.contains("/") || name.equals("..")) continue;
+                boolean dir = !a.get("is_file").getAsBoolean();
+                out.add(new Item(name, dir, !dir && a.has("is_editable") && a.get("is_editable").getAsBoolean(), a.get("size").getAsLong(), label(text(a, "modified_at"))));
+            }
+        } catch (RuntimeException e) {
+            throw new PanelException("Răspuns neașteptat de la panel.");
+        }
+        out.sort(Comparator.comparing((Item i) -> !i.folder()).thenComparing(Item::name, String.CASE_INSENSITIVE_ORDER));
+        return out;
+    }
+
+    /** Refuza ce nu este text curat, ca salvarea sa nu strice fisierul. */
+    public String read(String id, String file) throws IOException, InterruptedException {
+        byte[] b = request("GET", files(id, "contents?file=" + enc(file)), null, null);
+        try {
+            String s = StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(b)).toString();
+            if (s.indexOf(0) < 0) return s;
+        } catch (CharacterCodingException e) {
+            // Nu este UTF-8.
+        }
+        throw new PanelException("Fișierul nu este text și nu poate fi editat aici.");
+    }
+
+    public void write(String id, String file, String text) throws IOException, InterruptedException {
+        request("POST", files(id, "write?file=" + enc(file)), "text/plain", text);
+    }
+
+    public void delete(String id, String folder, String name) throws IOException, InterruptedException {
+        JsonArray names = new JsonArray();
+        names.add(name);
+        JsonObject o = new JsonObject();
+        o.addProperty("root", folder);
+        o.add("files", names);
+        send("POST", files(id, "delete"), o.toString());
+    }
+
+    public void rename(String id, String folder, String from, String to) throws IOException, InterruptedException {
+        JsonObject f = new JsonObject();
+        f.addProperty("from", from);
+        f.addProperty("to", to);
+        JsonArray all = new JsonArray();
+        all.add(f);
+        JsonObject o = new JsonObject();
+        o.addProperty("root", folder);
+        o.add("files", all);
+        send("PUT", files(id, "rename"), o.toString());
+    }
+
+    public void createFolder(String id, String folder, String name) throws IOException, InterruptedException {
+        JsonObject o = new JsonObject();
+        o.addProperty("root", folder);
+        o.addProperty("name", name);
+        send("POST", files(id, "create-folder"), o.toString());
+    }
+
     public URI keysPage() {
         return URI.create(base + "/account/api");
     }
@@ -149,10 +230,14 @@ public final class PanelClient {
     }
 
     private String send(String method, String path, String body) throws IOException, InterruptedException {
+        return new String(request(method, path, "application/json", body), StandardCharsets.UTF_8);
+    }
+
+    private byte[] request(String method, String path, String type, String body) throws IOException, InterruptedException {
         HttpRequest.Builder b = HttpRequest.newBuilder(URI.create(base + path)).timeout(Duration.ofSeconds(12))
                 .header("Authorization", "Bearer " + key).header("Accept", "application/json");
         if (body == null) b.GET();
-        else b.header("Content-Type", "application/json").method(method, HttpRequest.BodyPublishers.ofString(body));
+        else b.header("Content-Type", type).method(method, HttpRequest.BodyPublishers.ofString(body));
         int s;
         byte[] reply;
         // Limita de timp acopera si corpul raspunsului, iar cea de marime opreste un raspuns fara sfarsit.
@@ -167,7 +252,7 @@ public final class PanelClient {
         } catch (ExecutionException e) {
             throw e.getCause() instanceof IOException io ? io : new IOException(e.getCause());
         }
-        if (s >= 200 && s < 300) return new String(reply, StandardCharsets.UTF_8);
+        if (s >= 200 && s < 300) return reply;
         throw new PanelException(switch (s) {
             case 401 -> "Cheia API nu este acceptată de panel.";
             case 403 -> "Cheia API nu are acces la acțiunea asta.";

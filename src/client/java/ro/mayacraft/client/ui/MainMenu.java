@@ -16,6 +16,7 @@ import ro.mayacraft.client.MayaCraftClient;
 import ro.mayacraft.client.ServerStatus;
 import ro.mayacraft.client.core.Anim;
 import ro.mayacraft.client.core.Season;
+import ro.mayacraft.client.desk.Desk;
 
 /** Continutul meniului principal; TitleScreenMixin il pune peste ecranul de titlu original. */
 public final class MainMenu {
@@ -66,6 +67,7 @@ public final class MainMenu {
         x = tool(add, x, "Securitate", MayaCraftClient.modWarnings() > 0 ? "alert" : "security", () -> mc.gui.setScreen(new SecurityScreen(screen)));
         x = tool(add, x, "Noutăți", "edit", () -> mc.gui.setScreen(new NewsScreen(screen)));
         x = tool(add, x, "Host", "host", () -> mc.gui.setScreen(new HostScreen(screen)));
+        x = tool(add, x, "Birou", "desk", () -> Desk.open(screen, null));
         tool(add, x, "Module", "mods", () -> mc.gui.setScreen(new ModulesScreen(screen)));
         ServerStatus.refresh();
     }

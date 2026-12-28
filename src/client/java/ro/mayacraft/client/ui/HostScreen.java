@@ -12,6 +12,7 @@ import ro.mayacraft.client.Host;
 import ro.mayacraft.client.MayaCraftClient;
 import ro.mayacraft.client.PanelStore;
 import ro.mayacraft.client.core.PanelClient;
+import ro.mayacraft.client.desk.Desk;
 
 /** Serverele din panelul Pterodactyl: stare, pornire, oprire, consola, intrare directa. */
 public final class HostScreen extends MayaScreen {
@@ -29,7 +30,7 @@ public final class HostScreen extends MayaScreen {
         super("Hostul meu", parent);
     }
 
-    static int dot(String state) {
+    public static int dot(String state) {
         return switch (state) {
             case "running" -> Ui.GREEN;
             case "starting", "stopping" -> Ui.GOLD;
@@ -38,7 +39,7 @@ public final class HostScreen extends MayaScreen {
         };
     }
 
-    static String stateText(String state) {
+    public static String stateText(String state) {
         return switch (state) {
             case "running" -> "Pornit";
             case "starting" -> "Pornește...";
@@ -143,7 +144,7 @@ public final class HostScreen extends MayaScreen {
         int y = py + 28;
         for (PanelClient.Server s : visible()) {
             int bx = px + pw - 12 - 5 * 24;
-            row(bx, y, "Consola ", "console", s, () -> minecraft.gui.setScreen(new ConsoleScreen(this, s)));
+            row(bx, y, "Consola ", "console", s, () -> Desk.open(this, s));
             row(bx + 24, y, "Pornește ", "start", s, () -> power(s, PanelClient.Power.START));
             row(bx + 48, y, "Repornește ", "restart", s, () -> power(s, PanelClient.Power.RESTART));
             row(bx + 72, y, "Oprește ", "stop", s, () -> power(s, PanelClient.Power.STOP));
@@ -190,6 +191,10 @@ public final class HostScreen extends MayaScreen {
     }
 
     private void logout() {
+        if (Desk.dirty()) {
+            say("Ai fișiere nesalvate în Birou.", true);
+            return;
+        }
         try {
             Host.logout();
         } catch (IOException e) {

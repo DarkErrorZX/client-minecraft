@@ -18,6 +18,7 @@ import ro.mayacraft.client.core.HostList;
 import ro.mayacraft.client.core.McPing;
 import ro.mayacraft.client.core.PanelClient;
 import ro.mayacraft.client.core.ServerKind;
+import ro.mayacraft.client.desk.Desk;
 import ro.mayacraft.client.ui.MayaScreen;
 import ro.mayacraft.client.ui.StartServerScreen;
 
@@ -153,6 +154,7 @@ public final class Host {
         PanelStore.clear();
         session++;
         client = null;
+        Desk.clear();
         servers = List.of();
         STATS.clear();
         pending = true;

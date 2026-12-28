@@ -24,6 +24,7 @@ import ro.mayacraft.client.core.ClickCounter;
 import ro.mayacraft.client.core.ClientConfig;
 import ro.mayacraft.client.core.ModGuard;
 import ro.mayacraft.client.core.Module;
+import ro.mayacraft.client.desk.Desk;
 import ro.mayacraft.client.hud.Hud;
 import ro.mayacraft.client.ui.ModulesScreen;
 
@@ -34,6 +35,7 @@ public final class MayaCraftClient implements ClientModInitializer {
     private static final Anim ZOOM = new Anim(1, 14);
     private static ClientConfig config;
     private static KeyMapping menuKey;
+    private static KeyMapping deskKey;
     private static KeyMapping zoomKey;
     private static KeyMapping freecamKey;
     private static ModGuard guard;
@@ -105,9 +107,11 @@ public final class MayaCraftClient implements ClientModInitializer {
                 FabricLoader.getInstance().getModContainer("mayacraft").orElseThrow(), Component.literal("MayaCraft UI"), PackActivationType.DEFAULT_ENABLED);
         KeyMapping.Category category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("mayacraft", "main"));
         menuKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.mayacraft.menu", InputConstants.Type.KEYBOARD, InputConstants.KEY_RSHIFT, category));
+        deskKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.mayacraft.desk", InputConstants.Type.KEYBOARD, InputConstants.KEY_B, category));
         zoomKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.mayacraft.zoom", InputConstants.Type.KEYBOARD, InputConstants.KEY_C, category));
         freecamKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.mayacraft.freecam", InputConstants.Type.KEYBOARD, InputConstants.KEY_V, category));
         HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, Identifier.fromNamespaceAndPath("mayacraft", "hud"), Hud::renderAll);
+        HudElementRegistry.attachElementAfter(VanillaHudElements.CHAT, Identifier.fromNamespaceAndPath("mayacraft", "desk"), Desk::renderPinned);
         HudElementRegistry.replaceElement(VanillaHudElements.MOB_EFFECTS, vanilla -> g -> {
             if (!config.on(Module.EFFECTS)) vanilla.extractRenderState(g);
         });
@@ -125,6 +129,10 @@ public final class MayaCraftClient implements ClientModInitializer {
         while (menuKey.consumeClick()) {
             if (mc.gui.screen() == null) mc.gui.setScreen(new ModulesScreen(null));
         }
+        while (deskKey.consumeClick()) {
+            if (mc.gui.screen() == null) Desk.open(null, null);
+        }
+        Desk.tick();
         while (freecamKey.consumeClick()) Freecam.toggle(mc);
         Freecam.tick(mc);
         boolean sprint = config.on(Module.SPRINT) && mc.player != null && mc.gui.screen() == null;
