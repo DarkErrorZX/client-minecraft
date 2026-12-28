@@ -1,0 +1,5 @@
+{
+  "required": true, "package": "ro.mayacraft.client.mixin", "compatibilityLevel": "JAVA_21",
+  "client": ["TitleScreenMixin", "MouseHandlerMixin", "GameRendererMixin", "ScreenMixin", "AbstractButtonMixin", "CameraMixin", "EntityMixin", "KeyboardInputMixin", "MinecraftMixin"],
+  "injectors": {"defaultRequire": 1}
+}

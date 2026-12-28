@@ -1,0 +1,1 @@
+{"required":true,"package":"ro.mayacraft.test.mixin","compatibilityLevel":"JAVA_21","client":["WorldLoadTimeoutMixin"],"injectors":{"defaultRequire":1}}

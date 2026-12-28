@@ -1,0 +1,50 @@
+plugins {
+	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+}
+repositories {
+	maven { url = 'https://maven-central.storage-download.googleapis.com/maven2/' }
+	mavenCentral()
+}
+loom {
+	splitEnvironmentSourceSets()
+	mods { mayacraft { sourceSet sourceSets.main; sourceSet sourceSets.client } }
+}
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = 'mayacraft-test'
+		enableGameTests = false
+		enableClientGameTests = true
+	}
+}
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	mappings loom.officialMojangMappings()
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	testImplementation 'org.junit.jupiter:junit-jupiter:5.13.4'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+sourceSets.test {
+	compileClasspath += sourceSets.client.output + sourceSets.client.compileClasspath
+	runtimeClasspath += sourceSets.client.output + sourceSets.client.runtimeClasspath
+}
+test { useJUnitPlatform() }
+processResources {
+	def v = project.version
+	def addr = project.server_address
+	inputs.property 'version', v
+	inputs.property 'addr', addr
+	filesMatching('fabric.mod.json') { expand 'version': v, 'server': addr }
+}
+tasks.withType(JavaCompile).configureEach { options.release = 21; options.encoding = 'UTF-8' }
+
+// Porneste jarul final ca un launcher real: ./gradlew prodClient -Pmods=<folder cu moduri>
+if (project.hasProperty('mods')) {
+	tasks.register('prodClient', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+		mods.from fileTree(project.property('mods')) { include '*.jar' }
+		runDir = file('run/prod')
+		programArgs.addAll('--width', '1280', '--height', '720')
+		if (project.hasProperty('world')) programArgs.addAll('--quickPlaySingleplayer', project.property('world'))
+	}
+}

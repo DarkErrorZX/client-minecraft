@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1, "id": "mayacraft", "version": "${version}", "name": "MayaCraft Client",
+  "description": "Client MayaCraft: meniu animat, HUD editabil si legatura cu hostul. Nu este un produs oficial Minecraft. Nu este aprobat de sau asociat cu Mojang ori Microsoft.",
+  "authors": ["MayaCraft"], "icon": "assets/mayacraft/icon.png", "environment": "client",
+  "entrypoints": {"client": ["ro.mayacraft.client.MayaCraftClient"]},
+  "mixins": [{"config": "mayacraft.client.mixins.json", "environment": "client"}],
+  "custom": {"mayacraft:server": "${server}"},
+  "depends": {"fabricloader": ">=0.17.3", "minecraft": "~1.21.11", "java": ">=21", "fabric-api": "*"}
+}
