@@ -4,7 +4,7 @@ Program nativ de Windows (Rust, fără browser înăuntru). Descarcă Minecraft,
 
 ## Pentru jucători
 
-1. Rulează `MayaCraft-Launcher-Setup-1.2.0.exe`. Nu cere drepturi de administrator.
+1. Rulează `MayaCraft-Launcher-Setup-1.2.1.exe`. Nu cere drepturi de administrator.
 2. Apasă **CONECTEAZĂ-TE** și intră cu contul Microsoft în browser.
 3. Apasă **INSTALEAZĂ**. Jocul se descarcă și pornește singur; nu trebuie alt launcher.
 
@@ -41,5 +41,11 @@ Cere Rust cu `x86_64-pc-windows-gnu`, `mingw-w64`, `nsis` și pachetul clientulu
 cargo test
 ./kit.sh
 ```
+
+## Microsoft Store
+
+`./magazin.sh` face pachetul `.msix` din programul construit de `kit.sh`. Cere datele din Partner Center, la **Product identity**; explicațiile sunt în script. Pachetul se încarcă nesemnat, iar Microsoft îl semnează după verificare. Textele pentru pagina din Store sunt în `magazin/TEXTE.md`.
+
+Varianta din Store ține jocul în `%USERPROFILE%\MayaCraft Launcher` și nu anunță launchere noi de pe GitHub: actualizările vin prin Store.
 
 Fontul Monocraft are licența în `assets/MONOCRAFT-LICENSE.txt`.

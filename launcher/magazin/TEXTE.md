@@ -1,0 +1,59 @@
+# Texte pentru Microsoft Store
+
+De lipit în Partner Center. Ce e între paranteze drepte se completează de proprietar.
+
+## Descriere (română)
+
+Necesită un cont Microsoft cu Minecraft: Java Edition cumpărat separat și internet la prima pornire. Launcherul descarcă jocul de la Mojang și modurile de la Modrinth.
+
+MayaCraft Launcher este un launcher neoficial pentru clientul MayaCraft. Instalează Minecraft: Java Edition cu Fabric și modurile clientului, apoi pornește jocul. Te conectezi cu contul Microsoft în browser; launcherul nu îți vede parola.
+
+- Instalare și pornire dintr-un singur buton
+- Moduri de performanță incluse; poți adăuga și opri moduri
+- Fila Servere pentru clienții MayaCraft: starea serverului, pornire, oprire și facturi
+- Română și engleză
+
+Aplicația nu este un produs oficial Minecraft și nu este aprobată de Mojang sau Microsoft și nu are legătură cu acestea.
+
+## Descriere (engleză)
+
+Requires a Microsoft account that owns Minecraft: Java Edition, sold separately, and an internet connection on first start. The launcher downloads the game from Mojang and the mods from Modrinth.
+
+MayaCraft Launcher is an unofficial launcher for the MayaCraft client. It installs Minecraft: Java Edition with Fabric and the client's mods, then starts the game. You sign in with your Microsoft account in the browser; the launcher never sees your password.
+
+- Install and play from one button
+- Performance mods included; add mods or turn them off
+- Servers tab for MayaCraft hosting customers: server status, start, stop and invoices
+- English and Romanian
+
+NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
+
+## De ce cere runFullTrust (engleză)
+
+The launcher is a native Win32 desktop application. It downloads Minecraft: Java Edition and the Java runtime from Mojang into the user's profile folder and starts the Java process. This requires full trust. It does not request administrator rights, install drivers or services, or change Windows settings.
+
+## Notes for certification (engleză)
+
+The launcher requires a Microsoft account that owns Minecraft: Java Edition. Sign-in uses the Microsoft identity platform in the default browser. The application ID was submitted to Mojang's AppID review, and sign-in to the Minecraft API works. The launcher does not offer any way to play without owning the game.
+
+The Servers tab works without owning Minecraft. It is for customers of the MayaCraft hosting site and is linked with a code confirmed on https://mayacraft.biz. Demo account for this tab: [cont de probă făcut special pentru verificare].
+
+Game files are stored in "%USERPROFILE%\MayaCraft Launcher". They are kept after uninstall so that players do not lose their worlds; the folder can be deleted by hand.
+
+## Politica de confidențialitate
+
+Se pune pe o pagină publică de pe site, iar adresa ei în Partner Center. Citește-o înainte: descrie ce face launcherul, nu ce face site-ul MayaCraft.
+
+> **MayaCraft Launcher: confidențialitate**
+>
+> Operator: [nume sau firmă], contact: [adresă de e-mail].
+>
+> **Contul Microsoft.** Te conectezi pe pagina Microsoft, în browser. Launcherul nu vede parola. Primește jetoane de conectare, numele și ID-ul de jucător Minecraft. Le păstrează criptat, numai pe calculatorul tău, și le trimite doar către Microsoft, Xbox și Mojang, ca să verifice contul și să pornească jocul.
+>
+> **Contul MayaCraft (opțional).** Dacă folosești fila Servere, launcherul păstrează criptat pe calculator o cheie de acces și cere de la mayacraft.biz datele serverelor și ale facturilor tale. Dacă plătești din credit, comanda merge la mayacraft.biz. Launcherul nu cere date de card.
+>
+> **Descărcări.** Fișierele vin de la Mojang, Fabric, Modrinth și GitHub. Ca la orice descărcare, aceste servicii văd adresa ta IP.
+>
+> **Ce nu facem.** Launcherul nu are reclame și nu trimite statistici de folosire.
+>
+> **Ștergere.** Deconectează-te din launcher ca să ștergi datele contului de pe calculator. Poți șterge și folderul „MayaCraft Launcher” din folderul tău de utilizator, dar acolo sunt și lumile tale. Accesul se poate retrage din contul Microsoft și din contul MayaCraft.

@@ -1,6 +1,6 @@
 [package]
 name = "mayacraft-launcher"
-version = "1.2.0"
+version = "1.2.1"
 edition = "2024"
 description = "Launcher pentru clientul MayaCraft. Nu este un produs oficial Minecraft."
 publish = false
@@ -22,7 +22,7 @@ image = { version = "0.25", default-features = false, features = ["png", "webp"]
 getrandom = "0.3"
 
 [target.'cfg(windows)'.dependencies]
-windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Globalization", "Win32_Security_Cryptography", "Win32_System_SystemInformation", "Win32_UI_Shell", "Win32_UI_Controls_Dialogs", "Win32_UI_WindowsAndMessaging", "Wdk_System_SystemServices"] }
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Globalization", "Win32_Security_Cryptography", "Win32_Storage_Packaging_Appx", "Win32_System_SystemInformation", "Win32_UI_Shell", "Win32_UI_Controls_Dialogs", "Win32_UI_WindowsAndMessaging", "Wdk_System_SystemServices"] }
 
 [build-dependencies]
 embed-resource = "3"

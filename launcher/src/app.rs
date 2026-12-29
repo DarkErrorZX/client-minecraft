@@ -422,7 +422,7 @@ impl App {
     fn update(&self, c: &Ctx) {
         let tmp = self.root.join("client-nou.mrpack");
         let Ok((pack, launcher)) = pack::latest(REPO, &tmp, c) else { return };
-        if launcher.is_some_and(|l| newer(&l.version, env!("CARGO_PKG_VERSION"))) {
+        if !sys::from_store() && launcher.is_some_and(|l| newer(&l.version, env!("CARGO_PKG_VERSION"))) {
             self.note(Kind::Info, "newLauncher", Some(("download", "releases")));
         }
         let have = self.lock().client.clone();

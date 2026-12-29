@@ -76,8 +76,15 @@ mod imp {
             }
         }
     }
+    /// Instalat din Microsoft Store: actualizarile vin de acolo.
+    pub fn from_store() -> bool {
+        use windows_sys::Win32::Foundation::APPMODEL_ERROR_NO_PACKAGE;
+        // SAFETY: cerem doar lungimea, fara tampon.
+        unsafe { windows_sys::Win32::Storage::Packaging::Appx::GetCurrentPackageFullName(&mut 0, null_mut()) != APPMODEL_ERROR_NO_PACKAGE }
+    }
+    /// Pentru programele din Store, Windows ascunde ce se scrie in APPDATA si il sterge la dezinstalare, cu tot cu lumi.
     pub fn data_dir() -> PathBuf {
-        PathBuf::from(std::env::var_os("APPDATA").unwrap_or_default()).join("MayaCraft Launcher")
+        PathBuf::from(std::env::var_os(if from_store() { "USERPROFILE" } else { "APPDATA" }).unwrap_or_default()).join("MayaCraft Launcher")
     }
     pub fn romanian() -> bool {
         // SAFETY: functie fara argumente.
@@ -105,6 +112,9 @@ mod imp {
         None
     }
     pub fn raise() {}
+    pub fn from_store() -> bool {
+        false
+    }
     pub fn data_dir() -> PathBuf {
         std::env::var_os("MAYACRAFT_HOME").map_or_else(|| PathBuf::from(std::env::var_os("HOME").unwrap_or_default()).join(".mayacraft-launcher"), PathBuf::from)
     }
