@@ -46,6 +46,6 @@ cargo test
 
 `./magazin.sh` face pachetul `.msix` din programul construit de `kit.sh`. Cere datele din Partner Center, la **Product identity**; explicațiile sunt în script. Pachetul se încarcă nesemnat, iar Microsoft îl semnează după verificare. Textele pentru pagina din Store sunt în `magazin/TEXTE.md`.
 
-Varianta din Store ține jocul în `%USERPROFILE%\MayaCraft Launcher` și nu anunță launchere noi de pe GitHub: actualizările vin prin Store.
+Varianta din Store ține jocul în `%USERPROFILE%\MayaCraft Launcher` și nu anunță launchere noi de pe GitHub: actualizările vin prin Store. În fila Servere nu arată prețuri, planuri, facturi, credit sau reînnoire, ca să respecte regulile Microsoft despre plăți.
 
 Fontul Monocraft are licența în `assets/MONOCRAFT-LICENSE.txt`.

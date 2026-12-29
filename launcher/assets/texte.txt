@@ -79,7 +79,7 @@ noData | Nu am putut citi contul. | Could not read your account.
 reload | Reîncarcă | Reload
 unlink | Dezleagă | Unlink
 credit | Credit | Credit
-noServers | Nu ai încă niciun server. Alege un plan de mai jos sau de pe site. | You have no servers yet. Pick a plan below or on the site.
+noServers | Nu ai încă niciun server. | You have no servers yet.
 due | Scadență: | Due:
 stop | Oprește | Stop
 restart | Repornește | Restart

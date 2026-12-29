@@ -10,7 +10,7 @@ MayaCraft Launcher este un launcher neoficial pentru clientul MayaCraft. Instale
 
 - Instalare și pornire dintr-un singur buton
 - Moduri de performanță incluse; poți adăuga și opri moduri
-- Fila Servere pentru clienții MayaCraft: starea serverului, pornire, oprire și facturi
+- Fila Servere pentru clienții MayaCraft: starea serverului, pornire, oprire și repornire
 - Română și engleză
 
 Aplicația nu este un produs oficial Minecraft și nu este aprobată de Mojang sau Microsoft și nu are legătură cu acestea.
@@ -23,7 +23,7 @@ MayaCraft Launcher is an unofficial launcher for the MayaCraft client. It instal
 
 - Install and play from one button
 - Performance mods included; add mods or turn them off
-- Servers tab for MayaCraft hosting customers: server status, start, stop and invoices
+- Servers tab for MayaCraft hosting customers: server status, start, stop and restart
 - English and Romanian
 
 NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
@@ -36,7 +36,7 @@ The launcher is a native Win32 desktop application. It downloads Minecraft: Java
 
 The launcher requires a Microsoft account that owns Minecraft: Java Edition. Sign-in uses the Microsoft identity platform in the default browser. The application ID was submitted to Mojang's AppID review, and sign-in to the Minecraft API works. The launcher does not offer any way to play without owning the game.
 
-The Servers tab works without owning Minecraft. It is for customers of the MayaCraft hosting site and is linked with a code confirmed on https://mayacraft.biz. Demo account for this tab: [cont de probă făcut special pentru verificare].
+The Servers tab works without owning Minecraft. It is for customers of the MayaCraft hosting site and is linked with a code confirmed on https://mayacraft.biz. The Store version has no purchases or payments. Demo account for this tab: [cont de probă făcut special pentru verificare].
 
 Game files are stored in "%USERPROFILE%\MayaCraft Launcher". They are kept after uninstall so that players do not lose their worlds; the folder can be deleted by hand.
 
@@ -50,7 +50,7 @@ Se pune pe o pagină publică de pe site, iar adresa ei în Partner Center. Cite
 >
 > **Contul Microsoft.** Te conectezi pe pagina Microsoft, în browser. Launcherul nu vede parola. Primește jetoane de conectare, numele și ID-ul de jucător Minecraft. Le păstrează criptat, numai pe calculatorul tău, și le trimite doar către Microsoft, Xbox și Mojang, ca să verifice contul și să pornească jocul.
 >
-> **Contul MayaCraft (opțional).** Dacă folosești fila Servere, launcherul păstrează criptat pe calculator o cheie de acces și cere de la mayacraft.biz datele serverelor și ale facturilor tale. Dacă plătești din credit, comanda merge la mayacraft.biz. Launcherul nu cere date de card.
+> **Contul MayaCraft (opțional).** Dacă folosești fila Servere, launcherul păstrează criptat pe calculator o cheie de acces și cere de la mayacraft.biz datele contului și ale serverelor tale. Varianta din Microsoft Store nu face plăți, iar launcherul nu cere niciodată date de card.
 >
 > **Descărcări.** Fișierele vin de la Mojang, Fabric, Modrinth și GitHub. Ca la orice descărcare, aceste servicii văd adresa ta IP.
 >

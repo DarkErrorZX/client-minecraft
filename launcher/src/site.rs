@@ -73,6 +73,19 @@ pub struct All {
     pub invoices: Vec<Invoice>,
     pub plans: Vec<Plan>,
 }
+impl All {
+    /// Pentru Microsoft Store: raman serverele si pornirea lor, fara nimic de cumparat sau de platit.
+    fn without_sales(mut self) -> Self {
+        self.me.credit.clear();
+        self.invoices.clear();
+        self.plans.clear();
+        for v in &mut self.servers {
+            v.price.clear();
+            v.renew = false;
+        }
+        self
+    }
+}
 
 /// Text de pe site, bun de scris pe ecran.
 fn label(v: &Value, max: usize) -> String {
@@ -157,7 +170,8 @@ impl Site {
             let lines: Vec<String> = o["lines"].as_array().into_iter().flatten().take(4).map(|l| label(l, 60)).collect();
             Ok(Plan { name: label(&o["name"], 60), lines: lines.join(" - "), price: label(&c["price"], 30), months: c["months"].as_u64().unwrap_or(0), open: yes(&o["stock"]) && !yes(&o["limit"]), page: self.page(o)? })
         })? } else { Vec::new() };
-        Ok(All { me, servers, invoices, plans })
+        let all = All { me, servers, invoices, plans };
+        Ok(if crate::sys::from_store() { all.without_sales() } else { all })
     }
     fn invoice(&self, o: &Value) -> Res<Invoice> {
         Ok(Invoice { id: id(o)?, number: label(&o["number"], 30), due: date(&o["due"]), left: label(&o["left"], 30), text: label(&o["text"], 90), credit: yes(&o["credit"]), page: self.page(o)? })
@@ -200,6 +214,16 @@ mod tests {
         assert_eq!(label(&json!(" a\n\u{7}b "), 10), "ab");
         assert_eq!(date(&json!("2027-01-09")), "09.01.2027");
         assert_eq!(date(&json!("rau")), "");
+    }
+
+    #[test]
+    fn store_version_sells_nothing() {
+        let server = Server { id: 1, name: "a".into(), label: String::new(), status: "Active".into(), due: "09.01.2027".into(), price: "5".into(), renew: true, watch: true, power: true, page: String::new(), live: None };
+        let invoice = Invoice { id: 1, number: "1".into(), due: String::new(), left: "5".into(), text: String::new(), credit: true, page: String::new() };
+        let plan = Plan { name: "p".into(), lines: String::new(), price: "5".into(), months: 1, open: true, page: String::new() };
+        let a = All { me: Me { name: "Ana".into(), credit: "9".into(), shop: true }, servers: vec![server], invoices: vec![invoice], plans: vec![plan] }.without_sales();
+        assert!(a.me.credit.is_empty() && a.invoices.is_empty() && a.plans.is_empty());
+        assert!(a.servers[0].price.is_empty() && !a.servers[0].renew && a.servers[0].power);
     }
 
     /// Pe site-ul de proba: MAYA_SITE=http://127.0.0.1:8099 MAYA_KEY=mck_... cargo test -- --ignored site
