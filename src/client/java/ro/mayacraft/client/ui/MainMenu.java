@@ -72,6 +72,7 @@ public final class MainMenu {
 
         List<Tool> tools = List.of(
                 new Tool("Module", "mods", () -> mc.gui.setScreen(new ModulesScreen(screen))),
+                new Tool("Cosmetice", "item/nether_star", () -> mc.gui.setScreen(new CosmeticsScreen(screen))),
                 new Tool("Birou", "desk", () -> Desk.open(screen, null)),
                 new Tool("Host", "host", () -> mc.gui.setScreen(new HostScreen(screen))),
                 new Tool("MayaBill", "item/emerald", () -> Desk.openBilling(screen)),

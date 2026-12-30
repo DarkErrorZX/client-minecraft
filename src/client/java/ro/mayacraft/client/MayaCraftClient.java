@@ -25,6 +25,7 @@ import ro.mayacraft.client.core.ClientConfig;
 import ro.mayacraft.client.core.ModGuard;
 import ro.mayacraft.client.core.Lang;
 import ro.mayacraft.client.core.Module;
+import ro.mayacraft.client.cosmetic.Cosmetics;
 import ro.mayacraft.client.desk.Desk;
 import ro.mayacraft.client.hud.Hud;
 import ro.mayacraft.client.ui.ModulesScreen;
@@ -136,6 +137,7 @@ public final class MayaCraftClient implements ClientModInitializer {
         Reconnect.register();
         ClientLifecycleEvents.CLIENT_STARTED.register(mc -> AnyVersion.useAutoDetect());
         Discord.start();
+        Cosmetics.start();
         ClientTickEvents.END_CLIENT_TICK.register(MayaCraftClient::tick);
     }
 
@@ -144,6 +146,7 @@ public final class MayaCraftClient implements ClientModInitializer {
         Host.tick(mc);
         Reconnect.tick(mc);
         Discord.tick(mc);
+        Cosmetics.tick(mc);
         while (menuKey.consumeClick()) {
             if (mc.gui.screen() == null) mc.gui.setScreen(new ModulesScreen(null));
         }

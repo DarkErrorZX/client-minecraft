@@ -48,4 +48,21 @@ class BillingTest {
             assertThrows(IOException.class, c::invoices);
         }
     }
+
+    @Test void cosmeticsOfOthers() throws Exception {
+        try (MockBilling m = new MockBilling()) {
+            BillingClient c = new BillingClient(m.url(), "");
+            java.util.UUID a = java.util.UUID.randomUUID(), b = java.util.UUID.randomUUID();
+            var got = c.cosmetics(java.util.List.of(a, b));
+            assertEquals("coroana", got.get(a).get("hat"));
+            assertNull(got.get(b));
+            assertEquals(1, Cosmetic.look(got.get(a)).size());
+            assertEquals(40, c.proof("x").length());
+            assertNotEquals(c.proof("x"), new BillingClient("https://alt.site", "").proof("x"));
+            assertEquals(new BillingClient("https://www.Maya.test", "").proof("x"), new BillingClient("https://maya.test/a", "").proof("x"));
+            assertEquals("ab".repeat(32), c.cosmeticsPublish("Ana", "x", java.util.Map.of("hat", "joben")));
+            c.cosmeticsUpdate(a, "ab".repeat(32), java.util.Map.of());
+            assertTrue(m.requests.getLast().endsWith("items=%7B%7D"), m.requests.getLast());
+        }
+    }
 }

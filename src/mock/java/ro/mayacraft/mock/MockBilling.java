@@ -32,7 +32,7 @@ public final class MockBilling implements AutoCloseable {
             requests.add(x.getRequestMethod() + " " + action + " " + body);
             Map<String, String> f = new HashMap<>();
             for (String s : body.split("&")) if (s.indexOf('=') > 0) f.put(s.substring(0, s.indexOf('=')), URLDecoder.decode(s.substring(s.indexOf('=') + 1), StandardCharsets.UTF_8));
-            boolean open = action.equals("start") || action.equals("poll");
+            boolean open = action.equals("start") || action.equals("poll") || action.startsWith("cos");
             boolean ok = open || linked && TOKEN.equals(x.getRequestHeaders().getFirst("X-Maya-Token"));
             String out = broken != null ? broken : ok ? "{\"ok\":true,\"data\":" + data(action, f) + "}" : "{\"ok\":false,\"error\":\"Contul nu mai este legat. Conectează-te din nou.\"}";
             byte[] b = out.getBytes(StandardCharsets.UTF_8);
@@ -64,6 +64,9 @@ public final class MockBilling implements AutoCloseable {
         return switch (action) {
             case "start" -> "{\"device\":\"secret1\",\"code\":\"BCDF-GH23\",\"page\":\"index.php?m=mayaclient&cod=BCDF-GH23\",\"interval\":1,\"expires\":600,\"site\":\"MayaCraft\"}";
             case "poll" -> "{\"state\":\"" + state + "\",\"token\":\"" + (state.equals("ok") ? TOKEN : "") + "\"}";
+            case "cosget" -> "{\"" + f.get("u").split(",")[0] + "\":{\"hat\":\"coroana\",\"pet\":\"nu_exista\"}}";
+            case "cosnew" -> "{\"key\":\"" + "ab".repeat(32) + "\"}";
+            case "cosset" -> "{}";
             case "me" -> "{\"name\":\"Ana\",\"site\":\"MayaCraft\",\"credit\":\"" + (paid ? "30,00 lei" : "50,00 lei") + "\",\"unpaid\":" + (paid ? 0 : 1) + ",\"shop\":true}";
             case "services" -> "[" + service(1, "Iron 4 GB", "Survival", "Active", "srv0", true) + "," + service(2, "Iron 4 GB", "Skyblock", "Suspended", "", false) + "]";
             case "invoices" -> paid ? "[]" : "[" + invoice(true) + "]";

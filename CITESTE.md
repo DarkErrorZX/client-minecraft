@@ -7,7 +7,7 @@ Client pentru Minecraft Java 26.4.1 (Fabric). **Nu este un produs oficial Minecr
 Cel mai simplu pe Windows: [MayaCraft Launcher](launcher/CITESTE.md). Sau, cu alt launcher:
 
 1. Instalează [Modrinth App](https://modrinth.com/app) sau [Prism Launcher](https://prismlauncher.org) și intră cu contul tău Microsoft.
-2. Importă `MayaCraft-Client-2.6.2.mrpack` (în Modrinth App: **+ → Upload a modpack**; în Prism: **Add Instance → Import**).
+2. Importă `MayaCraft-Client-2.7.0.mrpack` (în Modrinth App: **+ → Upload a modpack**; în Prism: **Add Instance → Import**).
 3. Pornește instanța. Launcherul descarcă singur Fabric și modurile de optimizare.
 
 Minecraft 26.4.1 cere Java 25; launcherul o descarcă de obicei singur. Varianta pentru Minecraft 1.21.11 a rămas în [commitul 1.2.0](https://github.com/DarkErrorZX/client-minecraft/tree/d6bac7e).
@@ -50,6 +50,16 @@ Apasă **B** în joc sau iconița **Birou** din meniul principal. Un click pe un
 - **Jucători**: cine e online, plus OP, gamemode, vindecare, kick și ban. **Citește date** arată viața, poziția și inventarul; cere un server 1.13 sau mai nou, iar operatorii online pot vedea răspunsurile în chat. Nu trebuie niciun plugin, dar serverul trebuie să scrie mesajele în engleză.
 
 Cheia API poate face tot ce poate contul tău din panel, inclusiv să șteargă fișiere.
+
+## Cosmetice
+
+Butonul **Cosmetice** din meniul principal sau din Module. 580 de cosmetice pe 7 rafturi, dintre care 312 sunt modelele 3D Origin Realms: pelerine, pălării, spate, mână, baloane, aure și animăluțe. Treci cu mouse-ul peste unul ca să îl probezi, chiar dacă e blocat.
+
+- **Se deblochează jucând**: ore, nivel, realizări, zile diferite sau o realizare anume. Timpul stat pe loc mai mult de 3 minute nu se pune. O zi se pune după 10 minute de joc. Nivelul și realizările nu se numără în creative.
+- Progresul stă în `config/mayacraft-cosmetice.json` și se numără pe calculatorul jucătorului, deci cineva priceput îl poate păcăli. Nu lega premii de el.
+- **Se văd: da**: și ceilalți jucători cu MayaCraft le văd. Cere modulul **MayaClient 1.2** pe site și un cont Minecraft cumpărat; jocul îi dovedește lui Mojang cine ești, ca nimeni să nu schimbe cosmeticele altuia.
+- Lista este în `src/main/resources/assets/mayacraft/cosmetice/catalog.txt`. Modelele 3D și desenele de 16x16 sunt din Origin Realms, folosite cu acordul lor; pelerinele și câteva piese animate sunt făcute pentru MayaCraft, cu `tools/make_cosmetics.py`.
+- Modelele OR se aleg în `tools/or_cosmetice.txt` (loc, raritate, model, culoare, nume în 8 limbi) și se pun în client cu `python3 tools/make_or.py <pachetul OR dezarhivat>`. Pachetul lor nu se pune în repo.
 
 ## MayaBill
 
@@ -102,7 +112,7 @@ Ai nevoie de JDK 25.
 Jarul apare în `build/libs`. Pachetul `.mrpack` se face apoi cu:
 
 ```bash
-mkdir -p dist && python3 tools/pack.py tools/moduri.json build/libs/mayacraft-client-2.6.2.jar dist/MayaCraft-Client-2.6.2.mrpack
+mkdir -p dist && python3 tools/pack.py tools/moduri.json build/libs/mayacraft-client-2.7.0.jar dist/MayaCraft-Client-2.7.0.mrpack
 ```
 Testul care pornește jocul și încearcă toate ecranele:
 
@@ -113,7 +123,7 @@ Testul care pornește jocul și încearcă toate ecranele:
 ## Texturi
 
 - **Iconițele Biroului** (foldere, fișiere, jucători și celelalte) sunt desenate pentru acest proiect, din `tools/desk_icons.py`.
-- **Origin Realms**: iconițele din `assets/mayacraft/textures/gui/icons`. Păstrează acordul lor scris și asigură-te că acoperă și clientul distribuit, nu doar site-ul.
+- **Origin Realms**: iconițele din `assets/mayacraft/textures/gui/icons` și cosmeticele din `assets/mayacraft/cosmetice` și `textures/cosmetice`. Păstrează acordul lor scris și asigură-te că acoperă și clientul distribuit, nu doar site-ul.
 - **Iconițele rețelelor** (`social_*.png` și `discord.png`): făcute de **Boxpix Studios**, din pachetul gratuit „Social Icons Pack”. Nu le revinde și nu le prezenta ca fiind ale tale. Linkurile din meniu se pun la `social_links`, în `gradle.properties`.
 - **Limbile clientului**: `assets/mayacraft/limbi/texte.txt`, un rând de text pe linie și o coloană pentru fiecare limbă. Limba se alege din bara de sus a meniului sau din bara de jos a Biroului.
 - **Fundalul animat**: `assets/mayacraft/clip/meniu.mjpg`. Îl schimbi cu `sh tools/make_clip.sh clip.mp4` (cere ffmpeg).

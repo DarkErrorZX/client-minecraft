@@ -52,6 +52,8 @@ Se pune pe o pagină publică de pe site, iar adresa ei în Partner Center. Cite
 >
 > **Contul MayaCraft (opțional).** Dacă folosești fila Servere, launcherul păstrează criptat pe calculator o cheie de acces și cere de la mayacraft.biz datele contului și ale serverelor tale. Varianta din Microsoft Store nu face plăți, iar launcherul nu cere niciodată date de card.
 >
+> **Cosmeticele din joc.** Ca jucătorii să își vadă unii altora cosmeticele, jocul trimite la mayacraft.biz ID-ul tău Minecraft, numele de jucător și ce porți, iar pe servere cere cosmeticele jucătorilor de lângă tine după ID-ul lor Minecraft. Site-ul păstrează ID-ul și ce porți, cel mult un an de la ultima schimbare. Se oprește din Cosmetice, butonul „Se văd”.
+>
 > **Descărcări.** Fișierele vin de la Mojang, Fabric, Modrinth și GitHub. Ca la orice descărcare, aceste servicii văd adresa ta IP.
 >
 > **Ce nu facem.** Launcherul nu are reclame și nu trimite statistici de folosire.

@@ -404,3 +404,590 @@ Panoul nu a putut schimba adresa. Încearcă alta. | The panel could not change 
 Schimbarea numelui nu este pornită pe site. | Changing the name is turned off on the site. | Namenswechsel ist auf der Website aus. | Le changement de nom est désactivé sur le site. | El cambio de nombre está desactivado en el sitio. | Il cambio di nome è disattivato sul sito. | A névváltás ki van kapcsolva az oldalon. | Смена имени выключена на сайте.
 Verifică pe Modrinth | Check on Modrinth | Auf Modrinth prüfen | Vérifier sur Modrinth | Comprobar en Modrinth | Verifica su Modrinth | Ellenőrzés a Modrinthon | Проверить на Modrinth
 nu e pe Modrinth | not on Modrinth | nicht auf Modrinth | absent de Modrinth | no está en Modrinth | non è su Modrinth | nincs a Modrinthon | нет на Modrinth
+Cosmetice | Cosmetics | Kosmetik | Cosmétiques | Cosméticos | Cosmetici | Kozmetikumok | Косметика
+Pelerine | Capes | Umhänge | Capes | Capas | Mantelli | Köpenyek | Плащи
+Pălării | Hats | Hüte | Chapeaux | Gorros | Cappelli | Kalapok | Шляпы
+Spate | Back | Rücken | Dos | Espalda | Schiena | Hát | Спина
+Baloane | Balloons | Ballons | Ballons | Globos | Palloncini | Lufik | Шары
+Aure | Auras | Auren | Auras | Auras | Aure | Aurák | Ауры
+Animăluțe | Pets | Tierchen | Animaux | Mascotas | Animali | Állatkák | Питомцы
+Comun | Common | Gewöhnlich | Commun | Común | Comune | Közönséges | Обычный
+Rar | Rare | Selten | Rare | Raro | Raro | Ritka | Редкий
+Epic | Epic | Episch | Épique | Épico | Epico | Epikus | Эпический
+Legendar | Legendary | Legendär | Légendaire | Legendario | Leggendario | Legendás | Легендарный
+Suprem | Supreme | Ultimativ | Suprême | Supremo | Supremo | Legfelsőbb | Высший
+Echipat | Equipped | Angelegt | Équipé | Equipado | Indossato | Viselve | Надето
+Scoate tot | Take all off | Alles ablegen | Tout retirer | Quitar todo | Togli tutto | Mindet le | Снять всё
+Se văd: da | Visible: yes | Sichtbar: ja | Visibles : oui | Visibles: sí | Visibili: sì | Látszik: igen | Видны: да
+Se văd: nu | Visible: no | Sichtbar: nein | Visibles : non | Visibles: no | Visibili: no | Látszik: nem | Видны: нет
+Ceilalți cu MayaCraft îți văd cosmeticele și tu pe ale lor. Site-ul MayaCraft primește ID-urile Minecraft ale jucătorilor de lângă tine. | Others with MayaCraft see your cosmetics and you see theirs. The MayaCraft site receives the Minecraft IDs of players near you. | Andere mit MayaCraft sehen deine Kosmetik und du ihre. Die MayaCraft-Seite erhält die Minecraft-IDs der Spieler in deiner Nähe. | Les autres joueurs MayaCraft voient tes cosmétiques et toi les leurs. Le site MayaCraft reçoit les ID Minecraft des joueurs proches. | Otros con MayaCraft ven tus cosméticos y tú los suyos. El sitio MayaCraft recibe los ID de Minecraft de los jugadores cercanos. | Gli altri con MayaCraft vedono i tuoi cosmetici e tu i loro. Il sito MayaCraft riceve gli ID Minecraft dei giocatori vicini. | A többi MayaCraft-játékos látja a kozmetikáidat, te pedig az övéiket. A MayaCraft oldal megkapja a közeli játékosok Minecraft-azonosítóit. | Другие игроки с MayaCraft видят твою косметику, а ты их. Сайт MayaCraft получает Minecraft ID игроков рядом с тобой.
+{0} min | {0} min | {0} Min. | {0} min | {0} min | {0} min | {0} perc | {0} мин
+{0} ore | {0} h | {0} Std. | {0} h | {0} h | {0} h | {0} óra | {0} ч
+{0} realizări | {0} advancements | {0} Fortschritte | {0} progrès | {0} progresos | {0} progressi | {0} előrelépés | Достижений: {0}
+1 zi jucată | 1 day played | 1 Tag gespielt | 1 jour joué | 1 día jugado | 1 giorno giocato | 1 játszott nap | 1 день игры
+{0} zile jucate | {0} days played | {0} Tage gespielt | {0} jours joués | {0} días jugados | {0} giorni giocati | {0} játszott nap | Дней игры: {0}
+Joacă o oră | Play for 1 hour | Spiele 1 Stunde | Joue 1 heure | Juega 1 hora | Gioca 1 ora | Játssz 1 órát | Поиграй 1 час
+Joacă {0} ore | Play for {0} hours | Spiele {0} Stunden | Joue {0} heures | Juega {0} horas | Gioca {0} ore | Játssz {0} órát | Наиграй часов: {0}
+Ajungi la nivelul {0} | Reach level {0} | Erreiche Level {0} | Atteins le niveau {0} | Llega al nivel {0} | Raggiungi il livello {0} | Érd el a(z) {0}. szintet | Достигни уровня {0}
+Fă {0} realizări | Get {0} advancements | Schaffe {0} Fortschritte | Obtiens {0} progrès | Consigue {0} progresos | Ottieni {0} progressi | Szerezz {0} előrelépést | Получи достижений: {0}
+Joacă în {0} zile | Play on {0} days | Spiele an {0} Tagen | Joue {0} jours | Juega {0} días | Gioca in {0} giorni | Játssz {0} napon | Играй дней: {0}
+Realizarea: {0} | Advancement: {0} | Fortschritt: {0} | Progrès : {0} | Progreso: {0} | Progresso: {0} | Előrelépés: {0} | Достижение: {0}
+Apasă ca să îl pui | Click to wear it | Klicke zum Anlegen | Clique pour le mettre | Haz clic para ponértelo | Clicca per indossarlo | Kattints a felvételhez | Нажми, чтобы надеть
+Apasă ca să îl scoți | Click to take it off | Klicke zum Ablegen | Clique pour le retirer | Haz clic para quitártelo | Clicca per toglierlo | Kattints a levételhez | Нажми, чтобы снять
+Cosmetic nou! | New cosmetic! | Neue Kosmetik! | Nouveau cosmétique ! | ¡Nuevo cosmético! | Nuovo cosmetico! | Új kozmetikum! | Новая косметика!
+MayaCraft | MayaCraft | MayaCraft | MayaCraft | MayaCraft | MayaCraft | MayaCraft | MayaCraft
+Tricolor | Tricolour | Trikolore | Tricolore | Tricolor | Tricolore | Trikolór | Триколор
+Ninsoare | Snowfall | Schneefall | Neige | Nevada | Nevicata | Hóesés | Снегопад
+Petale | Petals | Blüten | Pétales | Pétalos | Petali | Szirmok | Лепестки
+Ocean | Ocean | Ozean | Océan | Océano | Oceano | Óceán | Океан
+Lavă | Lava | Lava | Lave | Lava | Lava | Láva | Лава
+Cod verde | Green code | Grüner Code | Code vert | Código verde | Codice verde | Zöld kód | Зелёный код
+Portal | Portal | Portal | Portail | Portal | Portale | Portál | Портал
+Auroră | Aurora | Polarlicht | Aurore | Aurora | Aurora | Sarki fény | Сияние
+Regală | Royal | Königlich | Royale | Real | Regale | Királyi | Королевский
+Galaxie | Galaxy | Galaxie | Galaxie | Galaxia | Galassia | Galaxis | Галактика
+Fulger | Lightning | Blitz | Éclair | Rayo | Fulmine | Villám | Молния
+Joben | Top hat | Zylinder | Haut-de-forme | Chistera | Cilindro | Cilinder | Цилиндр
+Turtă dulce | Gingerbread | Lebkuchen | Pain d'épices | Galleta | Pan di zenzero | Mézeskalács | Пряник
+Lalea | Tulip | Tulpe | Tulipe | Tulipán | Tulipano | Tulipán | Тюльпан
+Ciuperci | Mushrooms | Pilze | Champignons | Setas | Funghi | Gombák | Грибы
+Înghețată | Ice cream | Eis | Glace | Helado | Gelato | Fagyi | Мороженое
+Elice | Propeller | Propeller | Hélice | Hélice | Elica | Propeller | Пропеллер
+Urechi pisică | Cat ears | Katzenohren | Oreilles | Orejas | Orecchie | Cicafül | Кошачьи уши
+Mască vulpe | Fox mask | Fuchsmaske | Renard | Zorro | Volpe | Rókamaszk | Маска лисы
+Mască panda | Panda mask | Pandamaske | Panda | Máscara panda | Panda | Pandamaszk | Маска панды
+Mască Creeper | Creeper mask | Creepermaske | Creeper | Creeper | Creeper | Creeper | Крипер
+Nufăr roz | Pink lotus | Rosa Lotus | Lotus rose | Loto rosa | Loto rosa | Rózsaszín lótusz | Розовый лотос
+Nufăr alb | White lotus | Weißer Lotus | Lotus blanc | Loto blanco | Loto bianco | Fehér lótusz | Белый лотос
+Coarne | Horns | Hörner | Cornes | Cuernos | Corna | Szarvak | Рога
+Pui de Paște | Easter chick | Osterküken | Poussin | Pollito | Pulcino | Húsvéti csibe | Цыплёнок
+Vrăjitor | Wizard | Zauberer | Sorcier | Mago | Mago | Varázsló | Волшебник
+Căști RGB | RGB headset | RGB-Headset | Casque RGB | Cascos RGB | Cuffie RGB | RGB fejhallgató | Наушники RGB
+Orhidee | Orchid | Orchidee | Orchidée | Orquídea | Orchidea | Orchidea | Орхидея
+Mască schelet | Skeleton | Skelett | Squelette | Esqueleto | Scheletro | Csontváz | Скелет
+Mască Blaze | Blaze mask | Lohenmaske | Blaze | Blaze | Blaze | Őrláng | Ифрит
+Mască magma | Magma mask | Magmamaske | Magma | Magma | Magma | Magma | Магма
+Aureolă | Halo | Heiligenschein | Auréole | Aureola | Aureola | Glória | Нимб
+Coroană | Crown | Krone | Couronne | Corona | Corona | Korona | Корона
+Cap de dovleac | Pumpkin head | Kürbiskopf | Citrouille | Calabaza | Zucca | Tökfej | Тыква
+Rucsac | Backpack | Rucksack | Sac à dos | Mochila | Zaino | Hátizsák | Рюкзак
+Sabie jucărie | Toy sword | Spielschwert | Épée jouet | De juguete | Giocattolo | Játékkard | Игрушечный меч
+Sabie de pirat | Cutlass | Säbel | Sabre pirate | Sable pirata | Sciabola | Kalózkard | Сабля пирата
+Sabie înflorită | Blossom sword | Blütenschwert | Épée fleurie | Espada floral | Spada in fiore | Virágkard | Цветущий меч
+Sabie de Paște | Easter sword | Osterschwert | Pâques | Pascua | Pasqua | Húsvéti kard | Пасхальный меч
+Sabie Crăciun | Xmas sword | Festschwert | Épée de Noël | Navideña | Natale | Karácsonyi kard | Новогодний меч
+Sabie scoică | Shell sword | Muschelschwert | Coquillage | Concha | Conchiglia | Kagylókard | Меч-ракушка
+Topor dovleac | Spooky axe | Kürbisaxt | Hache citrouille | Hacha calabaza | Ascia zucca | Tökbalta | Тыквенный топор
+Topor de gheață | Ice axe | Eisaxt | Hache de glace | Hacha de hielo | Ascia di ghiaccio | Jégbalta | Ледяной топор
+Topor de jad | Jade axe | Jadeaxt | Hache de jade | Hacha de jade | Ascia di giada | Jádebalta | Нефритовый топор
+Sabie inimă | Heart sword | Herzschwert | Épée cœur | Corazón | Spada cuore | Szívkard | Меч-сердце
+Sabie neon | Rave sword | Neonschwert | Épée néon | Espada neón | Spada neon | Neonkard | Неоновый меч
+Sabie Muerte | Muerte sword | Muerte | Muerte | Muerte | Muerte | Muerte kard | Меч Муэрте
+Sabie trifoi | Clover sword | Kleeschwert | Épée trèfle | Trébol | Trifoglio | Lóherekard | Меч-клевер
+Arc Aurora | Aurora bow | Aurorabogen | Arc Aurore | Arco Aurora | Arco Aurora | Auróra íj | Лук Аврора
+Pistol laser | Raygun | Strahlenpistole | Laser | Pistola láser | Pistola laser | Lézerpisztoly | Бластер
+Aripi liliac | Bat wings | Fledermaus | Chauve-souris | Murciélago | Pipistrello | Denevérszárny | Летучая мышь
+Aripi fluture | Butterfly | Schmetterling | Papillon | Mariposa | Farfalla | Pillangószárny | Крылья бабочки
+Rachetă | Jetpack | Jetpack | Jetpack | Jetpack | Jetpack | Jetpack | Джетпак
+Aripi de înger | Angel wings | Engelsflügel | Ailes d'ange | Alas de ángel | Ali d'angelo | Angyalszárny | Крылья ангела
+Sabie lunară | Lunar sword | Mondschwert | Épée lunaire | Espada lunar | Spada lunare | Holdkard | Лунный меч
+Scut legendar | Epic shield | Legendenschild | Bouclier | Escudo | Scudo | Legendás pajzs | Щит легенды
+Topor spiritual | Spirit axe | Geisteraxt | Hache d'esprit | Hacha espiritual | Ascia spirituale | Szellembalta | Топор духа
+Arc răsucit | Twisted bow | Wirrbogen | Arc tordu | Arco retorcido | Arco contorto | Csavart íj | Кручёный лук
+Sabie legendară | Epic sword | Legende | Légendaire | Legendaria | Leggendaria | Legendás kard | Меч легенды
+Aripi de dragon | Dragon wings | Drachenflügel | Ailes de dragon | Alas de dragón | Ali di drago | Sárkányszárny | Крылья дракона
+Aripi neon | Neon wings | Neonflügel | Ailes néon | Alas neón | Ali neon | Neonszárny | Неоновые крылья
+Inimă | Heart | Herz | Cœur | Corazón rojo | Cuore | Szív | Сердце
+Acadea | Popsicle | Eis am Stiel | Bâtonnet | Polo | Ghiacciolo | Jégkrém | Эскимо
+Mango | Mango | Mango | Mangue | Mango | Mango | Mangó | Манго
+Ananas | Pineapple | Ananas | Ananas | Piña | Ananas | Ananász | Ананас
+Cadou | Gift | Geschenk | Cadeau | Regalo | Regalo | Ajándék | Подарок
+Scoică | Seashell | Muschel | Coquille | Caracola | Conchiglia blu | Kagyló | Ракушка
+Puișor | Chick | Küken | Petit poussin | Polluelo | Pulcino dolce | Csibe | Птенчик
+Brad | Xmas tree | Tannenbaum | Sapin | Abeto | Abete | Karácsonyfa | Ёлка
+Lampion | Lantern | Laterne | Lampion | Farolillo | Lanterna | Lampion | Фонарик
+Ou auriu | Golden egg | Goldenes Ei | Œuf doré | Huevo dorado | Uovo d'oro | Aranytojás | Золотое яйцо
+Banană aurie | Gold banana | Goldbanane | Banane dorée | Plátano dorado | Banana d'oro | Aranybanán | Золотой банан
+Măr strălucitor | Shiny apple | Glanzapfel | Pomme brillante | Manzana | Mela lucente | Fénylő alma | Яблоко
+Frunze | Leaves | Blätter | Feuilles | Hojas | Foglie | Levelek | Листья
+Bomboane | Candy | Bonbons | Bonbons | Caramelos | Caramelle | Cukorkák | Конфеты
+Gheață | Ice | Eiskristalle | Éclats de glace | Hielo | Ghiaccio | Jég | Лёд
+Inimi | Hearts | Herzen | Cœurs | Corazones | Cuori | Szívek | Сердечки
+Nuferi | Lotuses | Lotusblüten | Lotus | Lotos | Fiori di loto | Lótuszok | Лотосы
+Fluturi | Butterflies | Falter | Papillons | Mariposas | Farfalle | Pillangók | Бабочки
+Cerc de foc | Fire ring | Feuerring | Cercle de feu | Aro de fuego | Cerchio di fuoco | Tűzkör | Кольцо огня
+Cristale | Crystals | Kristalle | Cristaux | Cristales | Cristalli | Kristályok | Кристаллы
+Monede | Coins | Münzen | Pièces | Monedas | Monete | Érmék | Монеты
+Rune | Runes | Runen | Runes | Runas | Rune | Rúnák | Руны
+Nestemate | Jewels | Juwelen | Joyaux | Joyas | Gioielli | Ékszerek | Самоцветы
+Toxic | Toxic | Giftig | Toxique | Tóxico | Tossico | Mérgező | Токсин
+Pisică | Cat | Katze | Chat | Gato | Gatto | Cica | Кошка
+Broască | Frog | Frosch | Grenouille | Rana | Rana | Béka | Лягушка
+Melc | Snail | Schnecke | Escargot | Caracol | Lumaca | Csiga | Улитка
+Slime | Slime | Schleim | Slime | Slime | Slime | Nyálka | Слизень
+Albină | Bee | Biene | Abeille | Abeja | Ape | Méh | Пчела
+Vulpe | Fox | Fuchs | Petit renard | Zorrito | Volpina | Róka | Лиса
+Pinguin | Penguin | Pinguin | Pingouin | Pingüino | Pinguino | Pingvin | Пингвин
+Panda | Panda | Panda | Panda | Panda | Panda | Panda | Панда
+Axolotl | Axolotl | Axolotl | Axolotl | Ajolote | Axolotl | Axolotl | Аксолотль
+Koi | Koi | Koi | Koï | Koi | Koi | Koi | Кои
+Papagal | Parrot | Papagei | Perroquet | Loro | Pappagallo | Papagáj | Попугай
+Fluture | Butterfly pet | Falterchen | Petit papillon | Mariposita | Farfallina | Pillangó | Бабочка
+Libelulă | Dragonfly | Libelle | Libellule | Libélula | Libellula | Szitakötő | Стрекоза
+Ghast | Ghast | Ghast | Ghast | Ghast | Ghast | Ghast | Гаст
+Allay | Allay | Hilfsgeist | Allay | Allay | Allay | Segítő szellem | Тихоня
+Fantomă | Phantom | Phantom | Phantom | Fantasma | Phantom | Fantom | Фантом
+Spirit dovleac | Pumpkin ghost | Kürbisgeist | Esprit citrouille | Espíritu | Spirito zucca | Tökszellem | Дух тыквы
+Warden | Warden | Wärter | Warden | Warden | Warden | Warden | Хранитель
+Vacă | Cow | Kuh | Vache | Vaca | Mucca | Tehén | Корова
+Porc | Pig | Schwein | Cochon | Cerdo | Maiale | Malac | Свинья
+Oaie | Sheep | Schaf | Mouton | Oveja | Pecora | Bárány | Овца
+Găină | Chicken | Huhn | Poule | Gallina | Pollo | Csirke | Курица
+Moobloom | Moobloom | Moobloom | Moobloom | Moobloom | Moobloom | Moobloom | Цветокорова
+Lup | Wolf | Wolf | Loup | Lobo | Lupo | Farkas | Волк
+Ocelot | Ocelot | Ozelot | Ocelot | Ocelote | Ocelot | Ocelot | Оцелот
+Urs polar | Polar bear | Eisbär | Ours polaire | Oso polar | Orso polare | Jegesmedve | Белый медведь
+Iepure | Rabbit | Hase | Lapin | Conejo | Coniglio | Nyúl | Кролик
+Șobolan | Rat | Ratte | Rat | Rata | Ratto | Patkány | Крыса
+Lamă | Llama | Lama | Lama | Llama | Lama | Láma | Лама
+Capră | Goat | Ziege | Chèvre | Cabra | Capra | Kecske | Коза
+Țestoasă | Turtle | Schildkröte | Tortue | Tortuga | Tartaruga | Teknős | Черепаха
+Delfin | Dolphin | Delfin | Dauphin | Delfín | Delfino | Delfin | Дельфин
+Pește balon | Pufferfish | Kugelfisch | Poisson-globe | Pez globo | Pesce palla | Gömbhal | Рыба фугу
+Pește tropical | Tropical fish | Tropenfisch | Poisson tropical | Pez tropical | Pesce tropicale | Trópusi hal | Тропическая рыба
+Somon | Salmon | Lachs | Saumon | Salmón | Salmone | Lazac | Лосось
+Calmar | Squid | Tintenfisch | Poulpe | Calamar | Calamaro | Tintahal | Спрут
+Calmar luminos | Glow squid | Leuchttintenfisch | Poulpe luisant | Calamar brillante | Calamaro lucente | Fénylő tintahal | Светящийся спрут
+Crab | Crab | Krabbe | Crabe | Cangrejo | Granchio | Rák | Краб
+Curcan | Turkey | Truthahn | Dinde | Pavo | Tacchino | Pulyka | Индюк
+Sniffer | Sniffer | Schnüffler | Renifleur | Sniffer | Annusatore | Szimatoló | Нюхач
+Golem de cupru | Copper golem | Kupfergolem | Golem de cuivre | Gólem de cobre | Golem di rame | Rézgólem | Медный голем
+Golem de fier | Iron golem | Eisengolem | Golem de fer | Gólem de hierro | Golem di ferro | Vasgólem | Железный голем
+Golem de zăpadă | Snow golem | Schneegolem | Golem de neige | Gólem de nieve | Golem di neve | Hógólem | Снежный голем
+Zombi | Zombie | Zombie | Zombie | Zombi | Zombie | Zombi | Зомби
+Schelet | Skeleton head | Skelettkopf | Tête squelette | Calavera | Teschio | Csontvázfej | Скелет-стрелок
+Schelet Wither | Wither skeleton | Witherskelett | Wither squelette | Esqueleto Wither | Scheletro Wither | Witheres csontváz | Скелет-иссушитель
+Wither | Wither | Wither | Wither | Wither | Wither | Wither | Иссушитель
+Enderman | Enderman | Enderman | Enderman | Enderman | Enderman | Enderman | Эндермен
+Înecat | Drowned | Ertrunkener | Noyé | Ahogado | Annegato | Vízbefúlt | Утопленник
+Păianjen | Spider | Spinne | Araignée | Araña | Ragno | Pók | Паук
+Vrăjitoare | Witch | Hexe | Sorcière | Bruja | Strega | Boszorkány | Ведьма
+Piglin | Piglin | Piglin | Piglin | Piglin | Piglin | Piglin | Пиглин
+Hoglin | Hoglin | Hoglin | Hoglin | Hoglin | Hoglin | Hoglin | Хоглин
+Strider | Strider | Schreiter | Arpenteur | Strider | Strider | Lávajáró | Страйдер
+Devastator | Ravager | Verwüster | Ravageur | Devastador | Devastatore | Pusztító | Разоритель
+Gheațolog | Iceologer | Eisbeschwörer | Givrologue | Hielólogo | Ghiacciologo | Jégmágus | Ледомант
+Mumie | Mummy | Mumie | Momie | Momia | Mummia | Múmia | Мумия
+Glare | Glare | Glare | Glare | Glare | Glare | Glare | Глэр
+Spectru | Wraith | Geist | Spectre | Espectro | Spettro | Kísértet | Призрак
+Sporent | Sporent | Sporent | Sporent | Sporent | Sporent | Sporent | Спорент
+Grim | Grim | Grim | Grim | Grim | Grim | Grim | Грим
+Vex | Vex | Plagegeist | Vex | Vex | Vex | Vex | Вредина
+Pește de argint | Silverfish | Silberfisch | Poisson d'argent | Lepisma | Pesciolino | Ezüstmoly | Чешуйница
+Cămilă | Camel | Dromedar | Dromadaire | Camello | Cammello | Teve | Верблюд
+Golem de tuf | Tuff golem | Tuffgolem | Golem de tuf | Gólem de toba | Golem di tufo | Tufagólem | Туфовый голем
+Iepuraș ciocolată | Choco bunny | Schokohase | Lapin choco | Conejo de choco | Coniglio choco | Csokinyuszi | Шоколадный заяц
+Mac | Poppy | Mohnblume | Coquelicot | Amapola | Papavero | Pipacs | Мак
+Margaretă | Daisy | Margerite | Marguerite | Margarita | Margherita | Margaréta | Ромашка
+Allium | Allium | Zierlauch | Allium | Allium | Allium | Díszhagyma | Лук-батун
+Hibiscus | Hibiscus | Hibiskus | Hibiscus | Hibisco | Ibisco | Hibiszkusz | Гибискус
+Iepuraș bezea | Marshmallow bunny | Marshmallowhase | Lapin guimauve | Conejo de nube | Coniglio soffice | Pillecukornyuszi | Зефирный заяц
+Coif umbră | Shadow helmet | Schattenhelm | Casque d'ombre | Casco sombrío | Elmo d'ombra | Árnyéksisak | Шлем тени
+Coif spiritual | Spirit helmet | Geisterhelm | Casque d'esprit | Casco espiritual | Elmo spirituale | Szellemsisak | Шлем духа
+Coif toxic | Toxic helmet | Gifthelm | Casque toxique | Casco tóxico | Elmo tossico | Mérgező sisak | Токсичный шлем
+Flori de foc | Fire flowers | Feuerblumen | Fleurs de feu | Flores de fuego | Fiori di fuoco | Tűzvirágok | Огненные цветы
+Cristal pe cap | Crystal crest | Kristallkrone | Crête de cristal | Cresta de cristal | Cresta di cristallo | Kristálytaréj | Кристальный гребень
+Coroană de gheață | Ice crown | Eiskrone | Couronne de glace | Corona de hielo | Corona di ghiaccio | Jégkorona | Ледяная корона
+Coarne de ecou | Echo horns | Echohörner | Cornes d'écho | Cuernos de eco | Corna d'eco | Visszhangszarv | Рога эха
+Topor de luptă | Battle axe | Streitaxt | Hache de guerre | Hacha de guerra | Ascia da guerra | Csatabárd | Боевой топор
+Bâtă veche | Old club | Alte Keule | Vieux gourdin | Garrote viejo | Vecchia clava | Régi bunkó | Старая дубина
+Topor trifoi | Clover axe | Kleeaxt | Hache trèfle | Hacha trébol | Ascia trifoglio | Lóherebalta | Топор-клевер
+Arc de Paște | Easter bow | Osterbogen | Arc de Pâques | Arco de Pascua | Arco di Pasqua | Húsvéti íj | Пасхальный лук
+Arc de Crăciun | Festive bow | Festbogen | Arc de Noël | Arco navideño | Arco di Natale | Karácsonyi íj | Новогодний лук
+Topor cu flori | Floral axe | Blumenaxt | Hache florale | Hacha floral | Ascia floreale | Virágbalta | Цветочный топор
+Arc cu flori | Floral bow | Blumenbogen | Arc floral | Arco floral | Arco floreale | Virágíj | Цветочный лук
+Arc de iederă | Ivy bow | Efeubogen | Arc de lierre | Arco de hiedra | Arco d'edera | Borostyáníj | Лук из плюща
+Sabie arțar | Maple sword | Ahornschwert | Épée d'érable | Espada de arce | Spada d'acero | Juharkard | Кленовый меч
+Topor jucărie | Toy axe | Spielaxt | Hache jouet | Hacha de juguete | Ascia giocattolo | Játékbalta | Игрушечный топор
+Undiță | Fishing stick | Angelstock | Canne | Caña | Canna | Bot | Удочка
+Sabie de gheață | Ice sword | Eisschwert | Épée de glace | Espada de hielo | Spada di ghiaccio | Jégkard | Ледяной меч
+Arc de gheață | Ice bow | Eisbogen | Arc de glace | Arco de hielo | Arco di ghiaccio | Jégíj | Ледяной лук
+Sabie gotică | Gothic sword | Gotikschwert | Épée gothique | Espada gótica | Spada gotica | Gótikus kard | Готический меч
+Arc inimă | Heart bow | Herzbogen | Arc cœur | Arco corazón | Arco cuore | Szívíj | Лук-сердце
+Sabie de jad | Jade sword | Jadeschwert | Épée de jade | Espada de jade | Spada di giada | Jádekard | Нефритовый меч
+Topor Muerte | Muerte axe | Muerte-Axt | Hache Muerte | Hacha Muerte | Ascia Muerte | Muerte balta | Топор Муэрте
+Arbaletă marină | Sea crossbow | Seearmbrust | Arbalète marine | Ballesta marina | Balestra marina | Tengeri nyílpuska | Морской арбалет
+Topor punk | Punk axe | Punkaxt | Hache punk | Hacha punk | Ascia punk | Punk balta | Панк-топор
+Sabie aur roz | Rose gold sword | Roségoldschwert | Épée or rose | Espada oro rosa | Spada oro rosa | Rózsaarany kard | Меч розового золота
+Sabie irlandeză | Shamrock sword | Irenschwert | Épée irlandaise | Espada irlandesa | Spada irlandese | Ír kard | Ирландский меч
+Sabie umbră | Shadow sword | Schattenschwert | Épée d'ombre | Espada sombría | Spada d'ombra | Árnyékkard | Меч тени
+Sabie dovleac | Spooky sword | Kürbisschwert | Épée citrouille | Espada calabaza | Spada zucca | Tökkard | Тыквенный меч
+Sabie toxică | Toxic sword | Giftschwert | Épée toxique | Espada tóxica | Spada tossica | Mérgező kard | Токсичный меч
+Pușcă cu apă | Water gun | Wasserpistole | Pistolet à eau | Pistola de agua | Pistola ad acqua | Vízipisztoly | Водяной пистолет
+Burghiu spațial | Space drill | Weltraumbohrer | Foreuse spatiale | Taladro espacial | Trivella spaziale | Űrfúró | Космический бур
+Topor lunar | Lunar axe | Mondaxt | Hache lunaire | Hacha lunar | Ascia lunare | Holdbalta | Лунный топор
+Arc lunar | Lunar bow | Mondbogen | Arc lunaire | Arco lunar | Arco lunare | Holdíj | Лунный лук
+Topor legendar | Epic axe | Legendenaxt | Hache de légende | Hacha legendaria | Ascia leggendaria | Legendás balta | Топор легенды
+Arc legendar | Epic bow | Legendenbogen | Arc de légende | Arco legendario | Arco leggendario | Legendás íj | Лук легенды
+Scut floare | Flower shield | Blumenschild | Bouclier fleur | Escudo flor | Scudo fiore | Virágpajzs | Щит-цветок
+Scut turtă | Gingerbread shield | Lebkuchenschild | Bouclier épicé | Escudo de jengibre | Scudo zenzero | Mézespajzs | Пряничный щит
+Scut înflorit | Blossom shield | Blütenschild | Bouclier fleuri | Escudo florido | Scudo in fiore | Szirompajzs | Цветущий щит
+Scut cavaler | Knight shield | Ritterschild | Bouclier chevalier | Escudo caballero | Scudo cavaliere | Lovagi pajzs | Щит рыцаря
+Scut de pirat | Pirate shield | Piratenschild | Bouclier pirate | Escudo pirata | Scudo pirata | Kalózpajzs | Щит пирата
+Scut dovleac | Pumpkin shield | Kürbisschild | Bouclier citrouille | Escudo calabaza | Scudo zucca | Tökpajzs | Тыквенный щит
+Scut de gheață | Ice shield | Eisschild | Bouclier de glace | Escudo de hielo | Scudo di ghiaccio | Jégpajzs | Ледяной щит
+Scut Tiki | Tiki shield | Tiki-Schild | Bouclier Tiki | Escudo Tiki | Scudo Tiki | Tiki pajzs | Щит тики
+Scut aur roz | Rose gold shield | Roségoldschild | Bouclier or rose | Escudo oro rosa | Scudo oro rosa | Rózsaarany pajzs | Щит розового золота
+Scut lunar | Lunar shield | Mondschild | Bouclier lunaire | Escudo lunar | Scudo lunare | Holdpajzs | Лунный щит
+Scut Atlantida | Atlantis shield | Atlantisschild | Bouclier Atlantide | Escudo Atlántida | Scudo Atlantide | Atlantisz pajzs | Щит Атлантиды
+Scut energie | Energy shield | Energieschild | Bouclier énergie | Escudo energía | Scudo energia | Energiapajzs | Энергощит
+Scut Muerte | Muerte shield | Muerte-Schild | Bouclier Muerte | Escudo Muerte | Scudo Muerte | Muerte pajzs | Щит Муэрте
+Aerostat roșu | Red air balloon | Roter Ballon | Montgolfière rouge | Globo rojo | Mongolfiera rossa | Piros hőlégballon | Красный аэростат
+Aerostat galben | Yellow air balloon | Gelber Ballon | Montgolfière jaune | Globo amarillo | Mongolfiera gialla | Sárga hőlégballon | Жёлтый аэростат
+Aerostat albastru | Blue air balloon | Blauer Ballon | Montgolfière bleue | Globo azul | Mongolfiera blu | Kék hőlégballon | Синий аэростат
+Aerostat verde | Green air balloon | Grüner Ballon | Montgolfière verte | Globo verde | Mongolfiera verde | Zöld hőlégballon | Зелёный аэростат
+Aerostat curcubeu | Rainbow balloon | Regenbogenballon | Ballon arc-en-ciel | Globo arcoíris | Pallone arcobaleno | Szivárvány ballon | Радужный аэростат
+Cocos | Coconut | Kokosnuss | Noix de coco | Coco | Cocco | Kókusz | Кокос
+Porumb dulce | Candy corn | Zuckermais | Bonbon maïs | Maíz dulce | Mais caramello | Cukorkukorica | Сладкая кукуруза
+Ardei iute | Chilli | Chili | Piment | Chile | Peperoncino | Csilipaprika | Перец чили
+Căpșună | Strawberry | Erdbeere | Fraise | Fresa | Fragola | Eper | Клубника
+Biscuit trifoi | Clover cookie | Kleekeks | Biscuit trèfle | Galleta trébol | Biscotto trifoglio | Lóherekeksz | Печенье-клевер
+Bomboană dovleac | Pumpkin candy | Kürbisbonbon | Bonbon citrouille | Caramelo calabaza | Caramella zucca | Tökcukorka | Тыквенная конфета
+Sushi | Sushi | Sushi | Sushi | Sushi | Sushi | Szusi | Суши
+Ou de Paște | Easter egg | Osterei | Œuf de Pâques | Huevo de Pascua | Uovo di Pasqua | Húsvéti tojás | Пасхальное яйцо
+Cadou poznaș | Naughty gift | Freches Geschenk | Cadeau farceur | Regalo travieso | Regalo birichino | Csintalan ajándék | Подарок-шутник
+Plic roșu | Red envelope | Roter Umschlag | Enveloppe rouge | Sobre rojo | Busta rossa | Piros boríték | Красный конверт
+Potcoavă | Horseshoe | Hufeisen | Fer à cheval | Herradura | Ferro di cavallo | Patkó | Подкова
+Ou de Sniffer | Sniffer egg | Schnüfflerei | Œuf de renifleur | Huevo de sniffer | Uovo annusatore | Szimatolótojás | Яйцо нюхача
+Poțiune | Potion | Trank | Potion | Poción | Pozione | Bájital | Зелье
+Totem | Totem | Totem | Totem | Tótem | Totem | Totem | Тотем
+Carte magică | Magic book | Zauberbuch | Livre magique | Libro mágico | Libro magico | Varázskönyv | Волшебная книга
+Trifoi | Clover | Klee | Trèfles | Tréboles | Trifogli | Lóhere | Клевер
+Flori | Flowers | Blumen | Fleurs | Flores | Fiori | Virágok | Цветы
+Halloween | Halloween | Halloween | Halloween | Halloween | Halloween | Halloween | Хэллоуин
+Iute | Spicy | Scharf | Épicé | Picante | Piccante | Csípős | Острота
+Semințe | Seeds | Samen | Graines | Semillas | Semi | Magvak | Семена
+Cărți magice | Magic books | Zauberbücher | Livres magiques | Libros mágicos | Libri magici | Varázskönyvek | Волшебные книги
+Chei | Keys | Schlüssel | Clés | Llaves | Chiavi | Kulcsok | Ключи
+Poțiuni | Potions | Tränke | Potions magiques | Pociones | Pozioni | Bájitalok | Зелья
+Oase | Bones | Knochen | Os | Huesos | Ossa | Csontok | Кости
+Dinamită | Dynamite | Dynamit | Dynamite | Dinamita | Dinamite | Dinamit | Динамит
+Spori fierbinți | Searing spores | Glutsporen | Spores ardentes | Esporas ardientes | Spore ardenti | Izzó spórák | Жгучие споры
+Spori otrăvitori | Noxious spores | Giftsporen | Spores nocives | Esporas nocivas | Spore nocive | Mérges spórák | Ядовитые споры
+Relicve | Relics | Relikte | Reliques | Reliquias | Reliquie | Ereklyék | Реликвии
+Porumb | Corn | Mais | Maïs | Maíz | Mais | Kukorica | Кукуруза
+Fotografie | Photo | Foto | Photo | Foto | Foto | Fénykép | Фотография
+Buchet | Bouquet | Strauß | Bouquet | Ramo | Mazzo | Csokor | Букет
+Friptură | Roast | Braten | Rôti | Asado | Arrosto | Sült | Жаркое
+Diapazon | Tuning fork | Stimmgabel | Diapason | Diapasón | Diapason | Hangvilla | Камертон
+Crab în găleată | Crab bucket | Krabbeneimer | Seau à crabe | Cubo cangrejo | Secchio granchio | Rákos vödör | Краб в ведре
+Koi în găleată | Koi bucket | Koi-Eimer | Seau à koï | Cubo koi | Secchio koi | Koi vödör | Кои в ведре
+Baghetă de gheață | Ice wand | Eisstab | Baguette de glace | Varita de hielo | Bacchetta di ghiaccio | Jégpálca | Ледяной жезл
+Licurici | Fireflies | Glühwürmchen | Lucioles | Luciérnagas | Lucciole | Szentjánosbogár | Светлячки
+Cheie dovleac | Pumpkin key | Kürbisschlüssel | Clé citrouille | Llave calabaza | Chiave zucca | Tökkulcs | Тыквенный ключ
+Carte verde | Green tome | Grünes Buch | Livre vert | Tomo verde | Tomo verde | Zöld könyv | Зелёный том
+Toiag necromant | Necro staff | Nekrostab | Bâton nécro | Báculo nigromante | Bastone negromante | Nekrobot | Посох некроманта
+Toiag Mistral | Mistral staff | Mistralstab | Bâton Mistral | Báculo Mistral | Bastone Mistral | Mistral bot | Посох Мистраля
+Cheie legendară | Epic key | Legendenschlüssel | Clé légendaire | Llave legendaria | Chiave leggendaria | Legendás kulcs | Ключ легенды
+Pană de phoenix | Phoenix feather | Phönixfeder | Plume de phénix | Pluma de fénix | Piuma di fenice | Főnixtoll | Перо феникса
+Furcă de ecou | Echo fork | Echogabel | Fourche d'écho | Horca de eco | Forca d'eco | Visszhangvilla | Вилы эха
+Mână | Hand | Hand | Main | Mano | Mano | Kéz | Рука
+Căciulă | Beanie | Mütze | Bonnet | Gorro | Berretto | Sapka | Шапка
+Bonetă de bucătar | Chef hat | Kochmütze | Toque de chef | Gorro de chef | Cappello da chef | Szakácssapka | Колпак повара
+Șapcă | Baseball cap | Basecap | Casquette | Gorra | Cappellino | Baseballsapka | Кепка
+Căciulă cu ciucure | Knit hat | Strickmütze | Bonnet à pompon | Gorro de lana | Berretto di lana | Kötött sapka | Шапка с помпоном
+Cască de miner | Miner cap | Bergmannshelm | Casque de mineur | Casco minero | Casco minatore | Bányászsisak | Каска шахтёра
+Pălărie de pai | Straw hat | Strohhut | Chapeau de paille | Sombrero de paja | Cappello di paglia | Szalmakalap | Соломенная шляпа
+Pălărie de cowboy | Cowboy hat | Cowboyhut | Chapeau cowboy | Sombrero vaquero | Cappello cowboy | Cowboykalap | Ковбойская шляпа
+Con de trafic | Traffic cone | Verkehrskegel | Cône de chantier | Cono de tráfico | Cono stradale | Terelőkúp | Дорожный конус
+Chipiu de căpitan | Captain hat | Kapitänsmütze | Casquette capitaine | Gorra de capitán | Berretto capitano | Kapitánysapka | Фуражка капитана
+Căciulă raton | Raccoon hat | Waschbärmütze | Toque raton laveur | Gorro de mapache | Berretto procione | Mosómedvesapka | Шапка енота
+Căciulă axolotl | Axolotl hat | Axolotlmütze | Bonnet axolotl | Gorro ajolote | Berretto axolotl | Axolotl sapka | Шапка аксолотля
+Acvariu | Fish bowl | Aquarium | Aquarium | Pecera | Acquario | Akvárium | Аквариум
+Sac de cărbune | Coal pack | Kohlesack | Sac de charbon | Saco de carbón | Zaino di carbone | Szeneszsák | Мешок угля
+Rucsac de pictor | Painter pack | Malerrucksack | Sac de peintre | Mochila de pintor | Zaino da pittore | Festőzsák | Рюкзак художника
+Cartofi prăjiți | Fries | Pommes | Frites | Patatas fritas | Patatine | Sült krumpli | Картошка фри
+Chitară | Guitar | Gitarre | Guitare | Guitarra | Chitarra | Gitár | Гитара
+Trompetă | Trumpet | Trompete | Trompette | Trompeta | Tromba | Trombita | Труба
+Saxofon | Saxophone | Saxofon | Saxophone | Saxofón | Sassofono | Szaxofon | Саксофон
+Balon | Balloon | Luftballon | Ballon | Globo | Palloncino | Lufi | Шарик
+Cățeluș | Puppy | Hündchen | Chiot | Perrito | Cagnolino | Kutyus | Щенок
+Inimioară | Little heart | Herzchen | Petit cœur | Corazoncito | Cuoricino | Szívecske | Сердечко
+Peștișor | Little fish | Fischlein | Petit poisson | Pececito | Pesciolino rosso | Halacska | Рыбка
+Gogoașă | Donut | Donut | Donut | Rosquilla | Ciambella | Fánk | Пончик
+Frunze de arțar | Maple leaves | Ahornblätter | Feuilles d'érable | Hojas de arce | Foglie d'acero | Juharlevelek | Кленовые листья
+Meduză | Jellyfish | Qualle | Méduse | Medusa | Medusa | Medúza | Медуза
+Liliac | Bat | Fledermaus klein | Petite chauve-souris | Murcielaguito | Pipistrellino | Denevér | Летучая мышка
+Iepuraș | Bunny | Häschen | Petit lapin | Conejito | Coniglietto | Nyuszi | Зайчик
+Roboțel | Little robot | Roboterchen | Petit robot | Robotito | Robottino | Robotka | Робот
+Glob disco | Disco ball | Discokugel | Boule disco | Bola disco | Palla disco | Diszkógömb | Диско-шар
+OZN | UFO | UFO | OVNI | OVNI | UFO | UFO | НЛО
+Dragon | Dragon | Drache | Dragon | Dragón | Drago | Sárkány | Дракон
+Pasărea Phoenix | Phoenix | Phönix | Phénix | Fénix | Fenice | Főnix | Феникс
+Beretă | Beret | Baskenmütze | Béret | Boina | Basco | Barett | Берет
+Pălărie fedora | Fedora | Fedora | Fédora | Fedora | Fedora | Fedora | Федора
+Cască de șantier | Hard hat | Bauhelm | Casque de chantier | Casco de obra | Casco da cantiere | Védősisak | Строительная каска
+Căști | Headphones | Kopfhörer | Casque audio | Auriculares | Cuffie | Fejhallgató | Наушники
+Pălărie de soare | Sun hat | Sonnenhut | Chapeau de soleil | Pamela | Cappello da sole | Napkalap | Летняя шляпа
+Scufie de noapte | Night cap | Schlafmütze | Bonnet de nuit | Gorro de dormir | Berretto da notte | Hálósapka | Ночной колпак
+Căciula lui Moș Crăciun | Santa hat | Nikolausmütze | Bonnet de Noël | Gorro de Navidad | Cappello di Natale | Mikulássapka | Шапка Санты
+Urechiușe | Animal ears | Tierohren | Oreilles d'animal | Orejitas | Orecchie da animale | Állatfülek | Ушки
+Cană pe cap | Mug hat | Becherhut | Chapeau tasse | Taza sombrero | Tazza in testa | Bögrekalap | Шляпа-кружка
+Perucă de clovn | Clown wig | Clownsperücke | Perruque de clown | Peluca de payaso | Parrucca da clown | Klónparóka | Парик клоуна
+Creastă punk | Mohawk | Irokese | Iroquoise | Cresta mohicana | Cresta punk | Taréj | Ирокез
+Burger | Burger hat | Burgerhut | Burger | Hamburguesa | Hamburger | Hamburger | Бургер
+Rățușcă | Rubber duck | Quietscheente | Canard | Patito de goma | Paperella | Gumikacsa | Уточка
+Clătite | Pancakes | Pfannkuchen | Pancakes | Tortitas | Pancake | Palacsinta | Блинчики
+Binoclu | Binoculars | Fernglas | Jumelles | Prismáticos | Binocolo | Távcső | Бинокль
+Pălărie de asistent | Assistant hat | Assistentenhut | Chapeau d'assistant | Sombrero ayudante | Cappello assistente | Segédkalap | Шляпа помощника
+Pălărie de reporter | Reporter hat | Reporterhut | Chapeau de reporter | Sombrero reportero | Cappello reporter | Riporterkalap | Шляпа репортёра
+Pălărie de casino | Casino hat | Casinohut | Chapeau de casino | Sombrero de casino | Cappello casinò | Kaszinókalap | Шляпа казино
+Cască de fotbal | Football helmet | Footballhelm | Casque de football | Casco de fútbol | Casco da football | Focisisak | Футбольный шлем
+Coif din carton | Cardboard helmet | Papphelm | Casque en carton | Casco de cartón | Elmo di cartone | Kartonsisak | Картонный шлем
+Pălărie de bambus | Bamboo hat | Bambushut | Chapeau de bambou | Sombrero de bambú | Cappello di bambù | Bambuszkalap | Бамбуковая шляпа
+Pălărie de ciupercă | Mushroom cap | Pilzhut | Chapeau champignon | Gorro seta | Cappello fungo | Gombakalap | Шляпка гриба
+Ochi de melc | Snail eyes | Schneckenaugen | Yeux d'escargot | Ojos de caracol | Occhi di lumaca | Csigaszem | Глаза улитки
+Căciulă albină | Bee beanie | Bienenmütze | Bonnet abeille | Gorro abeja | Berretto ape | Méhecskesapka | Шапка-пчела
+Căciulă de elf | Elf hat | Elfenmütze | Bonnet de lutin | Gorro de elfo | Cappello da elfo | Manósapka | Колпак эльфа
+Coarne de ren | Reindeer antlers | Rentiergeweih | Bois de renne | Astas de reno | Corna di renna | Rénszarvasagancs | Оленьи рога
+Căciulă de schi | Ski hat | Skimütze | Bonnet de ski | Gorro de esquí | Berretto da sci | Sísapka | Лыжная шапка
+Ochelari de schi | Ski goggles | Skibrille | Masque de ski | Gafas de esquí | Maschera da sci | Síszemüveg | Лыжные очки
+Shako de tobă | Shako | Tschako | Shako | Chacó | Sciaccò | Csákó | Кивер
+Coroniță de flori | Flower crown | Blumenkranz | Couronne de fleurs | Corona de flores | Corona di fiori | Virágkoszorú | Венок
+Urechi de iepure | Bunny ears | Hasenohren | Oreilles de lapin | Orejas de conejo | Orecchie da coniglio | Nyuszifül | Заячьи уши
+Căciulă iepuraș | Bunny beanie | Hasenmütze | Bonnet lapin | Gorro conejo | Berretto coniglio | Nyuszis sapka | Шапка-зайчик
+Puișor pe cap | Chick hat | Kükenhut | Poussin sur la tête | Pollito en la cabeza | Pulcino in testa | Csibés sapka | Цыплёнок на голове
+Pălărie floare | Flower bucket hat | Blütenhut | Bob fleur | Gorro de flor | Cappello fiore | Virágkalap | Панама-цветок
+Antene de fluture | Butterfly antennae | Falterfühler | Antennes de papillon | Antenas de mariposa | Antenne da farfalla | Pillangócsáp | Усики бабочки
+Căciulă broscuță | Froggy hat | Froschhut | Bob grenouille | Gorro de ranita | Cappello rana | Békás kalap | Шапка-лягушка
+Pălărie meduză | Jellyfish hat | Quallenhut | Chapeau méduse | Gorro medusa | Cappello medusa | Medúzakalap | Шляпа-медуза
+Rechin | Shark hat | Haihut | Requin | Tiburón | Squalo | Cápa | Акула
+Pălărie de clovn | Clown hat | Clownshut | Chapeau de clown | Gorro de payaso | Cappello da clown | Klónkalap | Колпак клоуна
+Frankenstein | Frankenstein | Frankenstein | Frankenstein | Frankenstein | Frankenstein | Frankenstein | Франкенштейн
+Mască de groază | Scary mask | Schreckmaske | Masque effrayant | Máscara de terror | Maschera horror | Rémisztő maszk | Страшная маска
+Pălărie de pelerin | Pilgrim hat | Pilgerhut | Chapeau de pèlerin | Sombrero peregrino | Cappello pellegrino | Zarándokkalap | Шляпа пилигрима
+Căciulă dovleac | Pumpkin beanie | Kürbismütze | Bonnet citrouille | Gorro calabaza | Berretto zucca | Tökös sapka | Шапка-тыква
+Sperietoare | Scarecrow hat | Vogelscheuche | Épouvantail | Espantapájaros | Spaventapasseri | Madárijesztő | Пугало
+Bentiță cu inimi | Heart headband | Herzhaarreif | Serre-tête cœurs | Diadema corazones | Cerchietto cuori | Szíves hajpánt | Ободок с сердечками
+Fundă | Hair ribbon | Haarschleife | Nœud | Lazo | Fiocco | Masni | Бант
+Căciulă crab | Crab beanie | Krabbenmütze | Bonnet crabe | Gorro cangrejo | Berretto granchio | Rákos sapka | Шапка-краб
+Căciulă pinguin | Penguin beanie | Pinguinmütze | Bonnet pingouin | Gorro pingüino | Berretto pinguino | Pingvines sapka | Шапка-пингвин
+Căciulă tatu | Armadillo beanie | Gürteltiermütze | Bonnet tatou | Gorro armadillo | Berretto armadillo | Tatus sapka | Шапка-броненосец
+Pălărie de vrăjitoare | Witch hat | Hexenhut | Chapeau de sorcière | Sombrero de bruja | Cappello da strega | Boszorkánykalap | Шляпа ведьмы
+Cactus pe cap | Cactus hat | Kaktushut | Chapeau cactus | Sombrero cactus | Cappello cactus | Kaktuszkalap | Шляпа-кактус
+Pitic | Gnome hat | Zwergenmütze | Bonnet de gnome | Gorro de gnomo | Cappello da gnomo | Törpesapka | Колпак гнома
+Spiriduș irlandez | Leprechaun hat | Koboldhut | Chapeau de lutin | Sombrero duende | Cappello folletto | Leprikónkalap | Шляпа лепрекона
+Tort aniversar | Birthday cake | Geburtstagstorte | Gâteau | Tarta | Torta | Torta | Торт
+Elefant | Elephant | Elefant | Éléphant | Elefante | Elefante | Elefánt | Слон
+Girafă | Giraffe | Giraffe | Girafe | Jirafa | Giraffa | Zsiráf | Жираф
+Gorilă | Gorilla | Gorilla | Gorille | Gorila | Gorilla | Gorilla | Горилла
+Leu | Lion | Löwe | Lion | León | Leone | Oroszlán | Лев
+Câine mascotă | Mascot dog | Maskottchenhund | Chien mascotte | Perro mascota | Cane mascotte | Kabalakutya | Пёс-талисман
+Coarne de elan | Moose antlers | Elchgeweih | Bois d'élan | Astas de alce | Corna di alce | Jávorszarvasagancs | Лосиные рога
+Cap de lup | Wolf helmet | Wolfshelm | Casque de loup | Casco de lobo | Elmo del lupo | Farkassisak | Шлем волка
+Ursuleț | Teddy bear | Teddybär | Nounours | Osito | Orsetto | Maci | Мишка
+Dinozaur | Dinosaur | Dinosaurier | Dinosaure | Dinosaurio | Dinosauro | Dínó | Динозавр
+Căluț de mare | Sea horse | Seepferdchen | Hippocampe | Caballito de mar | Cavalluccio marino | Csikóhal | Морской конёк
+Brad pe cap | Xmas tree hat | Tannenbaumhut | Chapeau sapin | Gorro de abeto | Cappello albero | Karácsonyfa kalap | Шляпа-ёлка
+Om de zăpadă | Snowman | Schneemann | Bonhomme de neige | Muñeco de nieve | Pupazzo di neve | Hóember | Снеговик
+Glugă de yeti | Yeti hood | Yeti-Kapuze | Capuche de yéti | Capucha de yeti | Cappuccio yeti | Jeticsuklya | Капюшон йети
+Sombrero cu lumânări | Candle sombrero | Kerzensombrero | Sombrero à bougies | Sombrero de velas | Sombrero candele | Gyertyás sombrero | Сомбреро со свечами
+Dovleac de Halloween | Jack o'lantern | Kürbislaterne | Citrouille d'Halloween | Calabaza de Halloween | Zucca di Halloween | Halloweentök | Тыква Хэллоуина
+Doctor de ciumă | Plague doctor | Pestdoktor | Docteur de la peste | Médico de la peste | Medico della peste | Pestisdoktor | Чумной доктор
+Medusa | Medusa | Medusa | Méduse grecque | Medusa griega | Medusa greca | Medúza-kígyók | Горгона
+Glugă de spectru | Wraith hood | Geisterkapuze | Capuche de spectre | Capucha espectral | Cappuccio spettro | Lidérccsuklya | Капюшон призрака
+Coarne de demon | Demon horns | Dämonenhörner | Cornes de démon | Cuernos de demonio | Corna da demone | Démonszarvak | Рога демона
+Căști de studio | Studio headphones | Studiokopfhörer | Casque de studio | Cascos de estudio | Cuffie da studio | Stúdiófejhallgató | Студийные наушники
+Televizor | Television | Fernseher | Télévision | Televisor | Televisore | Tévé | Телевизор
+Cască de astronaut | Astronaut helmet | Astronautenhelm | Casque d'astronaute | Casco astronauta | Casco astronauta | Űrhajóssisak | Шлем космонавта
+Cască spațială | Space helmet | Raumhelm | Casque spatial | Casco espacial | Casco spaziale | Űrsisak | Космический шлем
+Cască de scafandru | Diver helmet | Taucherhelm | Casque de scaphandre | Casco de buzo | Casco da palombaro | Búvársisak | Шлем водолаза
+Coroană de fructe | Fruit crown | Obstkrone | Couronne de fruits | Corona de frutas | Corona di frutta | Gyümölcskorona | Фруктовая корона
+Pălărie de pirat | Pirate hat | Piratenhut | Chapeau de pirate | Sombrero pirata | Cappello pirata | Kalózkalap | Шляпа пирата
+Bufon | Jester hat | Narrenkappe | Chapeau de bouffon | Gorro de bufón | Cappello giullare | Udvari bolond | Колпак шута
+Coif de cavaler | Knight helmet | Ritterhelm | Heaume | Yelmo | Elmo cavaliere | Lovagsisak | Шлем рыцаря
+Coif de samurai | Samurai helmet | Samuraihelm | Casque de samouraï | Casco samurái | Elmo samurai | Szamurájsisak | Шлем самурая
+Pălărie punk | Punk hat | Punkhut | Chapeau punk | Sombrero punk | Cappello punk | Punkkalap | Панк-шляпа
+Vizor cyber | Cyber visor | Cybervisier | Visière cyber | Visor ciber | Visore cyber | Cyber szemellenző | Кибервизор
+Mască de energie | Energy mask | Energiemaske | Masque d'énergie | Máscara de energía | Maschera energia | Energiamaszk | Энергомаска
+Mască tribală | Tribal mask | Stammesmaske | Masque tribal | Máscara tribal | Maschera tribale | Törzsi maszk | Племенная маска
+Mască iepure lunar | Lunar rabbit mask | Mondhasenmaske | Masque lapin lunaire | Conejo lunar | Coniglio lunare | Holdnyúlmaszk | Лунный кролик
+Tigru lunar | Lunar tiger | Mondtiger | Tigre lunaire | Tigre lunar | Tigre lunare | Holdtigris | Лунный тигр
+Flori de cireș | Cherry blossoms | Kirschblüten | Fleurs de cerisier | Flor de cerezo | Fiori di ciliegio | Cseresznyevirág | Цветы вишни
+Coroană de frunze | Leaf crown | Blätterkrone | Couronne de feuilles | Corona de hojas | Corona di foglie | Levélkorona | Корона из листьев
+Pălărie trifoi | Shamrock hat | Kleehut | Chapeau trèfle | Sombrero trébol | Cappello trifoglio | Lóherekalap | Шляпа-клевер
+Antene de molie | Moth antennae | Mottenfühler | Antennes de mite | Antenas de polilla | Antenne da falena | Molycsáp | Усики мотылька
+Joben cu inimi | Heart top hat | Herzzylinder | Haut-de-forme cœur | Chistera corazón | Cilindro cuore | Szíves cilinder | Цилиндр с сердцем
+Pălărie de Revelion | New Year hat | Silvesterhut | Chapeau du Nouvel An | Gorro de Nochevieja | Cappello Capodanno | Szilveszteri kalap | Новогодняя шляпа
+Craniu | Skull | Schädel | Crâne | Cráneo | Cranio | Koponya | Череп
+Coif de nomad | Nomad helmet | Nomadenhelm | Casque nomade | Casco nómada | Elmo nomade | Nomádsisak | Шлем кочевника
+Coroană regală | Royal crown | Königskrone | Couronne royale | Corona real | Corona reale | Királyi korona | Королевская корона
+Coroană glaciară | Glacial crown | Gletscherkrone | Couronne glaciaire | Corona glacial | Corona glaciale | Gleccserkorona | Ледниковая корона
+Căciulă aurie | Golden Santa hat | Goldene Nikolausmütze | Bonnet de Noël doré | Gorro dorado | Cappello d'oro | Arany mikulássapka | Золотая шапка Санты
+Aureolă aurora | Aurora halo | Aurora-Heiligenschein | Auréole boréale | Halo aurora | Aureola aurora | Auróra glória | Нимб сияния
+Mag de gheață | Frost mage | Frostmagier | Mage de givre | Mago de hielo | Mago del gelo | Fagymágus | Маг льда
+Coroană de cristal | Crystal crown | Kristallkranz | Couronne de cristal | Corona de cristal | Corona di cristallo | Kristálykorona | Хрустальная корона
+Coroana lui Neptun | Neptune crown | Neptunkrone | Couronne de Neptune | Corona de Neptuno | Corona di Nettuno | Neptunusz koronája | Корона Нептуна
+Coroană de corali | Coral crown | Korallenkrone | Couronne de corail | Corona de coral | Corona di corallo | Korallkorona | Коралловая корона
+Coroana inimilor | Heart crown | Herzenkrone | Couronne des cœurs | Corona de corazones | Corona dei cuori | Szívkorona | Корона сердец
+Dragon lunar | Lunar dragon | Monddrache | Dragon lunaire | Dragón lunar | Drago lunare | Holdsárkány | Лунный дракон
+Robot transformabil | Morph bot | Morphbot | Robot morphe | Robot mutante | Robot mutante | Morf robot | Робот-трансформер
+Pălărie stelară | Stellar hat | Sternenhut | Chapeau stellaire | Sombrero estelar | Cappello stellare | Csillagkalap | Звёздная шляпа
+Jefuitor | Marauder helmet | Plündererhelm | Casque de maraudeur | Casco merodeador | Elmo predone | Martalócsisak | Шлем мародёра
+Împăratul dragon | Dragon emperor | Drachenkaiser | Empereur dragon | Emperador dragón | Imperatore drago | Sárkánycsászár | Император-дракон
+Coroană de trandafiri | Rose crown | Rosenkrone | Couronne de roses | Corona de rosas | Corona di rose | Rózsakorona | Корона из роз
+Tolbă | Quiver | Köcher | Carquois | Carcaj | Faretra | Tegez | Колчан
+Costum din carton | Cardboard suit | Pappkostüm | Costume en carton | Traje de cartón | Costume di cartone | Kartonjelmez | Картонный костюм
+Colac de salvare | Life ring | Rettungsring | Bouée | Salvavidas | Salvagente | Mentőöv | Спасательный круг
+Eșarfă de iarnă | Winter scarf | Winterschal | Écharpe | Bufanda | Sciarpa | Téli sál | Зимний шарф
+Rucsac de aventurier | Adventurer pack | Abenteurerrucksack | Sac d'aventurier | Mochila aventurera | Zaino avventuriero | Kalandorzsák | Рюкзак искателя
+Rucsac de călător | Traveller pack | Reiserucksack | Sac de voyageur | Mochila de viajero | Zaino da viaggio | Utazózsák | Рюкзак путника
+Rucsac de plajă | Beach pack | Strandrucksack | Sac de plage | Mochila de playa | Zaino da spiaggia | Strandzsák | Пляжный рюкзак
+Sacul cu cadouri | Gift sack | Geschenksack | Hotte de cadeaux | Saco de regalos | Sacco dei regali | Ajándékzsák | Мешок подарков
+Sac cu bani | Money sack | Geldsack | Sac d'argent | Saco de dinero | Sacco di soldi | Pénzeszsák | Мешок денег
+Coș cu recoltă | Crop basket | Erntekorb | Panier de récolte | Cesta de cosecha | Cesto del raccolto | Terménykosár | Корзина урожая
+Bușteni | Log pack | Holzbündel | Bûches | Troncos | Tronchi | Rönkök | Брёвна
+Placă de surf | Surfboard | Surfbrett | Planche de surf | Tabla de surf | Tavola da surf | Szörfdeszka | Доска для сёрфинга
+Schiuri | Skis | Skier | Skis | Esquís | Sci | Síléc | Лыжи
+Colac flamingo | Flamingo floaty | Flamingo-Ring | Bouée flamant | Flotador flamenco | Gonfiabile fenicottero | Flamingós úszógumi | Круг-фламинго
+Cochilie | Snail shell | Schneckenhaus | Coquille d'escargot | Concha de caracol | Guscio di lumaca | Csigaház | Раковина улитки
+Buburuză | Ladybug | Marienkäfer | Coccinelle | Mariquita | Coccinella | Katica | Божья коровка
+Aripi de albină | Bee wings | Bienenflügel | Ailes d'abeille | Alas de abeja | Ali d'ape | Méhszárny | Крылья пчелы
+Steag | Banner | Banner | Bannière | Estandarte | Stendardo | Zászló | Знамя
+Tubă | Tuba | Tuba | Tuba | Tuba | Tuba | Tuba | Туба
+Tobe | Drum set | Schlagzeug | Batterie | Tambores | Batteria | Dobszett | Барабаны
+Clopot de Crăciun | Festive bell | Weihnachtsglocke | Cloche de Noël | Campana navideña | Campana di Natale | Karácsonyi harang | Праздничный колокол
+Costum om de zăpadă | Snowman suit | Schneemannkostüm | Costume bonhomme | Traje de muñeco | Costume pupazzo | Hóemberjelmez | Костюм снеговика
+Ou spart | Hatched egg | Geschlüpftes Ei | Œuf éclos | Huevo roto | Uovo schiuso | Kikelt tojás | Скорлупа
+Cadă cu rățușcă | Bathtub | Badewanne | Baignoire | Bañera | Vasca | Fürdőkád | Ванна
+Panda în spate | Panda pack | Pandarucksack | Panda sur le dos | Panda a cuestas | Panda in spalla | Pandás hátizsák | Панда на спине
+Maimuțică | Monkey | Äffchen | Petit singe | Monito | Scimmietta | Majom | Обезьянка
+Ursuleț în spate | Teddy pack | Teddyrucksack | Nounours sur le dos | Osito a cuestas | Orsetto in spalla | Macis hátizsák | Мишка на спине
+Pisica norocoasă | Lucky cat | Glückskatze | Chat porte-bonheur | Gato de la suerte | Gatto fortunato | Szerencsemacska | Кот удачи
+Butelii de astronaut | Astronaut tank | Sauerstofftank | Oxygène spatial | Tanque astronauta | Bombole astronauta | Űrhajóspalack | Баллон космонавта
+Săbii de samurai | Samurai swords | Samuraischwerter | Sabres de samouraï | Espadas samurái | Spade samurai | Szamurájkardok | Мечи самурая
+Scut și arme | Shield and arms | Schild und Waffen | Bouclier et armes | Escudo y armas | Scudo e armi | Pajzs és fegyverek | Щит и оружие
+Lame cyber | Cyber blades | Cyberklingen | Lames cyber | Hojas ciber | Lame cyber | Cyber pengék | Киберклинки
+Rezervor cyber | Cyber tank | Cybertank | Réservoir cyber | Tanque ciber | Serbatoio cyber | Cyber tartály | Кибербак
+Mantie de cavaler | Knight cape | Rittermantel | Cape de chevalier | Capa de caballero | Mantello cavaliere | Lovagköpeny | Плащ рыцаря
+Robă de vrăjitor | Wizard robe | Zauberrobe | Robe de mage | Túnica de mago | Veste da mago | Varázslóköpeny | Мантия мага
+Mantia lui Dracula | Dracula cape | Dracula-Umhang | Cape de Dracula | Capa de Drácula | Mantello di Dracula | Drakula köpenye | Плащ Дракулы
+Mantie de jad | Jade cloak | Jademantel | Cape de jade | Capa de jade | Mantello di giada | Jádeköpeny | Нефритовый плащ
+Aripi de molie | Moth wings | Mottenflügel | Ailes de mite | Alas de polilla | Ali di falena | Molyszárny | Крылья мотылька
+Aripi de frunze | Leaf wings | Blattflügel | Ailes de feuilles | Alas de hojas | Ali di foglie | Levélszárny | Крылья из листьев
+Aripi de trandafiri | Rose wings | Rosenflügel | Ailes de roses | Alas de rosas | Ali di rose | Rózsaszárny | Крылья из роз
+Aripi inimă | Heart wings | Herzflügel | Ailes cœur | Alas de corazón | Ali cuore | Szívszárny | Крылья-сердца
+Aripi de corb | Crow wings | Krähenflügel | Ailes de corbeau | Alas de cuervo | Ali di corvo | Hollószárny | Крылья ворона
+Nori | Clouds | Wolken | Nuages | Nubes | Nuvole | Felhők | Облака
+Cufăr de pirat | Pirate chest | Piratentruhe | Coffre de pirate | Cofre pirata | Forziere pirata | Kalózláda | Пиратский сундук
+Oala cu aur | Pot of gold | Goldtopf | Chaudron d'or | Olla de oro | Pentola d'oro | Aranyfazék | Горшок золота
+Cazan de vrăjitoare | Witch cauldron | Hexenkessel | Chaudron de sorcière | Caldero de bruja | Calderone | Boszorkányüst | Котёл ведьмы
+Glob de zăpadă | Snow globe | Schneekugel | Boule à neige | Bola de nieve | Palla di neve | Hógömb | Снежный шар
+Felinar lunar | Lunar lantern | Mondlaterne | Lanterne lunaire | Farol lunar | Lanterna lunare | Holdlámpás | Лунный фонарь
+Bonsai de cireș | Cherry bonsai | Kirschbonsai | Bonsaï cerisier | Bonsái de cerezo | Bonsai di ciliegio | Cseresznye bonsai | Бонсай вишни
+Glicină în ghiveci | Wisteria pot | Blauregentopf | Glycine en pot | Glicinia en maceta | Glicine in vaso | Lilaakác cserépben | Глициния в горшке
+Picioare de păianjen | Spider legs | Spinnenbeine | Pattes d'araignée | Patas de araña | Zampe di ragno | Póklábak | Паучьи лапы
+Coadă de dinozaur | Dino tail | Dinoschwanz | Queue de dino | Cola de dino | Coda di dino | Dínófarok | Хвост динозавра
+Coadă de lup | Wolf tail | Wolfsschwanz | Queue de loup | Cola de lobo | Coda di lupo | Farkasfarok | Волчий хвост
+Coadă de rechin | Shark tail | Haischwanz | Queue de requin | Cola de tiburón | Coda di squalo | Cápafarok | Хвост акулы
+Coasa morții | Reaper scythe | Sensenmannsense | Faux de la mort | Guadaña | Falce della morte | Halálkasza | Коса смерти
+Aripi glaciare | Glacial wings | Gletscherflügel | Ailes glaciaires | Alas glaciales | Ali glaciali | Gleccserszárny | Ледяные крылья
+Aripi de nimfă | Nymph wings | Nymphenflügel | Ailes de nymphe | Alas de ninfa | Ali di ninfa | Nimfaszárny | Крылья нимфы
+Aripile lui Cupidon | Cupid wings | Amorflügel | Ailes de Cupidon | Alas de Cupido | Ali di Cupido | Ámorszárny | Крылья Купидона
+Aripi de trifoi | Clover wings | Kleeflügel | Ailes de trèfle | Alas de trébol | Ali di trifoglio | Lóhereszárny | Крылья клевера
+Aripi de scarabeu | Scarab wings | Skarabäusflügel | Ailes de scarabée | Alas de escarabajo | Ali di scarabeo | Szkarabeuszszárny | Крылья скарабея
+Mantia aurorei | Aurora cloak | Auroramantel | Cape boréale | Capa aurora | Mantello aurora | Auróraköpeny | Плащ сияния
+Mantia lui Neptun | Neptune robe | Neptunrobe | Robe de Neptune | Túnica de Neptuno | Veste di Nettuno | Neptunusz köpenye | Мантия Нептуна
+Mantie dragon | Dragon cloak | Drachenmantel | Cape dragon | Capa dragón | Mantello drago | Sárkányköpeny | Плащ дракона
+Artificii | Firecrackers | Feuerwerk | Pétards | Petardos | Petardi | Petárdák | Петарды
+Vânător din Nether | Nether hunter | Netherjäger | Chasseur du Nether | Cazador del Nether | Cacciatore del Nether | Nether-vadász | Охотник Незера
+Brațe robotice | Robot arms | Roboterarme | Bras robotiques | Brazos robóticos | Braccia robotiche | Robotkarok | Робо-руки
+Aripi nitro | Nitro wings | Nitroflügel | Ailes nitro | Alas nitro | Ali nitro | Nitro szárny | Нитро-крылья
+Egalizator | Equalizer | Equalizer | Égaliseur | Ecualizador | Equalizzatore | Hangszínszabályzó | Эквалайзер
+Curcubeu | Rainbow | Regenbogen | Arc-en-ciel | Arcoíris | Arcobaleno | Szivárvány | Радуга
+Dragoni spirit | Spirit dragons | Geisterdrachen | Dragons esprits | Dragones espíritu | Draghi spirito | Szellemsárkányok | Духи драконов
+Spiritul oceanului | Ocean spirit | Ozeangeist | Esprit de l'océan | Espíritu del océano | Spirito dell'oceano | Óceánszellem | Дух океана
+Lingură uriașă | Giant spoon | Riesenlöffel | Cuillère géante | Cuchara gigante | Cucchiaio gigante | Óriáskanál | Огромная ложка
+Furculiță uriașă | Giant fork | Riesengabel | Fourchette géante | Tenedor gigante | Forchetta gigante | Óriásvilla | Огромная вилка
+Deget de suporter | Foam finger | Fanfinger | Doigt en mousse | Dedo de espuma | Dito di gommapiuma | Szurkolói ujj | Палец болельщика
+Ziar | Newspaper | Zeitung | Journal | Periódico | Giornale | Újság | Газета
+Baston | Cane | Gehstock | Canne de marche | Bastón | Bastone | Sétabot | Трость
+Valiză | Suitcase | Koffer | Valise | Maleta | Valigia | Bőrönd | Чемодан
+Bezea pe băț | Marshmallow stick | Marshmallow-Stock | Guimauve grillée | Malvavisco | Marshmallow | Pillecukor bot | Зефир на палочке
+Pompă de chiuvetă | Plunger | Pömpel | Ventouse | Desatascador | Sturalavandini | Pumpa | Вантуз
+Cărți de joc | Playing cards | Spielkarten | Cartes à jouer | Cartas | Carte da gioco | Kártyák | Карты
+Vată de zahăr | Cotton candy | Zuckerwatte | Barbe à papa | Algodón de azúcar | Zucchero filato | Vattacukor | Сахарная вата
+Cornet de înghețată | Ice cream cone | Eiswaffel | Cornet de glace | Cono de helado | Cono gelato | Fagyitölcsér | Рожок мороженого
+Torță | Torch | Fackel | Torche | Antorcha | Torcia | Fáklya | Факел
+Felinar cu licurici | Firefly lantern | Glühwürmchenlaterne | Lanterne à lucioles | Farol de luciérnagas | Lanterna di lucciole | Bogárlámpás | Фонарь светлячков
+Lingură de miere | Honey wand | Honiglöffel | Cuillère à miel | Cuchara de miel | Spargimiele | Mézcsurgató | Ложка для мёда
+Acadea de Crăciun | Candy cane | Zuckerstange | Sucre d'orge | Bastón de caramelo | Bastone di zucchero | Cukorbot | Леденец-трость
+Lumânare festivă | Festive candle | Festkerze | Bougie festive | Vela festiva | Candela festiva | Ünnepi gyertya | Праздничная свеча
+Clopoțel | Jingle bell | Glöckchen | Grelot | Cascabel | Campanella | Csengő | Колокольчик
+Coș de Paște | Easter basket | Osterkorb | Panier de Pâques | Cesta de Pascua | Cestino di Pasqua | Húsvéti kosár | Пасхальная корзина
+Umbrelă floare | Flower umbrella | Blumenschirm | Parapluie fleur | Paraguas flor | Ombrello fiore | Virágesernyő | Зонт-цветок
+Găleată cu bomboane | Candy bucket | Bonboneimer | Seau de bonbons | Cubo de dulces | Secchio di dolci | Cukorkás vödör | Ведро конфет
+Halbă | Stein | Maßkrug | Chope | Jarra | Boccale | Korsó | Кружка
+Baston morcov | Carrot cane | Karottenstock | Canne carotte | Bastón zanahoria | Bastone carota | Répabot | Трость-морковь
+Coș cu flori | Flower basket | Blumenkorb | Panier de fleurs | Cesta de flores | Cesto di fiori | Virágkosár | Корзина цветов
+Buchet de trandafiri | Rose bouquet | Rosenstrauß | Bouquet de roses | Ramo de rosas | Mazzo di rose | Rózsacsokor | Букет роз
+Stropitoare | Watering can | Gießkanne | Arrosoir | Regadera | Annaffiatoio | Locsolókanna | Лейка
+Târnăcop de miner | Miner's pick | Minenhacke | Pioche de mineur | Pico minero | Piccone | Bányászcsákány | Кирка шахтёра
+Căluț de lemn | Hobby horse | Steckenpferd | Cheval bâton | Caballito de palo | Cavalluccio di legno | Vesszőparipa | Лошадка на палке
+Mătură de vrăjitoare | Witch broom | Hexenbesen | Balai de sorcière | Escoba de bruja | Scopa da strega | Boszorkányseprű | Метла ведьмы
+Artificiu de mână | Sparkler | Wunderkerze | Cierge magique | Bengala | Stellina | Csillagszóró | Бенгальский огонь
+Băț luminos | Glowstick | Knicklicht | Bâton lumineux | Barra luminosa | Bastoncino luminoso | Világító rúd | Светящаяся палочка
+Chitară acustică | Acoustic guitar | Akustikgitarre | Guitare acoustique | Guitarra acústica | Chitarra acustica | Akusztikus gitár | Акустическая гитара
+Chitară electrică | Electric guitar | E-Gitarre | Guitare électrique | Guitarra eléctrica | Chitarra elettrica | Elektromos gitár | Электрогитара
+Acordeon | Accordion | Akkordeon | Accordéon | Acordeón | Fisarmonica | Harmonika | Аккордеон
+Lăută | Lute | Laute | Luth | Laúd | Liuto | Lant | Лютня
+Carte de vrăji | Spell book | Zauberspruchbuch | Grimoire | Libro de hechizos | Libro di incantesimi | Varázskönyv nyitva | Книга заклинаний
+Evantai | Ornate fan | Fächer | Éventail | Abanico | Ventaglio | Legyező | Веер
+Umbrelă japoneză | Parasol | Papierschirm | Ombrelle | Sombrilla | Parasole | Napernyő | Зонтик
+Felinar lotus | Lotus lantern | Lotuslaterne | Lanterne lotus | Farol de loto | Lanterna di loto | Lótuszlámpás | Фонарь-лотос
+Felinar gotic | Gothic lantern | Gotiklaterne | Lanterne gothique | Farol gótico | Lanterna gotica | Gótikus lámpás | Готический фонарь
+Toiag de os | Bone staff | Knochenstab | Bâton d'os | Báculo de hueso | Bastone d'osso | Csontbot | Костяной посох
+Lance de cavaler | Knight lance | Ritterlanze | Lance | Lanza | Lancia | Lovagi lándzsa | Копьё рыцаря
+Sabie de energie | Energy sword | Energieschwert | Épée d'énergie | Espada de energía | Spada di energia | Energiakard | Энергомеч
+Toiag de trandafir | Rose staff | Rosenstab | Bâton de rose | Báculo de rosa | Bastone di rosa | Rózsabot | Посох розы
+Toiag de vrăjitor | Wizard staff | Zauberstab | Bâton de mage | Báculo de mago | Bastone da mago | Varázsbot | Посох мага
+Toiag de gheață | Frost staff | Froststab | Bâton de givre | Báculo de hielo | Bastone del gelo | Fagybot | Ледяной посох
+Tridentul lui Neptun | Neptune's trident | Neptuns Dreizack | Trident de Neptune | Tridente de Neptuno | Tridente di Nettuno | Neptunusz szigonya | Трезубец Нептуна
+Toiag dragon | Dragon staff | Drachenstab | Bâton dragon | Báculo dragón | Bastone drago | Sárkánybot | Посох дракона
+Coasa sufletelor | Soul scythe | Seelensense | Faux des âmes | Guadaña de almas | Falce delle anime | Lélekkasza | Коса душ
+Sabie infernală | Inferno sword | Infernoschwert | Épée infernale | Espada infernal | Spada infernale | Pokolkard | Адский меч
+Zmeu | Kite | Drachen am Band | Cerf-volant | Cometa | Aquilone | Papírsárkány | Воздушный змей
+Trifoi norocos | Lucky clover | Glücksklee | Trèfle chanceux | Trébol de la suerte | Trifoglio fortunato | Szerencselóhere | Клевер удачи
+Floare | Flower | Blume | Fleur | Flor | Fiore | Virág | Цветок
+Albinuță | Little bee | Bienchen | Petite abeille | Abejita | Apetta | Méhecske | Пчёлка
+Omidă | Caterpillar | Raupe | Chenille | Oruga | Bruco | Hernyó | Гусеница
+Șarpe | Snake | Schlange | Serpent | Serpiente | Serpente | Kígyó | Змея
+Pisică de mare | Manta ray | Mantarochen | Raie manta | Mantarraya | Manta | Mantarája | Скат
+Bursuc | Badger | Dachs | Blaireau | Tejón | Tasso | Borz | Барсук
+Sticlă fermecată | Magic bottle | Zauberflasche | Flacon magique | Frasco mágico | Boccetta magica | Varázsüveg | Волшебная колба
+Ghirlandă | Garland | Girlande | Guirlande | Guirnalda | Ghirlanda | Girland | Гирлянда
+Fulg de nea | Snowflake | Schneeflocke | Flocon | Copo de nieve | Fiocco di neve | Hópehely | Снежинка
+Stafie | Ghost | Gespenst | Fantôme | Fantasma feliz | Fantasmino | Kis szellem | Привидение
+Ochi | Eyeball | Auge | Œil | Ojo | Occhio | Szem | Глаз
+Corb | Crow | Krähe | Corbeau | Cuervo | Corvo | Holló | Ворон
+Floare de cireș | Cherry blossom | Kirschblüte | Fleur de cerisier | Flor de cerezo | Fior di ciliegio | Cseresznyevirág lufi | Цветок вишни
+Lampion pește | Fish lantern | Fischlaterne | Lanterne poisson | Farol pez | Lanterna pesce | Hallampion | Фонарь-рыба
+Lampioane | Lanterns | Lampions | Lampions | Farolillos | Lanterne | Lampionok | Фонарики
+Iepure lunar | Lunar rabbit | Mondhase | Lapin lunaire | Conejo de la luna | Coniglio della luna | Holdnyúl | Кролик луны
+Molie | Moth | Motte | Papillon de nuit | Polilla | Falena | Moly | Мотылёк
+Lebădă | Swan | Schwan | Cygne | Cisne | Cigno | Hattyú | Лебедь
+Ștrengar | Rascal | Schlingel | Coquin | Pilluelo | Birbante | Csibész | Проказник
+Sniffer umflat | Sniffer balloon | Schnüfflerballon | Ballon renifleur | Globo sniffer | Palloncino annusatore | Szimatoló lufi | Шар-нюхач
+Golem umflat | Golem balloon | Golemballon | Ballon golem | Globo gólem | Palloncino golem | Gólem lufi | Шар-голем
+Muscă | Fly | Fliege | Mouche | Mosca | Mosca | Légy | Муха
+Zână | Fairy | Fee | Fée | Hada | Fata | Tündér | Фея
+Sania lui Moș Crăciun | Santa's sleigh | Schlitten | Traîneau | Trineo | Slitta | Mikulás szánja | Сани Санты
+Șarpe lunar | Lunar snake | Mondschlange | Serpent lunaire | Serpiente lunar | Serpente lunare | Holdkígyó | Лунная змея
+Nimfă | Nymph | Nymphe | Nymphe | Ninfa | Ninfa | Nimfa | Нимфа
+Alebrije | Alebrije | Alebrije | Alebrije | Alebrije | Alebrije | Alebrije | Алебрихе
+Corabia fantomă | Ghost ship | Geisterschiff | Vaisseau fantôme | Barco fantasma | Nave fantasma | Kísértethajó | Корабль-призрак
+Wither furios | Angry Wither | Wütender Wither | Wither furieux | Wither furioso | Wither furioso | Dühös Wither | Яростный иссушитель
+Vlăstar | Sproutling | Sprössling | Pousse | Brotecito | Germoglio | Hajtás | Росток
+Ciupercuță | Sporeling | Sporling | Petit champignon | Setita | Funghetto | Gombácska | Грибочек
+Florică | Bloomling | Blütling | Petite fleur | Florecita | Fiorellino | Virágocska | Цветочек
+Orbit | Orbit | Orbit | Orbit | Orbit | Orbit | Orbit | Орбит

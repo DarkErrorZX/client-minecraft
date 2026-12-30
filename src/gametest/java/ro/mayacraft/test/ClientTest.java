@@ -39,7 +39,12 @@ import ro.mayacraft.client.hud.Hud;
 import ro.mayacraft.client.ui.Clip;
 import ro.mayacraft.client.ui.HostScreen;
 import ro.mayacraft.client.ui.HudEditorScreen;
+import ro.mayacraft.client.ui.CosmeticsScreen;
 import ro.mayacraft.client.ui.ModulesScreen;
+import ro.mayacraft.client.core.Cosmetic;
+import ro.mayacraft.client.cosmetic.Cosmetics;
+import net.minecraft.client.CameraType;
+import java.time.LocalDate;
 import ro.mayacraft.client.ui.NewsScreen;
 import ro.mayacraft.client.ui.SecurityScreen;
 import ro.mayacraft.client.ui.ServerScreen;
@@ -241,6 +246,82 @@ public final class ClientTest implements FabricClientGameTest {
     }
 
     /** In fiecare limba, textele trebuie sa incapa pe butoane si in panouri. */
+    private static void press(ClientGameTestContext c, Cosmetic x) {
+        click(c, Lang.t(x.title()));
+        c.waitTicks(2);
+    }
+
+    /** Dulapul din meniul principal: fiecare raft, probat, imbracat si salvat. */
+    private static void cosmetics(ClientGameTestContext c) {
+        click(c, "Cosmetice");
+        c.waitForScreen(CosmeticsScreen.class);
+        shot(c, "15-cosmetice");
+        var p = Cosmetics.progress();
+        check(!p.unlocked(Cosmetic.of("coroana")), "coroana nu trebuie sa fie gratuita");
+        press(c, Cosmetic.of("joben"));
+        check(p.worn().get(Cosmetic.Slot.HAT) == Cosmetic.of("joben"), "jobenul nu s-a pus");
+        press(c, Cosmetic.of("joben"));
+        check(p.worn().isEmpty(), "jobenul nu s-a scos");
+        for (int i = 0; i < 1000 * 3600 / 100; i++) for (int j = 0; j < 100; j++) p.second(LocalDate.of(2026, 1, 1).plusDays(i / 300));
+        p.level(200);
+        List<String> adv = new ArrayList<>();
+        for (int i = 0; i < 200; i++) adv.add("test/" + i);
+        for (Cosmetic x : Cosmetic.all()) if (!x.rule().advancement().isEmpty()) adv.add(x.rule().advancement());
+        p.advancements(adv);
+        p.fresh();
+        check(p.unlockedCount() == Cosmetic.all().size(), "nu se pot debloca toate: " + p.unlockedCount());
+        for (Cosmetic.Slot slot : Cosmetic.Slot.values()) {
+            click(c, slot.title);
+            for (int page = 0; page < 30; page++) {
+                shot(c, "15-" + slot.id() + "-" + page);
+                String was = c.computeOnClient(mc -> mc.gui.screen().children().stream().map(e -> e instanceof AbstractWidget w ? w.getMessage().getString() : "").toList().toString());
+                double[] at = find(c, slot.title);
+                cursor(c, at[0], at[1] + 60);
+                c.getInput().scroll(-1);
+                c.getInput().scroll(-1);
+                c.waitTicks(2);
+                String now = c.computeOnClient(mc -> mc.gui.screen().children().stream().map(e -> e instanceof AbstractWidget w ? w.getMessage().getString() : "").toList().toString());
+                if (was.equals(now)) break;
+            }
+        }
+        wear("coroana", "aripi_dragon", "pelerina_galaxie", "aerostat_rosu", "hand_mistral_staff", "aura_nestemate", "vulpe");
+        click(c, "Pelerine");
+        shot(c, "15-imbracat");
+        check(Files.exists(MayaCraftClient.configDir().resolve("mayacraft-cosmetice.json")), "cosmeticele nu s-au salvat");
+        c.setScreen(TitleScreen::new);
+        c.waitForScreen(TitleScreen.class);
+    }
+
+    private static void wear(String... ids) {
+        Cosmetics.progress().takeOff();
+        for (String id : ids) check(Cosmetics.progress().toggle(Cosmetic.of(id)), id);
+        Cosmetics.changed();
+    }
+
+    private static void cosmeticsWorld(ClientGameTestContext c, TestSingleplayerContext world) {
+        world.getServer().runCommand("clear @a");
+        world.getServer().runCommand("time set day");
+        String[][] looks = {{"boneta", "aripi_inger", "saxofon", "balon_catel", "pisica"}, {"acvariu", "racheta", "or_neptunes_trident", "balon_dragon", "or_bloomling"},
+                {"or_leprechaun_hat", "or_glacial_wings", "or_guitar_acoustic", "balon_phoenix", "aura_inimi"}, {"or_royal_crown", "pelerina_lava", "or_lotus_lantern", "or_sleigh_balloon", "fluture"},
+                {"casca_miner", "or_panda_pack", "or_cotton_candy", "balon_simplu", "aura_rune"}};
+        for (int i = 0; i < looks.length; i++) {
+            String[] l = looks[i];
+            c.runOnClient(mc -> {
+                wear(l);
+                Cosmetics.announce(mc, Cosmetic.of(l[0]));
+            });
+            for (CameraType type : new CameraType[] {CameraType.THIRD_PERSON_BACK, CameraType.THIRD_PERSON_FRONT}) {
+                c.runOnClient(mc -> mc.options.setCameraType(type));
+                c.waitTicks(12);
+                c.takeScreenshot("16-lume-" + i + "-" + type.ordinal());
+            }
+        }
+        c.runOnClient(mc -> {
+            mc.options.setCameraType(CameraType.FIRST_PERSON);
+            wear();
+        });
+    }
+
     private static void languages(ClientGameTestContext c) {
         click(c, "RO");
         shot(c, "13-limba");
@@ -251,7 +332,7 @@ public final class ClientTest implements FabricClientGameTest {
         List<String> cut = new ArrayList<>();
         for (String code : Lang.CODES) {
             c.runOnClient(mc -> MayaCraftClient.language(code));
-            List<Supplier<Screen>> screens = List.of(TitleScreen::new, () -> new ModulesScreen(null), () -> new HostScreen(null), () -> new SecurityScreen(null), () -> new ServerScreen(null), () -> new NewsScreen(null), () -> new HudEditorScreen(null));
+            List<Supplier<Screen>> screens = List.of(TitleScreen::new, () -> new ModulesScreen(null), () -> new HostScreen(null), () -> new SecurityScreen(null), () -> new ServerScreen(null), () -> new NewsScreen(null), () -> new HudEditorScreen(null), () -> new CosmeticsScreen(null));
             for (int i = 0; i < screens.size(); i++) {
                 var make = screens.get(i);
                 c.setScreen(make::get);
@@ -268,6 +349,8 @@ public final class ClientTest implements FabricClientGameTest {
                 }
                 for (String s : new String[] {"Adresa panelului Pterodactyl", "Cheia API a contului (Account > API Credentials)", "Moduri noi sau schimbate: {0}. Tu le-ai pus?", "Gata! Serverele Minecraft sunt acum și la Multiplayer.", "Nu am găsit servere Minecraft în cont."})
                     if (mc.font.width(Lang.t(s)) > 380) cut.add(code + ": " + Lang.t(s));
+                for (Cosmetic x : Cosmetic.all()) if (mc.font.width(Lang.t(x.title())) > 116) cut.add(code + ": " + Lang.t(x.title()) + " " + mc.font.width(Lang.t(x.title())));
+                for (Cosmetic.Slot x : Cosmetic.Slot.values()) if (mc.font.width(Lang.t(x.title)) > 90) cut.add(code + ": " + Lang.t(x.title));
                 // Butoane care apar doar cu contul legat sau dupa o deconectare.
                 if (mc.font.width(Lang.t("Deconectează")) > 83 || mc.font.width(Lang.t("Arată toate ({0})", 99)) > 122 || mc.font.width(Lang.t("Pornește și intră")) > 131 || mc.font.width(Lang.t("Reconectează ({0})", 10)) > 171) cut.add(code + ": butoane host");
                 if (mc.font.width(Lang.t("Adresa (IP sau domeniu, cu port dacă e nevoie)")) > 260) cut.add(code + ": Adresa (IP");
@@ -426,6 +509,7 @@ public final class ClientTest implements FabricClientGameTest {
         check(Clip.uploads() > stopped + 5, "filmul se opreste cu FPS Boost");
         c.runOnClient(mc -> MayaCraftClient.config().get(Module.BOOST).enabled = false);
 
+        cosmetics(c);
         click(c, "Noutăți");
         c.waitForScreen(NewsScreen.class);
         shot(c, "02-noutati");
@@ -660,6 +744,7 @@ public final class ClientTest implements FabricClientGameTest {
             c.waitTicks(5);
             check(c.computeOnClient(mc -> mc.player.isSprinting()), "toggle sprint nu alearga");
             c.getInput().releaseKey(o -> o.keyUp);
+            cosmeticsWorld(c, world);
         }
         c.waitForScreen(TitleScreen.class);
         languages(c);

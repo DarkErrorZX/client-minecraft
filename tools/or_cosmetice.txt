@@ -1,0 +1,313 @@
+# loc | raritate (C R E L S) | model din models/custom/cosmetics | culoarea partilor vopsibile | id din catalog.txt pe care il inlocuieste | ro | en | de | fr | es | it | hu | ru
+HAT|C|chef_hat|FFFFFF|boneta
+HAT|C|beanie|3F78E8|caciula
+HAT|C|baseball_cap|E04040|sapca
+HAT|C|knit_hat|38B060|caciula_ciucure
+HAT|C|top_hat|3A3A48|joben
+HAT|R|miner_cap|FFFFFF|casca_miner
+HAT|R|straw_hat|FFFFFF|palarie_pai
+HAT|R|western_hat|FFFFFF|cowboy
+HAT|R|traffic_cone|FF8A3A|con_trafic
+HAT|E|captain_hat|FFFFFF|capitan
+HAT|E|raccoon_hat|FFFFFF|raton
+HAT|E|axolotl_hat|FFB8DA|axolotl_cap
+HAT|L|fish_bowl_helmet|FFFFFF|acvariu
+HAT|L|original_crown|FFFFFF|coroana
+HAT|E|wizardry/wizard_hat|8A5CE0|palarie_vrajitor
+HAT|L|valentine/halo|FFFFFF|aureola
+BACK|C|thirdperson/coal_pack|FFFFFF|sac_carbune
+BACK|C|thirdperson/backpack|B87848|rucsac
+BACK|R|thirdperson/painter_pack|FFFFFF|rucsac_pictor
+BACK|R|thirdperson/fry_pack|E84848|cartofi
+BACK|E|thirdperson/electric_guitar|FFFFFF|chitara
+BACK|E|thirdperson/jet_pack_down|FFFFFF|racheta
+BACK|E|thirdperson/angelic_wings|FFFFFF|aripi_inger
+BACK|E|thirdperson/butterfly_wings|FFA048|aripi_fluture
+BACK|E|thirdperson/demon_wings|FFFFFF|aripi_liliac
+BACK|L|thirdperson/dragon_wings|A070F0|aripi_dragon
+HAND|E|saxophone|FFD060|saxofon
+BALLOON|C|rubber_balloon|F04848|balon_simplu
+BALLOON|C|animal/dog_balloon|FF9AD0|balon_catel
+BALLOON|C|animal/parrot_balloon|FFFFFF|balon_papagal
+BALLOON|R|valentine/heart_balloon|FF5088|balon_inimioara
+BALLOON|R|summer/fish_balloon_full|FF9A3C|balon_pestisor
+BALLOON|R|donut_balloon|FFFFFF|balon_gogoasa
+BALLOON|R|thanksgiving/maple_leaf_balloon_whole|FFFFFF|balon_artar
+BALLOON|R|summer/jellyfish_balloon_full|C09AFF|balon_meduza
+BALLOON|C|hot_air_balloon|F05848|aerostat_rosu
+BALLOON|E|halloween/bat_balloon_whole|FFFFFF|balon_liliac
+BALLOON|E|spring/bunny_balloon|FFFFFF|balon_iepuras
+BALLOON|E|christmas/penguin_balloon_whole|FFFFFF|balon_pinguin
+BALLOON|E|thanksgiving/turkey_balloon_full|FFFFFF|balon_curcan
+BALLOON|E|orbit_balloon/orbit_balloon_whole|FFFFFF|balon_robotel
+BALLOON|E|music/disco_balloon_whole|FFFFFF|balon_disco
+BALLOON|L|cyber/ufo_balloon_full|FFFFFF|balon_ozn
+BALLOON|L|medieval/dragon_balloon_whole|FFFFFF|balon_dragon
+BALLOON|L|wizardry/phoenix_balloon_whole|FFFFFF|balon_phoenix
+HAT|C|beret|D84848||Beretă|Beret|Baskenmütze|Béret|Boina|Basco|Barett|Берет
+HAT|C|fedora|FFFFFF||Pălărie fedora|Fedora|Fedora|Fédora|Fedora|Fedora|Fedora|Федора
+HAT|C|hard_hat|FFC83C||Cască de șantier|Hard hat|Bauhelm|Casque de chantier|Casco de obra|Casco da cantiere|Védősisak|Строительная каска
+HAT|C|headphones|505868||Căști|Headphones|Kopfhörer|Casque audio|Auriculares|Cuffie|Fejhallgató|Наушники
+HAT|C|sunhat|FFFFFF||Pălărie de soare|Sun hat|Sonnenhut|Chapeau de soleil|Pamela|Cappello da sole|Napkalap|Летняя шляпа
+HAT|C|bedroom/night_cap|6A78E0||Scufie de noapte|Night cap|Schlafmütze|Bonnet de nuit|Gorro de dormir|Berretto da notte|Hálósapka|Ночной колпак
+HAT|C|christmas/santa_hat|F04848||Căciula lui Moș Crăciun|Santa hat|Nikolausmütze|Bonnet de Noël|Gorro de Navidad|Cappello di Natale|Mikulássapka|Шапка Санты
+HAT|C|animal_ears|F0A060||Urechiușe|Animal ears|Tierohren|Oreilles d'animal|Orejitas|Orecchie da animale|Állatfülek|Ушки
+HAT|C|mug_hat|FFFFFF||Cană pe cap|Mug hat|Becherhut|Chapeau tasse|Taza sombrero|Tazza in testa|Bögrekalap|Шляпа-кружка
+HAT|C|halloween/clown_afro|FFFFFF||Perucă de clovn|Clown wig|Clownsperücke|Perruque de clown|Peluca de payaso|Parrucca da clown|Klónparóka|Парик клоуна
+HAT|C|mohawk|50E070||Creastă punk|Mohawk|Irokese|Iroquoise|Cresta mohicana|Cresta punk|Taréj|Ирокез
+HAT|R|burger_cap|FFFFFF||Burger|Burger hat|Burgerhut|Burger|Hamburguesa|Hamburger|Hamburger|Бургер
+HAT|R|bathroom/rubber_duck_hat|FFFFFF||Rățușcă|Rubber duck|Quietscheente|Canard|Patito de goma|Paperella|Gumikacsa|Уточка
+HAT|R|kitchen/pancake_stack|FFFFFF||Clătite|Pancakes|Pfannkuchen|Pancakes|Tortitas|Pancake|Palacsinta|Блинчики
+HAT|R|camping/binoculars|FFFFFF||Binoclu|Binoculars|Fernglas|Jumelles|Prismáticos|Binocolo|Távcső|Бинокль
+HAT|R|assistant_hat|60C0F0||Pălărie de asistent|Assistant hat|Assistentenhut|Chapeau d'assistant|Sombrero ayudante|Cappello assistente|Segédkalap|Шляпа помощника
+HAT|R|reporter_fedora|FFFFFF||Pălărie de reporter|Reporter hat|Reporterhut|Chapeau de reporter|Sombrero reportero|Cappello reporter|Riporterkalap|Шляпа репортёра
+HAT|R|casino_fedora|FFFFFF||Pălărie de casino|Casino hat|Casinohut|Chapeau de casino|Sombrero de casino|Cappello casinò|Kaszinókalap|Шляпа казино
+HAT|R|football_helmet|4878E0||Cască de fotbal|Football helmet|Footballhelm|Casque de football|Casco de fútbol|Casco da football|Focisisak|Футбольный шлем
+HAT|R|cardboard_helmet|FFFFFF||Coif din carton|Cardboard helmet|Papphelm|Casque en carton|Casco de cartón|Elmo di cartone|Kartonsisak|Картонный шлем
+HAT|R|lunar/bamboo_hat|FFFFFF||Pălărie de bambus|Bamboo hat|Bambushut|Chapeau de bambou|Sombrero de bambú|Cappello di bambù|Bambuszkalap|Бамбуковая шляпа
+HAT|R|badger/mushroom_cap|FF6858||Pălărie de ciupercă|Mushroom cap|Pilzhut|Chapeau champignon|Gorro seta|Cappello fungo|Gombakalap|Шляпка гриба
+HAT|R|badger/snail_eyes|D0E890||Ochi de melc|Snail eyes|Schneckenaugen|Yeux d'escargot|Ojos de caracol|Occhi di lumaca|Csigaszem|Глаза улитки
+HAT|R|badger/beenie|FFD048||Căciulă albină|Bee beanie|Bienenmütze|Bonnet abeille|Gorro abeja|Berretto ape|Méhecskesapka|Шапка-пчела
+HAT|R|christmas/elf_hat|50C060||Căciulă de elf|Elf hat|Elfenmütze|Bonnet de lutin|Gorro de elfo|Cappello da elfo|Manósapka|Колпак эльфа
+HAT|R|christmas/reindeer_antlers|FFFFFF||Coarne de ren|Reindeer antlers|Rentiergeweih|Bois de renne|Astas de reno|Corna di renna|Rénszarvasagancs|Оленьи рога
+HAT|R|christmas/ski_hat|58A8F0||Căciulă de schi|Ski hat|Skimütze|Bonnet de ski|Gorro de esquí|Berretto da sci|Sísapka|Лыжная шапка
+HAT|R|christmas/skii_goggles|F06048||Ochelari de schi|Ski goggles|Skibrille|Masque de ski|Gafas de esquí|Maschera da sci|Síszemüveg|Лыжные очки
+HAT|R|christmas/shako_hat|FFFFFF||Shako de tobă|Shako|Tschako|Shako|Chacó|Sciaccò|Csákó|Кивер
+HAT|R|easter/flower_crown|FFFFFF||Coroniță de flori|Flower crown|Blumenkranz|Couronne de fleurs|Corona de flores|Corona di fiori|Virágkoszorú|Венок
+HAT|R|easter/bunny_ears|FFC8E0||Urechi de iepure|Bunny ears|Hasenohren|Oreilles de lapin|Orejas de conejo|Orecchie da coniglio|Nyuszifül|Заячьи уши
+HAT|R|spring/bunny_beanie|FFFFFF||Căciulă iepuraș|Bunny beanie|Hasenmütze|Bonnet lapin|Gorro conejo|Berretto coniglio|Nyuszis sapka|Шапка-зайчик
+HAT|R|spring/chick_hat|FFE060||Puișor pe cap|Chick hat|Kükenhut|Poussin sur la tête|Pollito en la cabeza|Pulcino in testa|Csibés sapka|Цыплёнок на голове
+HAT|R|spring/flower_bucket_hat|FFA0D0||Pălărie floare|Flower bucket hat|Blütenhut|Bob fleur|Gorro de flor|Cappello fiore|Virágkalap|Панама-цветок
+HAT|R|spring/butterfly_antennae|FFA048||Antene de fluture|Butterfly antennae|Falterfühler|Antennes de papillon|Antenas de mariposa|Antenne da farfalla|Pillangócsáp|Усики бабочки
+HAT|R|summer/froggy_hat|70D860||Căciulă broscuță|Froggy hat|Froschhut|Bob grenouille|Gorro de ranita|Cappello rana|Békás kalap|Шапка-лягушка
+HAT|R|summer/jellyfish_hat|F0A0E8||Pălărie meduză|Jellyfish hat|Quallenhut|Chapeau méduse|Gorro medusa|Cappello medusa|Medúzakalap|Шляпа-медуза
+HAT|R|summer/shark_hat|78A8D8||Rechin|Shark hat|Haihut|Requin|Tiburón|Squalo|Cápa|Акула
+HAT|R|fun_fair/clown_hat|FFFFFF||Pălărie de clovn|Clown hat|Clownshut|Chapeau de clown|Gorro de payaso|Cappello da clown|Klónkalap|Колпак клоуна
+HAT|R|halloween/frankenstein_hat|FFFFFF||Frankenstein|Frankenstein|Frankenstein|Frankenstein|Frankenstein|Frankenstein|Frankenstein|Франкенштейн
+HAT|R|halloween/scary_mask|FFFFFF||Mască de groază|Scary mask|Schreckmaske|Masque effrayant|Máscara de terror|Maschera horror|Rémisztő maszk|Страшная маска
+HAT|R|thanksgiving/pilgrim_hat|FFFFFF||Pălărie de pelerin|Pilgrim hat|Pilgerhut|Chapeau de pèlerin|Sombrero peregrino|Cappello pellegrino|Zarándokkalap|Шляпа пилигрима
+HAT|R|thanksgiving/pumpkin_beanie|FFA048||Căciulă dovleac|Pumpkin beanie|Kürbismütze|Bonnet citrouille|Gorro calabaza|Berretto zucca|Tökös sapka|Шапка-тыква
+HAT|R|thanksgiving/scarecrow_hat|D8B070||Sperietoare|Scarecrow hat|Vogelscheuche|Épouvantail|Espantapájaros|Spaventapasseri|Madárijesztő|Пугало
+HAT|R|valentine/heart_headband|FF6090||Bentiță cu inimi|Heart headband|Herzhaarreif|Serre-tête cœurs|Diadema corazones|Cerchietto cuori|Szíves hajpánt|Ободок с сердечками
+HAT|R|valentine/hair_ribbon|FF78A8||Fundă|Hair ribbon|Haarschleife|Nœud|Lazo|Fiocco|Masni|Бант
+HAT|R|vote/crab/crab_beanie|FF7850||Căciulă crab|Crab beanie|Krabbenmütze|Bonnet crabe|Gorro cangrejo|Berretto granchio|Rákos sapka|Шапка-краб
+HAT|R|vote/penguin/penguin_beanie|6078B0||Căciulă pinguin|Penguin beanie|Pinguinmütze|Bonnet pingouin|Gorro pingüino|Berretto pinguino|Pingvines sapka|Шапка-пингвин
+HAT|R|vote/armadillo/armadillo_beanie|D88868||Căciulă tatu|Armadillo beanie|Gürteltiermütze|Bonnet tatou|Gorro armadillo|Berretto armadillo|Tatus sapka|Шапка-броненосец
+HAT|R|witch/witch_hat|A878E8||Pălărie de vrăjitoare|Witch hat|Hexenhut|Chapeau de sorcière|Sombrero de bruja|Cappello da strega|Boszorkánykalap|Шляпа ведьмы
+HAT|R|western/cactus_hat|FFFFFF||Cactus pe cap|Cactus hat|Kaktushut|Chapeau cactus|Sombrero cactus|Cappello cactus|Kaktuszkalap|Шляпа-кактус
+HAT|R|shamrock/gnome_hat|70C868||Pitic|Gnome hat|Zwergenmütze|Bonnet de gnome|Gorro de gnomo|Cappello da gnomo|Törpesapka|Колпак гнома
+HAT|R|patrick/leprechaun_hat|50C060||Spiriduș irlandez|Leprechaun hat|Koboldhut|Chapeau de lutin|Sombrero duende|Cappello folletto|Leprikónkalap|Шляпа лепрекона
+HAT|E|anniversary/1st_year_hat|FFFFFF||Tort aniversar|Birthday cake|Geburtstagstorte|Gâteau|Tarta|Torta|Torta|Торт
+HAT|E|animal/elephant_hat|A8B8D0||Elefant|Elephant|Elefant|Éléphant|Elefante|Elefante|Elefánt|Слон
+HAT|E|animal/giraffe_helmet|FFFFFF||Girafă|Giraffe|Giraffe|Girafe|Jirafa|Giraffa|Zsiráf|Жираф
+HAT|E|animal/gorilla_mask|788090||Gorilă|Gorilla|Gorilla|Gorille|Gorila|Gorilla|Gorilla|Горилла
+HAT|E|animal/lion_mane_hat|E0A050||Leu|Lion|Löwe|Lion|León|Leone|Oroszlán|Лев
+HAT|E|animal/mascot_dog_helmet|D8A878||Câine mascotă|Mascot dog|Maskottchenhund|Chien mascotte|Perro mascota|Cane mascotte|Kabalakutya|Пёс-талисман
+HAT|E|animal/moose_antlers|FFFFFF||Coarne de elan|Moose antlers|Elchgeweih|Bois d'élan|Astas de alce|Corna di alce|Jávorszarvasagancs|Лосиные рога
+HAT|E|wolf/wolf_helmet|A0A8B8||Cap de lup|Wolf helmet|Wolfshelm|Casque de loup|Casco de lobo|Elmo del lupo|Farkassisak|Шлем волка
+HAT|E|valentine/teddy_helmet|FFFFFF||Ursuleț|Teddy bear|Teddybär|Nounours|Osito|Orsetto|Maci|Мишка
+HAT|E|dino/dino_helmet|70C868||Dinozaur|Dinosaur|Dinosaurier|Dinosaure|Dinosaurio|Dinosauro|Dínó|Динозавр
+HAT|E|atlantis/sea_horse_head|FFFFFF||Căluț de mare|Sea horse|Seepferdchen|Hippocampe|Caballito de mar|Cavalluccio marino|Csikóhal|Морской конёк
+HAT|E|christmas/christmas_tree_hat|FFFFFF||Brad pe cap|Xmas tree hat|Tannenbaumhut|Chapeau sapin|Gorro de abeto|Cappello albero|Karácsonyfa kalap|Шляпа-ёлка
+HAT|E|christmas/snowman_helmet|FFFFFF||Om de zăpadă|Snowman|Schneemann|Bonhomme de neige|Muñeco de nieve|Pupazzo di neve|Hóember|Снеговик
+HAT|E|christmas/yeti_hunter_hood|FFFFFF||Glugă de yeti|Yeti hood|Yeti-Kapuze|Capuche de yéti|Capucha de yeti|Cappuccio yeti|Jeticsuklya|Капюшон йети
+HAT|E|halloween/candle_sombrero|FFFFFF||Sombrero cu lumânări|Candle sombrero|Kerzensombrero|Sombrero à bougies|Sombrero de velas|Sombrero candele|Gyertyás sombrero|Сомбреро со свечами
+HAT|E|halloween/jack_o_helmet|FFFFFF||Dovleac de Halloween|Jack o'lantern|Kürbislaterne|Citrouille d'Halloween|Calabaza de Halloween|Zucca di Halloween|Halloweentök|Тыква Хэллоуина
+HAT|E|halloween/plague_doctor_mask|FFFFFF||Doctor de ciumă|Plague doctor|Pestdoktor|Docteur de la peste|Médico de la peste|Medico della peste|Pestisdoktor|Чумной доктор
+HAT|E|halloween/medusa_hat|80D080||Medusa|Medusa|Medusa|Méduse grecque|Medusa griega|Medusa greca|Medúza-kígyók|Горгона
+HAT|E|halloween/wraith_hood|8088A8||Glugă de spectru|Wraith hood|Geisterkapuze|Capuche de spectre|Capucha espectral|Cappuccio spettro|Lidérccsuklya|Капюшон призрака
+HAT|E|halloween/demon_horns|D84848||Coarne de demon|Demon horns|Dämonenhörner|Cornes de démon|Cuernos de demonio|Corna da demone|Démonszarvak|Рога демона
+HAT|E|music/studio_headphones|FFFFFF||Căști de studio|Studio headphones|Studiokopfhörer|Casque de studio|Cascos de estudio|Cuffie da studio|Stúdiófejhallgató|Студийные наушники
+HAT|E|television_helmet|FFFFFF||Televizor|Television|Fernseher|Télévision|Televisor|Televisore|Tévé|Телевизор
+HAT|E|space/astronaut_helmet|FFFFFF||Cască de astronaut|Astronaut helmet|Astronautenhelm|Casque d'astronaute|Casco astronauta|Casco astronauta|Űrhajóssisak|Шлем космонавта
+HAT|E|space_junker/space_junker_helmet|FFFFFF||Cască spațială|Space helmet|Raumhelm|Casque spatial|Casco espacial|Casco spaziale|Űrsisak|Космический шлем
+HAT|E|summer/diver_helmet|FFFFFF||Cască de scafandru|Diver helmet|Taucherhelm|Casque de scaphandre|Casco de buzo|Casco da palombaro|Búvársisak|Шлем водолаза
+HAT|E|summer/fruit_crown|FFFFFF||Coroană de fructe|Fruit crown|Obstkrone|Couronne de fruits|Corona de frutas|Corona di frutta|Gyümölcskorona|Фруктовая корона
+HAT|E|pirate/pirate_hat|FFFFFF||Pălărie de pirat|Pirate hat|Piratenhut|Chapeau de pirate|Sombrero pirata|Cappello pirata|Kalózkalap|Шляпа пирата
+HAT|E|medieval/jester_hat|FFFFFF||Bufon|Jester hat|Narrenkappe|Chapeau de bouffon|Gorro de bufón|Cappello giullare|Udvari bolond|Колпак шута
+HAT|E|medieval/knight_helmet|FFFFFF||Coif de cavaler|Knight helmet|Ritterhelm|Heaume|Yelmo|Elmo cavaliere|Lovagsisak|Шлем рыцаря
+HAT|E|samurai/samurai_helmet|E05048||Coif de samurai|Samurai helmet|Samuraihelm|Casque de samouraï|Casco samurái|Elmo samurai|Szamurájsisak|Шлем самурая
+HAT|E|punk/punk_hat|FFFFFF||Pălărie punk|Punk hat|Punkhut|Chapeau punk|Sombrero punk|Cappello punk|Punkkalap|Панк-шляпа
+HAT|E|cyber/visor_helmet|60F0E0||Vizor cyber|Cyber visor|Cybervisier|Visière cyber|Visor ciber|Visore cyber|Cyber szemellenző|Кибервизор
+HAT|E|cyber/energy_mask|FFFFFF||Mască de energie|Energy mask|Energiemaske|Masque d'énergie|Máscara de energía|Maschera energia|Energiamaszk|Энергомаска
+HAT|E|tribal/tribal_mask|FFFFFF||Mască tribală|Tribal mask|Stammesmaske|Masque tribal|Máscara tribal|Maschera tribale|Törzsi maszk|Племенная маска
+HAT|E|lunar/lunar_rabbit_mask|FFFFFF||Mască iepure lunar|Lunar rabbit mask|Mondhasenmaske|Masque lapin lunaire|Conejo lunar|Coniglio lunare|Holdnyúlmaszk|Лунный кролик
+HAT|E|lunar/lunar_tiger_helmet|FFFFFF||Tigru lunar|Lunar tiger|Mondtiger|Tigre lunaire|Tigre lunar|Tigre lunare|Holdtigris|Лунный тигр
+HAT|E|lunar/blossom_hair_peice|FFFFFF||Flori de cireș|Cherry blossoms|Kirschblüten|Fleurs de cerisier|Flor de cerezo|Fiori di ciliegio|Cseresznyevirág|Цветы вишни
+HAT|E|shamrock/leaf_crown|90D860||Coroană de frunze|Leaf crown|Blätterkrone|Couronne de feuilles|Corona de hojas|Corona di foglie|Levélkorona|Корона из листьев
+HAT|E|shamrock/shamrock_hat|50C868||Pălărie trifoi|Shamrock hat|Kleehut|Chapeau trèfle|Sombrero trébol|Cappello trifoglio|Lóherekalap|Шляпа-клевер
+HAT|E|spring/moth_antennae|FFFFFF||Antene de molie|Moth antennae|Mottenfühler|Antennes de mite|Antenas de polilla|Antenne da falena|Molycsáp|Усики мотылька
+HAT|E|valentine/heart_top_hat|FF78A8||Joben cu inimi|Heart top hat|Herzzylinder|Haut-de-forme cœur|Chistera corazón|Cilindro cuore|Szíves cilinder|Цилиндр с сердцем
+HAT|E|new_year/2025_hat|FFFFFF||Pălărie de Revelion|New Year hat|Silvesterhut|Chapeau du Nouvel An|Gorro de Nochevieja|Cappello Capodanno|Szilveszteri kalap|Новогодняя шляпа
+HAT|E|archaeology/general/skull|FFFFFF||Craniu|Skull|Schädel|Crâne|Cráneo|Cranio|Koponya|Череп
+HAT|E|archaeology/arctic/nomad_helmet|FFFFFF||Coif de nomad|Nomad helmet|Nomadenhelm|Casque nomade|Casco nómada|Elmo nomade|Nomádsisak|Шлем кочевника
+HAT|L|medieval/royal_crown|FFFFFF||Coroană regală|Royal crown|Königskrone|Couronne royale|Corona real|Corona reale|Királyi korona|Королевская корона
+HAT|L|christmas/glacial_crown|FFFFFF||Coroană glaciară|Glacial crown|Gletscherkrone|Couronne glaciaire|Corona glacial|Corona glaciale|Gleccserkorona|Ледниковая корона
+HAT|L|christmas/golden_santa_hat|FFFFFF||Căciulă aurie|Golden Santa hat|Goldene Nikolausmütze|Bonnet de Noël doré|Gorro dorado|Cappello d'oro|Arany mikulássapka|Золотая шапка Санты
+HAT|L|christmas/aurora_halo|FFFFFF||Aureolă aurora|Aurora halo|Aurora-Heiligenschein|Auréole boréale|Halo aurora|Aureola aurora|Auróra glória|Нимб сияния
+HAT|L|christmas/frost_mage_helmet|FFFFFF||Mag de gheață|Frost mage|Frostmagier|Mage de givre|Mago de hielo|Mago del gelo|Fagymágus|Маг льда
+HAT|L|badger/crystal_crown|A8D8FF||Coroană de cristal|Crystal crown|Kristallkranz|Couronne de cristal|Corona de cristal|Corona di cristallo|Kristálykorona|Хрустальная корона
+HAT|L|summer/neptune_crown|FFFFFF||Coroana lui Neptun|Neptune crown|Neptunkrone|Couronne de Neptune|Corona de Neptuno|Corona di Nettuno|Neptunusz koronája|Корона Нептуна
+HAT|L|summer/nautical_crown|FFFFFF||Coroană de corali|Coral crown|Korallenkrone|Couronne de corail|Corona de coral|Corona di corallo|Korallkorona|Коралловая корона
+HAT|L|valentine/heart_crown|FFFFFF||Coroana inimilor|Heart crown|Herzenkrone|Couronne des cœurs|Corona de corazones|Corona dei cuori|Szívkorona|Корона сердец
+HAT|L|lunar/lunar_dragon_hat|FFFFFF||Dragon lunar|Lunar dragon|Monddrache|Dragon lunaire|Dragón lunar|Drago lunare|Holdsárkány|Лунный дракон
+HAT|L|morph_bot/morph_bot_helmet|FFFFFF||Robot transformabil|Morph bot|Morphbot|Robot morphe|Robot mutante|Robot mutante|Morf robot|Робот-трансформер
+HAT|L|stellar_hat/stellar_hat|FFFFFF||Pălărie stelară|Stellar hat|Sternenhut|Chapeau stellaire|Sombrero estelar|Cappello stellare|Csillagkalap|Звёздная шляпа
+HAT|L|marauder/marauder_helmet|FFFFFF||Jefuitor|Marauder helmet|Plündererhelm|Casque de maraudeur|Casco merodeador|Elmo predone|Martalócsisak|Шлем мародёра
+HAT|S|lunar/lunar_dragon_helmet|FFFFFF||Împăratul dragon|Dragon emperor|Drachenkaiser|Empereur dragon|Emperador dragón|Imperatore drago|Sárkánycsászár|Император-дракон
+HAT|S|muerte/rose_crown|FFFFFF||Coroană de trandafiri|Rose crown|Rosenkrone|Couronne de roses|Corona de rosas|Corona di rose|Rózsakorona|Корона из роз
+BACK|C|thirdperson/quiver|FFFFFF||Tolbă|Quiver|Köcher|Carquois|Carcaj|Faretra|Tegez|Колчан
+BACK|C|thirdperson/cardboard_suit|FFFFFF||Costum din carton|Cardboard suit|Pappkostüm|Costume en carton|Traje de cartón|Costume di cartone|Kartonjelmez|Картонный костюм
+BACK|C|thirdperson/life_ring|F05848||Colac de salvare|Life ring|Rettungsring|Bouée|Salvavidas|Salvagente|Mentőöv|Спасательный круг
+BACK|C|thirdperson/winter_scarf|58A8F0||Eșarfă de iarnă|Winter scarf|Winterschal|Écharpe|Bufanda|Sciarpa|Téli sál|Зимний шарф
+BACK|R|thirdperson/adventurer_pack|FFFFFF||Rucsac de aventurier|Adventurer pack|Abenteurerrucksack|Sac d'aventurier|Mochila aventurera|Zaino avventuriero|Kalandorzsák|Рюкзак искателя
+BACK|R|thirdperson/traveller_pack|FFFFFF||Rucsac de călător|Traveller pack|Reiserucksack|Sac de voyageur|Mochila de viajero|Zaino da viaggio|Utazózsák|Рюкзак путника
+BACK|R|thirdperson/beach_pack|FFFFFF||Rucsac de plajă|Beach pack|Strandrucksack|Sac de plage|Mochila de playa|Zaino da spiaggia|Strandzsák|Пляжный рюкзак
+BACK|R|thirdperson/gift_sack|F04848||Sacul cu cadouri|Gift sack|Geschenksack|Hotte de cadeaux|Saco de regalos|Sacco dei regali|Ajándékzsák|Мешок подарков
+BACK|R|thirdperson/money_sack|FFFFFF||Sac cu bani|Money sack|Geldsack|Sac d'argent|Saco de dinero|Sacco di soldi|Pénzeszsák|Мешок денег
+BACK|R|thirdperson/crop_basket|FFFFFF||Coș cu recoltă|Crop basket|Erntekorb|Panier de récolte|Cesta de cosecha|Cesto del raccolto|Terménykosár|Корзина урожая
+BACK|R|thirdperson/log_backswag|FFFFFF||Bușteni|Log pack|Holzbündel|Bûches|Troncos|Tronchi|Rönkök|Брёвна
+BACK|R|thirdperson/surf_board|60C0F0||Placă de surf|Surfboard|Surfbrett|Planche de surf|Tabla de surf|Tavola da surf|Szörfdeszka|Доска для сёрфинга
+BACK|R|thirdperson/skiis|60A8F0||Schiuri|Skis|Skier|Skis|Esquís|Sci|Síléc|Лыжи
+BACK|R|thirdperson/flamingo_floaty|FF90B8||Colac flamingo|Flamingo floaty|Flamingo-Ring|Bouée flamant|Flotador flamenco|Gonfiabile fenicottero|Flamingós úszógumi|Круг-фламинго
+BACK|R|thirdperson/snail_shell|E0A878||Cochilie|Snail shell|Schneckenhaus|Coquille d'escargot|Concha de caracol|Guscio di lumaca|Csigaház|Раковина улитки
+BACK|R|thirdperson/ladybug_wings|FF5048||Buburuză|Ladybug|Marienkäfer|Coccinelle|Mariquita|Coccinella|Katica|Божья коровка
+BACK|R|thirdperson/bee_wings|FFD048||Aripi de albină|Bee wings|Bienenflügel|Ailes d'abeille|Alas de abeja|Ali d'ape|Méhszárny|Крылья пчелы
+BACK|R|thirdperson/original_banner|FFFFFF||Steag|Banner|Banner|Bannière|Estandarte|Stendardo|Zászló|Знамя
+BACK|R|thirdperson/tuba|FFD060||Tubă|Tuba|Tuba|Tuba|Tuba|Tuba|Tuba|Туба
+BACK|R|thirdperson/drum_set|FFFFFF||Tobe|Drum set|Schlagzeug|Batterie|Tambores|Batteria|Dobszett|Барабаны
+BACK|R|thirdperson/festive_bell|FFFFFF||Clopot de Crăciun|Festive bell|Weihnachtsglocke|Cloche de Noël|Campana navideña|Campana di Natale|Karácsonyi harang|Праздничный колокол
+BACK|R|thirdperson/snowman_suit|FFFFFF||Costum om de zăpadă|Snowman suit|Schneemannkostüm|Costume bonhomme|Traje de muñeco|Costume pupazzo|Hóemberjelmez|Костюм снеговика
+BACK|R|thirdperson/hatched_egg|FFE8B0||Ou spart|Hatched egg|Geschlüpftes Ei|Œuf éclos|Huevo roto|Uovo schiuso|Kikelt tojás|Скорлупа
+BACK|R|thirdperson/tub_backswag|FFFFFF||Cadă cu rățușcă|Bathtub|Badewanne|Baignoire|Bañera|Vasca|Fürdőkád|Ванна
+BACK|E|thirdperson/panda_pack|FFFFFF||Panda în spate|Panda pack|Pandarucksack|Panda sur le dos|Panda a cuestas|Panda in spalla|Pandás hátizsák|Панда на спине
+BACK|E|thirdperson/monkey_backswag|D8A070||Maimuțică|Monkey|Äffchen|Petit singe|Monito|Scimmietta|Majom|Обезьянка
+BACK|E|thirdperson/teddy_pack|FFFFFF||Ursuleț în spate|Teddy pack|Teddyrucksack|Nounours sur le dos|Osito a cuestas|Orsetto in spalla|Macis hátizsák|Мишка на спине
+BACK|E|thirdperson/lucky_cat|FFFFFF||Pisica norocoasă|Lucky cat|Glückskatze|Chat porte-bonheur|Gato de la suerte|Gatto fortunato|Szerencsemacska|Кот удачи
+BACK|E|thirdperson/astronaut_air_tank|FFFFFF||Butelii de astronaut|Astronaut tank|Sauerstofftank|Oxygène spatial|Tanque astronauta|Bombole astronauta|Űrhajóspalack|Баллон космонавта
+BACK|E|thirdperson/samurai_swords|FFFFFF||Săbii de samurai|Samurai swords|Samuraischwerter|Sabres de samouraï|Espadas samurái|Spade samurai|Szamurájkardok|Мечи самурая
+BACK|E|thirdperson/sheild_cross|FFFFFF||Scut și arme|Shield and arms|Schild und Waffen|Bouclier et armes|Escudo y armas|Scudo e armi|Pajzs és fegyverek|Щит и оружие
+BACK|E|thirdperson/cyber_blades|FFFFFF||Lame cyber|Cyber blades|Cyberklingen|Lames cyber|Hojas ciber|Lame cyber|Cyber pengék|Киберклинки
+BACK|E|thirdperson/cyber_energy_tank|FFFFFF||Rezervor cyber|Cyber tank|Cybertank|Réservoir cyber|Tanque ciber|Serbatoio cyber|Cyber tartály|Кибербак
+BACK|E|thirdperson/knight_armor|FFFFFF||Mantie de cavaler|Knight cape|Rittermantel|Cape de chevalier|Capa de caballero|Mantello cavaliere|Lovagköpeny|Плащ рыцаря
+BACK|E|thirdperson/wizard_robe|FFFFFF||Robă de vrăjitor|Wizard robe|Zauberrobe|Robe de mage|Túnica de mago|Veste da mago|Varázslóköpeny|Мантия мага
+BACK|E|thirdperson/dracula_robe|FFFFFF||Mantia lui Dracula|Dracula cape|Dracula-Umhang|Cape de Dracula|Capa de Drácula|Mantello di Dracula|Drakula köpenye|Плащ Дракулы
+BACK|E|thirdperson/jade_cloak|FFFFFF||Mantie de jad|Jade cloak|Jademantel|Cape de jade|Capa de jade|Mantello di giada|Jádeköpeny|Нефритовый плащ
+BACK|E|thirdperson/moth_wings|FFFFFF||Aripi de molie|Moth wings|Mottenflügel|Ailes de mite|Alas de polilla|Ali di falena|Molyszárny|Крылья мотылька
+BACK|E|thirdperson/leaf_wings|90D860||Aripi de frunze|Leaf wings|Blattflügel|Ailes de feuilles|Alas de hojas|Ali di foglie|Levélszárny|Крылья из листьев
+BACK|E|thirdperson/rose_wings|FFFFFF||Aripi de trandafiri|Rose wings|Rosenflügel|Ailes de roses|Alas de rosas|Ali di rose|Rózsaszárny|Крылья из роз
+BACK|E|thirdperson/heart_wings|FF5080||Aripi inimă|Heart wings|Herzflügel|Ailes cœur|Alas de corazón|Ali cuore|Szívszárny|Крылья-сердца
+BACK|E|thirdperson/crow_wings|FFFFFF||Aripi de corb|Crow wings|Krähenflügel|Ailes de corbeau|Alas de cuervo|Ali di corvo|Hollószárny|Крылья ворона
+BACK|E|thirdperson/rainbow_wings|FFFFFF||Nori|Clouds|Wolken|Nuages|Nubes|Nuvole|Felhők|Облака
+BACK|E|thirdperson/pirate_chest|FFFFFF||Cufăr de pirat|Pirate chest|Piratentruhe|Coffre de pirate|Cofre pirata|Forziere pirata|Kalózláda|Пиратский сундук
+BACK|E|thirdperson/pot_of_gold|FFFFFF||Oala cu aur|Pot of gold|Goldtopf|Chaudron d'or|Olla de oro|Pentola d'oro|Aranyfazék|Горшок золота
+BACK|E|thirdperson/witch_cauldron|A8F088||Cazan de vrăjitoare|Witch cauldron|Hexenkessel|Chaudron de sorcière|Caldero de bruja|Calderone|Boszorkányüst|Котёл ведьмы
+BACK|E|thirdperson/snow_globe|FFFFFF||Glob de zăpadă|Snow globe|Schneekugel|Boule à neige|Bola de nieve|Palla di neve|Hógömb|Снежный шар
+BACK|E|thirdperson/lunar_lantern|FF7850||Felinar lunar|Lunar lantern|Mondlaterne|Lanterne lunaire|Farol lunar|Lanterna lunare|Holdlámpás|Лунный фонарь
+BACK|E|thirdperson/cherry_blossom_pot|FFA8D0||Bonsai de cireș|Cherry bonsai|Kirschbonsai|Bonsaï cerisier|Bonsái de cerezo|Bonsai di ciliegio|Cseresznye bonsai|Бонсай вишни
+BACK|E|thirdperson/wisteria_pot|C090FF||Glicină în ghiveci|Wisteria pot|Blauregentopf|Glycine en pot|Glicinia en maceta|Glicine in vaso|Lilaakác cserépben|Глициния в горшке
+BACK|E|thirdperson/spider_legs|FFFFFF||Picioare de păianjen|Spider legs|Spinnenbeine|Pattes d'araignée|Patas de araña|Zampe di ragno|Póklábak|Паучьи лапы
+BACK|E|thirdperson/dino_tail|70C868||Coadă de dinozaur|Dino tail|Dinoschwanz|Queue de dino|Cola de dino|Coda di dino|Dínófarok|Хвост динозавра
+BACK|E|thirdperson/wolf_tail|A0A8B8||Coadă de lup|Wolf tail|Wolfsschwanz|Queue de loup|Cola de lobo|Coda di lupo|Farkasfarok|Волчий хвост
+BACK|E|thirdperson/shark_tail|78A8D8||Coadă de rechin|Shark tail|Haischwanz|Queue de requin|Cola de tiburón|Coda di squalo|Cápafarok|Хвост акулы
+BACK|E|thirdperson/reaper_scythe|FFFFFF||Coasa morții|Reaper scythe|Sensenmannsense|Faux de la mort|Guadaña|Falce della morte|Halálkasza|Коса смерти
+BACK|L|thirdperson/glacial_wings|FFFFFF||Aripi glaciare|Glacial wings|Gletscherflügel|Ailes glaciaires|Alas glaciales|Ali glaciali|Gleccserszárny|Ледяные крылья
+BACK|L|thirdperson/nymph_wings|C8A0FF||Aripi de nimfă|Nymph wings|Nymphenflügel|Ailes de nymphe|Alas de ninfa|Ali di ninfa|Nimfaszárny|Крылья нимфы
+BACK|L|thirdperson/cupid_wings|FFFFFF||Aripile lui Cupidon|Cupid wings|Amorflügel|Ailes de Cupidon|Alas de Cupido|Ali di Cupido|Ámorszárny|Крылья Купидона
+BACK|L|thirdperson/clover_wings|FFFFFF||Aripi de trifoi|Clover wings|Kleeflügel|Ailes de trèfle|Alas de trébol|Ali di trifoglio|Lóhereszárny|Крылья клевера
+BACK|L|thirdperson/scarab_wings|FFFFFF||Aripi de scarabeu|Scarab wings|Skarabäusflügel|Ailes de scarabée|Alas de escarabajo|Ali di scarabeo|Szkarabeuszszárny|Крылья скарабея
+BACK|L|thirdperson/aurora_cloak|FFFFFF||Mantia aurorei|Aurora cloak|Auroramantel|Cape boréale|Capa aurora|Mantello aurora|Auróraköpeny|Плащ сияния
+BACK|L|thirdperson/neptune_robe|FFFFFF||Mantia lui Neptun|Neptune robe|Neptunrobe|Robe de Neptune|Túnica de Neptuno|Veste di Nettuno|Neptunusz köpenye|Мантия Нептуна
+BACK|L|thirdperson/lunar_dragon_cloak|FFFFFF||Mantie dragon|Dragon cloak|Drachenmantel|Cape dragon|Capa dragón|Mantello drago|Sárkányköpeny|Плащ дракона
+BACK|L|thirdperson/lunar_firecracker_pack|FFFFFF||Artificii|Firecrackers|Feuerwerk|Pétards|Petardos|Petardi|Petárdák|Петарды
+BACK|L|thirdperson/nether_hunter_gear|FFFFFF||Vânător din Nether|Nether hunter|Netherjäger|Chasseur du Nether|Cazador del Nether|Cacciatore del Nether|Nether-vadász|Охотник Незера
+BACK|L|thirdperson/robo_commander_arms|FFFFFF||Brațe robotice|Robot arms|Roboterarme|Bras robotiques|Brazos robóticos|Braccia robotiche|Robotkarok|Робо-руки
+BACK|L|thirdperson/nitro_wings|FFFFFF||Aripi nitro|Nitro wings|Nitroflügel|Ailes nitro|Alas nitro|Ali nitro|Nitro szárny|Нитро-крылья
+BACK|L|thirdperson/edm_aura|FFFFFF||Egalizator|Equalizer|Equalizer|Égaliseur|Ecualizador|Equalizzatore|Hangszínszabályzó|Эквалайзер
+BACK|L|thirdperson/rainbow_aura|FFFFFF||Curcubeu|Rainbow|Regenbogen|Arc-en-ciel|Arcoíris|Arcobaleno|Szivárvány|Радуга
+BACK|S|thirdperson/spirit_dragons|FFFFFF||Dragoni spirit|Spirit dragons|Geisterdrachen|Dragons esprits|Dragones espíritu|Draghi spirito|Szellemsárkányok|Духи драконов
+BACK|S|thirdperson/ocean_spirit_fins|FFFFFF||Spiritul oceanului|Ocean spirit|Ozeangeist|Esprit de l'océan|Espíritu del océano|Spirito dell'oceano|Óceánszellem|Дух океана
+HAND|C|large_spoon|FFFFFF||Lingură uriașă|Giant spoon|Riesenlöffel|Cuillère géante|Cuchara gigante|Cucchiaio gigante|Óriáskanál|Огромная ложка
+HAND|C|large_fork|FFFFFF||Furculiță uriașă|Giant fork|Riesengabel|Fourchette géante|Tenedor gigante|Forchetta gigante|Óriásvilla|Огромная вилка
+HAND|C|foam_finger|F05848||Deget de suporter|Foam finger|Fanfinger|Doigt en mousse|Dedo de espuma|Dito di gommapiuma|Szurkolói ujj|Палец болельщика
+HAND|C|newspaper|FFFFFF||Ziar|Newspaper|Zeitung|Journal|Periódico|Giornale|Újság|Газета
+HAND|C|cane|FFFFFF||Baston|Cane|Gehstock|Canne de marche|Bastón|Bastone|Sétabot|Трость
+HAND|C|suit_case|B87848||Valiză|Suitcase|Koffer|Valise|Maleta|Valigia|Bőrönd|Чемодан
+HAND|C|marshmallow_stick|FFFFFF||Bezea pe băț|Marshmallow stick|Marshmallow-Stock|Guimauve grillée|Malvavisco|Marshmallow|Pillecukor bot|Зефир на палочке
+HAND|C|bathroom/plunger|F05848||Pompă de chiuvetă|Plunger|Pömpel|Ventouse|Desatascador|Sturalavandini|Pumpa|Вантуз
+HAND|R|playing_cards|FFFFFF||Cărți de joc|Playing cards|Spielkarten|Cartes à jouer|Cartas|Carte da gioco|Kártyák|Карты
+HAND|R|fun_fair/cotton_candy_prop|FFFFFF||Vată de zahăr|Cotton candy|Zuckerwatte|Barbe à papa|Algodón de azúcar|Zucchero filato|Vattacukor|Сахарная вата
+HAND|R|summer/ice_cream_cone|FFFFFF||Cornet de înghețată|Ice cream cone|Eiswaffel|Cornet de glace|Cono de helado|Cono gelato|Fagyitölcsér|Рожок мороженого
+HAND|R|archaeology/general/explorers_torch|FFFFFF||Torță|Torch|Fackel|Torche|Antorcha|Torcia|Fáklya|Факел
+HAND|R|badger/firefly_lantern|FFFFFF||Felinar cu licurici|Firefly lantern|Glühwürmchenlaterne|Lanterne à lucioles|Farol de luciérnagas|Lanterna di lucciole|Bogárlámpás|Фонарь светлячков
+HAND|R|badger/honey_wand|FFFFFF||Lingură de miere|Honey wand|Honiglöffel|Cuillère à miel|Cuchara de miel|Spargimiele|Mézcsurgató|Ложка для мёда
+HAND|R|christmas/candy_cane_staff|FF5858||Acadea de Crăciun|Candy cane|Zuckerstange|Sucre d'orge|Bastón de caramelo|Bastone di zucchero|Cukorbot|Леденец-трость
+HAND|R|christmas/festive_candle|FFFFFF||Lumânare festivă|Festive candle|Festkerze|Bougie festive|Vela festiva|Candela festiva|Ünnepi gyertya|Праздничная свеча
+HAND|R|christmas/jingle_bell|FFFFFF||Clopoțel|Jingle bell|Glöckchen|Grelot|Cascabel|Campanella|Csengő|Колокольчик
+HAND|R|easter/easter_basket|FFFFFF||Coș de Paște|Easter basket|Osterkorb|Panier de Pâques|Cesta de Pascua|Cestino di Pasqua|Húsvéti kosár|Пасхальная корзина
+HAND|R|easter/flower_umbrella|FFFFFF||Umbrelă floare|Flower umbrella|Blumenschirm|Parapluie fleur|Paraguas flor|Ombrello fiore|Virágesernyő|Зонт-цветок
+HAND|R|halloween/candy_bucket|FFFFFF||Găleată cu bomboane|Candy bucket|Bonboneimer|Seau de bonbons|Cubo de dulces|Secchio di dolci|Cukorkás vödör|Ведро конфет
+HAND|R|spring/stein_glass|FFFFFF||Halbă|Stein|Maßkrug|Chope|Jarra|Boccale|Korsó|Кружка
+HAND|R|spring/carrot_cane|FFFFFF||Baston morcov|Carrot cane|Karottenstock|Canne carotte|Bastón zanahoria|Bastone carota|Répabot|Трость-морковь
+HAND|R|spring/flower_basket|FFFFFF||Coș cu flori|Flower basket|Blumenkorb|Panier de fleurs|Cesta de flores|Cesto di fiori|Virágkosár|Корзина цветов
+HAND|R|valentine/bouquet|FF6078||Buchet de trandafiri|Rose bouquet|Rosenstrauß|Bouquet de roses|Ramo de rosas|Mazzo di rose|Rózsacsokor|Букет роз
+HAND|R|garden/watering_can|60A8F0||Stropitoare|Watering can|Gießkanne|Arrosoir|Regadera|Annaffiatoio|Locsolókanna|Лейка
+HAND|R|mining_crate/pickaxe_prop|FFFFFF||Târnăcop de miner|Miner's pick|Minenhacke|Pioche de mineur|Pico minero|Piccone|Bányászcsákány|Кирка шахтёра
+HAND|R|western/hobby_horse|FFFFFF||Căluț de lemn|Hobby horse|Steckenpferd|Cheval bâton|Caballito de palo|Cavalluccio di legno|Vesszőparipa|Лошадка на палке
+HAND|R|witch/witch_broom|FFFFFF||Mătură de vrăjitoare|Witch broom|Hexenbesen|Balai de sorcière|Escoba de bruja|Scopa da strega|Boszorkányseprű|Метла ведьмы
+HAND|R|new_year/sparkler|FFFFFF||Artificiu de mână|Sparkler|Wunderkerze|Cierge magique|Bengala|Stellina|Csillagszóró|Бенгальский огонь
+HAND|R|new_year/glowstick|60F0A0||Băț luminos|Glowstick|Knicklicht|Bâton lumineux|Barra luminosa|Bastoncino luminoso|Világító rúd|Светящаяся палочка
+HAND|E|music/guitar_acoustic|FFFFFF||Chitară acustică|Acoustic guitar|Akustikgitarre|Guitare acoustique|Guitarra acústica|Chitarra acustica|Akusztikus gitár|Акустическая гитара
+HAND|E|music/guitar_eletric|60A8FF||Chitară electrică|Electric guitar|E-Gitarre|Guitare électrique|Guitarra eléctrica|Chitarra elettrica|Elektromos gitár|Электрогитара
+HAND|E|music/accordion_keys|FFFFFF||Acordeon|Accordion|Akkordeon|Accordéon|Acordeón|Fisarmonica|Harmonika|Аккордеон
+HAND|E|medieval/medieval_lute|FFFFFF||Lăută|Lute|Laute|Luth|Laúd|Liuto|Lant|Лютня
+HAND|E|badger/spell_book|FFFFFF||Carte de vrăji|Spell book|Zauberspruchbuch|Grimoire|Libro de hechizos|Libro di incantesimi|Varázskönyv nyitva|Книга заклинаний
+HAND|E|lunar/ornate_fan|FFFFFF||Evantai|Ornate fan|Fächer|Éventail|Abanico|Ventaglio|Legyező|Веер
+HAND|E|lunar/ornate_parasol|FF8088||Umbrelă japoneză|Parasol|Papierschirm|Ombrelle|Sombrilla|Parasole|Napernyő|Зонтик
+HAND|E|lunar/lotus_lantern|FFA8D0||Felinar lotus|Lotus lantern|Lotuslaterne|Lanterne lotus|Farol de loto|Lanterna di loto|Lótuszlámpás|Фонарь-лотос
+HAND|E|halloween/gothic_lantern|FFFFFF||Felinar gotic|Gothic lantern|Gotiklaterne|Lanterne gothique|Farol gótico|Lanterna gotica|Gótikus lámpás|Готический фонарь
+HAND|E|halloween/bone_staff|FFFFFF||Toiag de os|Bone staff|Knochenstab|Bâton d'os|Báculo de hueso|Bastone d'osso|Csontbot|Костяной посох
+HAND|E|medieval/knight_lance|FFFFFF||Lance de cavaler|Knight lance|Ritterlanze|Lance|Lanza|Lancia|Lovagi lándzsa|Копьё рыцаря
+HAND|E|cyber/energy_sword|60F0FF||Sabie de energie|Energy sword|Energieschwert|Épée d'énergie|Espada de energía|Spada di energia|Energiakard|Энергомеч
+HAND|E|valentine/rose_staff|FF5068||Toiag de trandafir|Rose staff|Rosenstab|Bâton de rose|Báculo de rosa|Bastone di rosa|Rózsabot|Посох розы
+HAND|E|wizardry/wizard_staff|FFFFFF||Toiag de vrăjitor|Wizard staff|Zauberstab|Bâton de mage|Báculo de mago|Bastone da mago|Varázsbot|Посох мага
+HAND|L|christmas/frost_mage_staff|FFFFFF||Toiag de gheață|Frost staff|Froststab|Bâton de givre|Báculo de hielo|Bastone del gelo|Fagybot|Ледяной посох
+HAND|L|summer/neptunes_trident|FFFFFF||Tridentul lui Neptun|Neptune's trident|Neptuns Dreizack|Trident de Neptune|Tridente de Neptuno|Tridente di Nettuno|Neptunusz szigonya|Трезубец Нептуна
+HAND|L|lunar/jade_staff|FFFFFF||Toiag dragon|Dragon staff|Drachenstab|Bâton dragon|Báculo dragón|Bastone drago|Sárkánybot|Посох дракона
+HAND|L|halloween/soul_scythe_med|FFFFFF||Coasa sufletelor|Soul scythe|Seelensense|Faux des âmes|Guadaña de almas|Falce delle anime|Lélekkasza|Коса душ
+HAND|S|nether_hunter/nether_hunter_chainsword_inferno|FFFFFF||Sabie infernală|Inferno sword|Infernoschwert|Épée infernale|Espada infernal|Spada infernale|Pokolkard|Адский меч
+BALLOON|C|basic_kite|60B0F0||Zmeu|Kite|Drachen am Band|Cerf-volant|Cometa|Aquilone|Papírsárkány|Воздушный змей
+BALLOON|R|shamrock/shamrock_balloon|60D070||Trifoi norocos|Lucky clover|Glücksklee|Trèfle chanceux|Trébol de la suerte|Trifoglio fortunato|Szerencselóhere|Клевер удачи
+BALLOON|R|spring/flower_pedal_balloon|FFB0D8||Floare|Flower|Blume|Fleur|Flor|Fiore|Virág|Цветок
+BALLOON|R|badger/beelloon|FFD048||Albinuță|Little bee|Bienchen|Petite abeille|Abejita|Apetta|Méhecske|Пчёлка
+BALLOON|R|spring/caterpillar_balloon_whole|A0E060||Omidă|Caterpillar|Raupe|Chenille|Oruga|Bruco|Hernyó|Гусеница
+BALLOON|R|animal/snake_balloon_whole|80D860||Șarpe|Snake|Schlange|Serpent|Serpiente|Serpente|Kígyó|Змея
+BALLOON|R|summer/manta_ray_balloon_whole|80A8F0||Pisică de mare|Manta ray|Mantarochen|Raie manta|Mantarraya|Manta|Mantarája|Скат
+BALLOON|E|badger/badger_balloon|FFFFFF||Bursuc|Badger|Dachs|Blaireau|Tejón|Tasso|Borz|Барсук
+BALLOON|E|badger/potion_balloon|D080FF||Sticlă fermecată|Magic bottle|Zauberflasche|Flacon magique|Frasco mágico|Boccetta magica|Varázsüveg|Волшебная колба
+BALLOON|E|christmas/garland_balloon_whole|FFFFFF||Ghirlandă|Garland|Girlande|Guirlande|Guirnalda|Ghirlanda|Girland|Гирлянда
+BALLOON|E|christmas/blizzard_balloon_whole|FFFFFF||Fulg de nea|Snowflake|Schneeflocke|Flocon|Copo de nieve|Fiocco di neve|Hópehely|Снежинка
+BALLOON|E|halloween/ghost_balloon_head|FFFFFF||Stafie|Ghost|Gespenst|Fantôme|Fantasma feliz|Fantasmino|Kis szellem|Привидение
+BALLOON|E|halloween/eye_ball_balloon_head|FFFFFF||Ochi|Eyeball|Auge|Œil|Ojo|Occhio|Szem|Глаз
+BALLOON|E|halloween/crow/crow_balloon_whole|FFFFFF||Corb|Crow|Krähe|Corbeau|Cuervo|Corvo|Holló|Ворон
+BALLOON|E|lunar/blossom_balloon|FFB0D8||Floare de cireș|Cherry blossom|Kirschblüte|Fleur de cerisier|Flor de cerezo|Fior di ciliegio|Cseresznyevirág lufi|Цветок вишни
+BALLOON|E|lunar/fish_lantern_balloon_whole|FFFFFF||Lampion pește|Fish lantern|Fischlaterne|Lanterne poisson|Farol pez|Lanterna pesce|Hallampion|Фонарь-рыба
+BALLOON|E|lunar/lantern_streamer_balloon|FFFFFF||Lampioane|Lanterns|Lampions|Lampions|Farolillos|Lanterne|Lampionok|Фонарики
+BALLOON|E|lunar/lunar_rabbit_balloon|FFFFFF||Iepure lunar|Lunar rabbit|Mondhase|Lapin lunaire|Conejo de la luna|Coniglio della luna|Holdnyúl|Кролик луны
+BALLOON|E|spring/moth_balloon_whole|FFFFFF||Molie|Moth|Motte|Papillon de nuit|Polilla|Falena|Moly|Мотылёк
+BALLOON|E|spring/swan_balloon_goose|FFFFFF||Lebădă|Swan|Schwan|Cygne|Cisne|Cigno|Hattyú|Лебедь
+BALLOON|E|vote/rascal_balloon/rascal_balloon_base|FFFFFF||Ștrengar|Rascal|Schlingel|Coquin|Pilluelo|Birbante|Csibész|Проказник
+BALLOON|E|vote/sniffer_balloon/sniffer_balloon_base|FFFFFF||Sniffer umflat|Sniffer balloon|Schnüfflerballon|Ballon renifleur|Globo sniffer|Palloncino annusatore|Szimatoló lufi|Шар-нюхач
+BALLOON|E|vote/tuff_golem_balloon/tuff_golem_balloon_base|FFFFFF||Golem umflat|Golem balloon|Golemballon|Ballon golem|Globo gólem|Palloncino golem|Gólem lufi|Шар-голем
+BALLOON|E|earth/fly_balloon_whole|FFFFFF||Muscă|Fly|Fliege|Mouche|Mosca|Mosca|Légy|Муха
+BALLOON|E|shamrock/fairy_balloon_whole|FFFFFF||Zână|Fairy|Fee|Fée|Hada|Fata|Tündér|Фея
+BALLOON|L|christmas/sleigh_balloon_whole|FFFFFF||Sania lui Moș Crăciun|Santa's sleigh|Schlitten|Traîneau|Trineo|Slitta|Mikulás szánja|Сани Санты
+BALLOON|L|lunar/lunar_snake_balloon|FFFFFF||Șarpe lunar|Lunar snake|Mondschlange|Serpent lunaire|Serpiente lunar|Serpente lunare|Holdkígyó|Лунная змея
+BALLOON|L|spring/nymph_balloon_whole|C8A0FF||Nimfă|Nymph|Nymphe|Nymphe|Ninfa|Ninfa|Nimfa|Нимфа
+BALLOON|L|muerte/alebrije_balloon_whole|FFFFFF||Alebrije|Alebrije|Alebrije|Alebrije|Alebrije|Alebrije|Alebrije|Алебрихе
+BALLOON|L|summer/ghost_ship|FFFFFF||Corabia fantomă|Ghost ship|Geisterschiff|Vaisseau fantôme|Barco fantasma|Nave fantasma|Kísértethajó|Корабль-призрак
+BALLOON|S|wither|FFFFFF||Wither furios|Angry Wither|Wütender Wither|Wither furieux|Wither furioso|Wither furioso|Dühös Wither|Яростный иссушитель
+PET|E|spring/sproutling/sproutling|FFFFFF||Vlăstar|Sproutling|Sprössling|Pousse|Brotecito|Germoglio|Hajtás|Росток
+PET|E|spring/sproutling/sporeling|FFFFFF||Ciupercuță|Sporeling|Sporling|Petit champignon|Setita|Funghetto|Gombácska|Грибочек
+PET|L|spring/sproutling/bloomling|FFFFFF||Florică|Bloomling|Blütling|Petite fleur|Florecita|Fiorellino|Virágocska|Цветочек
+PET|L|orbit_balloon/orbit_balloon_head|FFFFFF||Orbit|Orbit|Orbit|Orbit|Orbit|Orbit|Orbit|Орбит

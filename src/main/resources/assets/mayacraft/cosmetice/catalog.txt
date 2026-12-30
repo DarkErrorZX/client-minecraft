@@ -1,0 +1,582 @@
+# id | slot | raritate | animat | regula | desen | nume
+# reguli: gratuit, ore N, nivel N, realizari N, zile N, r:<realizare din joc>
+pelerina_maya | CAPE | COMMON | 0 | gratuit | pelerina maya 1 | MayaCraft
+pelerina_tricolor | CAPE | COMMON | 0 | ore 1 | pelerina tricolor 1 | Tricolor
+pelerina_ninsoare | CAPE | RARE | 1 | ore 5 | pelerina ninsoare 16 | Ninsoare
+pelerina_petale | CAPE | RARE | 1 | nivel 15 | pelerina petale 16 | Petale
+pelerina_ocean | CAPE | RARE | 1 | realizari 10 | pelerina ocean 16 | Ocean
+pelerina_lava | CAPE | EPIC | 1 | r:story/enter_the_nether | pelerina lava 16 | Lavă
+pelerina_cod | CAPE | EPIC | 1 | zile 14 | pelerina cod 16 | Cod verde
+pelerina_portal | CAPE | EPIC | 1 | r:story/enter_the_end | pelerina portal 16 | Portal
+pelerina_aurora | CAPE | EPIC | 1 | ore 25 | pelerina aurora 16 | Auroră
+pelerina_regala | CAPE | LEGENDARY | 0 | realizari 40 | pelerina regala 1 | Regală
+pelerina_galaxie | CAPE | LEGENDARY | 1 | nivel 50 | pelerina galaxie 16 | Galaxie
+pelerina_fulger | CAPE | LIMITED | 1 | ore 100 | pelerina fulger 12 | Fulger
+boneta | HAT | COMMON | 0 | gratuit | or3d chef_hat | Bonetă de bucătar
+joben | HAT | COMMON | 0 | gratuit | or3d top_hat | Joben
+caciula_ciucure | HAT | COMMON | 0 | zile 2 | or3d knit_hat | Căciulă cu ciucure
+sapca | HAT | COMMON | 0 | ore 2 | or3d baseball_cap | Șapcă
+caciula | HAT | COMMON | 0 | nivel 3 | or3d beanie | Căciulă
+or_beret | HAT | COMMON | 0 | nivel 3 | or3d beret | Beretă
+or_fedora | HAT | COMMON | 0 | realizari 2 | or3d fedora | Pălărie fedora
+or_hard_hat | HAT | COMMON | 0 | ore 1 | or3d hard_hat | Cască de șantier
+or_headphones | HAT | COMMON | 0 | zile 2 | or3d headphones | Căști
+or_sunhat | HAT | COMMON | 0 | nivel 4 | or3d sunhat | Pălărie de soare
+or_night_cap | HAT | COMMON | 0 | realizari 3 | or3d night_cap | Scufie de noapte
+or_santa_hat | HAT | COMMON | 0 | ore 1 | or3d santa_hat | Căciula lui Moș Crăciun
+or_animal_ears | HAT | COMMON | 0 | zile 2 | or3d animal_ears | Urechiușe
+or_mug_hat | HAT | COMMON | 0 | nivel 6 | or3d mug_hat | Cană pe cap
+or_clown_afro | HAT | COMMON | 0 | realizari 3 | or3d clown_afro | Perucă de clovn
+or_mohawk | HAT | COMMON | 0 | ore 2 | or3d mohawk | Creastă punk
+tort_dulce | HAT | COMMON | 0 | realizari 3 | sus gingerbread | Turtă dulce
+lalea | HAT | COMMON | 0 | r:husbandry/plant_seed | cruce pink_tulip | Lalea
+ciuperci | HAT | COMMON | 0 | realizari 5 | cruce large_orange_mycena | Ciuperci
+inghetata | HAT | COMMON | 0 | ore 2 | sus ice_cream | Înghețată
+hat_chocolate_bunny | HAT | COMMON | 0 | ore 1 | sus chocolate_bunny | Iepuraș ciocolată
+hat_poppy | HAT | COMMON | 0 | nivel 5 | cruce poppy | Mac
+hat_oxeye_daisy | HAT | COMMON | 0 | realizari 3 | cruce oxeye_daisy | Margaretă
+hat_pig | HAT | COMMON | 0 | ore 3 | cap pig | Porc
+hat_cow | HAT | COMMON | 0 | nivel 8 | cap cow | Vacă
+hat_chicken | HAT | COMMON | 0 | ore 1 | cap chicken | Găină
+hat_sheep | HAT | COMMON | 0 | nivel 5 | cap sheep | Oaie
+con_trafic | HAT | RARE | 0 | nivel 14 | or3d traffic_cone | Con de trafic
+cowboy | HAT | RARE | 0 | ore 7 | or3d western_hat | Pălărie de cowboy
+palarie_pai | HAT | RARE | 0 | zile 3 | or3d straw_hat | Pălărie de pai
+casca_miner | HAT | RARE | 0 | r:story/iron_tools | or3d miner_cap | Cască de miner
+or_burger_cap | HAT | RARE | 0 | ore 4 | or3d burger_cap | Burger
+or_rubber_duck_hat | HAT | RARE | 1 | nivel 10 | or3d rubber_duck_hat | Rățușcă
+or_pancake_stack | HAT | RARE | 1 | realizari 8 | or3d pancake_stack | Clătite
+or_binoculars | HAT | RARE | 0 | zile 3 | or3d binoculars | Binoclu
+or_assistant_hat | HAT | RARE | 0 | ore 4 | or3d assistant_hat | Pălărie de asistent
+or_reporter_fedora | HAT | RARE | 0 | nivel 10 | or3d reporter_fedora | Pălărie de reporter
+or_casino_fedora | HAT | RARE | 0 | realizari 8 | or3d casino_fedora | Pălărie de casino
+or_football_helmet | HAT | RARE | 0 | zile 3 | or3d football_helmet | Cască de fotbal
+or_cardboard_helmet | HAT | RARE | 0 | ore 4 | or3d cardboard_helmet | Coif din carton
+or_bamboo_hat | HAT | RARE | 0 | nivel 11 | or3d bamboo_hat | Pălărie de bambus
+or_mushroom_cap | HAT | RARE | 0 | realizari 9 | or3d mushroom_cap | Pălărie de ciupercă
+or_snail_eyes | HAT | RARE | 0 | zile 3 | or3d snail_eyes | Ochi de melc
+or_beenie | HAT | RARE | 0 | r:husbandry/bee_our_guest | or3d beenie | Căciulă albină
+or_elf_hat | HAT | RARE | 0 | nivel 11 | or3d elf_hat | Căciulă de elf
+or_reindeer_antlers | HAT | RARE | 0 | realizari 9 | or3d reindeer_antlers | Coarne de ren
+or_ski_hat | HAT | RARE | 0 | zile 3 | or3d ski_hat | Căciulă de schi
+or_skii_goggles | HAT | RARE | 0 | ore 5 | or3d skii_goggles | Ochelari de schi
+or_shako_hat | HAT | RARE | 0 | nivel 11 | or3d shako_hat | Shako de tobă
+or_flower_crown | HAT | RARE | 0 | realizari 10 | or3d flower_crown | Coroniță de flori
+or_bunny_ears | HAT | RARE | 0 | zile 4 | or3d bunny_ears | Urechi de iepure
+or_bunny_beanie | HAT | RARE | 0 | ore 6 | or3d bunny_beanie | Căciulă iepuraș
+or_chick_hat | HAT | RARE | 1 | nivel 12 | or3d chick_hat | Puișor pe cap
+or_flower_bucket_hat | HAT | RARE | 0 | realizari 10 | or3d flower_bucket_hat | Pălărie floare
+or_butterfly_antennae | HAT | RARE | 0 | zile 4 | or3d butterfly_antennae | Antene de fluture
+or_froggy_hat | HAT | RARE | 0 | ore 6 | or3d froggy_hat | Căciulă broscuță
+or_jellyfish_hat | HAT | RARE | 1 | nivel 12 | or3d jellyfish_hat | Pălărie meduză
+or_shark_hat | HAT | RARE | 0 | realizari 10 | or3d shark_hat | Rechin
+or_clown_hat | HAT | RARE | 0 | zile 4 | or3d clown_hat | Pălărie de clovn
+or_frankenstein_hat | HAT | RARE | 1 | ore 7 | or3d frankenstein_hat | Frankenstein
+or_scary_mask | HAT | RARE | 0 | nivel 13 | or3d scary_mask | Mască de groază
+or_pilgrim_hat | HAT | RARE | 0 | realizari 11 | or3d pilgrim_hat | Pălărie de pelerin
+or_pumpkin_beanie | HAT | RARE | 0 | zile 4 | or3d pumpkin_beanie | Căciulă dovleac
+or_scarecrow_hat | HAT | RARE | 0 | ore 7 | or3d scarecrow_hat | Sperietoare
+or_heart_headband | HAT | RARE | 0 | nivel 13 | or3d heart_headband | Bentiță cu inimi
+or_hair_ribbon | HAT | RARE | 0 | realizari 11 | or3d hair_ribbon | Fundă
+or_crab_beanie | HAT | RARE | 0 | zile 4 | or3d crab_beanie | Căciulă crab
+or_penguin_beanie | HAT | RARE | 0 | ore 8 | or3d penguin_beanie | Căciulă pinguin
+or_armadillo_beanie | HAT | RARE | 0 | nivel 14 | or3d armadillo_beanie | Căciulă tatu
+or_witch_hat | HAT | RARE | 0 | realizari 12 | or3d witch_hat | Pălărie de vrăjitoare
+or_cactus_hat | HAT | RARE | 0 | zile 5 | or3d cactus_hat | Cactus pe cap
+or_gnome_hat | HAT | RARE | 0 | ore 8 | or3d gnome_hat | Pitic
+or_leprechaun_hat | HAT | RARE | 0 | nivel 14 | or3d leprechaun_hat | Spiriduș irlandez
+elice | HAT | RARE | 1 | ore 3 | model elice | Elice
+urechi_pisica | HAT | RARE | 1 | r:husbandry/tame_an_animal | model urechi_pisica | Urechi pisică
+masca_vulpe | HAT | RARE | 0 | nivel 8 | masca fox | Mască vulpe
+masca_panda | HAT | RARE | 0 | realizari 12 | masca panda | Mască panda
+masca_creeper | HAT | RARE | 0 | r:adventure/kill_a_mob | masca creeper | Mască Creeper
+nufar_roz | HAT | RARE | 0 | zile 3 | floare lotus_lily_pink | Nufăr roz
+nufar_alb | HAT | RARE | 0 | zile 5 | floare lotus_lily_white | Nufăr alb
+coarne | HAT | RARE | 0 | nivel 10 | coarne beasts_horn | Coarne
+pui_paste | HAT | RARE | 0 | r:husbandry/breed_an_animal | sus easter_chick | Pui de Paște
+hat_allium | HAT | RARE | 0 | ore 4 | cruce allium | Allium
+hat_hibiscus | HAT | RARE | 0 | nivel 10 | cruce hibiscus | Hibiscus
+hat_marshmallow_bunny | HAT | RARE | 0 | realizari 8 | sus marshmallow_bunny | Iepuraș bezea
+hat_moobloom | HAT | RARE | 0 | nivel 16 | cap moobloom | Moobloom
+hat_wolf | HAT | RARE | 0 | realizari 14 | cap wolf | Lup
+hat_polar_bear | HAT | RARE | 0 | zile 7 | cap polar_bear | Urs polar
+hat_zombie | HAT | RARE | 0 | ore 9 | cap zombie | Zombi
+hat_skeleton | HAT | RARE | 0 | ore 4 | cap skeleton | Schelet
+hat_spider | HAT | RARE | 0 | nivel 10 | cap spider | Păianjen
+hat_llama | HAT | RARE | 0 | realizari 8 | cap llama | Lamă
+hat_piglin | HAT | RARE | 0 | zile 3 | cap piglin | Piglin
+hat_drowned | HAT | RARE | 0 | ore 6 | cap drowned | Înecat
+hat_mummy | HAT | RARE | 0 | nivel 13 | cap mummy | Mumie
+axolotl_cap | HAT | EPIC | 0 | r:husbandry/kill_axolotl_target | or3d axolotl_hat | Căciulă axolotl
+raton | HAT | EPIC | 0 | realizari 20 | or3d raccoon_hat | Căciulă raton
+capitan | HAT | EPIC | 0 | zile 10 | or3d captain_hat | Chipiu de căpitan
+palarie_vrajitor | HAT | EPIC | 0 | r:story/enchant_item | or3d wizard_hat | Vrăjitor
+aureola | HAT | EPIC | 1 | zile 7 | or3d halo | Aureolă
+or_1st_year_hat | HAT | EPIC | 1 | ore 14 | or3d 1st_year_hat | Tort aniversar
+or_elephant_hat | HAT | EPIC | 0 | nivel 20 | or3d elephant_hat | Elefant
+or_giraffe_helmet | HAT | EPIC | 0 | realizari 18 | or3d giraffe_helmet | Girafă
+or_gorilla_mask | HAT | EPIC | 0 | zile 8 | or3d gorilla_mask | Gorilă
+or_lion_mane_hat | HAT | EPIC | 0 | ore 14 | or3d lion_mane_hat | Leu
+or_mascot_dog_helmet | HAT | EPIC | 1 | nivel 20 | or3d mascot_dog_helmet | Câine mascotă
+or_moose_antlers | HAT | EPIC | 0 | realizari 18 | or3d moose_antlers | Coarne de elan
+or_wolf_helmet | HAT | EPIC | 0 | zile 8 | or3d wolf_helmet | Cap de lup
+or_teddy_helmet | HAT | EPIC | 0 | ore 15 | or3d teddy_helmet | Ursuleț
+or_dino_helmet | HAT | EPIC | 0 | nivel 21 | or3d dino_helmet | Dinozaur
+or_sea_horse | HAT | EPIC | 0 | realizari 19 | or3d sea_horse | Căluț de mare
+or_christmas_tree_hat | HAT | EPIC | 1 | zile 9 | or3d christmas_tree_hat | Brad pe cap
+or_snowman_helmet | HAT | EPIC | 0 | r:adventure/walk_on_powder_snow_with_leather_boots | or3d snowman_helmet | Om de zăpadă
+or_yeti_hunter_hood | HAT | EPIC | 1 | nivel 21 | or3d yeti_hunter_hood | Glugă de yeti
+or_candle_sombrero | HAT | EPIC | 1 | realizari 20 | or3d candle_sombrero | Sombrero cu lumânări
+or_jack_o_helmet | HAT | EPIC | 0 | zile 9 | or3d jack_o_helmet | Dovleac de Halloween
+or_plague_doctor_mask | HAT | EPIC | 0 | ore 17 | or3d plague_doctor_mask | Doctor de ciumă
+or_medusa_hat | HAT | EPIC | 1 | nivel 22 | or3d medusa_hat | Medusa
+or_wraith_hood | HAT | EPIC | 1 | realizari 20 | or3d wraith_hood | Glugă de spectru
+or_demon_horns | HAT | EPIC | 0 | zile 10 | or3d demon_horns | Coarne de demon
+or_studio_headphones | HAT | EPIC | 1 | ore 18 | or3d studio_headphones | Căști de studio
+or_television_helmet | HAT | EPIC | 1 | nivel 22 | or3d television_helmet | Televizor
+or_astronaut_helmet | HAT | EPIC | 0 | realizari 21 | or3d astronaut_helmet | Cască de astronaut
+or_space_junker_helmet | HAT | EPIC | 0 | zile 10 | or3d space_junker_helmet | Cască spațială
+or_diver_helmet | HAT | EPIC | 0 | r:husbandry/tactical_fishing | or3d diver_helmet | Cască de scafandru
+or_fruit_crown | HAT | EPIC | 0 | nivel 23 | or3d fruit_crown | Coroană de fructe
+or_pirate_hat | HAT | EPIC | 0 | realizari 21 | or3d pirate_hat | Pălărie de pirat
+or_jester_hat | HAT | EPIC | 0 | zile 11 | or3d jester_hat | Bufon
+or_knight_helmet | HAT | EPIC | 0 | r:story/obtain_armor | or3d knight_helmet | Coif de cavaler
+or_samurai_helmet | HAT | EPIC | 0 | nivel 23 | or3d samurai_helmet | Coif de samurai
+or_punk_hat | HAT | EPIC | 0 | realizari 22 | or3d punk_hat | Pălărie punk
+or_visor_helmet | HAT | EPIC | 1 | zile 11 | or3d visor_helmet | Vizor cyber
+or_energy_mask | HAT | EPIC | 1 | ore 21 | or3d energy_mask | Mască de energie
+or_tribal_mask | HAT | EPIC | 0 | nivel 24 | or3d tribal_mask | Mască tribală
+or_lunar_rabbit_mask | HAT | EPIC | 0 | realizari 23 | or3d lunar_rabbit_mask | Mască iepure lunar
+or_lunar_tiger_helmet | HAT | EPIC | 0 | zile 11 | or3d lunar_tiger_helmet | Tigru lunar
+or_blossom_hair_peice | HAT | EPIC | 0 | ore 22 | or3d blossom_hair_peice | Flori de cireș
+or_leaf_crown | HAT | EPIC | 0 | nivel 24 | or3d leaf_crown | Coroană de frunze
+or_shamrock_hat | HAT | EPIC | 0 | realizari 23 | or3d shamrock_hat | Pălărie trifoi
+or_moth_antennae | HAT | EPIC | 0 | zile 12 | or3d moth_antennae | Antene de molie
+or_heart_top_hat | HAT | EPIC | 0 | ore 23 | or3d heart_top_hat | Joben cu inimi
+or_2025_hat | HAT | EPIC | 0 | nivel 25 | or3d 2025_hat | Pălărie de Revelion
+or_skull | HAT | EPIC | 0 | realizari 24 | or3d skull | Craniu
+or_nomad_helmet | HAT | EPIC | 0 | zile 12 | or3d nomad_helmet | Coif de nomad
+casti_rgb | HAT | EPIC | 1 | ore 10 | model casti | Căști RGB
+orhidee | HAT | EPIC | 0 | realizari 18 | cruce oculus_orchid | Orhidee
+masca_schelet | HAT | EPIC | 0 | nivel 18 | masca skeleton_soul | Mască schelet
+masca_blaze | HAT | EPIC | 0 | r:nether/obtain_blaze_rod | masca blaze_soul | Mască Blaze
+masca_magma | HAT | EPIC | 0 | r:nether/find_bastion | masca magma_cube_soul | Mască magma
+hat_shadow_helmet | HAT | EPIC | 0 | ore 12 | cap shadow_helmet | Coif umbră
+hat_spirit_helmet | HAT | EPIC | 0 | nivel 20 | cap spirit_helmet | Coif spiritual
+hat_toxic_helmet | HAT | EPIC | 0 | realizari 18 | cap toxic_helmet | Coif toxic
+hat_hogweed | HAT | EPIC | 0 | zile 9 | cruce hogweed | Flori de foc
+hat_crystalline_shards | HAT | EPIC | 0 | ore 17 | sus crystalline_shards | Cristal pe cap
+hat_enderman | HAT | EPIC | 0 | ore 12 | cap enderman | Enderman
+hat_iron_golem | HAT | EPIC | 0 | nivel 20 | cap iron_golem | Golem de fier
+hat_snow_golem | HAT | EPIC | 0 | realizari 18 | cap snow_golem | Golem de zăpadă
+hat_witch | HAT | EPIC | 0 | zile 9 | cap witch | Vrăjitoare
+hat_hoglin | HAT | EPIC | 0 | ore 17 | cap hoglin | Hoglin
+hat_strider | HAT | EPIC | 0 | nivel 24 | cap strider | Strider
+hat_ravager | HAT | EPIC | 0 | realizari 23 | cap ravager | Devastator
+hat_iceologer | HAT | EPIC | 0 | zile 12 | cap iceologer | Gheațolog
+hat_glare | HAT | EPIC | 0 | ore 23 | cap glare | Glare
+hat_tuff_golem | HAT | EPIC | 0 | nivel 28 | cap tuff_golem | Golem de tuf
+acvariu | HAT | LEGENDARY | 1 | ore 45 | or3d fish_bowl_helmet | Acvariu
+coroana | HAT | LEGENDARY | 1 | nivel 30 | or3d original_crown | Coroană
+or_royal_crown | HAT | LEGENDARY | 0 | ore 35 | or3d royal_crown | Coroană regală
+or_glacial_crown | HAT | LEGENDARY | 1 | nivel 35 | or3d glacial_crown | Coroană glaciară
+or_golden_santa_hat | HAT | LEGENDARY | 1 | realizari 36 | or3d golden_santa_hat | Căciulă aurie
+or_aurora_halo | HAT | LEGENDARY | 1 | zile 21 | or3d aurora_halo | Aureolă aurora
+or_frost_mage_helmet | HAT | LEGENDARY | 0 | ore 39 | or3d frost_mage_helmet | Mag de gheață
+or_crystal_crown | HAT | LEGENDARY | 0 | nivel 38 | or3d crystal_crown | Coroană de cristal
+or_neptune_crown | HAT | LEGENDARY | 1 | realizari 39 | or3d neptune_crown | Coroana lui Neptun
+or_nautical_crown | HAT | LEGENDARY | 0 | zile 23 | or3d nautical_crown | Coroană de corali
+or_heart_crown | HAT | LEGENDARY | 0 | ore 44 | or3d heart_crown | Coroana inimilor
+or_lunar_dragon_hat | HAT | LEGENDARY | 0 | nivel 41 | or3d lunar_dragon_hat | Dragon lunar
+or_morph_bot_helmet | HAT | LEGENDARY | 1 | realizari 41 | or3d morph_bot_helmet | Robot transformabil
+or_stellar_hat | HAT | LEGENDARY | 1 | zile 25 | or3d stellar_hat | Pălărie stelară
+or_marauder_helmet | HAT | LEGENDARY | 0 | ore 49 | or3d marauder_helmet | Jefuitor
+cap_dovleac | HAT | LEGENDARY | 0 | ore 45 | cap pumpkin_spirit | Cap de dovleac
+hat_icicle | HAT | LEGENDARY | 0 | ore 32 | sus icicle | Coroană de gheață
+hat_echo_cluster | HAT | LEGENDARY | 0 | nivel 35 | sus echo_cluster | Coarne de ecou
+hat_wither_skeleton | HAT | LEGENDARY | 0 | realizari 42 | cap wither_skeleton | Schelet Wither
+hat_wraith | HAT | LEGENDARY | 0 | zile 25 | cap wraith | Spectru
+hat_toxic_sporent | HAT | LEGENDARY | 0 | ore 55 | cap toxic_sporent | Sporent
+hat_grim | HAT | LEGENDARY | 0 | nivel 50 | cap grim | Grim
+or_lunar_dragon_helmet | HAT | LIMITED | 0 | ore 90 | or3d lunar_dragon_helmet | Împăratul dragon
+or_rose_crown | HAT | LIMITED | 0 | zile 48 | or3d rose_crown | Coroană de trandafiri
+hat_wither | HAT | LIMITED | 0 | ore 120 | cap wither | Wither
+rucsac | BACK | COMMON | 0 | gratuit | or3d backpack | Rucsac
+sac_carbune | BACK | COMMON | 0 | r:story/smelt_iron | or3d coal_pack | Sac de cărbune
+or_quiver | BACK | COMMON | 0 | r:adventure/shoot_arrow | or3d quiver | Tolbă
+or_cardboard_suit | BACK | COMMON | 0 | nivel 7 | or3d cardboard_suit | Costum din carton
+or_life_ring | BACK | COMMON | 0 | realizari 4 | or3d life_ring | Colac de salvare
+or_winter_scarf | BACK | COMMON | 0 | ore 2 | or3d winter_scarf | Eșarfă de iarnă
+sabie_jucarie | BACK | COMMON | 0 | ore 1 | arma toy_sword | Sabie jucărie
+sabie_pirat | BACK | COMMON | 0 | realizari 4 | arma pirate_sword | Sabie de pirat
+back_battle_axe | BACK | COMMON | 0 | ore 2 | arma battle_axe | Topor de luptă
+back_ancient_club | BACK | COMMON | 0 | nivel 7 | arma punk_bat | Bâtă veche
+cartofi | BACK | RARE | 1 | zile 4 | or3d fry_pack | Cartofi prăjiți
+rucsac_pictor | BACK | RARE | 1 | realizari 10 | or3d painter_pack | Rucsac de pictor
+or_adventurer_pack | BACK | RARE | 0 | r:adventure/adventuring_time | or3d adventurer_pack | Rucsac de aventurier
+or_traveller_pack | BACK | RARE | 0 | zile 5 | or3d traveller_pack | Rucsac de călător
+or_beach_pack | BACK | RARE | 0 | ore 8 | or3d beach_pack | Rucsac de plajă
+or_gift_sack | BACK | RARE | 0 | nivel 15 | or3d gift_sack | Sacul cu cadouri
+or_money_sack | BACK | RARE | 0 | r:adventure/trade | or3d money_sack | Sac cu bani
+or_crop_basket | BACK | RARE | 0 | r:husbandry/plant_seed | or3d crop_basket | Coș cu recoltă
+or_log | BACK | RARE | 0 | ore 9 | or3d log | Bușteni
+or_surf_board | BACK | RARE | 0 | nivel 15 | or3d surf_board | Placă de surf
+or_skiis | BACK | RARE | 0 | realizari 13 | or3d skiis | Schiuri
+or_flamingo_floaty | BACK | RARE | 0 | zile 5 | or3d flamingo_floaty | Colac flamingo
+or_snail_shell | BACK | RARE | 0 | ore 9 | or3d snail_shell | Cochilie
+or_ladybug_wings | BACK | RARE | 1 | nivel 15 | or3d ladybug_wings | Buburuză
+or_bee_wings | BACK | RARE | 1 | r:husbandry/safely_harvest_honey | or3d bee_wings | Aripi de albină
+or_original_banner | BACK | RARE | 1 | zile 6 | or3d original_banner | Steag
+or_tuba | BACK | RARE | 1 | ore 10 | or3d tuba | Tubă
+or_drum_set | BACK | RARE | 1 | nivel 16 | or3d drum_set | Tobe
+or_festive_bell | BACK | RARE | 1 | realizari 14 | or3d festive_bell | Clopot de Crăciun
+or_snowman_suit | BACK | RARE | 0 | zile 6 | or3d snowman_suit | Costum om de zăpadă
+or_hatched_egg | BACK | RARE | 0 | ore 10 | or3d hatched_egg | Ou spart
+or_tub | BACK | RARE | 1 | nivel 16 | or3d tub | Cadă cu rățușcă
+sabie_flori | BACK | RARE | 0 | nivel 12 | arma blossom_sword | Sabie înflorită
+sabie_paste | BACK | RARE | 0 | ore 6 | arma easter_sword | Sabie de Paște
+sabie_craciun | BACK | RARE | 0 | zile 2 | arma festive_sword | Sabie Crăciun
+sabie_scoica | BACK | RARE | 0 | realizari 9 | arma shell_sword | Sabie scoică
+topor_dovleac | BACK | RARE | 0 | r:adventure/shoot_arrow | arma spooky_axe | Topor dovleac
+topor_gheata | BACK | RARE | 0 | nivel 14 | arma glacial_axe | Topor de gheață
+topor_jad | BACK | RARE | 0 | r:story/mine_diamond | arma jade_axe | Topor de jad
+back_clover_axe | BACK | RARE | 0 | zile 3 | arma clover_axe | Topor trifoi
+back_easter_bow | BACK | RARE | 0 | ore 6 | arma easter_bow | Arc de Paște
+back_festive_bow | BACK | RARE | 0 | nivel 13 | arma festive_bow | Arc de Crăciun
+back_floral_axe | BACK | RARE | 0 | realizari 11 | arma floral_axe | Topor cu flori
+back_floral_bow | BACK | RARE | 0 | zile 5 | arma floral_bow | Arc cu flori
+back_ivy_bow | BACK | RARE | 0 | ore 8 | arma ivy_bow | Arc de iederă
+back_maple_sword | BACK | RARE | 0 | nivel 16 | arma maple_sword | Sabie arțar
+back_toy_axe | BACK | RARE | 0 | realizari 14 | arma toy_axe | Topor jucărie
+back_seed_on_a_stick | BACK | RARE | 0 | zile 7 | arma seed_on_a_stick | Undiță
+back_flower_shield | BACK | RARE | 0 | ore 9 | scut flower_shield_token | Scut floare
+back_gingerbread_shield | BACK | RARE | 0 | ore 4 | scut gingerbread_shield_token | Scut turtă
+back_blossom_shield | BACK | RARE | 0 | nivel 10 | scut blossom_shield_token | Scut înflorit
+back_knight_shield | BACK | RARE | 0 | realizari 8 | scut knight_shield_token | Scut cavaler
+back_pirate_shield | BACK | RARE | 0 | zile 3 | scut pirate_shield_token | Scut de pirat
+chitara | BACK | EPIC | 0 | ore 20 | or3d electric_guitar | Chitară
+aripi_liliac | BACK | EPIC | 1 | nivel 25 | or3d demon_wings | Aripi liliac
+aripi_fluture | BACK | EPIC | 1 | realizari 20 | or3d butterfly_wings | Aripi fluture
+racheta | BACK | EPIC | 1 | ore 15 | or3d jet_pack | Rachetă
+aripi_inger | BACK | EPIC | 1 | ore 20 | or3d angelic_wings | Aripi de înger
+or_panda_pack | BACK | EPIC | 1 | r:husbandry/bred_all_animals | or3d panda_pack | Panda în spate
+or_monkey | BACK | EPIC | 1 | nivel 25 | or3d monkey | Maimuțică
+or_teddy_pack | BACK | EPIC | 1 | realizari 24 | or3d teddy_pack | Ursuleț în spate
+or_lucky_cat | BACK | EPIC | 1 | zile 13 | or3d lucky_cat | Pisica norocoasă
+or_astronaut_air_tank | BACK | EPIC | 1 | ore 25 | or3d astronaut_air_tank | Butelii de astronaut
+or_samurai_swords | BACK | EPIC | 0 | nivel 26 | or3d samurai_swords | Săbii de samurai
+or_sheild_cross | BACK | EPIC | 0 | realizari 25 | or3d sheild_cross | Scut și arme
+or_cyber_blades | BACK | EPIC | 1 | zile 13 | or3d cyber_blades | Lame cyber
+or_cyber_energy_tank | BACK | EPIC | 1 | ore 26 | or3d cyber_energy_tank | Rezervor cyber
+or_knight_armor | BACK | EPIC | 0 | nivel 26 | or3d knight_armor | Mantie de cavaler
+or_wizard_robe | BACK | EPIC | 0 | realizari 26 | or3d wizard_robe | Robă de vrăjitor
+or_dracula_robe | BACK | EPIC | 0 | zile 14 | or3d dracula_robe | Mantia lui Dracula
+or_jade_cloak | BACK | EPIC | 0 | ore 27 | or3d jade_cloak | Mantie de jad
+or_moth_wings | BACK | EPIC | 1 | nivel 27 | or3d moth_wings | Aripi de molie
+or_leaf_wings | BACK | EPIC | 1 | realizari 26 | or3d leaf_wings | Aripi de frunze
+or_rose_wings | BACK | EPIC | 1 | zile 14 | or3d rose_wings | Aripi de trandafiri
+or_heart_wings | BACK | EPIC | 1 | ore 28 | or3d heart_wings | Aripi inimă
+or_crow_wings | BACK | EPIC | 1 | nivel 27 | or3d crow_wings | Aripi de corb
+or_rainbow_wings | BACK | EPIC | 1 | realizari 27 | or3d rainbow_wings | Nori
+or_pirate_chest | BACK | EPIC | 0 | zile 15 | or3d pirate_chest | Cufăr de pirat
+or_pot_of_gold | BACK | EPIC | 1 | ore 29 | or3d pot_of_gold | Oala cu aur
+or_witch_cauldron | BACK | EPIC | 1 | r:nether/brew_potion | or3d witch_cauldron | Cazan de vrăjitoare
+or_snow_globe | BACK | EPIC | 1 | realizari 27 | or3d snow_globe | Glob de zăpadă
+or_lunar_lantern | BACK | EPIC | 0 | zile 15 | or3d lunar_lantern | Felinar lunar
+or_cherry_blossom_pot | BACK | EPIC | 1 | ore 30 | or3d cherry_blossom_pot | Bonsai de cireș
+or_wisteria_pot | BACK | EPIC | 1 | nivel 28 | or3d wisteria_pot | Glicină în ghiveci
+or_spider_legs | BACK | EPIC | 0 | realizari 28 | or3d spider_legs | Picioare de păianjen
+or_dino_tail | BACK | EPIC | 0 | zile 15 | or3d dino_tail | Coadă de dinozaur
+or_wolf_tail | BACK | EPIC | 0 | ore 31 | or3d wolf_tail | Coadă de lup
+or_shark_tail | BACK | EPIC | 0 | nivel 29 | or3d shark_tail | Coadă de rechin
+or_reaper_scythe | BACK | EPIC | 1 | realizari 28 | or3d reaper_scythe | Coasa morții
+sabie_inima | BACK | EPIC | 0 | zile 10 | arma heart_sword | Sabie inimă
+sabie_neon | BACK | EPIC | 0 | ore 16 | arma rave_sword | Sabie neon
+sabie_muerte | BACK | EPIC | 0 | r:adventure/totem_of_undying | arma muerte_sword | Sabie Muerte
+sabie_trifoi | BACK | EPIC | 0 | realizari 24 | arma clover_sword | Sabie trifoi
+arc_aurora | BACK | EPIC | 0 | nivel 22 | arma aurora_bow | Arc Aurora
+arma_laser | BACK | EPIC | 0 | r:adventure/sniper_duel | arma raygun | Pistol laser
+back_glacial_sword | BACK | EPIC | 0 | nivel 24 | arma glacial_sword | Sabie de gheață
+back_glacial_bow | BACK | EPIC | 0 | realizari 23 | arma glacial_bow | Arc de gheață
+back_gothic_sword | BACK | EPIC | 0 | zile 12 | arma gothic_sword | Sabie gotică
+back_heart_bow | BACK | EPIC | 0 | ore 23 | arma heart_bow | Arc inimă
+back_jade_sword | BACK | EPIC | 0 | nivel 28 | arma jade_sword | Sabie de jad
+back_muerte_axe | BACK | EPIC | 0 | realizari 28 | arma muerte_axe | Topor Muerte
+back_nautical_crossbow_standby | BACK | EPIC | 0 | zile 16 | arma nautical_crossbow_standby | Arbaletă marină
+back_punk_axe | BACK | EPIC | 0 | ore 27 | arma punk_axe | Topor punk
+back_rose_gold_sword | BACK | EPIC | 0 | ore 12 | arma rose_gold_sword | Sabie aur roz
+back_shamrock_sword | BACK | EPIC | 0 | nivel 20 | arma shamrock_sword | Sabie irlandeză
+back_shadow_sword | BACK | EPIC | 0 | realizari 18 | arma shadow_sword | Sabie umbră
+back_spooky_sword | BACK | EPIC | 0 | zile 9 | arma spooky_sword | Sabie dovleac
+back_toxic_sword | BACK | EPIC | 0 | ore 17 | arma toxic_sword | Sabie toxică
+back_squirt_bow | BACK | EPIC | 0 | nivel 24 | arma squirt_bow | Pușcă cu apă
+back_space_drill | BACK | EPIC | 0 | realizari 23 | arma space_drill | Burghiu spațial
+back_pumpkin_shield | BACK | EPIC | 0 | zile 12 | scut pumpkin_shield_token | Scut dovleac
+back_glacial_shield | BACK | EPIC | 0 | ore 23 | scut glacial_shield_token | Scut de gheață
+back_tiki_shield | BACK | EPIC | 0 | nivel 28 | scut tiki_shield_token | Scut Tiki
+back_rose_gold_shield | BACK | EPIC | 0 | realizari 28 | scut rose_gold_shield_token | Scut aur roz
+aripi_dragon | BACK | LEGENDARY | 1 | r:end/kill_dragon | or3d dragon_wings | Aripi de dragon
+or_glacial_wings | BACK | LEGENDARY | 1 | nivel 43 | or3d glacial_wings | Aripi glaciare
+or_nymph_wings | BACK | LEGENDARY | 1 | realizari 44 | or3d nymph_wings | Aripi de nimfă
+or_cupid_wings | BACK | LEGENDARY | 1 | zile 28 | or3d cupid_wings | Aripile lui Cupidon
+or_clover_wings | BACK | LEGENDARY | 1 | ore 54 | or3d clover_wings | Aripi de trifoi
+or_scarab_wings | BACK | LEGENDARY | 1 | r:adventure/salvage_sherd | or3d scarab_wings | Aripi de scarabeu
+or_aurora_cloak | BACK | LEGENDARY | 1 | realizari 47 | or3d aurora_cloak | Mantia aurorei
+or_neptune_robe | BACK | LEGENDARY | 0 | zile 30 | or3d neptune_robe | Mantia lui Neptun
+or_lunar_dragon_cloak | BACK | LEGENDARY | 0 | ore 59 | or3d lunar_dragon_cloak | Mantie dragon
+or_lunar_firecracker_pack | BACK | LEGENDARY | 1 | nivel 49 | or3d lunar_firecracker_pack | Artificii
+or_nether_hunter_gear | BACK | LEGENDARY | 1 | r:nether/find_bastion | or3d nether_hunter_gear | Vânător din Nether
+or_robo_commander_arms | BACK | LEGENDARY | 1 | r:adventure/summon_iron_golem | or3d robo_commander_arms | Brațe robotice
+or_nitro_wings | BACK | LEGENDARY | 1 | ore 64 | or3d nitro_wings | Aripi nitro
+or_edm_aura | BACK | LEGENDARY | 1 | nivel 51 | or3d edm_aura | Egalizator
+or_rainbow_aura | BACK | LEGENDARY | 1 | realizari 52 | or3d rainbow_aura | Curcubeu
+sabie_lunara | BACK | LEGENDARY | 0 | ore 35 | arma lunar_sword | Sabie lunară
+scut_legendar | BACK | LEGENDARY | 0 | realizari 35 | scut legendary_shield | Scut legendar
+topor_spirit | BACK | LEGENDARY | 0 | r:nether/summon_wither | arma spirit_axe_4 | Topor spiritual
+arc_rasucit | BACK | LEGENDARY | 0 | r:end/elytra | arma twisted_bow | Arc răsucit
+sabie_legendara | BACK | LEGENDARY | 0 | nivel 45 | arma legendary_sword | Sabie legendară
+back_lunar_axe | BACK | LEGENDARY | 0 | realizari 34 | arma lunar_axe | Topor lunar
+back_lunar_bow | BACK | LEGENDARY | 0 | zile 20 | arma lunar_bow | Arc lunar
+back_legendary_axe | BACK | LEGENDARY | 0 | nivel 42 | arma legendary_axe | Topor legendar
+back_legendary_bow | BACK | LEGENDARY | 0 | realizari 42 | arma legendary_bow | Arc legendar
+back_lunar_shield | BACK | LEGENDARY | 0 | zile 25 | scut lunar_shield_token | Scut lunar
+back_atlantean_shield | BACK | LEGENDARY | 0 | ore 55 | scut atlantean_shield_token | Scut Atlantida
+back_energy_shield | BACK | LEGENDARY | 0 | nivel 50 | scut energy_shield_token | Scut energie
+or_spirit_dragons | BACK | LIMITED | 1 | nivel 75 | or3d spirit_dragons | Dragoni spirit
+or_ocean_spirit_fins | BACK | LIMITED | 1 | realizari 74 | or3d ocean_spirit_fins | Spiritul oceanului
+aripi_neon | BACK | LIMITED | 1 | zile 30 | model aripi_neon | Aripi neon
+back_muerte_shield | BACK | LIMITED | 0 | ore 80 | scut muerte_shield_token | Scut Muerte
+or_large_spoon | HAND | COMMON | 0 | zile 2 | or3d large_spoon | Lingură uriașă
+or_large_fork | HAND | COMMON | 0 | nivel 9 | or3d large_fork | Furculiță uriașă
+or_foam_finger | HAND | COMMON | 0 | realizari 5 | or3d foam_finger | Deget de suporter
+or_newspaper | HAND | COMMON | 0 | ore 3 | or3d newspaper | Ziar
+or_cane | HAND | COMMON | 0 | zile 2 | or3d cane | Baston
+or_suit_case | HAND | COMMON | 0 | nivel 10 | or3d suit_case | Valiză
+or_marshmallow_stick | HAND | COMMON | 1 | realizari 6 | or3d marshmallow_stick | Bezea pe băț
+or_plunger | HAND | COMMON | 1 | ore 3 | or3d plunger | Pompă de chiuvetă
+hand_popsicle | HAND | COMMON | 0 | realizari 3 | mana popsicle | Acadea
+hand_ice_cream | HAND | COMMON | 0 | ore 2 | mana ice_cream | Înghețată
+hand_corn | HAND | COMMON | 0 | nivel 7 | mana corn | Porumb
+hand_photo | HAND | COMMON | 0 | realizari 5 | mana photo | Fotografie
+hand_hibiscus | HAND | COMMON | 0 | zile 2 | mana hibiscus | Buchet
+or_playing_cards | HAND | RARE | 0 | realizari 14 | or3d playing_cards | Cărți de joc
+or_cotton_candy | HAND | RARE | 0 | zile 6 | or3d cotton_candy | Vată de zahăr
+or_ice_cream_cone | HAND | RARE | 1 | ore 11 | or3d ice_cream_cone | Cornet de înghețată
+or_explorers_torch | HAND | RARE | 1 | r:story/root | or3d explorers_torch | Torță
+or_firefly_lantern | HAND | RARE | 1 | realizari 15 | or3d firefly_lantern | Felinar cu licurici
+or_honey_wand | HAND | RARE | 1 | zile 6 | or3d honey_wand | Lingură de miere
+or_candy_cane_staff | HAND | RARE | 0 | ore 11 | or3d candy_cane_staff | Acadea de Crăciun
+or_festive_candle | HAND | RARE | 1 | nivel 17 | or3d festive_candle | Lumânare festivă
+or_jingle_bell | HAND | RARE | 0 | realizari 15 | or3d jingle_bell | Clopoțel
+or_easter_basket | HAND | RARE | 0 | zile 6 | or3d easter_basket | Coș de Paște
+or_flower_umbrella | HAND | RARE | 0 | ore 12 | or3d flower_umbrella | Umbrelă floare
+or_candy_bucket | HAND | RARE | 0 | nivel 18 | or3d candy_bucket | Găleată cu bomboane
+or_stein_glass | HAND | RARE | 1 | realizari 16 | or3d stein_glass | Halbă
+or_carrot_cane | HAND | RARE | 0 | zile 7 | or3d carrot_cane | Baston morcov
+or_flower_basket | HAND | RARE | 0 | ore 12 | or3d flower_basket | Coș cu flori
+or_bouquet | HAND | RARE | 0 | nivel 18 | or3d bouquet | Buchet de trandafiri
+or_watering_can | HAND | RARE | 0 | realizari 16 | or3d watering_can | Stropitoare
+or_pickaxe | HAND | RARE | 0 | r:story/upgrade_tools | or3d pickaxe | Târnăcop de miner
+or_hobby_horse | HAND | RARE | 0 | ore 12 | or3d hobby_horse | Căluț de lemn
+or_witch_broom | HAND | RARE | 0 | nivel 19 | or3d witch_broom | Mătură de vrăjitoare
+or_sparkler | HAND | RARE | 1 | realizari 17 | or3d sparkler | Artificiu de mână
+or_glowstick | HAND | RARE | 1 | zile 7 | or3d glowstick | Băț luminos
+trompeta | HAND | RARE | 1 | ore 5 | model trompeta | Trompetă
+hand_paper_lantern | HAND | RARE | 0 | zile 3 | mana paper_lantern | Lampion
+hand_turkey_cooked | HAND | RARE | 0 | ore 6 | mana turkey_cooked | Friptură
+hand_tuning_fork | HAND | RARE | 0 | nivel 13 | mana tuning_fork | Diapazon
+hand_dynamite | HAND | RARE | 0 | realizari 11 | mana dynamite | Dinamită
+hand_crab_bucket | HAND | RARE | 0 | zile 5 | mana crab_bucket | Crab în găleată
+hand_kohaku_koi_bucket | HAND | RARE | 0 | ore 8 | mana kohaku_koi_bucket | Koi în găleată
+saxofon | HAND | EPIC | 0 | nivel 22 | or3d saxophone | Saxofon
+or_guitar_acoustic | HAND | EPIC | 0 | zile 16 | or3d guitar_acoustic | Chitară acustică
+or_guitar_eletric | HAND | EPIC | 0 | ore 32 | or3d guitar_eletric | Chitară electrică
+or_accordion_keys | HAND | EPIC | 0 | nivel 29 | or3d accordion_keys | Acordeon
+or_medieval_lute | HAND | EPIC | 0 | realizari 29 | or3d medieval_lute | Lăută
+or_spell_book | HAND | EPIC | 1 | r:story/enchant_item | or3d spell_book | Carte de vrăji
+or_ornate_fan | HAND | EPIC | 0 | ore 33 | or3d ornate_fan | Evantai
+or_ornate_parasol | HAND | EPIC | 0 | nivel 30 | or3d ornate_parasol | Umbrelă japoneză
+or_lotus_lantern | HAND | EPIC | 0 | realizari 30 | or3d lotus_lantern | Felinar lotus
+or_gothic_lantern | HAND | EPIC | 1 | zile 17 | or3d gothic_lantern | Felinar gotic
+or_bone_staff | HAND | EPIC | 0 | ore 34 | or3d bone_staff | Toiag de os
+or_knight_lance | HAND | EPIC | 0 | nivel 31 | or3d knight_lance | Lance de cavaler
+or_energy_sword | HAND | EPIC | 1 | realizari 30 | or3d energy_sword | Sabie de energie
+or_rose_staff | HAND | EPIC | 0 | zile 17 | or3d rose_staff | Toiag de trandafir
+or_wizard_staff | HAND | EPIC | 1 | ore 35 | or3d wizard_staff | Toiag de vrăjitor
+hand_ice_wand | HAND | EPIC | 0 | ore 23 | mana ice_wand | Baghetă de gheață
+hand_bottled_firefly | HAND | EPIC | 0 | nivel 28 | mana bottled_firefly | Licurici
+hand_crate_key_halloween | HAND | EPIC | 0 | realizari 28 | mana crate_key_halloween | Cheie dovleac
+hand_tome_of_renewal | HAND | EPIC | 0 | zile 16 | mana tome_of_renewal | Carte verde
+hand_necromancy_staff_charge | HAND | EPIC | 0 | ore 27 | mana necromancy_staff_charge | Toiag necromant
+or_frost_mage_staff | HAND | LEGENDARY | 0 | zile 34 | or3d frost_mage_staff | Toiag de gheață
+or_neptunes_trident | HAND | LEGENDARY | 1 | r:adventure/throw_trident | or3d neptunes_trident | Tridentul lui Neptun
+or_jade_staff | HAND | LEGENDARY | 1 | nivel 54 | or3d jade_staff | Toiag dragon
+or_soul_scythe_med | HAND | LEGENDARY | 0 | r:nether/uneasy_alliance | or3d soul_scythe_med | Coasa sufletelor
+hand_mistral_staff | HAND | LEGENDARY | 0 | zile 20 | mana mistral_staff | Toiag Mistral
+hand_crate_key_legendary | HAND | LEGENDARY | 0 | ore 42 | mana crate_key_legendary | Cheie legendară
+hand_phoenix_feather | HAND | LEGENDARY | 0 | nivel 42 | mana phoenix_feather | Pană de phoenix
+or_nether_hunter_chainsword_inferno | HAND | LIMITED | 1 | ore 138 | or3d nether_hunter_chainsword_inferno | Sabie infernală
+hand_echo_fork | HAND | LIMITED | 0 | nivel 70 | mana echo_fork | Furcă de ecou
+balon_simplu | BALLOON | COMMON | 1 | gratuit | or3d rubber_balloon | Balon
+balon_papagal | BALLOON | COMMON | 1 | nivel 6 | or3d parrot_balloon | Papagal
+balon_catel | BALLOON | COMMON | 1 | r:husbandry/tame_an_animal | or3d dog_balloon | Cățeluș
+aerostat_rosu | BALLOON | COMMON | 1 | realizari 5 | or3d hot_air_balloon | Aerostat roșu
+or_basic_kite | BALLOON | COMMON | 1 | zile 3 | or3d basic_kite | Zmeu
+balon_inima | BALLOON | COMMON | 1 | gratuit | balon heart_macaroon | Inimă
+balon_acadea | BALLOON | COMMON | 1 | ore 2 | balon popsicle | Acadea
+balon_mango | BALLOON | COMMON | 1 | nivel 5 | balon mango | Mango
+balloon_coconut | BALLOON | COMMON | 1 | zile 2 | balon coconut | Cocos
+balloon_candy_corn | BALLOON | COMMON | 1 | ore 3 | balon candy_corn | Porumb dulce
+balloon_chilli | BALLOON | COMMON | 1 | nivel 8 | balon chilli | Ardei iute
+balloon_chocolate_strawberry | BALLOON | COMMON | 1 | ore 1 | balon chocolate_strawberry | Căpșună
+balon_meduza | BALLOON | RARE | 1 | nivel 15 | or3d jellyfish_balloon | Meduză
+balon_artar | BALLOON | RARE | 1 | zile 6 | or3d maple_leaf_balloon | Frunze de arțar
+balon_gogoasa | BALLOON | RARE | 1 | ore 6 | or3d donut_balloon | Gogoașă
+balon_pestisor | BALLOON | RARE | 1 | r:husbandry/fishy_business | or3d fish_balloon | Peștișor
+balon_inimioara | BALLOON | RARE | 1 | realizari 9 | or3d heart_balloon | Inimioară
+or_shamrock_balloon | BALLOON | RARE | 1 | ore 13 | or3d shamrock_balloon | Trifoi norocos
+or_flower_pedal_balloon | BALLOON | RARE | 1 | nivel 19 | or3d flower_pedal_balloon | Floare
+or_beelloon | BALLOON | RARE | 1 | realizari 17 | or3d beelloon | Albinuță
+or_caterpillar_balloon | BALLOON | RARE | 1 | zile 7 | or3d caterpillar_balloon | Omidă
+or_snake_balloon | BALLOON | RARE | 1 | ore 13 | or3d snake_balloon | Șarpe
+or_manta_ray_balloon | BALLOON | RARE | 1 | nivel 20 | or3d manta_ray_balloon | Pisică de mare
+balon_ananas | BALLOON | RARE | 1 | realizari 7 | balon pineapple | Ananas
+balon_cadou | BALLOON | RARE | 1 | zile 4 | balon gift | Cadou
+balon_scoica | BALLOON | RARE | 1 | r:husbandry/fishy_business | balon sea_shell | Scoică
+balon_pui | BALLOON | RARE | 1 | ore 8 | balon marshmallow_chick | Puișor
+balon_brad | BALLOON | RARE | 1 | nivel 16 | balon sugar_cookie | Brad
+aerostat_galben | BALLOON | RARE | 1 | ore 6 | model aerostat_galben | Aerostat galben
+aerostat_albastru | BALLOON | RARE | 1 | nivel 13 | model aerostat_albastru | Aerostat albastru
+balloon_clover_cookie | BALLOON | RARE | 1 | realizari 11 | balon clover_cookie | Biscuit trifoi
+balloon_pumpkin_candy | BALLOON | RARE | 1 | zile 5 | balon pumpkin_candy | Bomboană dovleac
+balloon_sushi_roll | BALLOON | RARE | 1 | ore 8 | balon sushi_roll | Sushi
+balloon_easter_egg | BALLOON | RARE | 1 | nivel 16 | balon easter_egg | Ou de Paște
+balloon_mischievous_gift | BALLOON | RARE | 1 | realizari 14 | balon mischievous_gift | Cadou poznaș
+balloon_red_envelope | BALLOON | RARE | 1 | zile 7 | balon red_envelope | Plic roșu
+balloon_pig | BALLOON | RARE | 1 | zile 3 | balon pig | Porc
+balloon_cow | BALLOON | RARE | 1 | ore 6 | balon cow | Vacă
+balloon_pufferfish | BALLOON | RARE | 1 | nivel 13 | balon pufferfish | Pește balon
+balloon_chicken | BALLOON | RARE | 1 | realizari 11 | balon chicken | Găină
+balon_disco | BALLOON | EPIC | 1 | ore 24 | or3d disco_balloon | Glob disco
+balon_robotel | BALLOON | EPIC | 1 | r:adventure/spyglass_at_parrot | or3d orbit_balloon | Roboțel
+balon_curcan | BALLOON | EPIC | 1 | nivel 26 | or3d turkey_balloon | Curcan
+balon_pinguin | BALLOON | EPIC | 1 | zile 11 | or3d penguin_balloon | Pinguin
+balon_iepuras | BALLOON | EPIC | 1 | ore 15 | or3d bunny_balloon | Iepuraș
+balon_liliac | BALLOON | EPIC | 1 | realizari 22 | or3d bat_balloon | Liliac
+or_badger_balloon | BALLOON | EPIC | 1 | nivel 31 | or3d badger_balloon | Bursuc
+or_potion_balloon | BALLOON | EPIC | 1 | realizari 31 | or3d potion_balloon | Sticlă fermecată
+or_garland_balloon | BALLOON | EPIC | 1 | zile 18 | or3d garland_balloon | Ghirlandă
+or_blizzard_balloon | BALLOON | EPIC | 1 | ore 36 | or3d blizzard_balloon | Fulg de nea
+or_ghost_balloon | BALLOON | EPIC | 1 | nivel 32 | or3d ghost_balloon | Stafie
+or_eye_ball_balloon | BALLOON | EPIC | 1 | realizari 31 | or3d eye_ball_balloon | Ochi
+or_crow_balloon | BALLOON | EPIC | 1 | zile 18 | or3d crow_balloon | Corb
+or_blossom_balloon | BALLOON | EPIC | 1 | ore 37 | or3d blossom_balloon | Floare de cireș
+or_fish_lantern_balloon | BALLOON | EPIC | 1 | nivel 32 | or3d fish_lantern_balloon | Lampion pește
+or_lantern_streamer_balloon | BALLOON | EPIC | 1 | realizari 32 | or3d lantern_streamer_balloon | Lampioane
+or_lunar_rabbit_balloon | BALLOON | EPIC | 1 | zile 19 | or3d lunar_rabbit_balloon | Iepure lunar
+or_moth_balloon | BALLOON | EPIC | 1 | ore 38 | or3d moth_balloon | Molie
+or_swan_balloon_goose | BALLOON | EPIC | 1 | nivel 33 | or3d swan_balloon_goose | Lebădă
+or_rascal_balloon | BALLOON | EPIC | 1 | realizari 33 | or3d rascal_balloon | Ștrengar
+or_sniffer_balloon | BALLOON | EPIC | 1 | r:husbandry/obtain_sniffer_egg | or3d sniffer_balloon | Sniffer umflat
+or_tuff_golem_balloon | BALLOON | EPIC | 1 | ore 39 | or3d tuff_golem_balloon | Golem umflat
+or_fly_balloon | BALLOON | EPIC | 1 | nivel 33 | or3d fly_balloon | Muscă
+or_fairy_balloon | BALLOON | EPIC | 1 | realizari 33 | or3d fairy_balloon | Zână
+balon_lampion | BALLOON | EPIC | 1 | r:adventure/trade | balon paper_lantern | Lampion
+balon_ou | BALLOON | EPIC | 1 | realizari 22 | balon gold_easter_egg | Ou auriu
+aerostat_verde | BALLOON | EPIC | 1 | zile 16 | model aerostat_verde | Aerostat verde
+balloon_lucky_horse_shoe | BALLOON | EPIC | 1 | ore 12 | balon lucky_horse_shoe | Potcoavă
+balloon_sniffer_egg | BALLOON | EPIC | 1 | nivel 20 | balon sniffer_egg | Ou de Sniffer
+balloon_bewitched_potion | BALLOON | EPIC | 1 | realizari 18 | balon bewitched_potion | Poțiune
+balloon_moobloom | BALLOON | EPIC | 1 | realizari 23 | balon moobloom | Moobloom
+balloon_sea_turtle | BALLOON | EPIC | 1 | zile 12 | balon sea_turtle | Țestoasă
+balloon_enderman | BALLOON | EPIC | 1 | ore 23 | balon enderman | Enderman
+balon_phoenix | BALLOON | LEGENDARY | 1 | realizari 38 | or3d phoenix_balloon | Pasărea Phoenix
+balon_dragon | BALLOON | LEGENDARY | 1 | r:end/dragon_egg | or3d dragon_balloon | Dragon
+balon_ozn | BALLOON | LEGENDARY | 1 | zile 22 | or3d ufo_balloon | OZN
+or_sleigh_balloon | BALLOON | LEGENDARY | 1 | zile 36 | or3d sleigh_balloon | Sania lui Moș Crăciun
+or_lunar_snake_balloon | BALLOON | LEGENDARY | 1 | ore 73 | or3d lunar_snake_balloon | Șarpe lunar
+or_nymph_balloon | BALLOON | LEGENDARY | 1 | nivel 57 | or3d nymph_balloon | Nimfă
+or_alebrije_balloon | BALLOON | LEGENDARY | 1 | realizari 57 | or3d alebrije_balloon | Alebrije
+or_ghost_ship | BALLOON | LEGENDARY | 1 | zile 38 | or3d ghost_ship | Corabia fantomă
+balon_banana | BALLOON | LEGENDARY | 1 | ore 30 | balon banana_gold | Banană aurie
+balon_mar | BALLOON | LEGENDARY | 1 | nivel 40 | balon glistering_apple | Măr strălucitor
+balloon_totem_of_keeping | BALLOON | LEGENDARY | 1 | realizari 50 | balon totem_of_keeping | Totem
+balloon_enchanted_book_6 | BALLOON | LEGENDARY | 1 | ore 32 | balon enchanted_book_6 | Carte magică
+or_wither | BALLOON | LIMITED | 1 | r:nether/summon_wither | or3d wither | Wither furios
+aerostat_curcubeu | BALLOON | LIMITED | 1 | zile 40 | model aerostat_curcubeu | Aerostat curcubeu
+aura_frunze | AURA | COMMON | 1 | ore 1 | orbita leaves leaves_dead | Frunze
+aura_clover | AURA | COMMON | 1 | nivel 5 | orbita clover | Trifoi
+aura_bomboane | AURA | RARE | 1 | realizari 6 | orbita jelly_beans | Bomboane
+aura_gheata | AURA | RARE | 1 | ore 7 | orbita frost_shard | Gheață
+aura_inimi | AURA | RARE | 1 | zile 6 | orbita chocolate_heart | Inimi
+aura_nuferi | AURA | RARE | 1 | nivel 13 | orbita lotus_lily_pink lotus_lily_purple lotus_lily_white | Nuferi
+aura_aubrieta_blue | AURA | RARE | 1 | ore 9 | orbita aubrieta_blue aubrieta_pink aubrieta_red aubrieta_white | Flori
+aura_candy_corn | AURA | RARE | 1 | ore 4 | orbita candy_corn pumpkin_candy | Halloween
+aura_chilli | AURA | RARE | 1 | nivel 10 | orbita chilli chilli_gold | Iute
+aura_apple_seeds | AURA | RARE | 1 | realizari 8 | orbita apple_seeds corn_seeds banana_seeds | Semințe
+aura_fluturi | AURA | EPIC | 1 | realizari 16 | orbita butterfly | Fluturi
+aura_foc | AURA | EPIC | 1 | r:nether/find_fortress | model foc | Cerc de foc
+aura_cristale | AURA | EPIC | 1 | nivel 28 | orbita blue_crystal_shard purple_crystal_shard red_crystal_shard orange_crystal_shard yellow_crystal_shard green_crystal_shard | Cristale
+aura_monede | AURA | EPIC | 1 | ore 22 | orbita cosmo_coin | Monede
+aura_enchanted_book_1 | AURA | EPIC | 1 | zile 9 | orbita enchanted_book_1 enchanted_book_3 enchanted_book_5 | Cărți magice
+aura_crate_key_common | AURA | EPIC | 1 | ore 17 | orbita crate_key_common crate_key_rare crate_key_legendary | Chei
+aura_bewitched_potion | AURA | EPIC | 1 | nivel 24 | orbita bewitched_potion bottled_firefly bottled_experience | Poțiuni
+aura_esoteric_bones | AURA | EPIC | 1 | realizari 23 | orbita esoteric_bones fang_charm | Oase
+aura_dynamite | AURA | EPIC | 1 | zile 12 | orbita dynamite dynamite_blight dynamite_bouncy dynamite_sticky | Dinamită
+aura_rune | AURA | LEGENDARY | 1 | r:nether/create_beacon | orbita rune_power rune_protection | Rune
+aura_nestemate | AURA | LEGENDARY | 1 | ore 50 | orbita lost_jewels | Nestemate
+aura_searing_spores | AURA | LEGENDARY | 1 | nivel 35 | orbita searing_spores | Spori fierbinți
+aura_noxious_spores | AURA | LEGENDARY | 1 | realizari 34 | orbita noxious_spores | Spori otrăvitori
+aura_toxica | AURA | LIMITED | 1 | zile 45 | orbita toxic_relic | Toxic
+aura_spirit_relic | AURA | LIMITED | 1 | realizari 65 | orbita spirit_relic shadow_relic toxic_relic | Relicve
+pisica | PET | COMMON | 1 | gratuit | cub cat | Pisică
+broasca | PET | COMMON | 1 | ore 2 | cub frog | Broască
+melc | PET | COMMON | 1 | realizari 2 | cub snail | Melc
+slime | PET | COMMON | 1 | nivel 6 | cub slime | Slime
+pet_pig | PET | COMMON | 1 | realizari 3 | cub pig | Porc
+pet_chicken | PET | COMMON | 1 | ore 2 | cub chicken | Găină
+pet_cow | PET | COMMON | 1 | nivel 7 | cub cow | Vacă
+pet_sheep | PET | COMMON | 1 | realizari 5 | cub sheep | Oaie
+albina | PET | RARE | 1 | r:husbandry/safely_harvest_honey | cub bee | Albină
+vulpe | PET | RARE | 1 | ore 9 | cub fox | Vulpe
+pinguin | PET | RARE | 1 | zile 8 | cub penguin | Pinguin
+panda | PET | RARE | 1 | nivel 17 | cub panda | Panda
+axolotl | PET | RARE | 1 | r:husbandry/axolotl_in_a_bucket | cub axolotl | Axolotl
+koi | PET | RARE | 1 | r:husbandry/tactical_fishing | cub koi | Koi
+pet_rabbit | PET | RARE | 1 | realizari 11 | cub rabbit | Iepure
+pet_rat | PET | RARE | 1 | zile 5 | cub rat | Șobolan
+pet_ocelot | PET | RARE | 1 | ore 8 | cub ocelot | Ocelot
+pet_wolf | PET | RARE | 1 | nivel 16 | cub wolf | Lup
+pet_crab | PET | RARE | 1 | realizari 14 | cub crab | Crab
+pet_turkey | PET | RARE | 1 | zile 7 | cub turkey | Curcan
+pet_goat | PET | RARE | 1 | ore 9 | cub goat | Capră
+pet_salmon | PET | RARE | 1 | ore 4 | cub salmon | Somon
+pet_squid | PET | RARE | 1 | nivel 10 | cub squid | Calmar
+pet_llama | PET | RARE | 1 | realizari 8 | cub llama | Lamă
+or_sproutling | PET | EPIC | 1 | zile 19 | or3d sproutling | Vlăstar
+or_sporeling | PET | EPIC | 1 | ore 40 | or3d sporeling | Ciupercuță
+papagal | PET | EPIC | 1 | realizari 15 | cub parrot | Papagal
+fluture | PET | EPIC | 1 | ore 14 | fluture butterfly | Fluture
+libelula | PET | EPIC | 1 | nivel 24 | fluture dragonfly | Libelulă
+ghast | PET | EPIC | 1 | r:nether/return_to_sender | cub ghast | Ghast
+allay | PET | EPIC | 1 | realizari 28 | cub allay | Allay
+pet_polar_bear | PET | EPIC | 1 | realizari 28 | cub polar_bear | Urs polar
+pet_sea_turtle | PET | EPIC | 1 | zile 16 | cub sea_turtle | Țestoasă
+pet_dolphin | PET | EPIC | 1 | ore 27 | cub dolphin | Delfin
+pet_tropical_fish | PET | EPIC | 1 | ore 12 | cub tropical_fish | Pește tropical
+pet_pufferfish | PET | EPIC | 1 | nivel 20 | cub pufferfish | Pește balon
+pet_glow_squid | PET | EPIC | 1 | realizari 18 | cub glow_squid | Calmar luminos
+pet_moobloom | PET | EPIC | 1 | zile 9 | cub moobloom | Moobloom
+pet_camel | PET | EPIC | 1 | ore 17 | cub camel | Cămilă
+pet_silverfish | PET | EPIC | 1 | nivel 24 | cub silverfish | Pește de argint
+or_bloomling | PET | LEGENDARY | 1 | ore 78 | or3d bloomling | Florică
+or_orbit_balloon_pet | PET | LEGENDARY | 1 | nivel 60 | or3d orbit_balloon_pet | Orbit
+fantoma | PET | LEGENDARY | 1 | ore 40 | cub phantom | Fantomă
+spirit_dovleac | PET | LEGENDARY | 1 | nivel 35 | cub pumpkin_spirit_elder | Spirit dovleac
+pet_sniffer | PET | LEGENDARY | 1 | realizari 50 | cub sniffer | Sniffer
+pet_copper_golem | PET | LEGENDARY | 1 | ore 32 | cub copper_golem | Golem de cupru
+pet_vex | PET | LEGENDARY | 1 | nivel 35 | cub vex | Vex
+pet_enderman | PET | LEGENDARY | 1 | realizari 34 | cub enderman | Enderman
+pet_grim | PET | LEGENDARY | 1 | zile 20 | cub grim | Grim
+warden | PET | LIMITED | 1 | r:adventure/kill_mob_near_sculk_catalyst | cub warden | Warden
+pet_wither | PET | LIMITED | 1 | ore 80 | cub wither | Wither

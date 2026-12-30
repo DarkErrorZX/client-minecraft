@@ -90,6 +90,48 @@ public final class BillingClient {
         });
     }
 
+    /** Ce poarta jucatorii dati: UUID -> loc -> cosmetic. Nu cere cont legat. */
+    public java.util.Map<java.util.UUID, java.util.Map<String, String>> cosmetics(java.util.Collection<java.util.UUID> players) throws IOException, InterruptedException {
+        String ids = String.join(",", players.stream().map(u -> u.toString().replace("-", "")).toList());
+        return read(call(true, "cosget", "u", ids), o -> {
+            java.util.Map<java.util.UUID, java.util.Map<String, String>> out = new java.util.HashMap<>();
+            for (java.util.UUID u : players) {
+                JsonElement e = o.get(u.toString().replace("-", ""));
+                if (e == null) continue;
+                java.util.Map<String, String> worn = new java.util.HashMap<>();
+                for (var x : e.getAsJsonObject().entrySet()) if (worn.size() < 16) worn.put(x.getKey(), x.getValue().getAsString());
+                out.put(u, worn);
+            }
+            return out;
+        });
+    }
+
+    /**
+     * Textul cu care jocul se anunta la Mojang inainte de cosmeticsPublish. Contine adresa site-ului si un numar ales de noi:
+     * un site rau nu il poate folosi ca sa intre pe un server Minecraft in locul jucatorului.
+     */
+    public String proof(String nonce) {
+        try {
+            byte[] h = java.security.MessageDigest.getInstance("SHA-1").digest(("mayacraft-cosmetice|" + base.getHost().toLowerCase(java.util.Locale.ROOT).replaceFirst("^www\\.", "") + "|" + nonce).getBytes(StandardCharsets.UTF_8));
+            return java.util.HexFormat.of().formatHex(h);
+        } catch (java.security.NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    /** Dupa anuntul la Mojang: salveaza ce poarta jucatorul si da cheia pentru schimbarile urmatoare. */
+    public String cosmeticsPublish(String name, String nonce, java.util.Map<String, String> worn) throws IOException, InterruptedException {
+        return read(call(true, "cosnew", "name", name, "nonce", nonce, "items", new com.google.gson.Gson().toJson(worn)), o -> {
+            String key = o.get("key").getAsString();
+            if (!key.matches("[a-f0-9]{64}")) throw new IllegalStateException();
+            return key;
+        });
+    }
+
+    public void cosmeticsUpdate(java.util.UUID player, String key, java.util.Map<String, String> worn) throws IOException, InterruptedException {
+        call(true, "cosset", "u", player.toString().replace("-", ""), "key", key, "items", new com.google.gson.Gson().toJson(worn));
+    }
+
     public void logout() throws IOException, InterruptedException {
         call(true, "logout");
     }
