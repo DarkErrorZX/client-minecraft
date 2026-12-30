@@ -56,6 +56,8 @@ Se pune pe o pagină publică de pe site, iar adresa ei în Partner Center. Cite
 >
 > **Descărcări.** Fișierele vin de la Mojang, Fabric, Modrinth și GitHub. Ca la orice descărcare, aceste servicii văd adresa ta IP.
 >
+> **Discord.** Dacă aplicația Discord este deschisă, jocul îi spune, pe calculatorul tău, că joci MayaCraft, unde și în ce mod, iar Discord arată asta pe profilul tău. Adresa altor servere nu se trimite. Se oprește din modulul Discord al clientului.
+>
 > **Ce nu facem.** Launcherul nu are reclame și nu trimite statistici de folosire.
 >
 > **Ștergere.** Deconectează-te din launcher ca să ștergi datele contului de pe calculator. Poți șterge și folderul „MayaCraft Launcher” din folderul tău de utilizator, dar acolo sunt și lumile tale. Accesul se poate retrage din contul Microsoft și din contul MayaCraft.

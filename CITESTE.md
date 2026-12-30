@@ -7,7 +7,7 @@ Client pentru Minecraft Java 26.4.1 (Fabric). **Nu este un produs oficial Minecr
 Cel mai simplu pe Windows: [MayaCraft Launcher](launcher/CITESTE.md). Sau, cu alt launcher:
 
 1. Instalează [Modrinth App](https://modrinth.com/app) sau [Prism Launcher](https://prismlauncher.org) și intră cu contul tău Microsoft.
-2. Importă `MayaCraft-Client-2.8.0.mrpack` (în Modrinth App: **+ → Upload a modpack**; în Prism: **Add Instance → Import**).
+2. Importă `MayaCraft-Client-2.9.0.mrpack` (în Modrinth App: **+ → Upload a modpack**; în Prism: **Add Instance → Import**).
 3. Pornește instanța. Launcherul descarcă singur Fabric și modurile de optimizare.
 
 Minecraft 26.4.1 cere Java 25; launcherul o descarcă de obicei singur. Varianta pentru Minecraft 1.21.11 a rămas în [commitul 1.2.0](https://github.com/DarkErrorZX/client-minecraft/tree/d6bac7e).
@@ -57,7 +57,7 @@ Butonul **Cosmetice** din meniul principal sau din Module. 580 de cosmetice pe 7
 
 - **Se deblochează jucând**: ore, nivel, realizări, zile diferite sau o realizare anume. Timpul stat pe loc mai mult de 3 minute nu se pune. O zi se pune după 10 minute de joc. Nivelul și realizările nu se numără în creative.
 - Progresul stă în `config/mayacraft-cosmetice.json` și se numără pe calculatorul jucătorului, deci cineva priceput îl poate păcăli. Nu lega premii de el.
-- **Se văd: da**: și ceilalți jucători cu MayaCraft le văd. Cere modulul **MayaClient 1.2.1** pe site și un cont Minecraft cumpărat; jocul îi dovedește lui Mojang cine ești, ca nimeni să nu schimbe cosmeticele altuia.
+- **Se văd: da**: și ceilalți jucători cu MayaCraft le văd. Cere modulul **MayaClient 1.2.1** sau mai nou pe site și un cont Minecraft cumpărat; jocul îi dovedește lui Mojang cine ești, ca nimeni să nu schimbe cosmeticele altuia.
 - **Cine le vede**: toți cei cu MayaCraft, fără cont de host legat, pe orice server, chiar și cu `online-mode=false`. Schimbările ajung la ceilalți în cel mult un minut.
 - Dacă site-ul blochează VPN-urile, cine joacă prin VPN nu primește cosmeticele celorlalți.
 - Lista este în `src/main/resources/assets/mayacraft/cosmetice/catalog.txt`. Modelele 3D și desenele de 16x16 sunt din Origin Realms, folosite cu acordul lor; pelerinele și câteva piese animate sunt făcute pentru MayaCraft, cu `tools/make_cosmetics.py`.
@@ -76,6 +76,8 @@ Tasta **H** în joc (se schimbă din Controale) sau butonul **Gesturi** din Cosm
 Butonul **MayaBill** din meniul principal sau smaraldul din bara Biroului. Cere modulul **MayaClient** instalat pe site (se livrează separat).
 
 - **Conectează**: jocul arată un cod, tu îl confirmi pe site. Parola nu se scrie în joc. Cheia primită stă doar pe calculatorul tău, în `config/mayacraft-mayabill-SECRET.json`, la fel ca cea a panelului.
+- **Folosește cheia**: fără browser. Pe site, la **Client Minecraft → Cheie API**, faci o cheie (doar citire sau acces complet) și o lipești în joc. Cere modulul 1.3.
+- După legare, serverele de Minecraft din cont apar singure în Multiplayer, și fără cheia panelului, și se pornesc sau opresc din listă.
 - **Serverele mele**: scadența, prețul, reînnoirea și adresa. **Facturi**: plătești din creditul contului; cu cardul plătești numai pe site.
 - **Magazin**: planurile și prețurile. Comanda se deschide pe site.
 - **Adresa**: alt IP:port liber sau alt nume. Clientul întreabă înainte și propune repornirea serverului.
@@ -99,13 +101,14 @@ Pachetul include **ViaFabricPlus**: clientul află singur versiunea serverului. 
 
 ## Discord
 
-Profilul arată că joci și are două butoane: **Intră pe server** și **Cumpără host**. Se pornește o singură dată, de cine construiește clientul:
+Profilul arată că joci MayaCraft, unde (meniu, singur, pe mayacraft.biz, pe serverul propriu, în multiplayer) și ce: modul de joc, lumea (normală, Nether, End), jucătorii online pe mayacraft.biz sau că îți administrezi serverele. Are și două butoane: **Intră pe server** și **Cumpără host**. Se pornește o singură dată, de proprietarul site-ului:
 
 1. Fă o aplicație pe [Discord Developer Portal](https://discord.com/developers/applications), cu numele care să apară la „Playing”.
-2. La **Rich Presence → Art Assets** urcă `docs/discord-logo.png` cu numele `logo`.
-3. În `gradle.properties` scrie **Application ID** la `discord_app_id=` și linkurile la `discord_server_url=` și `discord_host_url=`, apoi construiește iar.
+2. Copiază **Application ID** (nu este secret) în Admin → Addon-uri → **MayaClient** (1.3). Clientul îl ia de pe site, deci nu trebuie construit iar. Tot acolo se pot schimba linkurile butoanelor.
 
-Discord acceptă pe butoane doar linkuri web, nu adrese de Minecraft. Butoanele le văd ceilalți, nu tu pe propriul profil. Adresa altor servere nu se trimite. Fiecare jucător poate opri funcția din modulul **Discord**.
+Fără modul, același ID se poate pune la `discord_app_id=` în `gradle.properties`, înainte de construire; dacă este pus, are prioritate.
+
+Discord acceptă pe butoane doar linkuri web, nu adrese de Minecraft. Butoanele le văd ceilalți, nu tu pe propriul profil. Adresa altor servere și numele lumilor făcute de ele nu se trimit, iar în modul Streamer nu se spune nici că ești pe serverul tău. Fiecare jucător poate opri funcția din modulul **Discord**.
 
 ## Interfața
 
@@ -122,7 +125,7 @@ Ai nevoie de JDK 25.
 Jarul apare în `build/libs`. Pachetul `.mrpack` se face apoi cu:
 
 ```bash
-mkdir -p dist && python3 tools/pack.py tools/moduri.json build/libs/mayacraft-client-2.8.0.jar dist/MayaCraft-Client-2.8.0.mrpack
+mkdir -p dist && python3 tools/pack.py tools/moduri.json build/libs/mayacraft-client-2.9.0.jar dist/MayaCraft-Client-2.9.0.mrpack
 ```
 Testul care pornește jocul și încearcă toate ecranele:
 

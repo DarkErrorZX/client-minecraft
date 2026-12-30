@@ -22,6 +22,12 @@ class BillingTest {
             assertTrue(c.renew(1).credit());
             assertTrue(c.pay(7).paid());
             assertEquals(0, c.invoices().size());
+            assertEquals("offline", c.status(1).state());
+            assertEquals(-1, c.status(1).online());
+            c.power(1, "start");
+            assertEquals("POST power id=1&signal=start", m.requests.getLast());
+            assertEquals(3, c.status(1).online());
+            assertEquals(new BillingClient.Info("123456789012345678", "https://mayacraft.biz/intra", ""), guest.info());
             var p = c.shop().get(1);
             assertEquals(m.url() + "/store/configure/2?cycle=annually", p.page(p.cycles().get(1)).toString());
             assertEquals("91.99.10.5:25565", c.move(1, 60).address());

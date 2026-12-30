@@ -12,10 +12,11 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 /** Site MayaBill fals, cu raspunsuri de forma celor date de modulul MayaClient. Doar pentru teste. */
 public final class MockBilling implements AutoCloseable {
-    public static final String TOKEN = "mck_0123456789abcdef0123456789abcdef";
+    public static final String TOKEN = "mck_" + "0123456789abcdef".repeat(4);
     public final List<String> requests = new CopyOnWriteArrayList<>();
     public volatile String state = "pending";
     public volatile boolean linked = true;
+    public volatile String live = "offline";
     /** Raspuns brut in locul celui obisnuit, ca o pagina de eroare. */
     public volatile String broken;
     private volatile boolean paid;
@@ -32,7 +33,7 @@ public final class MockBilling implements AutoCloseable {
             requests.add(x.getRequestMethod() + " " + action + " " + body);
             Map<String, String> f = new HashMap<>();
             for (String s : body.split("&")) if (s.indexOf('=') > 0) f.put(s.substring(0, s.indexOf('=')), URLDecoder.decode(s.substring(s.indexOf('=') + 1), StandardCharsets.UTF_8));
-            boolean open = action.equals("start") || action.equals("poll") || action.startsWith("cos");
+            boolean open = action.equals("start") || action.equals("poll") || action.startsWith("cos") || action.equals("info");
             boolean ok = open || linked && TOKEN.equals(x.getRequestHeaders().getFirst("X-Maya-Token"));
             String out = broken != null ? broken : ok ? "{\"ok\":true,\"data\":" + data(action, f) + "}" : "{\"ok\":false,\"error\":\"Contul nu mai este legat. Conectează-te din nou.\"}";
             byte[] b = out.getBytes(StandardCharsets.UTF_8);
@@ -56,7 +57,7 @@ public final class MockBilling implements AutoCloseable {
     }
 
     private static String service(int id, String name, String label, String status, String panel, boolean active) {
-        return "{\"id\":" + id + ",\"name\":\"" + name + "\",\"label\":\"" + label + "\",\"status\":\"" + status + "\",\"due\":\"2027-01-06\",\"price\":\"20,00 lei\",\"months\":1,\"server\":\"" + panel + "\",\"address\":" + active + ",\"renew\":" + active
+        return "{\"id\":" + id + ",\"name\":\"" + name + "\",\"label\":\"" + label + "\",\"status\":\"" + status + "\",\"due\":\"2027-01-06\",\"price\":\"20,00 lei\",\"months\":1,\"server\":\"" + panel + "\",\"address\":" + active + ",\"live\":" + active + ",\"power\":" + active + ",\"renew\":" + active
                 + ",\"invoice\":0,\"page\":\"clientarea/services/" + id + "\"}";
     }
 
@@ -67,6 +68,12 @@ public final class MockBilling implements AutoCloseable {
             case "cosget" -> "{\"" + f.get("u").split(",")[0] + "\":{\"hat\":\"coroana\",\"pet\":\"nu_exista\"}}";
             case "cosnew" -> "{\"key\":\"" + "ab".repeat(32) + "\"}";
             case "cosset" -> "{}";
+            case "info" -> "{\"api\":3,\"discord\":{\"app\":\"123456789012345678\",\"server\":\"https://mayacraft.biz/intra\",\"host\":\"\"}}";
+            case "status" -> "{\"state\":\"" + live + "\",\"address\":\"" + name + "\",\"online\":" + (live.equals("running") ? 3 : -1) + ",\"max\":20}";
+            case "power" -> {
+                live = f.get("signal").equals("stop") ? "offline" : "running";
+                yield "{\"note\":\"\"}";
+            }
             case "me" -> "{\"name\":\"Ana\",\"site\":\"MayaCraft\",\"credit\":\"" + (paid ? "30,00 lei" : "50,00 lei") + "\",\"unpaid\":" + (paid ? 0 : 1) + ",\"shop\":true}";
             case "services" -> "[" + service(1, "Iron 4 GB", "Survival", "Active", "srv0", true) + "," + service(2, "Iron 4 GB", "Skyblock", "Suspended", "", false) + "]";
             case "invoices" -> paid ? "[]" : "[" + invoice(true) + "]";

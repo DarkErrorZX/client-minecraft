@@ -181,6 +181,24 @@ public final class ClientTest implements FabricClientGameTest {
         c.waitTicks(4);
     }
 
+    /** Fara cheia panelului, serverul din contul de pe site apare in Multiplayer si pleaca odata cu contul. */
+    private static void siteServers(ClientGameTestContext c) {
+        try (MockBilling site = new MockBilling()) {
+            var account = new ro.mayacraft.client.core.BillingClient(site.url(), MockBilling.TOKEN);
+            c.runOnClient(mc -> Host.site(account));
+            c.waitTicks(30);
+            String names = c.computeOnClient(ClientTest::serverNames);
+            check(names.equals("Survival,Prieteni,"), "serverul de pe site nu apare: " + names);
+            shot(c, "07m-de-pe-site");
+            c.runOnClient(mc -> Host.site(null));
+            c.waitTicks(5);
+            names = c.computeOnClient(ClientTest::serverNames);
+            check(names.equals("Prieteni,"), "serverul de pe site a ramas: " + names);
+        } catch (IOException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
     /** Contul MayaBill: legare cu cod, reinnoire din credit, magazin, adresa noua si deconectare de pe site. */
     private static void billing(ClientGameTestContext c, MockPanel panel) {
         try (MockBilling site = new MockBilling()) {
@@ -198,6 +216,13 @@ public final class ClientTest implements FabricClientGameTest {
             c.waitTicks(45);
             check(Files.exists(MayaCraftClient.configDir().resolve("mayacraft-mayabill-SECRET.json")), "contul nu s-a salvat");
             shot(c, "07c-servere");
+            press(c, "Pornește Iron 4 GB (Survival)", 1);
+            c.waitTicks(100);
+            check(site.requests.contains("POST power id=1&signal=start"), "pornirea nu a ajuns: " + site.requests);
+            shot(c, "07c2-pornit");
+            press(c, "Oprește Iron 4 GB (Survival)", 1);
+            check(site.requests.stream().noneMatch(r -> r.contains("signal=stop")), "a oprit fara sa intrebe");
+            press(c, "Renunță", 1);
             press(c, "Reînnoiește Iron 4 GB (Survival)", 1);
             c.waitTicks(15);
             check(site.requests.stream().noneMatch(r -> r.startsWith("POST pay")), "a platit fara sa intrebe");
@@ -243,6 +268,21 @@ public final class ClientTest implements FabricClientGameTest {
             c.waitTicks(15);
             shot(c, "07j-deconectat");
             check(!Files.exists(MayaCraftClient.configDir().resolve("mayacraft-mayabill-SECRET.json")), "cheia site-ului nu a fost stearsa");
+            site.linked = true;
+            press(c, "Lipește cheia API", 1);
+            c.getInput().typeChars("mck_gresit");
+            press(c, "Folosește cheia", 1);
+            shot(c, "07k-cheie-gresita");
+            press(c, "Lipește cheia API", 1);
+            control(c, InputConstants.KEY_A);
+            c.getInput().typeChars(MockBilling.TOKEN);
+            press(c, "Folosește cheia", 1);
+            c.waitTicks(20);
+            check(Files.exists(MayaCraftClient.configDir().resolve("mayacraft-mayabill-SECRET.json")), "cheia API nu a legat contul");
+            shot(c, "07l-cheie-buna");
+            site.linked = false;
+            press(c, "Citește din nou", 1);
+            c.waitTicks(15);
             press(c, "Închide fereastra", 1);
         } catch (IOException e) {
             throw new IllegalStateException(e);
@@ -572,6 +612,9 @@ public final class ClientTest implements FabricClientGameTest {
     }
 
     private void run(ClientGameTestContext c) throws Exception {
+        // Datele pentru Discord vin de pe site; pe calculatorul de test un Discord fals le poate citi.
+        MockBilling discord = new MockBilling();
+        ro.mayacraft.client.Discord.test = discord.url();
         c.waitForScreen(TitleScreen.class);
         c.getInput().resizeWindow(1280, 720);
         c.runOnClient(mc -> {
@@ -718,6 +761,7 @@ public final class ClientTest implements FabricClientGameTest {
         click(c, "Deconectează");
         check(!Files.exists(MayaCraftClient.configDir().resolve("mayacraft-panel-SECRET.json")), "cheia nu a fost stearsa");
         click(c, "Înapoi");
+        siteServers(c);
         c.waitTicks(5);
         names = c.computeOnClient(ClientTest::serverNames);
         check(names.equals("Prieteni,"), "dupa deconectare: " + names);

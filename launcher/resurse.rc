@@ -9,9 +9,9 @@ BEGIN
     BEGIN
       VALUE "CompanyName", "MayaCraft"
       VALUE "FileDescription", "MayaCraft Launcher"
-      VALUE "FileVersion", "1.2.3"
+      VALUE "FileVersion", "1.2.4"
       VALUE "ProductName", "MayaCraft Launcher"
-      VALUE "ProductVersion", "1.2.3"
+      VALUE "ProductVersion", "1.2.4"
       VALUE "OriginalFilename", "MayaCraft Launcher.exe"
     END
   END

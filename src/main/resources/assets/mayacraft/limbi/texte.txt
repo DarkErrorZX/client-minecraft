@@ -1061,3 +1061,16 @@ Gesturi | Gestures | Gesten | Gestes | Gestos | Gesti | Gesztusok | Жесты
 Gesturile înapoi | Previous gestures | Vorherige Gesten | Gestes précédents | Gestos anteriores | Gesti precedenti | Előző gesztusok | Предыдущие жесты
 Gesturile înainte | Next gestures | Nächste Gesten | Gestes suivants | Gestos siguientes | Gesti successivi | Következő gesztusok | Следующие жесты
 Se oprește când te miști | Stops when you move | Endet, wenn du dich bewegst | S'arrête si tu bouges | Se detiene al moverte | Si ferma se ti muovi | Megáll, ha mozogsz | Прекратится при движении
+Administrează serverele | Managing servers | Verwaltet Server | Gère ses serveurs | Gestionando servidores | Gestisce i server | Szervereket kezel | Управляет серверами
+Pe serverul propriu | On their own server | Auf dem eigenen Server | Sur son propre serveur | En su propio servidor | Sul proprio server | Saját szerveren | На своём сервере
+Supraviețuire | Survival | Überleben | Survie | Supervivencia | Sopravvivenza | Túlélő | Выживание
+Creativ | Creative | Kreativ | Créatif | Creativo | Creativa | Kreatív | Творчество
+Aventură | Adventure | Abenteuer | Aventure | Aventura | Avventura | Kaland | Приключение
+Spectator | Spectator | Zuschauer | Spectateur | Espectador | Spettatore | Néző | Наблюдатель
+Nether | Nether | Nether | Nether | Nether | Nether | Alvilág | Незер
+End | End | Ende | End | End | End | Vég | Край
+Lumea normală | Overworld | Oberwelt | Surface | Superficie | Superficie | Felvilág | Верхний мир
+Lipește cheia API | Paste the API key | API-Schlüssel einfügen | Colle la clé API | Pega la clave API | Incolla la chiave API | Illeszd be az API-kulcsot | Вставь ключ API
+Folosește cheia | Use key | Schlüssel nutzen | Utiliser la clé | Usar clave | Usa chiave | Kulcs használata | По ключу
+Cheia începe cu mck_ și se face pe site, la Client Minecraft. | The key starts with mck_ and is created on the site, under Client Minecraft. | Der Schlüssel beginnt mit mck_ und wird auf der Seite unter Client Minecraft erstellt. | La clé commence par mck_ et se crée sur le site, dans Client Minecraft. | La clave empieza por mck_ y se crea en el sitio, en Client Minecraft. | La chiave inizia con mck_ e si crea sul sito, in Client Minecraft. | A kulcs mck_ kezdetű, és az oldalon, a Client Minecraft alatt készül. | Ключ начинается с mck_ и создаётся на сайте, в разделе Client Minecraft.
+Oprești {0}? Jucătorii vor fi deconectați. | Stop {0}? Players will be disconnected. | {0} stoppen? Spieler werden getrennt. | Arrêter {0} ? Les joueurs seront déconnectés. | ¿Detener {0}? Se desconectará a los jugadores. | Fermare {0}? I giocatori verranno disconnessi. | Leállítod: {0}? A játékosok lecsatlakoznak. | Остановить {0}? Игроки будут отключены.

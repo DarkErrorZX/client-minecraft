@@ -26,6 +26,7 @@ final class BillingWindow extends Window {
     private static final long REFRESH_MS = 45_000;
     private final Field site = new Field("Adresa site-ului", 200, null, this::connect);
     private final Field name = new Field("numele serverului", 32, null, this::rename);
+    private final Field key = new Field("Lipește cheia API", 100, null, this::useKey);
     private BillingClient billing;
     private BillingClient.Start start;
     private BillingClient.Account account;
@@ -164,6 +165,34 @@ final class BillingWindow extends Window {
         });
     }
 
+    /** Cheia facuta de om pe site: fara browser si fara cod. */
+    private void useKey() {
+        if (busy) return;
+        String k = key.get().strip();
+        if (!k.matches("mck_[0-9a-f]{64}")) {
+            message = "Cheia începe cu mck_ și se face pe site, la Client Minecraft.";
+            return;
+        }
+        BillingClient c;
+        try {
+            c = new BillingClient(site.get(), k);
+        } catch (IOException e) {
+            message = e.getMessage();
+            return;
+        }
+        busy = true;
+        message = "Se lucrează...";
+        Host.async(c::account, a -> {
+            if (closed) return;
+            busy = false;
+            key.box.setValue("");
+            linked(c.url(), k);
+        }, why -> {
+            busy = false;
+            message = why;
+        });
+    }
+
     private void wait(BillingClient c, BillingClient.Start s) {
         long until = System.currentTimeMillis() + s.seconds() * 1000L;
         Host.async(() -> {
@@ -197,6 +226,7 @@ final class BillingWindow extends Window {
         try {
             billing = new BillingClient(url, token);
             site.box.setValue(url);
+            Host.site(billing);
             PanelStore.save(PanelStore.BILLING, new PanelStore.Login(url, token));
         } catch (IOException e) {
             Desk.toast(t("Conectat, dar nu am putut salva datele."), true);
@@ -212,6 +242,7 @@ final class BillingWindow extends Window {
             Desk.toast(t("Nu am putut șterge datele salvate."), true);
         }
         billing = null;
+        Host.site(null);
         account = null;
         moving = null;
         busy = false;
@@ -232,6 +263,28 @@ final class BillingWindow extends Window {
             }, ok -> { }, why -> Desk.toast(t("Site-ul nu a răspuns. Deconectează jocul și din contul de pe site."), true));
             forget();
         });
+    }
+
+    private void power(BillingClient.Service s, boolean on) {
+        BillingClient c = billing;
+        Runnable go = () -> work(() -> {
+            c.power(s.id(), on ? "start" : "stop");
+            return true;
+        }, ok -> {
+            Desk.toast(on ? t("{0}: pornește", s.shown()) : t("{0}: se oprește", s.shown()), false);
+            Host.siteSoon();
+        });
+        if (on) go.run();
+        else ask(t("Oprești {0}? Jucătorii vor fi deconectați.", s.shown()), t("Oprește"), go);
+    }
+
+    private static String state(BillingClient.Live l) {
+        return switch (l.state()) {
+            case "running" -> t("Pornit") + (l.online() >= 0 ? " " + l.online() + "/" + l.max() : "");
+            case "starting" -> t("Pornește...");
+            case "stopping" -> t("Se oprește...");
+            default -> t("Oprit");
+        };
     }
 
     private void renew(BillingClient.Service s) {
@@ -324,6 +377,7 @@ final class BillingWindow extends Window {
             else code(p, x, y, w, h);
             return;
         }
+        Host.refreshSite();
         if (moving == null && !busy && System.currentTimeMillis() - last > REFRESH_MS) refresh(true);
         int bw = Math.min(100, (w - 48) / 3);
         tab(p, Tab.SERVERS, t("Serverele mele"), x, y, bw);
@@ -359,11 +413,15 @@ final class BillingWindow extends Window {
     private void form(Paint p, int x, int y, int w, int h) {
         int fw = Math.min(320, w - 8);
         int fx = x + (w - fw) / 2;
-        int at = y + Math.max(2, (h - 130) / 2);
+        int at = y + Math.max(2, (h - 160) / 2);
         at = paragraph(p, t("Leagă contul de pe site: vezi serverele și facturile, cumperi, reînnoiești și schimbi adresa serverului."), fx, at, fw, Ui.WHITE) + 6;
         site.draw(p, this, fx, at, fw, 18);
         p.button(t("Conectează"), "item/emerald", fx, at + 22, fw, 20, Ui.GREEN, !busy, this::connect);
         at = paragraph(p, t("Se deschide browserul și confirmi un cod. Parola nu se scrie niciodată în joc."), fx, at + 48, fw, Ui.MUTED) + 4;
+        int kw = Math.min(110, fw / 3);
+        key.draw(p, this, fx, at, fw - kw - 4, 18);
+        p.button(t("Folosește cheia"), null, fx + fw - kw, at, kw, 18, Paint.BLUE, !busy, this::useKey);
+        at += 23;
         paragraph(p, Lang.error(message), fx, at, fw, busy ? Ui.GOLD : Ui.RED);
     }
 
@@ -432,12 +490,17 @@ final class BillingWindow extends Window {
             p.tool("social_domain", t("Deschide pe site: {0}", title), right - 17, ry + 4, 17, true, () -> open(s.page()));
             p.button(t("Reînnoiește"), t("Reînnoiește") + " " + title, null, right - 20 - bw, ry + 4, bw, 17, Ui.GREEN, !busy && s.renew(), () -> renew(s));
             p.button(t("Adresa"), t("Adresa") + " " + title, null, right - 23 - 2 * bw, ry + 4, bw, 17, Paint.BLUE, !busy && s.address(), () -> address(s));
-            int room = w - 2 * bw - 38;
+            BillingClient.Live live = s.live() ? Host.live(s.id()) : null;
+            boolean off = live != null && live.state().equals("offline");
+            if (live != null && s.power()) {
+                p.tool(off ? "power_on" : "power_off", off ? t("Pornește {0}", title) : t("Oprește {0}", title), right - 43 - 2 * bw, ry + 4, 17, !busy && (off || live.state().equals("running")), () -> power(s, off));
+            }
+            int room = w - 2 * bw - 58;
             p.text(title, x + 4, ry + 3, room, Ui.WHITE);
-            String info = status(s.status());
+            String info = live != null ? state(live) : status(s.status());
             if (!s.due().isEmpty()) info += "  " + t("până la {0}", date(s.due()));
             info += "  " + price(s.price(), s.months());
-            p.text(info, x + 4, ry + 14, room, s.status().equals("Active") ? Ui.GREEN : s.status().equals("Suspended") ? Ui.RED : Ui.GOLD);
+            p.text(info, x + 4, ry + 14, room, s.status().equals("Active") ? off ? Paint.DIM : Ui.GREEN : s.status().equals("Suspended") ? Ui.RED : Ui.GOLD);
         }
         p.scrollbar(x + w - 2, top, visible * ROW, first, visible, services.size());
     }

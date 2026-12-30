@@ -39,7 +39,18 @@ public final class BillingClient {
     }
 
     /** due este AAAA-LL-ZZ sau gol; panel este codul serverului din Pterodactyl, daca se stie. */
-    public record Service(int id, String name, String label, String status, String due, String price, int months, String panel, boolean address, boolean renew, URI page) {}
+    public record Service(int id, String name, String label, String status, String due, String price, int months, String panel, boolean address, boolean renew, boolean live, boolean power, URI page) {
+        /** Numele pus de client serverului sau, daca lipseste, al planului. */
+        public String shown() {
+            return label.isEmpty() ? name : label;
+        }
+    }
+
+    /** Starea de acum; online este -1 cand nu se stie. */
+    public record Live(String state, String address, int online, int max) {}
+
+    /** Ce spune site-ul oricui: datele pentru Discord. Goale daca nu sunt puse. */
+    public record Info(String app, String server, String host) {}
 
     public record Invoice(int id, String number, String due, String left, String text, boolean credit, URI page) {}
 
@@ -156,7 +167,23 @@ public final class BillingClient {
 
     public List<Service> services() throws IOException, InterruptedException {
         return list(call(false, "services"), o -> new Service(o.get("id").getAsInt(), str(o, "name"), str(o, "label"), str(o, "status"), str(o, "due"), str(o, "price"),
-                o.get("months").getAsInt(), str(o, "server"), bool(o, "address"), bool(o, "renew"), page(o)));
+                o.get("months").getAsInt(), str(o, "server"), bool(o, "address"), bool(o, "renew"), bool(o, "live"), bool(o, "power"), page(o)));
+    }
+
+    public Live status(int service) throws IOException, InterruptedException {
+        return read(call(false, "status&id=" + service), o -> new Live(str(o, "state"), str(o, "address"), o.get("online").getAsInt(), o.get("max").getAsInt()));
+    }
+
+    /** signal: start, stop sau restart. Limitele le verifica site-ul. */
+    public void power(int service, String signal) throws IOException, InterruptedException {
+        call(true, "power", "id", String.valueOf(service), "signal", signal);
+    }
+
+    public Info info() throws IOException, InterruptedException {
+        return read(call(false, "info"), o -> {
+            JsonObject d = o.getAsJsonObject("discord");
+            return new Info(d.get("app").getAsString(), d.get("server").getAsString(), d.get("host").getAsString());
+        });
     }
 
     public List<Invoice> invoices() throws IOException, InterruptedException {
