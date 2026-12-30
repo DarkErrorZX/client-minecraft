@@ -39,6 +39,8 @@ pub fn agent() -> &'static ureq::Agent {
         ureq::Agent::config_builder()
             .tls_config(tls)
             .http_status_as_error(false)
+            // Nici macar o redirectionare nu are voie sa coboare la http; probele folosesc servere locale.
+            .https_only(!cfg!(any(test, feature = "proba")))
             .user_agent("MayaCraft-Launcher")
             .timeout_connect(Some(Duration::from_secs(20)))
             .timeout_recv_response(Some(Duration::from_secs(30)))
@@ -50,14 +52,13 @@ pub fn agent() -> &'static ureq::Agent {
 }
 
 #[derive(Clone)]
+/// Fara amprenta nu se descarca nimic.
 pub enum Hash {
-    None,
     Sha1(String),
     Sha256(String),
     Sha512(String),
 }
 enum Hasher {
-    None,
     Sha1(Sha1),
     Sha256(Sha256),
     Sha512(Sha512),
@@ -65,7 +66,6 @@ enum Hasher {
 impl Hash {
     fn start(&self) -> Hasher {
         match self {
-            Hash::None => Hasher::None,
             Hash::Sha1(_) => Hasher::Sha1(Sha1::new()),
             Hash::Sha256(_) => Hasher::Sha256(Sha256::new()),
             Hash::Sha512(_) => Hasher::Sha512(Sha512::new()),
@@ -73,7 +73,6 @@ impl Hash {
     }
     fn is(&self, h: Hasher) -> bool {
         match (self, h) {
-            (Hash::None, _) => true,
             (Hash::Sha1(a), Hasher::Sha1(h)) => *a == hex(&h.finalize()),
             (Hash::Sha256(a), Hasher::Sha256(h)) => *a == hex(&h.finalize()),
             (Hash::Sha512(a), Hasher::Sha512(h)) => *a == hex(&h.finalize()),
@@ -94,7 +93,6 @@ impl Hash {
 impl Hasher {
     fn add(&mut self, d: &[u8]) {
         match self {
-            Hasher::None => {}
             Hasher::Sha1(h) => h.update(d),
             Hasher::Sha256(h) => h.update(d),
             Hasher::Sha512(h) => h.update(d),
@@ -118,6 +116,11 @@ pub struct Job {
 impl Job {
     pub fn new(url: impl Into<String>, path: PathBuf, size: Option<u64>, hash: Hash) -> Job {
         Job { url: url.into(), path, size, hash, check: size.is_none(), exec: false }
+    }
+    /// Pentru tot ce se executa: un jar sau o biblioteca schimbata pe disc se descarca din nou.
+    pub fn checked(mut self) -> Job {
+        self.check = true;
+        self
     }
     fn good(&self, full: bool) -> bool {
         let Ok(m) = fs::metadata(&self.path) else { return false };
@@ -145,18 +148,30 @@ impl Ctx<'_> {
 }
 
 pub fn json(url: &str, sha1: Option<&str>, tries: u64, c: &Ctx) -> Res<Value> {
+    small(url, tries, c, |text| {
+        if sha1.is_some_and(|h| h != hex(&Sha1::digest(text))) {
+            return Err(broken(format!("Amprenta gresita: {url}")));
+        }
+        Ok(serde_json::from_slice(text)?)
+    })
+}
+/// Amprenta SHA-512 publicata langa un fisier din depozitul Fabric.
+pub fn sha512(url: &str, c: &Ctx) -> Res<String> {
+    small(url, 3, c, |text| {
+        let h = String::from_utf8_lossy(text).trim().to_ascii_lowercase();
+        if h.len() == 128 && h.bytes().all(|b| b.is_ascii_hexdigit()) { Ok(h) } else { Err(broken(format!("Amprenta lipsa: {url}"))) }
+    })
+}
+fn small<T>(url: &str, tries: u64, c: &Ctx, read: impl Fn(&[u8]) -> Res<T>) -> Res<T> {
     allowed(url)?;
-    let once = || -> Result<Value, (Fail, bool)> {
+    let once = || -> Result<T, (Fail, bool)> {
         let mut r = agent().get(url).header("Accept", "application/json").call().map_err(|e| (net(e), true))?;
         let s = r.status().as_u16();
         if s != 200 {
             return Err((net(format!("HTTP {s} {url}")), s >= 500));
         }
         let text = r.body_mut().with_config().limit(32 << 20).read_to_vec().map_err(|e| (net(e), true))?;
-        if sha1.is_some_and(|h| h != hex(&Sha1::digest(&text))) {
-            return Err((broken(format!("Amprenta gresita: {url}")), true));
-        }
-        serde_json::from_slice(&text).map_err(|e| (e.into(), true))
+        read(&text).map_err(|e| (e, true))
     };
     for i in 1.. {
         c.alive()?;
@@ -188,6 +203,10 @@ fn fetch(j: &Job, c: &Ctx, done: &AtomicU64, tick: &dyn Fn()) -> Res<()> {
             let n = from.read(&mut b).map_err(net)?;
             if n == 0 {
                 break;
+            }
+            // Un raspuns mai mare decat trebuie nu umple discul.
+            if *got + n as u64 > j.size.unwrap_or(256 << 20) {
+                return Err(net(format!("Fisier prea mare: {}", j.url)));
             }
             to.write_all(&b[..n])?;
             h.add(&b[..n]);

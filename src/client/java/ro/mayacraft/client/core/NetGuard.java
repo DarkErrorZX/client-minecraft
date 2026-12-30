@@ -91,9 +91,25 @@ public final class NetGuard {
     }
 
     static boolean local(InetAddress a) {
-        if (a.isAnyLocalAddress() || a.isLoopbackAddress() || a.isLinkLocalAddress() || a.isSiteLocalAddress()) return true;
+        if (a.isAnyLocalAddress() || a.isLoopbackAddress() || a.isLinkLocalAddress() || a.isSiteLocalAddress() || a.isMulticastAddress()) return true;
         byte[] b = a.getAddress();
-        if (a instanceof Inet4Address) return b[0] == 0 || (b[0] & 0xFF) == 100 && (b[1] & 0xC0) == 64;
-        return a instanceof Inet6Address && (b[0] & 0xFE) == 0xFC;
+        if (a instanceof Inet4Address) {
+            int first = b[0] & 0xFF;
+            // Retele interne, de operator, de proba si rezervate.
+            return first == 0 || first >= 240 || first == 100 && (b[1] & 0xC0) == 64 || first == 198 && (b[1] & 0xFE) == 18 || first == 192 && b[1] == 0 && b[2] == 0;
+        }
+        if (!(a instanceof Inet6Address)) return true;
+        if ((b[0] & 0xFE) == 0xFC) return true;
+        // Adrese IPv6 care ascund una IPv4: NAT64 (64:ff9b::/96) si 6to4 (2002::/16).
+        if (b[0] == 0 && b[1] == 0x64 && (b[2] & 0xFF) == 0xFF && (b[3] & 0xFF) == 0x9B) return inner(b, 12);
+        return b[0] == 0x20 && b[1] == 0x02 && inner(b, 2);
+    }
+
+    private static boolean inner(byte[] b, int at) {
+        try {
+            return local(InetAddress.getByAddress(java.util.Arrays.copyOfRange(b, at, at + 4)));
+        } catch (java.net.UnknownHostException e) {
+            return true;
+        }
     }
 }

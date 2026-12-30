@@ -99,6 +99,7 @@ impl App {
         app.lock().account = fs::read(app.root.join("cont.bin")).ok().and_then(|b| sys::unlock(&b)).and_then(|b| Account::from_json(&b));
         app.lock().key = fs::read(app.root.join("site.bin")).ok().and_then(|b| sys::unlock(&b)).and_then(|b| String::from_utf8(b).ok());
         app.refresh();
+        minecraft::clean_crashes(&app.game());
         Arc::new(app)
     }
 
@@ -469,6 +470,7 @@ impl App {
         std::thread::spawn(move || {
             // Cateva secunde ramanem sa vedem daca jocul cade la pornire, apoi launcherul se inchide de tot.
             let start = Instant::now();
+            let game = app.game();
             let code = loop {
                 match child.try_wait() {
                     Ok(Some(s)) => break s.code().unwrap_or(1),
@@ -480,6 +482,7 @@ impl App {
                     Ok(None) => std::thread::sleep(Duration::from_millis(500)),
                 }
             };
+            minecraft::clean_crashes(&game);
             app.lock().playing = false;
             if code != 0 {
                 app.note(Kind::Bad, "crash", Some(("showLog", "log")));

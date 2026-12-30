@@ -284,8 +284,8 @@ public final class PanelClient {
 
     /** Urca un fisier de orice fel; il inlocuieste pe cel cu acelasi nume. */
     public void upload(String id, String folder, String name, Path file) throws IOException, InterruptedException {
-        String mark = "mayacraft" + Long.toHexString(System.nanoTime());
-        String head = "--" + mark + "\r\nContent-Disposition: form-data; name=\"files\"; filename=\"" + name.replace("\"", "%22") + "\"\r\nContent-Type: application/octet-stream\r\n\r\n";
+        String mark = "mayacraft" + java.util.UUID.randomUUID().toString().replace("-", "");
+        String head = "--" + mark + "\r\nContent-Disposition: form-data; name=\"files\"; filename=\"" + name.replaceAll("\\p{Cntrl}", "").replace("\"", "%22") + "\"\r\nContent-Type: application/octet-stream\r\n\r\n";
         URI to = URI.create(signed(files(id, "upload")) + "&directory=" + enc(folder));
         HttpRequest r = HttpRequest.newBuilder(to).timeout(Duration.ofMinutes(15)).header("Content-Type", "multipart/form-data; boundary=" + mark)
                 .POST(HttpRequest.BodyPublishers.concat(HttpRequest.BodyPublishers.ofString(head), HttpRequest.BodyPublishers.ofFile(file), HttpRequest.BodyPublishers.ofString("\r\n--" + mark + "--\r\n"))).build();

@@ -82,7 +82,12 @@ public final class BillingClient {
     }
 
     public Answer poll(Start s) throws IOException, InterruptedException {
-        return read(call(true, "poll", "device", s.device()), o -> new Answer(o.get("state").getAsString(), o.get("token").getAsString()));
+        return read(call(true, "poll", "device", s.device()), o -> {
+            String state = o.get("state").getAsString();
+            String token = o.get("token").getAsString();
+            if (state.equals("ok") && !token.matches("mck_[A-Za-z0-9]{20,90}")) throw new IllegalStateException();
+            return new Answer(state, token);
+        });
     }
 
     public void logout() throws IOException, InterruptedException {

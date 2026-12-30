@@ -59,7 +59,7 @@ public final class Store {
     /** Doar pentru teste: toate adresele trec pe la un server local, "http://127.0.0.1:1234". */
     public static volatile String mirror;
 
-    private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).followRedirects(HttpClient.Redirect.NORMAL).build();
+    private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).followRedirects(HttpClient.Redirect.NEVER).build();
 
     public List<Project> search(Type type, Software on, String game, String query, int offset) throws IOException, InterruptedException {
         JsonArray facets = new JsonArray();
@@ -117,6 +117,13 @@ public final class Store {
     public Version byHash(String sha1) throws IOException, InterruptedException {
         JsonObject all = post("version_files", List.of(sha1), null, "");
         return read(() -> all.has(sha1) ? version(all.getAsJsonObject(sha1)) : null);
+    }
+
+    /** Dintre amprentele date, cele ale unor fisiere publicate pe Modrinth. */
+    public java.util.Set<String> published(Collection<String> sha1) throws IOException, InterruptedException {
+        java.util.Set<String> out = new java.util.HashSet<>(post("version_files", sha1, null, "").keySet());
+        out.retainAll(sha1);
+        return out;
     }
 
     /** Pentru fiecare amprenta, cea mai noua versiune potrivita. */
@@ -291,7 +298,7 @@ public final class Store {
         }
         long total = 0;
         try {
-            HttpResponse<InputStream> r = http.send(request(d.url()).timeout(Duration.ofSeconds(60)).build(), HttpResponse.BodyHandlers.ofInputStream());
+            HttpResponse<InputStream> r = send(request(d.url()).timeout(Duration.ofSeconds(60)).build(), d.algorithm().isEmpty());
             try (InputStream in = r.body(); OutputStream out = Files.newOutputStream(to)) {
                 if (r.statusCode() != 200) throw new PanelException("Descărcarea nu a mers: " + d.name());
                 byte[] b = new byte[1 << 16];
@@ -312,6 +319,33 @@ public final class Store {
         if (!good || d.size() > 0 && total != d.size()) throw new PanelException("Fișierul descărcat este greșit sau incomplet: " + d.name());
     }
 
+    /** Urmeaza redirectionarile doar spre https si niciodata spre reteaua jucatorului. Fara amprenta (same), nici spre alt site. */
+    private HttpResponse<InputStream> send(HttpRequest first, boolean same) throws IOException, InterruptedException {
+        HttpRequest q = first;
+        for (int i = 0; ; i++) {
+            HttpResponse<InputStream> r = http.send(q, HttpResponse.BodyHandlers.ofInputStream());
+            String next = r.headers().firstValue("Location").orElse("");
+            if (r.statusCode() / 100 != 3 || next.isEmpty()) return r;
+            r.body().close();
+            if (i == 5 || !q.method().equals("GET")) throw new IOException("Prea multe redirectionari");
+            URI to;
+            try {
+                to = q.uri().resolve(next);
+            } catch (IllegalArgumentException e) {
+                throw new IOException("Redirectionare nevalida");
+            }
+            if (!redirect(q.uri(), to, same)) throw new IOException("Redirectionare nesigura blocata");
+            q = HttpRequest.newBuilder(first, (n, v) -> true).uri(to).build();
+        }
+    }
+
+    static boolean redirect(URI from, URI to, boolean same) throws IOException {
+        String h = host(to.toString());
+        if (h.isEmpty() || same && !h.equalsIgnoreCase(from.getHost()) || NetGuard.literalLocal(h)) return false;
+        for (var a : java.net.InetAddress.getAllByName(h)) if (NetGuard.local(a)) return false;
+        return true;
+    }
+
     private static boolean jar(Path p) throws IOException {
         try (InputStream in = Files.newInputStream(p)) {
             return in.read() == 'P' && in.read() == 'K';
@@ -327,7 +361,7 @@ public final class Store {
         if (body != null) b.header("Content-Type", "application/json").POST(HttpRequest.BodyPublishers.ofString(body));
         String host = URI.create(url).getHost();
         try {
-            HttpResponse<InputStream> r = http.send(b.build(), HttpResponse.BodyHandlers.ofInputStream());
+            HttpResponse<InputStream> r = send(b.build(), false);
             try (InputStream in = r.body()) {
                 if (r.statusCode() == 429) throw new PanelException("Prea multe cereri. Așteaptă puțin.");
                 if (r.statusCode() != 200) throw new PanelException("Eroare de la sursă: " + host + " " + r.statusCode());

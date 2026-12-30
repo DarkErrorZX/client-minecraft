@@ -81,8 +81,7 @@ impl<'a> Pack<'a> {
                 continue;
             }
             let (Some(rel), Some(url), Some(sha)) = (f["path"].as_str(), f["downloads"][0].as_str(), f["hashes"]["sha512"].as_str()) else { return Err(broken("Pachet necunoscut")) };
-            let mut j = Job::new(url, inside(game, rel)?, f["fileSize"].as_u64(), Hash::Sha512(sha.into()));
-            j.check = true;
+            let j = Job::new(url, inside(game, rel)?, f["fileSize"].as_u64(), Hash::Sha512(sha.into())).checked();
             jobs.push(j);
             keep.insert(rel.into(), sha.into());
         }

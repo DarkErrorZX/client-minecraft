@@ -46,7 +46,14 @@ public final class PanelStore {
             }
             if (s.key() == null) return null;
             Login l = new Login(s.url(), s.key());
-            if (WINDOWS) save(name, l); // fisier din versiunile vechi: il criptam
+            if (WINDOWS) {
+                try {
+                    save(name, l); // fisier din versiunile vechi: il criptam
+                } catch (IOException e) {
+                    MayaCraftClient.LOG.warn("Cheia veche nu a putut fi criptata; fisierul necriptat se sterge");
+                    clear(name);
+                }
+            }
             return l;
         } catch (IOException | JsonParseException | IllegalArgumentException | LinkageError | com.sun.jna.platform.win32.Win32Exception e) {
             MayaCraftClient.LOG.warn("Nu am putut citi datele salvate");
@@ -54,26 +61,32 @@ public final class PanelStore {
         }
     }
 
-    private static Saved seal(Login l) {
+    /** Pe Windows, fara criptare nu se salveaza nimic: cheia ramane doar cat e jocul pornit. */
+    private static Saved seal(Login l) throws IOException {
         if (WINDOWS) {
             try {
                 return new Saved(l.url(), null, Base64.getEncoder().encodeToString(Crypt32Util.cryptProtectData(l.key().getBytes(StandardCharsets.UTF_8))));
             } catch (LinkageError | RuntimeException e) {
-                MayaCraftClient.LOG.warn("Cheia nu a putut fi criptata cu Windows");
+                throw new IOException("Cheia nu a putut fi criptata cu Windows");
             }
         }
         return new Saved(l.url(), l.key(), null);
     }
 
     public static void save(String name, Login login) throws IOException {
+        String text = new Gson().toJson(seal(login));
         Path f = file(name);
         Path tmp = f.resolveSibling(f.getFileName() + ".tmp");
         Files.deleteIfExists(tmp);
         if (f.getFileSystem().supportedFileAttributeViews().contains("posix")) {
             Files.createFile(tmp, PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("rw-------")));
         }
-        Files.writeString(tmp, new Gson().toJson(seal(login)));
-        Files.move(tmp, f, StandardCopyOption.REPLACE_EXISTING);
+        try {
+            Files.writeString(tmp, text);
+            Files.move(tmp, f, StandardCopyOption.REPLACE_EXISTING);
+        } finally {
+            Files.deleteIfExists(tmp);
+        }
     }
 
     public static void clear(String name) throws IOException {

@@ -129,6 +129,15 @@ class InstallerTest {
     }
 
     @Test
+    void knowsWhichModsArePublished(@org.junit.jupiter.api.io.TempDir java.nio.file.Path dir) throws Exception {
+        var mods = java.nio.file.Files.createDirectory(dir.resolve("mods"));
+        var e = web.blobs.entrySet().stream().filter(x -> x.getKey().contains("Permisiuni")).findFirst().orElseThrow();
+        java.nio.file.Files.write(mods.resolve("bun.jar"), e.getValue());
+        java.nio.file.Files.writeString(mods.resolve("strain.jar"), "altceva");
+        assertEquals(Map.of("bun.jar", true, "strain.jar", false), new ModGuard(mods, dir.resolve("m.json")).published(new Store()));
+    }
+
+    @Test
     void refusesPackThatEscapes() throws Exception {
         Installer.Info on = installer.inspect();
         Map<String, String> before = Map.copyOf(panel.files);
@@ -142,6 +151,14 @@ class InstallerTest {
         assertFalse(Store.packUrl("https://rau.example/a.jar"));
         assertFalse(Store.packUrl("https://cdn.modrinth.com@rau.example/a.jar"));
         assertFalse(Store.safeName("../a.jar"));
+        for (String p : new String[] {"libraries/a/b.jar", "Versions/x.jar", ".fabric/server/s.jar", "world/level.dat", "world_nether/DIM-1/r.mca"}) assertTrue(Installer.core(p), p);
+        for (String p : new String[] {"mods/a.jar", "config/libraries/a.json", "world/datapacks/a.zip", "worldedit.txt"}) assertFalse(Installer.core(p), p);
+        var from = java.net.URI.create("https://1.1.1.1/a");
+        assertTrue(Store.redirect(from, java.net.URI.create("https://8.8.8.8/b"), false));
+        assertTrue(Store.redirect(from, java.net.URI.create("https://1.1.1.1/b"), true));
+        assertFalse(Store.redirect(from, java.net.URI.create("https://8.8.8.8/b"), true));
+        for (String bad : new String[] {"http://8.8.8.8/b", "https://127.0.0.1/b", "https://192.168.1.1/b", "https://[::1]/b", "file:///etc/passwd", "https://localhost/b"})
+            assertFalse(Store.redirect(from, java.net.URI.create(bad), false), bad);
     }
 
     @Test

@@ -61,6 +61,19 @@ public final class ModGuard {
         Files.writeString(store, new Gson().toJson(map));
     }
 
+    /**
+     * Intreaba Modrinth care fisiere sunt publicate acolo exact asa. Pleaca doar amprentele, nu si numele.
+     * Raspuns: numele fisierului si daca a fost gasit. Gasit nu inseamna garantat bun, dar nu a fost modificat dupa publicare.
+     */
+    public Map<String, Boolean> published(Store store) throws IOException, InterruptedException {
+        Map<String, String> hashes = new TreeMap<>();
+        for (Entry e : scan()) hashes.put(e.file(), hash(mods.resolve(e.file()), "SHA-1"));
+        var found = store.published(new java.util.TreeSet<>(hashes.values()));
+        Map<String, Boolean> out = new TreeMap<>();
+        hashes.forEach((file, hash) -> out.put(file, found.contains(hash)));
+        return out;
+    }
+
     private Map<String, String> read() throws IOException {
         if (!Files.exists(store)) return null;
         try {
@@ -72,8 +85,12 @@ public final class ModGuard {
     }
 
     static String hash(Path file) throws IOException {
+        return hash(file, "SHA-256");
+    }
+
+    private static String hash(Path file, String how) throws IOException {
         try (InputStream in = Files.newInputStream(file)) {
-            MessageDigest d = MessageDigest.getInstance("SHA-256");
+            MessageDigest d = MessageDigest.getInstance(how);
             byte[] buf = new byte[65536];
             for (int n; (n = in.read(buf)) > 0; ) d.update(buf, 0, n);
             return HexFormat.of().formatHex(d.digest());

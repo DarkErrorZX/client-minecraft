@@ -112,9 +112,9 @@ class HostTest {
     }
 
     @Test void blocksLocalDownloads() throws Exception {
-        for (String h : new String[] {"127.0.0.1", "10.1.2.3", "192.168.1.1", "172.20.0.1", "169.254.1.1", "0.0.0.0", "100.64.0.1", "2130706433", "[::1]", "[fd00::1]", "[::ffff:127.0.0.1]", "LOCALHOST", "a.localhost"})
+        for (String h : new String[] {"127.0.0.1", "10.1.2.3", "192.168.1.1", "172.20.0.1", "169.254.1.1", "0.0.0.0", "100.64.0.1", "2130706433", "[::1]", "[fd00::1]", "[::ffff:127.0.0.1]", "[64:ff9b::7f00:1]", "[64:ff9b::c0a8:101]", "[2002:7f00:1::]", "224.0.0.1", "255.255.255.255", "198.18.0.1", "192.0.0.8", "LOCALHOST", "a.localhost"})
             assertTrue(NetGuard.literalLocal(h), h);
-        for (String h : new String[] {"1.1.1.1", "172.32.0.1", "100.128.0.1", "[2606:4700::1111]", "example.com", "10.example.com"}) assertFalse(NetGuard.literalLocal(h), h);
+        for (String h : new String[] {"1.1.1.1", "172.32.0.1", "100.128.0.1", "[2606:4700::1111]", "[64:ff9b::101:101]", "[2002:101:101::]", "198.20.0.1", "192.0.2.1", "example.com", "10.example.com"}) assertFalse(NetGuard.literalLocal(h), h);
         assertEquals("1.2.3.4", NetGuard.host("1.2.3.4:25565"));
         assertEquals("::1", NetGuard.host("[::1]:25565"));
         var url = java.net.URI.create("http://127.0.0.1:8080/x.zip").toURL();

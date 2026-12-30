@@ -12,7 +12,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 /** Site MayaBill fals, cu raspunsuri de forma celor date de modulul MayaClient. Doar pentru teste. */
 public final class MockBilling implements AutoCloseable {
-    public static final String TOKEN = "mck_test";
+    public static final String TOKEN = "mck_0123456789abcdef0123456789abcdef";
     public final List<String> requests = new CopyOnWriteArrayList<>();
     public volatile String state = "pending";
     public volatile boolean linked = true;

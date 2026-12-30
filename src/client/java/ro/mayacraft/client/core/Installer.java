@@ -456,12 +456,19 @@ public final class Installer {
             String path = f.get("path").getAsString();
             String url = f.getAsJsonArray("downloads").get(0).getAsString();
             if (!safePath(path) || !Store.packUrl(url)) throw new IllegalStateException();
+            if (core(path)) continue;
             long size = f.get("fileSize").getAsLong();
+            if (size < 0) throw new IllegalStateException();
             total += size;
             out.add(new PackFile(path, new Store.Download(url, path.substring(path.lastIndexOf('/') + 1), size, "SHA-512", f.getAsJsonObject("hashes").get("sha512").getAsString())));
         }
         if (total > MAX_PACK || out.size() > 2000) throw new PanelException("Modpackul este prea mare.");
         return out;
+    }
+
+    /** Foldere pe care un modpack nu le atinge: programul serverului si lumea jucatorilor (in afara de datapacks). */
+    static boolean core(String path) {
+        return path.toLowerCase(java.util.Locale.ROOT).matches("(libraries|versions|\\.fabric|\\.mixin\\.out|cache|logs|crash-reports)/.*|world[^/]*/(?!datapacks/).*");
     }
 
     /** O cale din modpack nu are voie sa iasa din folderul serverului sau sa inlocuiasca fisierele lui de baza. */
@@ -511,6 +518,7 @@ public final class Installer {
                     if (path.contains("/")) throw new PanelException("Modpackul este stricat sau nesigur.");
                     continue; // server.properties si altele asemenea raman ale tale.
                 }
+                if (core(path)) continue;
                 Path file = dir.resolve(String.valueOf(count++));
                 try (InputStream in = zip.getInputStream(e); OutputStream out = Files.newOutputStream(file)) {
                     byte[] b = new byte[1 << 16];

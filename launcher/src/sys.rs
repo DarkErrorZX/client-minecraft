@@ -64,6 +64,12 @@ mod imp {
             (GetOpenFileNameW(&mut o) != 0).then(|| std::ffi::OsString::from_wide(&buf[..buf.iter().position(|c| *c == 0).unwrap_or(0)]).into())
         }
     }
+    /// Bibliotecile se incarca doar din Windows, nu din folderul in care a fost descarcat programul.
+    pub fn harden() {
+        use windows_sys::Win32::System::LibraryLoader::{LOAD_LIBRARY_SEARCH_SYSTEM32, SetDefaultDllDirectories};
+        // SAFETY: functie fara pointeri.
+        unsafe { SetDefaultDllDirectories(LOAD_LIBRARY_SEARCH_SYSTEM32) };
+    }
     pub fn raise() {
         use windows_sys::Win32::UI::WindowsAndMessaging::{FindWindowW, SW_RESTORE, SetForegroundWindow, ShowWindow};
         let t = wide(crate::TITLE);
@@ -111,6 +117,7 @@ mod imp {
     pub fn pick_jar() -> Option<PathBuf> {
         None
     }
+    pub fn harden() {}
     pub fn raise() {}
     pub fn from_store() -> bool {
         false

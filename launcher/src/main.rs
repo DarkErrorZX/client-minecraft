@@ -125,6 +125,7 @@ impl ApplicationHandler<Event> for Main {
 }
 
 fn main() {
+    sys::harden();
     let dir = sys::data_dir();
     let _ = std::fs::create_dir_all(&dir);
     // Un singur launcher pornit: al doilea il aduce in fata pe primul.

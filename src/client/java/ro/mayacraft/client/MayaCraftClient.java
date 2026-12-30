@@ -83,6 +83,16 @@ public final class MayaCraftClient implements ClientModInitializer {
         scanMods();
     }
 
+    public static ModGuard guard() {
+        return guard;
+    }
+
+    /** Fisierul din care ruleaza clientul nostru; el nu este publicat pe Modrinth. */
+    public static String ownFile() {
+        var origin = FabricLoader.getInstance().getModContainer("mayacraft").orElseThrow().getOrigin();
+        return origin.getKind() == net.fabricmc.loader.api.metadata.ModOrigin.Kind.PATH ? origin.getPaths().getFirst().getFileName().toString() : "";
+    }
+
     private static void scanMods() throws IOException {
         mods = guard.scan();
     }

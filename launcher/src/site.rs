@@ -87,9 +87,13 @@ impl All {
     }
 }
 
+/// Semne care nu se vad sau intorc textul, bune de pacalit omul.
+fn hidden(c: char) -> bool {
+    matches!(c, '\u{ad}' | '\u{61c}' | '\u{180e}' | '\u{200b}'..='\u{200f}' | '\u{202a}'..='\u{202e}' | '\u{2060}'..='\u{206f}' | '\u{feff}')
+}
 /// Text de pe site, bun de scris pe ecran.
 fn label(v: &Value, max: usize) -> String {
-    v.as_str().unwrap_or("").chars().filter(|c| !c.is_control()).take(max).collect::<String>().trim().into()
+    v.as_str().unwrap_or("").chars().filter(|c| !c.is_control() && !hidden(*c)).take(max).collect::<String>().trim().into()
 }
 fn date(v: &Value) -> String {
     let p: Vec<&str> = v.as_str().unwrap_or("").split('-').collect();
@@ -212,6 +216,7 @@ mod tests {
     #[test]
     fn site_texts_are_cleaned() {
         assert_eq!(label(&json!(" a\n\u{7}b "), 10), "ab");
+        assert_eq!(label(&json!("a\u{202e}b\u{200b}c"), 10), "abc");
         assert_eq!(date(&json!("2027-01-09")), "09.01.2027");
         assert_eq!(date(&json!("rau")), "");
     }

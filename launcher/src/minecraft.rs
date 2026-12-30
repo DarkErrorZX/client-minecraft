@@ -85,7 +85,7 @@ fn text<'a>(v: &'a Value, k: &str) -> Res<&'a str> {
     v[k].as_str().ok_or_else(|| broken(format!("Lipseste {k}")))
 }
 fn job(v: &Value, to: PathBuf) -> Res<Job> {
-    Ok(Job::new(text(v, "url")?, to, v["size"].as_u64(), Hash::Sha1(text(v, "sha1")?.into())))
+    Ok(Job::new(text(v, "url")?, to, v["size"].as_u64(), Hash::Sha1(text(v, "sha1")?.into())).checked())
 }
 
 /// Din cache; daca lipseste, se descarca si se pastreaza. Asa jocul porneste si fara internet.
@@ -101,9 +101,32 @@ fn cached(file: PathBuf, fresh: bool, get: impl FnOnce() -> Res<Value>) -> Res<V
     Ok(v)
 }
 
+/// Fabric nu trimite amprenta incarcatorului in profil. Pentru versiunea din pachet o stim de aici.
+const LOADER: (&str, &str) = ("net.fabricmc:fabric-loader:0.20.1", "3a9ac4c7ff484c0cd962d54f685dd5384f4120b5acb9c377b92d20c08242ad0480a1fa7ddfa7d2a1ba2b4c2d297465e954a900bee8ace57caadc55a17a5657e0");
+
+/// Pune amprentele care lipsesc. true = profilul s-a schimbat.
+fn stamp(profile: &mut Value, get: impl Fn(&str) -> Res<String>) -> Res<bool> {
+    let mut changed = false;
+    for l in profile["libraries"].as_array_mut().into_iter().flatten().filter(|l| !l["sha1"].is_string() && !l["sha512"].is_string()) {
+        let name = text(l, "name")?;
+        let hash = if name == LOADER.0 {
+            LOADER.1.into()
+        } else {
+            get(&format!("{}/{}.sha512", text(l, "url")?.trim_end_matches('/'), maven(name).ok_or_else(|| broken(name))?))?
+        };
+        l["sha512"] = hash.into();
+        changed = true;
+    }
+    Ok(changed)
+}
+
 pub fn fabric(dir: &Path, mc: &str, loader: &str, c: &Ctx) -> Res<Value> {
-    let v = cached(dir.join("versions").join(format!("fabric-{loader}-{mc}.json")), c.full, || net::json(&format!("https://meta.fabricmc.net/v2/versions/loader/{mc}/{loader}/profile/json"), None, 3, c))?;
+    let file = dir.join("versions").join(format!("fabric-{loader}-{mc}.json"));
+    let mut v = cached(file.clone(), c.full, || net::json(&format!("https://meta.fabricmc.net/v2/versions/loader/{mc}/{loader}/profile/json"), None, 3, c))?;
     safe(dir, text(&v, "id")?)?;
+    if stamp(&mut v, |url| net::sha512(url, c))? {
+        write(&file, v.to_string().as_bytes())?;
+    }
     Ok(v)
 }
 
@@ -136,8 +159,11 @@ pub fn install(dir: &Path, game: &Path, mc: &str, loader: &str, gb: u32, c: &Ctx
         let name = text(l, "name")?;
         let rel = maven(name).ok_or_else(|| broken(name))?;
         let to = safe(&libs, &rel)?;
-        let hash = l["sha1"].as_str().map_or(Hash::None, |h| Hash::Sha1(h.into()));
-        lib(name, to.clone(), Job::new(format!("{}/{rel}", text(l, "url")?.trim_end_matches('/')), to, l["size"].as_u64(), hash));
+        let hash = match l["sha512"].as_str() {
+            Some(h) => Hash::Sha512(h.into()),
+            None => Hash::Sha1(text(l, "sha1")?.into()),
+        };
+        lib(name, to.clone(), Job::new(format!("{}/{rel}", text(l, "url")?.trim_end_matches('/')), to, l["size"].as_u64(), hash).checked());
     }
     for l in vanilla["libraries"].as_array().into_iter().flatten() {
         let a = &l["downloads"]["artifact"];
@@ -247,16 +273,62 @@ pub fn launch(i: &Install, p: &Player, client_id: &str, game: &Path, log: &Path)
     let out = File::create(log)?;
     let mut c = Command::new(&i.java);
     c.args(i.argv.iter().map(|a| vars.iter().find(|v| v.0 == a).map_or(a.as_str(), |v| v.1)));
+    // Optiuni Java puse in sistem de alt program: ar putea incarca orice cod in joc, langa contul jucatorului.
+    for k in ["JAVA_TOOL_OPTIONS", "_JAVA_OPTIONS", "JDK_JAVA_OPTIONS", "CLASSPATH"] {
+        c.env_remove(k);
+    }
     c.current_dir(game).stdin(Stdio::null()).stdout(out.try_clone()?).stderr(out);
     #[cfg(unix)]
     std::os::unix::process::CommandExt::process_group(&mut c, 0);
     Ok(c.spawn()?)
 }
 
+/// Cand Java cade, scrie in folderul jocului toata linia de pornire, cu tot cu jeton. Oamenii trimit fisierele astea altora.
+pub fn clean_crashes(game: &Path) {
+    for f in fs::read_dir(game).into_iter().flatten().flatten() {
+        let name = f.file_name().to_string_lossy().into_owned();
+        if name.starts_with("hs_err_pid") && name.ends_with(".log")
+            && let Ok(b) = fs::read(f.path())
+            && let Some(clean) = without_token(&String::from_utf8_lossy(&b))
+        {
+            let _ = write(&f.path(), clean.as_bytes());
+        }
+    }
+}
+fn without_token(s: &str) -> Option<String> {
+    const KEY: &str = "--accessToken ";
+    const GONE: &str = "[sters]";
+    let mut parts = s.split(KEY);
+    let mut out = parts.next()?.to_string();
+    let mut changed = false;
+    for p in parts {
+        let end = p.find(char::is_whitespace).unwrap_or(p.len());
+        changed |= &p[..end] != GONE;
+        out += &format!("{KEY}{GONE}{}", &p[end..]);
+    }
+    changed.then_some(out)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use serde_json::json;
+
+    #[test]
+    fn crash_files_lose_the_token() {
+        let s = "java_command: X --username Ana --accessToken eyJ.abc-1 --version 1\nCommand Line: --accessToken eyJ.abc-1\n";
+        let c = without_token(s).unwrap();
+        assert!(!c.contains("eyJ") && c.contains("--username Ana") && c.contains(" --version 1\n"));
+        assert!(without_token(&c).is_none() && without_token("nimic").is_none());
+    }
+    #[test]
+    fn every_library_gets_a_hash() {
+        let url = "https://maven.fabricmc.net/";
+        let mut v = json!({"libraries": [{"name": LOADER.0, "url": url}, {"name": "a.b:c:1", "url": url}, {"name": "d:e:1", "url": url, "sha1": "x"}]});
+        assert!(stamp(&mut v, |u| { assert_eq!(u, "https://maven.fabricmc.net/a/b/c/1/c-1.jar.sha512"); Ok("h".into()) }).unwrap());
+        assert_eq!((v["libraries"][0]["sha512"].as_str(), v["libraries"][1]["sha512"].as_str()), (Some(LOADER.1), Some("h")));
+        assert!(!stamp(&mut v, |_| unreachable!()).unwrap());
+    }
 
     /// Instalarea adevarata, de pe serverele Mojang. Se cere anume: MAYA_DIR=... cargo test -- --ignored
     #[test]

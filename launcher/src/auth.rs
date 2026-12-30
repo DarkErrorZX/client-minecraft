@@ -90,6 +90,7 @@ impl Auth {
         }
     }
 
+    /// Cererile de aici nu urmeaza redirectionari: jetoanele merg doar la adresele de mai sus.
     fn done(r: Result<ureq::http::Response<ureq::Body>, ureq::Error>) -> Res<(u16, Value)> {
         let mut r = r.map_err(|e| fail("NET", e))?;
         let s = r.status().as_u16();
@@ -100,10 +101,10 @@ impl Auth {
         Ok((s, serde_json::from_slice(&b).unwrap_or(Value::Null)))
     }
     fn post(url: &str, v: &Value) -> Res<(u16, Value)> {
-        Self::done(agent().post(url).header("Accept", "application/json").header("Content-Type", "application/json").send(v.to_string()))
+        Self::done(agent().post(url).config().max_redirects(0).max_redirects_will_error(false).build().header("Accept", "application/json").header("Content-Type", "application/json").send(v.to_string()))
     }
     fn get(url: &str, token: &str) -> Res<(u16, Value)> {
-        Self::done(agent().get(url).header("Accept", "application/json").header("Authorization", format!("Bearer {token}")).call())
+        Self::done(agent().get(url).config().max_redirects(0).max_redirects_will_error(false).build().header("Accept", "application/json").header("Authorization", format!("Bearer {token}")).call())
     }
 
     /// Deschide pagina Microsoft in browser si asteapta raspunsul pe un port local.
@@ -147,7 +148,7 @@ impl Auth {
     fn token(&self, extra: &[(&str, &str)], old: &str) -> Res<Account> {
         let mut p = vec![("client_id", self.client.as_str()), ("scope", SCOPE)];
         p.extend_from_slice(extra);
-        let (s, v) = Self::done(agent().post(format!("{}/token", self.ms)).header("Accept", "application/json").header("Content-Type", "application/x-www-form-urlencoded").send(form(&p)))?;
+        let (s, v) = Self::done(agent().post(format!("{}/token", self.ms)).config().max_redirects(0).max_redirects_will_error(false).build().header("Accept", "application/json").header("Content-Type", "application/x-www-form-urlencoded").send(form(&p)))?;
         match v["access_token"].as_str() {
             Some(t) if s == 200 => self.minecraft(t, v["refresh_token"].as_str().unwrap_or(old)),
             _ => Err(fail(if v["error"] == "invalid_grant" { "EXPIRED" } else { "APP" }, &v["error"])),
