@@ -1,9 +1,14 @@
 use crate::app::{App, Kind, text};
 use crate::paint::{Canvas, Fonts, Image, Rect, mix};
+use crate::skin::{Hero, Look};
+use crate::sys;
 use std::sync::Arc;
 
 const SIDE: f32 = 206.0;
 const BAR: f32 = 84.0;
+/// Cat din latimea primei file ramane pentru logo; restul este al personajului.
+const LEFT: f32 = 0.6;
+const TIPS: [&str; 6] = ["tip.1", "tip.2", "tip.3", "tip.4", "tip.5", "tip.6"];
 const BG: u32 = 0x0B0E18;
 const PANEL: u32 = 0x111524;
 const BOX: u32 = 0x1A2036;
@@ -29,6 +34,8 @@ pub enum Act {
     Mod(String),
     Memory,
     Close,
+    /// Personajul: click = gest, tras = rotit.
+    Hero,
     Lang(bool),
     Link,
     StopLink,
@@ -50,6 +57,12 @@ pub struct Ui {
     back_size: (usize, usize),
     cards: Vec<Image>,
     hits: Vec<(Rect, Act)>,
+    hero: Hero,
+    mascot: Arc<Look>,
+    /// Poza de profil, facuta o data pentru fiecare infatisare.
+    face: Option<(Arc<Look>, Image)>,
+    /// De unde a fost apucat personajul si daca a fost miscat.
+    drag: Option<(f32, bool)>,
     pub mouse: (f32, f32),
     down: bool,
     slide: bool,
@@ -61,6 +74,12 @@ pub struct Ui {
     height: f32,
 }
 
+/// Marimea logoului intr-o fila de w x h; imaginea lui are 760 x 520.
+fn logo_size(w: f32, h: f32) -> (f32, f32) {
+    let lw = (w * LEFT - 40.0).min(470.0).min((h - 170.0) * 760.0 / 520.0);
+    (lw, lw * 520.0 / 760.0)
+}
+
 impl Ui {
     pub fn new(app: Arc<App>) -> Ui {
         let load = |v: &[&[u8]]| v.iter().map(|b| Image::load(b)).collect();
@@ -69,11 +88,11 @@ impl Ui {
             fonts: Fonts::new(),
             icons: load(&[include_bytes!("../assets/i_play.png"), include_bytes!("../assets/i_host.png"), include_bytes!("../assets/i_news.png"), include_bytes!("../assets/i_mods.png"), include_bytes!("../assets/i_options.png")]),
             links: load(&[include_bytes!("../assets/i_site.png"), include_bytes!("../assets/i_discord.png"), include_bytes!("../assets/i_youtube.png"), include_bytes!("../assets/i_tiktok.png")]),
-            back: Vec::new(), back_size: (0, 0), cards: Vec::new(), hits: Vec::new(), mouse: (-1.0, -1.0), down: false, slide: false, focus: None, sure: None, tab: 0, scroll: 0.0, height: 0.0,
+            back: Vec::new(), back_size: (0, 0), cards: Vec::new(), hits: Vec::new(), hero: Hero::new(), mascot: Arc::new(Look::mascot()), face: None, drag: None, mouse: (-1.0, -1.0), down: false, slide: false, focus: None, sure: None, tab: 0, scroll: 0.0, height: 0.0,
         }
     }
 
-    /// Imaginea acopera zona, se intuneca in jos, iar logoul sta in mijloc.
+    /// Imaginea acopera zona, se intuneca in jos, iar logoul sta in stanga, langa personaj.
     fn backdrop(&mut self, w: usize, h: usize, s: f32) {
         self.back_size = (w, h);
         self.back = Vec::new();
@@ -92,9 +111,8 @@ impl Ui {
         }
         drop(art);
         let logo = Image::load(include_bytes!("../assets/logo.png"));
-        let lw = (w as f32 / s * 0.52).min(470.0);
-        let lh = lw * logo.h as f32 / logo.w as f32;
-        let r = Rect((w as f32 / s - lw) / 2.0, (h as f32 / s - lh) * 0.42, lw, lh);
+        let (lw, lh) = logo_size(w as f32 / s, h as f32 / s);
+        let r = Rect((w as f32 / s * LEFT - lw) / 2.0, (h as f32 / s - 60.0 - lh) * 0.42, lw, lh);
         Canvas { px: &mut back, w, h, s, fonts: &mut self.fonts, clip: Rect(0.0, 0.0, 1e5, 1e5) }.image(&logo, r, 255);
         self.back = back;
     }
@@ -138,8 +156,19 @@ impl Ui {
             Some(a) => (a.name.as_str(), t("signoutSub")),
             _ => (t("noAccount"), t(if st.signing { "signingSub" } else { "signinSub" })),
         };
-        c.text(14.0, 14.0, 14.0, WHITE, who);
-        c.text(12.0, 14.0, 37.0, DIM, sub);
+        let mut tx = 14.0;
+        if let Some(l) = st.look.as_ref().filter(|_| st.account.is_some()) {
+            if !self.face.as_ref().is_some_and(|f| Arc::ptr_eq(&f.0, l)) {
+                self.face = Some((l.clone(), l.face()));
+            }
+            c.fill(Rect(11.0, 13.0, 40.0, 40.0), 0x05070D);
+            c.image(&self.face.as_ref().unwrap().1, Rect(13.0, 15.0, 36.0, 36.0), 255);
+            tx = 60.0;
+        }
+        let size = if c.width(14.0, who) > SIDE - tx - 8.0 { 11.0 } else { 14.0 };
+        c.text(size, tx, 14.0, WHITE, who);
+        let size = if c.width(12.0, sub) > SIDE - tx - 8.0 { 10.0 } else { 12.0 };
+        c.text(size, tx, 37.0, DIM, sub);
         c.fill(Rect(0.0, 66.0, SIDE - 2.0, 2.0), 0x05070D);
         for (i, k) in TABS.iter().enumerate() {
             let (r, a) = (Rect(0.0, 78.0 + 50.0 * i as f32, SIDE - 2.0, 48.0), Act::Tab(i));
@@ -164,15 +193,46 @@ impl Ui {
 
         let (x, mw) = (SIDE, fw - SIDE);
         if self.tab == 0 {
-            // Ninsoare: puncte mici, fara nicio imagine.
-            c.clip = Rect(x, 0.0, mw, fh - BAR);
-            for i in 0..46 {
+            // Personajul sta in dreapta; jumatate din fulgi cad prin spatele lui, jumatate prin fata.
+            let stage = Rect(x + mw * LEFT, 8.0, mw * (1.0 - LEFT), fh - BAR - 48.0);
+            for i in 0..47 {
+                if i == 23 {
+                    let p = |v: f32| (v * s).round() as usize;
+                    let look = st.look.as_ref().unwrap_or(&self.mascot);
+                    let mouse = (self.mouse.0 >= 0.0).then_some((self.mouse.0 * s, self.mouse.1 * s));
+                    let (hx, hy) = (p(stage.0).min(w), p(stage.1).min(h));
+                    // Pe ecranele obisnuite desenam la marime dubla, ca marginile sa fie netede.
+                    self.hero.draw(look, c.px, w, (hx, hy, p(stage.2).min(w - hx), p(stage.3).min(h - hy)), if s > 1.6 { 1 } else { 2 }, mouse, time, st.busy || st.playing);
+                    continue;
+                }
+                c.clip = Rect(x, 0.0, mw, fh - BAR);
                 let r = |k: u32| ((i as u32 + 1).wrapping_mul(2654435761).rotate_left(k * 7) % 1000) as f32 / 1000.0;
                 let (fall, z) = (0.018 + r(2) * 0.05, if i % 3 == 0 { 3.0 } else { 2.0 });
                 let fx = x + ((r(0) + (time * 0.4 + r(1) * 9.0).sin() * 0.008) * mw).clamp(0.0, mw);
                 c.blend(Rect(fx.round(), ((r(1) + time * fall).fract() * (fh - BAR)).round(), z, z), WHITE, 150);
             }
             c.clip = Rect(0.0, 0.0, fw, fh);
+            hits.push((stage, Act::Hero));
+            // Salutul si un sfat, sub logo.
+            let (lw, lh) = logo_size(mw, fh - BAR);
+            let hello = t(match sys::hour() { 5..=10 => "morning", 11..=17 => "day", _ => "evening" });
+            let hello = match &st.account { Some(a) => format!("{hello}, {}!", a.name), None => format!("{hello}!") };
+            let tip = t(if st.account.is_none() { "tip.0" } else { TIPS[(time / 12.0) as usize % TIPS.len()] });
+            let size = if c.width(18.0, &hello) > lw { 14.0 } else { 18.0 };
+            let tips = c.wrap(12.0, lw - 30.0, tip);
+            let box_h = 44.0 + 18.0 * tips.len() as f32;
+            let b = Rect(x + (mw * LEFT - lw) / 2.0, (fh - BAR - 60.0 - lh) * 0.42 + lh + 10.0, lw, box_h);
+            c.blend(b, BG, 170);
+            c.center(size, Rect(b.0, b.1 + 8.0, b.2, 24.0), GOLD, &hello);
+            for (i, l) in tips.iter().enumerate() {
+                c.center(12.0, Rect(b.0, b.1 + 34.0 + 18.0 * i as f32, b.2, 18.0), WHITE, l);
+            }
+            // Numele, pe o placuta sub insula.
+            let name = st.account.as_ref().map_or("MayaCraft", |a| a.name.as_str());
+            let nw = c.width(13.0, name) + 22.0;
+            let n = Rect((stage.0 + (stage.2 - nw) / 2.0).max(x + mw / 2.0 + 153.0), fh - BAR - 38.0, nw, 24.0);
+            c.blend(n, 0x05070D, 190);
+            c.center(13.0, n, WHITE, name);
             let y = fh - BAR;
             c.fill(Rect(x, y, mw, BAR), PANEL);
             c.fill(Rect(x, y, mw, 2.0), 0x05070D);
@@ -189,7 +249,8 @@ impl Ui {
                 c.text(13.0, x + 18.0, ty, WHITE, l);
                 ty += 19.0;
             }
-            c.text(12.0, x + 18.0, ty + 2.0, DIM, &b);
+            let size = if c.width(12.0, &b) > side_w { 10.0 } else { 12.0 };
+            c.text(size, x + 18.0, ty + 2.0, DIM, &b);
             let ram = format!("RAM {} GB", st.gb);
             let rw = c.width(12.0, &ram);
             c.text(12.0, fw - 18.0 - rw, y + 34.0, DIM, &ram);
@@ -510,6 +571,13 @@ impl Ui {
         }
     }
     pub fn moved(&mut self, p: (f32, f32)) {
+        if let Some((from, moved)) = &mut self.drag
+            && p.0 >= 0.0
+            && (*moved || (p.0 - *from).abs() > 3.0)
+        {
+            self.hero.yaw -= (p.0 - *from) * 0.8;
+            (*from, *moved) = (p.0, true);
+        }
         self.mouse = p;
         if self.slide {
             self.slide_to_mouse();
@@ -518,12 +586,15 @@ impl Ui {
     pub fn button(&mut self, down: bool) {
         self.focus = None;
         if down {
+            self.drag = self.at_mouse().is_some_and(|h| h.1 == Act::Hero).then_some((self.mouse.0, false));
             self.slide = self.at_mouse().is_some_and(|h| h.1 == Act::Memory);
             if self.slide {
                 self.slide_to_mouse();
             }
         } else if std::mem::take(&mut self.slide) {
             self.app.save();
+        } else if self.drag.take().is_some_and(|d| d.1) {
+            // A fost rotit, nu apasat.
         } else if self.down
             && let Some(a) = self.at_mouse().map(|h| h.1.clone())
         {
@@ -578,6 +649,7 @@ impl Ui {
                 (self.tab, self.scroll) = (i, 0.0);
                 // Tinem in memorie doar imaginile filei deschise.
                 if i != 0 {
+                    self.hero.rest();
                     (self.back, self.back_size) = (Vec::new(), (0, 0));
                 }
                 self.sure = None;
@@ -605,6 +677,7 @@ impl Ui {
             Act::AddMod => app.add_mod(),
             Act::Mod(f) => app.toggle_mod(&f),
             Act::Memory => {}
+            Act::Hero => self.hero.play(),
             Act::Close => {
                 { let mut s = app.lock(); s.close = !s.close; }
                 app.save();

@@ -8,14 +8,18 @@ use std::path::{Path, PathBuf};
 
 const MAX: usize = 256 << 20;
 
-/// Un .mrpack: zip obisnuit, fara Zip64.
+/// Un zip obisnuit, fara Zip64.
+pub struct Zip<'a> {
+    zip: &'a [u8],
+    entries: Vec<(String, usize)>,
+}
+/// Un .mrpack.
 pub struct Pack<'a> {
     pub version: String,
     pub minecraft: String,
     pub loader: String,
     pub index: Value,
-    zip: &'a [u8],
-    entries: Vec<(String, usize)>,
+    zip: Zip<'a>,
 }
 
 fn int(b: &[u8], at: usize, n: usize) -> Res<usize> {
@@ -23,8 +27,8 @@ fn int(b: &[u8], at: usize, n: usize) -> Res<usize> {
     Ok(s.iter().rev().fold(0, |a, x| a << 8 | *x as usize))
 }
 
-impl<'a> Pack<'a> {
-    pub fn read(zip: &'a [u8]) -> Res<Pack<'a>> {
+impl<'a> Zip<'a> {
+    pub fn read(zip: &'a [u8]) -> Res<Zip<'a>> {
         let end = (0..zip.len().saturating_sub(21)).rev().take(65558).find(|&i| zip[i..].starts_with(b"PK\x05\x06")).ok_or_else(|| broken("Nu este un pachet"))?;
         let (mut p, mut entries) = (int(zip, end + 16, 4)?, Vec::new());
         for _ in 0..int(zip, end + 10, 2)? {
@@ -38,16 +42,10 @@ impl<'a> Pack<'a> {
             }
             p += 46 + n + int(zip, p + 30, 2)? + int(zip, p + 32, 2)?;
         }
-        let mut pack = Pack { version: String::new(), minecraft: String::new(), loader: String::new(), index: Value::Null, zip, entries };
-        pack.index = serde_json::from_slice(&pack.data("modrinth.index.json")?)?;
-        let word = |v: &Value| v.as_str().filter(|s| !s.is_empty() && s.bytes().all(|c| c.is_ascii_alphanumeric() || b"._+-".contains(&c)) && !s.contains("..")).map(str::to_string).ok_or_else(|| broken("Pachet necunoscut"));
-        pack.version = word(&pack.index["versionId"])?;
-        pack.minecraft = word(&pack.index["dependencies"]["minecraft"])?;
-        pack.loader = word(&pack.index["dependencies"]["fabric-loader"])?;
-        Ok(pack)
+        Ok(Zip { zip, entries })
     }
 
-    fn data(&self, name: &str) -> Res<Vec<u8>> {
+    pub fn data(&self, name: &str) -> Res<Vec<u8>> {
         let (z, p) = (self.zip, self.entries.iter().find(|e| e.0 == name).ok_or_else(|| broken(format!("Lipseste {name}")))?.1);
         let (method, size, full, at) = (int(z, p + 10, 2)?, int(z, p + 20, 4)?, int(z, p + 24, 4)?, int(z, p + 42, 4)?);
         let s = at + 30 + int(z, at + 26, 2)? + int(z, at + 28, 2)?;
@@ -62,9 +60,21 @@ impl<'a> Pack<'a> {
         }
         if out.len() == full { Ok(out) } else { Err(broken("Pachet stricat")) }
     }
+}
+
+impl<'a> Pack<'a> {
+    pub fn read(zip: &'a [u8]) -> Res<Pack<'a>> {
+        let mut pack = Pack { version: String::new(), minecraft: String::new(), loader: String::new(), index: Value::Null, zip: Zip::read(zip)? };
+        pack.index = serde_json::from_slice(&pack.zip.data("modrinth.index.json")?)?;
+        let word = |v: &Value| v.as_str().filter(|s| !s.is_empty() && s.bytes().all(|c| c.is_ascii_alphanumeric() || b"._+-".contains(&c)) && !s.contains("..")).map(str::to_string).ok_or_else(|| broken("Pachet necunoscut"));
+        pack.version = word(&pack.index["versionId"])?;
+        pack.minecraft = word(&pack.index["dependencies"]["minecraft"])?;
+        pack.loader = word(&pack.index["dependencies"]["fabric-loader"])?;
+        Ok(pack)
+    }
 
     fn overrides(&self) -> impl Iterator<Item = (&str, &str)> {
-        self.entries.iter().filter_map(|(n, _)| Some((n.as_str(), n.strip_prefix("overrides/").or_else(|| n.strip_prefix("client-overrides/"))?)))
+        self.zip.entries.iter().filter_map(|(n, _)| Some((n.as_str(), n.strip_prefix("overrides/").or_else(|| n.strip_prefix("client-overrides/"))?)))
     }
 
     /// Numele fisierelor .jar din pachet.
@@ -92,7 +102,7 @@ impl<'a> Pack<'a> {
             if !jar && to.exists() {
                 continue; // setarile jucatorului raman ale lui
             }
-            let data = self.data(name)?;
+            let data = self.zip.data(name)?;
             let sha = hex(&Sha512::digest(&data));
             if !(to.exists() && Hash::Sha512(sha.clone()).matches(&to)) {
                 write(&to, &data)?;
@@ -210,7 +220,7 @@ mod tests {
         let i = index("1.0.0");
         let z = zip(&[("modrinth.index.json", &i), ("overrides/mods/a.jar", "abc")]);
         for n in 0..z.len() {
-            let _ = Pack::read(&z[..n]).and_then(|p| p.data("overrides/mods/a.jar"));
+            let _ = Pack::read(&z[..n]).and_then(|p| p.zip.data("overrides/mods/a.jar"));
         }
         assert!(Pack::read(b"nimic").is_err() && Pack::read(&zip(&[("modrinth.index.json", &index("../1"))])).is_err());
         assert!(net::allowed("https://cdn.modrinth.com/x").is_ok());

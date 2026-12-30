@@ -21,7 +21,22 @@ pub struct Image {
 }
 impl Image {
     pub fn load(b: &[u8]) -> Image {
-        let i = image::load_from_memory(b).expect("imagine din program").into_rgba8();
+        Image::of(image::load_from_memory(b).expect("imagine din program"))
+    }
+    /// PNG venit din afara programului; None daca este stricat sau mai mare de max.
+    pub fn read(b: &[u8], max: u32) -> Option<Image> {
+        let mut r = image::ImageReader::with_format(std::io::Cursor::new(b), image::ImageFormat::Png);
+        let mut limits = image::Limits::default();
+        (limits.max_image_width, limits.max_image_height) = (Some(max), Some(max));
+        r.limits(limits);
+        r.decode().ok().map(Image::of)
+    }
+    /// O bucata din imagine.
+    pub fn cut(&self, x: usize, y: usize, w: usize, h: usize) -> Option<Image> {
+        (x + w <= self.w && y + h <= self.h).then(|| Image { w, h, px: (y..y + h).flat_map(|y| &self.px[y * self.w + x..y * self.w + x + w]).copied().collect() })
+    }
+    fn of(i: image::DynamicImage) -> Image {
+        let i = i.into_rgba8();
         let px = i.pixels().map(|p| u32::from_be_bytes([p[3], p[0], p[1], p[2]])).collect();
         Image { w: i.width() as usize, h: i.height() as usize, px }
     }

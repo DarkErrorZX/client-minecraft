@@ -3,6 +3,7 @@ use crate::fail::{Fail, Res};
 use crate::net::Ctx;
 use crate::site::{All, SITE, Site, Start};
 use crate::pack::{self, Pack, newer, read_json, write};
+use crate::skin::{self, Look};
 use crate::{minecraft, net, sys};
 use serde_json::json;
 use std::fs;
@@ -62,6 +63,8 @@ pub struct State {
     pub wait: bool,
     /// None = inca nu am citit contul.
     pub host: Option<All>,
+    /// Skinul si cosmeticele; None = mascota.
+    pub look: Option<Arc<Look>>,
 }
 pub struct App {
     pub max_gb: u32,
@@ -88,7 +91,7 @@ impl App {
                 gb: (s["gb"].as_u64().unwrap_or(4) as u32).clamp(2, max_gb),
                 ro: s["lang"].as_str().map_or_else(sys::romanian, |l| l == "ro"),
                 close: s["close"].as_bool().unwrap_or(true),
-                account: None, progress: None, busy: false, signing: false, playing: false, installed: false, client: String::new(), minecraft: String::new(), note: None, mods: Vec::new(), key: None, link: None, wait: false, host: None,
+                account: None, progress: None, busy: false, signing: false, playing: false, installed: false, client: String::new(), minecraft: String::new(), note: None, mods: Vec::new(), key: None, link: None, wait: false, host: None, look: None,
             }),
             stop: AtomicBool::new(false),
             auth: Auth::new(CLIENT_ID),
@@ -100,7 +103,33 @@ impl App {
         app.lock().key = fs::read(app.root.join("site.bin")).ok().and_then(|b| sys::unlock(&b)).and_then(|b| String::from_utf8(b).ok());
         app.refresh();
         minecraft::clean_crashes(&app.game());
-        Arc::new(app)
+        let app = Arc::new(app);
+        app.dress();
+        app
+    }
+
+    /// Arata intai ce este salvat pe disc, apoi intreaba la Mojang daca skinul s-a schimbat.
+    fn dress(self: &Arc<Self>) {
+        let app = self.clone();
+        std::thread::spawn(move || {
+            let Some(id) = app.lock().account.as_ref().map(|a| a.id.clone()) else { return };
+            let show = || {
+                let l = Arc::new(Look::saved(&app.root, &app.game(), &id, |e| app.log(e)));
+                let mut s = app.lock();
+                // Intre timp jucatorul putea sa iasa din cont.
+                if s.account.as_ref().is_some_and(|a| a.id == id) {
+                    s.look = Some(l);
+                }
+                drop(s);
+                app.redraw();
+            };
+            show();
+            match skin::fetch(&app.root, &id) {
+                Ok(true) => show(),
+                Ok(false) => {}
+                Err(e) => app.log(&e),
+            }
+        });
     }
 
     pub fn lock(&self) -> MutexGuard<'_, State> {
@@ -172,6 +201,10 @@ impl App {
             Some(Some(b)) => drop(write(&f, &b)),
             _ => drop(fs::remove_file(&f)),
         }
+        if a.is_none() {
+            self.lock().look = None;
+            skin::forget(&self.root);
+        }
         self.lock().account = a;
     }
 
@@ -216,6 +249,7 @@ impl App {
             let page = |ok| format!("<!doctype html><meta charset=utf-8><title>MayaCraft</title><body style=\"background:#0e1220;color:#fff;font:20px sans-serif;display:grid;place-items:center;height:95vh\"><p>{}</p>", text(ro, if ok { "pageOk" } else { "pageNo" }));
             let r = app.auth.login(sys::open, page, &app.stop).map(|a| {
                 app.save_account(Some(a));
+                app.dress();
                 None
             });
             app.finish(r);
@@ -484,6 +518,8 @@ impl App {
             };
             minecraft::clean_crashes(&game);
             app.lock().playing = false;
+            // In joc se pot schimba skinul si cosmeticele.
+            app.dress();
             if code != 0 {
                 app.note(Kind::Bad, "crash", Some(("showLog", "log")));
             }

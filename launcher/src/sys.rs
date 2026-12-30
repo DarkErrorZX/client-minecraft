@@ -92,6 +92,15 @@ mod imp {
     pub fn data_dir() -> PathBuf {
         PathBuf::from(std::env::var_os(if from_store() { "USERPROFILE" } else { "APPDATA" }).unwrap_or_default()).join("MayaCraft Launcher")
     }
+    /// Ora de pe ceasul calculatorului.
+    pub fn hour() -> u32 {
+        // SAFETY: structura goala, umpluta de Windows.
+        unsafe {
+            let mut t = std::mem::zeroed();
+            windows_sys::Win32::System::SystemInformation::GetLocalTime(&mut t);
+            t.wHour as u32
+        }
+    }
     pub fn romanian() -> bool {
         // SAFETY: functie fara argumente.
         unsafe { windows_sys::Win32::Globalization::GetUserDefaultUILanguage() & 0x3ff == 0x18 }
@@ -108,11 +117,11 @@ mod imp {
         let _ = std::process::Command::new(if cfg!(target_os = "macos") { "open" } else { "xdg-open" }).arg(what).spawn();
     }
     /// Fara criptare de la sistem nu pastram contul pe disc.
-    pub fn lock(_: &[u8]) -> Option<Vec<u8>> {
-        None
+    pub fn lock(d: &[u8]) -> Option<Vec<u8>> {
+        cfg!(feature = "proba").then(|| d.to_vec())
     }
-    pub fn unlock(_: &[u8]) -> Option<Vec<u8>> {
-        None
+    pub fn unlock(d: &[u8]) -> Option<Vec<u8>> {
+        lock(d)
     }
     pub fn pick_jar() -> Option<PathBuf> {
         None
@@ -124,6 +133,9 @@ mod imp {
     }
     pub fn data_dir() -> PathBuf {
         std::env::var_os("MAYACRAFT_HOME").map_or_else(|| PathBuf::from(std::env::var_os("HOME").unwrap_or_default()).join(".mayacraft-launcher"), PathBuf::from)
+    }
+    pub fn hour() -> u32 {
+        (std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs()) / 3600 % 24) as u32
     }
     pub fn romanian() -> bool {
         std::env::var("LANG").is_ok_and(|l| l.starts_with("ro"))

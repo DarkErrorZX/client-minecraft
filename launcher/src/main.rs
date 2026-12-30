@@ -8,6 +8,7 @@ mod net;
 mod pack;
 mod site;
 mod paint;
+mod skin;
 mod sys;
 mod ui;
 
@@ -25,8 +26,8 @@ use winit::keyboard::{Key, ModifiersState, NamedKey};
 use winit::window::{CursorIcon, Theme, Window, WindowId};
 
 pub const TITLE: &str = "MayaCraft Launcher";
-/// Cat de des se misca ninsoarea; oprita cand fereastra nu este in fata.
-const FRAME: Duration = Duration::from_millis(66);
+/// Cat de des se misca ninsoarea si personajul; oprite cand fereastra nu este in fata.
+const FRAME: Duration = Duration::from_millis(40);
 
 struct Main {
     app: Arc<App>,
@@ -103,6 +104,10 @@ impl ApplicationHandler<Event> for Main {
                     let p = position.to_logical::<f32>(w.scale_factor());
                     self.ui.moved((p.x, p.y));
                     w.set_cursor(if self.ui.pointer() { CursorIcon::Pointer } else { CursorIcon::Default });
+                }
+                // Prima fila se deseneaza oricum la cadrul urmator.
+                if self.front && self.ui.tab == 0 {
+                    return;
                 }
             }
             WindowEvent::CursorLeft { .. } => self.ui.moved((-1.0, -1.0)),

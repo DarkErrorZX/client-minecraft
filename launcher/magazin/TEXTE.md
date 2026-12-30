@@ -54,7 +54,7 @@ Se pune pe o pagină publică de pe site, iar adresa ei în Partner Center. Cite
 >
 > **Cosmeticele din joc.** Ca jucătorii să își vadă unii altora cosmeticele, jocul trimite la mayacraft.biz ID-ul tău Minecraft, numele de jucător și ce porți, iar pe servere cere cosmeticele jucătorilor de lângă tine după ID-ul lor Minecraft. Site-ul păstrează ID-ul și ce porți, cel mult un an de la ultima schimbare. Se oprește din Cosmetice, butonul „Se văd”.
 >
-> **Skinul.** Dacă îți schimbi skinul sau pelerina din joc, imaginea aleasă pleacă la Mojang, în contul tău. Dacă sesiunea nu are skin, jocul îl caută la Mojang după numele de jucător.
+> **Skinul.** Dacă îți schimbi skinul sau pelerina din joc, imaginea aleasă pleacă la Mojang, în contul tău. Dacă sesiunea nu are skin, jocul îl caută la Mojang după numele de jucător. Launcherul cere de la Mojang skinul și pelerina contului tău, după ID-ul de jucător, ca să îți arate personajul; le păstrează pe calculator și le șterge când te deconectezi.
 >
 > **Descărcări.** Fișierele vin de la Mojang, Fabric, Modrinth și GitHub. Ca la orice descărcare, aceste servicii văd adresa ta IP.
 >

@@ -1,6 +1,6 @@
 [package]
 name = "mayacraft-launcher"
-version = "1.2.6"
+version = "1.2.7"
 edition = "2024"
 description = "Launcher pentru clientul MayaCraft. Nu este un produs oficial Minecraft."
 publish = false
@@ -28,7 +28,7 @@ windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Globali
 embed-resource = "3"
 
 [profile.release]
-opt-level = "s"
+opt-level = 3
 lto = true
 codegen-units = 1
 panic = "abort"

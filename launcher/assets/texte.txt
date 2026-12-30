@@ -111,3 +111,13 @@ err.NOMODULE | Site-ul nu este încă pregătit pentru launcher. Anunță echipa
 err.UNLINKED | Contul nu mai este legat. Leagă-l din nou. | The account is no longer linked. Link it again.
 err.DENIED | Cererea a fost refuzată pe site. | The request was denied on the site.
 err.LATE | Codul a expirat. Apasă din nou Leagă contul. | The code expired. Press Link account again.
+morning | Bună dimineața | Good morning
+day | Bună ziua | Hello
+evening | Bună seara | Good evening
+tip.0 | Conectează-te și aici apare personajul tău, cu skinul și cosmeticele lui. | Sign in and your own character shows up here, with its skin and cosmetics.
+tip.1 | Trage de personaj ca să îl rotești. Un click îl pune să facă un gest. | Drag your character to turn it. Click it for a gesture.
+tip.2 | În joc, tasta H deschide gesturile și emoji-urile. | In game, press H for gestures and emojis.
+tip.3 | În joc, tasta B deschide Biroul: consola și fișierele serverului tău. | In game, press B for the Desk: your server's console and files.
+tip.4 | Shift din dreapta deschide meniul modulelor MayaCraft. | Right Shift opens the MayaCraft modules menu.
+tip.5 | Îți schimbi skinul și pelerina din joc, din Cosmetice. | Change your skin and cape in game, from Cosmetics.
+tip.6 | Ține apăsat C în joc ca să apropii imaginea. | Hold C in game to zoom in.

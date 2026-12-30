@@ -11,9 +11,10 @@ use std::sync::{Mutex, OnceLock};
 use std::time::Duration;
 
 /// De aici se descarca fisiere. Orice alta gazda este refuzata, chiar daca o cere un fisier descarcat.
-const HOSTS: [&str; 10] = [
+const HOSTS: [&str; 12] = [
     "piston-meta.mojang.com", "piston-data.mojang.com", "launchermeta.mojang.com", "libraries.minecraft.net", "resources.download.minecraft.net",
     "maven.fabricmc.net", "meta.fabricmc.net", "cdn.modrinth.com", "api.github.com", "github.com",
+    "sessionserver.mojang.com", "textures.minecraft.net",
 ];
 
 pub fn allowed(url: &str) -> Res<()> {
@@ -161,6 +162,15 @@ pub fn sha512(url: &str, c: &Ctx) -> Res<String> {
         let h = String::from_utf8_lossy(text).trim().to_ascii_lowercase();
         if h.len() == 128 && h.bytes().all(|b| b.is_ascii_hexdigit()) { Ok(h) } else { Err(broken(format!("Amprenta lipsa: {url}"))) }
     })
+}
+/// Un fisier mic, fara amprenta: cine il cere trebuie sa verifice singur ce a primit.
+pub fn bytes(url: &str, max: u64) -> Res<Vec<u8>> {
+    allowed(url)?;
+    let mut r = agent().get(url).call().map_err(net)?;
+    if r.status() != 200 {
+        return Err(net(format!("HTTP {} {url}", r.status())));
+    }
+    r.body_mut().with_config().limit(max).read_to_vec().map_err(net)
 }
 fn small<T>(url: &str, tries: u64, c: &Ctx, read: impl Fn(&[u8]) -> Res<T>) -> Res<T> {
     allowed(url)?;

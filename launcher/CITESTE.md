@@ -1,14 +1,16 @@
 # MayaCraft Launcher
 
-Program nativ de Windows (Rust, fără browser înăuntru). Descarcă Minecraft, Java, Fabric și modurile, apoi pornește jocul. În probe a ocupat 15-45 MB de RAM cât a stat deschis și se închide singur când începi să te joci.
+Program nativ de Windows (Rust, fără browser înăuntru). Descarcă Minecraft, Java, Fabric și modurile, apoi pornește jocul. În probe a ocupat 15-50 MB de RAM cât a stat deschis și se închide singur când începi să te joci.
 
 ## Pentru jucători
 
-1. Rulează `MayaCraft-Launcher-Setup-1.2.6.exe`. Nu cere drepturi de administrator.
+1. Rulează `MayaCraft-Launcher-Setup-1.2.7.exe`. Nu cere drepturi de administrator.
 2. Apasă **CONECTEAZĂ-TE** și intră cu contul Microsoft în browser.
 3. Apasă **INSTALEAZĂ**. Jocul se descarcă și pornește singur; nu trebuie alt launcher.
 
 Trebuie un cont cu Minecraft: Java Edition cumpărat. Kitul nu este semnat, așa că Windows poate arăta „Windows v-a protejat computerul”.
+
+În prima filă stă personajul tău 3D, cu skinul, pelerina și cosmeticele purtate în joc. Se uită după mouse, se rotește când îl tragi, face un gest la click și fuge cât pornește jocul. Cele zece cosmetice făcute din cod în client (aerostatele colorate, aripile neon, căștile RGB și altele) se văd doar în joc. Desenul este în `src/skin.rs`, fără placa video; se oprește când fereastra nu este în față.
 
 Jocul stă în `%APPDATA%\MayaCraft Launcher`. Dezinstalarea lasă acolo lumile și setările.
 
