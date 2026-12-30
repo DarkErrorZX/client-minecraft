@@ -40,9 +40,13 @@ import ro.mayacraft.client.ui.Clip;
 import ro.mayacraft.client.ui.HostScreen;
 import ro.mayacraft.client.ui.HudEditorScreen;
 import ro.mayacraft.client.ui.CosmeticsScreen;
+import ro.mayacraft.client.ui.GesturesScreen;
 import ro.mayacraft.client.ui.ModulesScreen;
 import ro.mayacraft.client.core.Cosmetic;
+import ro.mayacraft.client.core.Gesture;
+import ro.mayacraft.client.cosmetic.AvatarLayers;
 import ro.mayacraft.client.cosmetic.Cosmetics;
+import ro.mayacraft.client.cosmetic.Gestures;
 import net.minecraft.client.CameraType;
 import java.time.LocalDate;
 import ro.mayacraft.client.ui.NewsScreen;
@@ -320,6 +324,92 @@ public final class ClientTest implements FabricClientGameTest {
             mc.options.setCameraType(CameraType.FIRST_PERSON);
             wear();
         });
+    }
+
+    /** Cosmeticele altui jucator vin de pe site fara cont legat, si pe serverele fara verificare Mojang; ale tale la fel. */
+    private static void cosmeticsOfOthers(ClientGameTestContext c) {
+        try (MockBilling site = new MockBilling()) {
+            java.util.UUID other = java.util.UUID.nameUUIDFromBytes("OfflinePlayer:Alt".getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            Cosmetics.test = site.url();
+            c.runOnClient(mc -> {
+                var p = new net.minecraft.client.player.RemotePlayer(mc.level, new com.mojang.authlib.GameProfile(other, "Alt"));
+                p.setId(1_000_001);
+                p.setPos(mc.player.getX() + 1.5, mc.player.getY(), mc.player.getZ());
+                mc.level.addEntity(p);
+                wear("boneta");
+            });
+            c.waitFor(mc -> !Cosmetics.look(other).isEmpty(), 400);
+            check(c.computeOnClient(mc -> Cosmetics.look(other).get(Cosmetic.Slot.HAT)) == Cosmetic.of("coroana"), "coroana celuilalt lipseste");
+            check(c.computeOnClient(mc -> Cosmetics.look(mc.player.getUUID()).get(Cosmetic.Slot.HAT)) == Cosmetic.of("boneta"), "boneta proprie lipseste");
+            c.runOnClient(mc -> mc.options.setCameraType(CameraType.THIRD_PERSON_BACK));
+            c.waitTicks(10);
+            c.takeScreenshot("17-celalalt");
+            c.runOnClient(mc -> {
+                mc.options.setCameraType(CameraType.FIRST_PERSON);
+                wear();
+            });
+        } catch (java.io.IOException e) {
+            throw new AssertionError(e);
+        } finally {
+            Cosmetics.test = null;
+        }
+    }
+
+    /** Fiecare pagina de gesturi, in mai multe momente. */
+    private static void gestures(ClientGameTestContext c) {
+        for (int i = 0; i < Gesture.pages(); i++) {
+            int page = i;
+            GesturesScreen.show(page);
+            c.runOnClient(mc -> mc.gui.setScreen(new GesturesScreen(null)));
+            for (int k = 0; k < 3; k++) {
+                c.waitTicks(9);
+                c.takeScreenshot("18-gesturi-" + page + "-" + k);
+            }
+        }
+        GesturesScreen.show(0);
+        c.runOnClient(mc -> mc.gui.setScreen(null));
+    }
+
+    /** Un gest trece prin server ca straturi de skin si se vede la fel pe alt jucator; straturile adevarate revin. */
+    private static void gesturesWorld(ClientGameTestContext c) {
+        java.util.UUID other = java.util.UUID.nameUUIDFromBytes("OfflinePlayer:Dansator".getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        c.runOnClient(mc -> {
+            var p = new net.minecraft.client.player.RemotePlayer(mc.level, new com.mojang.authlib.GameProfile(other, "Dansator"));
+            p.setId(1_000_002);
+            p.setPos(mc.player.getX() + 2, mc.player.getY(), mc.player.getZ());
+            p.setOldPosAndRot();
+            mc.level.addEntity(p);
+        });
+        c.waitTicks(3);
+        byte mine = c.computeOnClient(mc -> ((AvatarLayers) mc.player).mayacraft$layers());
+        check(mine >= 0, "bitul de gest este pus degeaba");
+        for (String id : new String[] {"griddy", "backflip", "sit", "pushups", "cartwheel", "kiss", "heart"}) {
+            Gesture g = Gesture.of(id);
+            c.runOnClient(mc -> Gestures.play(mc, g));
+            c.waitFor(mc -> ((AvatarLayers) mc.player).mayacraft$layers() == (byte) (Gestures.FLAG | g.code()), 40);
+            // Celalalt jucator primeste exact octetul dat de server.
+            c.runOnClient(mc -> ((AvatarLayers) mc.level.getPlayerByUUID(other)).mayacraft$layers(((AvatarLayers) mc.player).mayacraft$layers()));
+            c.waitTicks(3);
+            check(c.computeOnClient(mc -> Gestures.playing(other)) == g, id + " nu a ajuns la celalalt");
+            check(c.computeOnClient(mc -> mc.options.getCameraType()) == CameraType.THIRD_PERSON_BACK, "camera nu s-a mutat");
+            c.runOnClient(mc -> mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT));
+            c.waitTicks(8);
+            c.takeScreenshot("19-gest-" + id);
+            c.waitFor(mc -> ((AvatarLayers) mc.player).mayacraft$layers() == mine, 40);
+            c.runOnClient(mc -> {
+                ((AvatarLayers) mc.level.getPlayerByUUID(other)).mayacraft$layers(mine);
+                mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+            });
+            c.getInput().holdKeyFor(o -> o.keyUp, 8);
+            c.waitFor(mc -> Gestures.playing(mc.player.getUUID()) == null, 60);
+            c.waitFor(mc -> mc.options.getCameraType() == CameraType.FIRST_PERSON, 20);
+            c.runOnClient(mc -> {
+                var p = mc.level.getPlayerByUUID(other);
+                p.setPos(mc.player.getX() + 2, mc.player.getY(), mc.player.getZ());
+            });
+            c.waitTicks(20);
+            c.waitFor(mc -> Gestures.playing(other) == null, 200);
+        }
     }
 
     private static void languages(ClientGameTestContext c) {
@@ -745,6 +835,9 @@ public final class ClientTest implements FabricClientGameTest {
             check(c.computeOnClient(mc -> mc.player.isSprinting()), "toggle sprint nu alearga");
             c.getInput().releaseKey(o -> o.keyUp);
             cosmeticsWorld(c, world);
+            cosmeticsOfOthers(c);
+            gestures(c);
+            gesturesWorld(c);
         }
         c.waitForScreen(TitleScreen.class);
         languages(c);

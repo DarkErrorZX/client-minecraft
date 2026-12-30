@@ -128,6 +128,17 @@ final class Brush {
         return this;
     }
 
+    /** O imagine patrata, luminoasa, cu centrul in origine. */
+    Brush picture(double size, int u, int v, int px, float w, float h) {
+        sheetW = w;
+        sheet = h;
+        glow = true;
+        normal.set(up);
+        float r = (float) size / 2;
+        quad(-r, -r, 0, -r, r, 0, r, r, 0, r, -r, 0, u, v, u + px, v + px, 0xFFFFFF);
+        return this;
+    }
+
     /** O bucata plata din modele.png, vazuta din ambele parti. */
     Brush flat(int u, int v, int size, int color, double x, double y, double w, double h) {
         sheet = 128;

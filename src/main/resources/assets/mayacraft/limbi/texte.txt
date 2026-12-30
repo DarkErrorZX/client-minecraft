@@ -417,7 +417,7 @@ Epic | Epic | Episch | Épique | Épico | Epico | Epikus | Эпический
 Legendar | Legendary | Legendär | Légendaire | Legendario | Leggendario | Legendás | Легендарный
 Suprem | Supreme | Ultimativ | Suprême | Supremo | Supremo | Legfelsőbb | Высший
 Echipat | Equipped | Angelegt | Équipé | Equipado | Indossato | Viselve | Надето
-Scoate tot | Take all off | Alles ablegen | Tout retirer | Quitar todo | Togli tutto | Mindet le | Снять всё
+Scoate tot | Take all off | Ablegen | Tout retirer | Quitar todo | Togli tutto | Mindet le | Снять всё
 Se văd: da | Visible: yes | Sichtbar: ja | Visibles : oui | Visibles: sí | Visibili: sì | Látszik: igen | Видны: да
 Se văd: nu | Visible: no | Sichtbar: nein | Visibles : non | Visibles: no | Visibili: no | Látszik: nem | Видны: нет
 Ceilalți cu MayaCraft îți văd cosmeticele și tu pe ale lor. Site-ul MayaCraft primește ID-urile Minecraft ale jucătorilor de lângă tine. | Others with MayaCraft see your cosmetics and you see theirs. The MayaCraft site receives the Minecraft IDs of players near you. | Andere mit MayaCraft sehen deine Kosmetik und du ihre. Die MayaCraft-Seite erhält die Minecraft-IDs der Spieler in deiner Nähe. | Les autres joueurs MayaCraft voient tes cosmétiques et toi les leurs. Le site MayaCraft reçoit les ID Minecraft des joueurs proches. | Otros con MayaCraft ven tus cosméticos y tú los suyos. El sitio MayaCraft recibe los ID de Minecraft de los jugadores cercanos. | Gli altri con MayaCraft vedono i tuoi cosmetici e tu i loro. Il sito MayaCraft riceve gli ID Minecraft dei giocatori vicini. | A többi MayaCraft-játékos látja a kozmetikáidat, te pedig az övéiket. A MayaCraft oldal megkapja a közeli játékosok Minecraft-azonosítóit. | Другие игроки с MayaCraft видят твою косметику, а ты их. Сайт MayaCraft получает Minecraft ID игроков рядом с тобой.
@@ -991,3 +991,73 @@ Vlăstar | Sproutling | Sprössling | Pousse | Brotecito | Germoglio | Hajtás |
 Ciupercuță | Sporeling | Sporling | Petit champignon | Setita | Funghetto | Gombácska | Грибочек
 Florică | Bloomling | Blütling | Petite fleur | Florecita | Fiorellino | Virágocska | Цветочек
 Orbit | Orbit | Orbit | Orbit | Orbit | Orbit | Orbit | Орбит
+Salut | Wave | Winken | Coucou | Saludar | Saluto | Integetés | Привет
+Salut militar | Salute | Salutieren | Salut militaire | Saludo militar | Saluto militare | Tisztelgés | Честь
+Da | Yes | Ja | Oui | Sí | Sì | Igen | Да
+Nu | No | Nein | Non | No | No | Nem | Нет
+Habar n-am | Shrug | Keine Ahnung | Aucune idée | Ni idea | Boh | Fogalmam sincs | Без понятия
+Mă gândesc | Thinking | Nachdenken | Je réfléchis | Pensando | Penso | Gondolkodom | Думаю
+Facepalm | Facepalm | Facepalm | Facepalm | Facepalm | Facepalm | Facepalm | Фейспалм
+Aplauze | Clap | Applaus | Applaudir | Aplausos | Applauso | Taps | Аплодисменты
+Plecăciune | Bow | Verbeugung | Révérence | Reverencia | Inchino | Meghajlás | Поклон
+Slavă | Praise | Lobpreis | Louange | Alabanza | Lode | Dicsőítés | Хвала
+Mă laud | Boast | Angeben | Vantardise | Presumir | Mi vanto | Dicsekvés | Хвастаюсь
+Calculat | Calculated | Berechnet | Calculé | Calculado | Calcolato | Kiszámolva | Просчитано
+Liniște | Quiet | Ruhe | Silence | Silencio | Silenzio | Csend | Тихо
+Mă uit | Look around | Umschauen | Je regarde | Mirar | Mi guardo | Nézelődés | Смотрю
+Pupic | Kiss | Kuss | Bisou | Beso | Bacio | Puszi | Поцелуй
+Amețit | Dizzy | Schwindelig | Étourdi | Mareado | Stordito | Szédülés | Головокружение
+Ritm | Groove | Groove | Groove | Ritmo | Ritmo | Groove | Грув
+Floss | Floss | Floss | Floss | Floss | Floss | Floss | Флосс
+Griddy | Griddy | Griddy | Griddy | Griddy | Griddy | Griddy | Гридди
+Pas lunar | Moonstep | Mondschritt | Pas lunaire | Paso lunar | Passo lunare | Holdséta | Лунная походка
+Viermele | The worm | Der Wurm | Le ver | El gusano | Il verme | A féreg | Червяк
+Plutire | Float | Schweben | Flotter | Flotar | Fluttuo | Lebegés | Парение
+Salt pe spate | Backflip | Rückwärtssalto | Salto arrière | Mortal atrás | Salto indietro | Hátraszaltó | Сальто назад
+Roata | Cartwheel | Radschlag | La roue | Voltereta | Ruota | Cigánykerék | Колесо
+Stat în mâini | Handstand | Handstand | Équilibre | El pino | Verticale | Kézállás | Стойка на руках
+Cap rotitor | Head spin | Kopfkreisel | Tête folle | Cabeza loca | Testa matta | Fejpörgés | Кручу головой
+Sărituri | Jumping jacks | Hampelmann | Sauts écartés | Saltos | Saltelli | Terpeszugrás | Прыжки
+Flotări | Push-ups | Liegestütze | Pompes | Flexiones | Flessioni | Fekvőtámasz | Отжимания
+Dab | Dab | Dab | Dab | Dab | Dab | Dab | Дэб
+Dab dublu | Double dab | Doppel-Dab | Double dab | Doble dab | Doppio dab | Dupla dab | Двойной дэб
+Stau jos | Sit | Sitzen | Assis | Sentarse | Seduto | Leülök | Сижу
+Întins | Lie down | Hinlegen | Allongé | Tumbado | Sdraiato | Lefekszem | Лежу
+Relaxat | Chill | Entspannt | Détente | Relax | Relax | Lazítok | Чилл
+În genunchi | On knees | Auf Knien | À genoux | De rodillas | In ginocchio | Térdelek | На коленях
+Înot | Swimming | Schwimmen | Nage | Nadando | Nuoto | Úszás | Плаваю
+Pescuit | Fishing | Angeln | Pêche | Pescar | Pesca | Horgászat | Рыбалка
+T-pose | T-pose | T-Pose | T-pose | Pose en T | T-pose | T-póz | Т-поза
+Râd cu lacrimi | Tears of joy | Freudentränen | Mort de rire | Llorar de risa | Rido a lacrime | Sírva nevetek | Смех до слёз
+Îndrăgostit | In love | Verliebt | Amoureux | Enamorado | Innamorato | Szerelmes | Влюблён
+Te pup | Kissy face | Küsschen | Bisous | Besitos | Bacini | Puszillak | Чмок
+Șmecher | Cool | Cool | Cool | Genial | Figo | Menő | Крутой
+Limba scoasă | Tongue out | Zunge raus | Tire la langue | Lengua fuera | Linguaccia | Nyelvnyújtás | Язык
+Plâng | Sobbing | Heulen | Je pleure | Llorando | Piango | Sírok | Рыдаю
+Nervos | Angry | Wütend | En colère | Enfadado | Arrabbiato | Dühös | Злой
+Clovn | Clown | Clown | Clown | Payaso | Pagliaccio | Bohóc | Клоун
+Caca | Poop | Kacke | Caca | Caca | Cacca | Kaki | Какашка
+Drăcușor | Devil | Teufel | Diable | Diablo | Diavolo | Ördög | Дьявол
+GG | GG | GG | GG | GG | GG | GG | GG
+Foc | Fire | Feuer | Feu | Fuego | Fuoco | Tűz | Огонь
+O sută | Hundred | Hundert | Cent | Cien | Cento | Száz | Сотня
+Petrecere | Party | Party | Fête | Fiesta | Festa | Buli | Праздник
+Bravo | Thumbs up | Daumen hoch | Pouce levé | Pulgar arriba | Pollice su | Hüvelykujj fel | Палец вверх
+Nasol | Thumbs down | Daumen runter | Pouce baissé | Pulgar abajo | Pollice giù | Hüvelykujj le | Палец вниз
+Te rog | Please | Bitte | S'il te plaît | Por favor | Per favore | Kérlek | Пожалуйста
+Bifat | Check | Haken | Validé | Hecho | Fatto | Pipa | Готово
+Greșit | Wrong | Falsch | Faux | Mal | Sbagliato | Rossz | Неверно
+Întrebare | Question | Frage | Question | Pregunta | Domanda | Kérdés | Вопрос
+Atenție | Watch out | Achtung | Attention | Atención | Attenzione | Vigyázz | Внимание
+Reacții | Reactions | Reaktionen | Réactions | Reacciones | Reazioni | Reakciók | Реакции
+Emoții | Emotions | Gefühle | Émotions | Emociones | Emozioni | Érzelmek | Эмоции
+Dansuri | Dances | Tänze | Danses | Bailes | Balli | Táncok | Танцы
+Acrobații | Acrobatics | Akrobatik | Acrobaties | Acrobacias | Acrobazie | Akrobatika | Акробатика
+Relaxare | Relaxing | Entspannung | Détente | Relajación | Relax | Pihenés | Отдых
+Fețe | Faces | Gesichter | Visages | Caras | Facce | Arcok | Лица
+Semne | Signs | Zeichen | Signes | Signos | Simboli | Jelek | Знаки
+Mâini | Hands | Hände | Mains | Manos | Mani | Kezek | Руки
+Gesturi | Gestures | Gesten | Gestes | Gestos | Gesti | Gesztusok | Жесты
+Gesturile înapoi | Previous gestures | Vorherige Gesten | Gestes précédents | Gestos anteriores | Gesti precedenti | Előző gesztusok | Предыдущие жесты
+Gesturile înainte | Next gestures | Nächste Gesten | Gestes suivants | Gestos siguientes | Gesti successivi | Következő gesztusok | Следующие жесты
+Se oprește când te miști | Stops when you move | Endet, wenn du dich bewegst | S'arrête si tu bouges | Se detiene al moverte | Si ferma se ti muovi | Megáll, ha mozogsz | Прекратится при движении

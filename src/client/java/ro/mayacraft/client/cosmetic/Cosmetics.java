@@ -42,9 +42,10 @@ public final class Cosmetics {
     private static final Identifier MODELS = texture("modele");
     private static final Identifier OR = texture("or");
     private static final Identifier MODELS_3D = texture("modele3d");
+    private static final Identifier EMOJI = texture("emoji");
     private static final String KEY_FILE = "mayacraft-cosmetice-SECRET.json";
     private static final int STILL_SECONDS = 180;
-    private static final long REFRESH_MS = 5 * 60_000;
+    private static final long REFRESH_MS = 60_000;
 
     private record Seen(Map<Slot, Cosmetic> look, long at) {}
 
@@ -55,9 +56,30 @@ public final class Cosmetics {
     private static int still;
     private static double moved;
     private static volatile boolean busy;
-    private static volatile long pauseUntil;
-    private static volatile long failures;
-    private static long publishAt;
+    /** Cititul si trimisul au pauze separate: cine nu poate trimite vede totusi cosmeticele celorlalti. */
+    private static final Pause READ = new Pause();
+    private static final Pause SEND = new Pause();
+    private static volatile long publishAt;
+
+    /** Dupa o eroare se asteapta 1, 2, 4... minute, cel mult 10. */
+    private static final class Pause {
+        private volatile long until;
+        private volatile int failures;
+
+        void failed() {
+            until = System.currentTimeMillis() + Math.min(10 * 60_000L, 60_000L << failures);
+            failures = Math.min(4, failures + 1);
+        }
+
+        void clear() {
+            until = 0;
+            failures = 0;
+        }
+
+        boolean over(long now) {
+            return now >= until;
+        }
+    }
 
     private Cosmetics() {}
 
@@ -72,6 +94,8 @@ public final class Cosmetics {
     public static void start() {
         progress = new CosmeticProgress(MayaCraftClient.configDir().resolve("mayacraft-cosmetice.json"));
         own = progress.worn();
+        // La fiecare pornire se trimite din nou ce porti: poate data trecuta site-ul nu raspundea.
+        publishAt = System.currentTimeMillis() + 5000;
         LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
             if (renderer instanceof AvatarRenderer<?> r) helper.register(new Layer(r));
         });
@@ -82,6 +106,7 @@ public final class Cosmetics {
     public static void changed() {
         own = progress.worn();
         save();
+        SEND.clear();
         publishAt = System.currentTimeMillis() + 4000;
     }
 
@@ -130,7 +155,9 @@ public final class Cosmetics {
     // ---------- ceilalti jucatori ----------
 
     public static Map<Slot, Cosmetic> look(UUID player) {
-        if (player.equals(Minecraft.getInstance().getUser().getProfileId())) return own;
+        Minecraft mc = Minecraft.getInstance();
+        // Pe serverele fara verificare Mojang ai alt UUID decat cel al contului.
+        if (player.equals(mc.getUser().getProfileId()) || mc.player != null && player.equals(mc.player.getUUID())) return own;
         Seen s = progress.share() ? OTHERS.get(player) : null;
         return s == null ? Map.of() : s.look();
     }
@@ -146,23 +173,23 @@ public final class Cosmetics {
     private static void sync(Minecraft mc) {
         long now = System.currentTimeMillis();
         String url = site();
-        if (busy || now < pauseUntil || url.isEmpty()) return;
-        if (publishAt > 0 && now >= publishAt && mc.gui.screen() == null | mc.player == null) {
+        if (busy || url.isEmpty()) return;
+        if (publishAt > 0 && now >= publishAt && SEND.over(now) && mc.gui.screen() == null | mc.player == null) {
             publishAt = 0;
             publish(mc, url);
             return;
         }
-        if (!progress.share() || mc.level == null || mc.isLocalServer()) return;
-        UUID me = mc.getUser().getProfileId();
+        if (!progress.share() || !READ.over(now) || mc.level == null || mc.player == null) return;
+        UUID me = mc.player.getUUID();
         List<UUID> ask = new ArrayList<>();
         for (var p : mc.level.players()) {
             UUID u = p.getUUID();
             Seen s = OTHERS.get(u);
-            // Versiunea 4 = cont Minecraft adevarat; restul sunt personaje ale serverului.
-            if (!u.equals(me) && u.version() == 4 && (s == null || now - s.at() > REFRESH_MS) && ask.size() < 50) ask.add(u);
+            // 4 = cont Minecraft, 3 = jucator pe un server fara verificare Mojang; restul sunt personaje ale serverului.
+            if (!u.equals(me) && (u.version() == 4 || u.version() == 3) && (s == null || now - s.at() > REFRESH_MS) && ask.size() < 50) ask.add(u);
         }
         if (ask.isEmpty()) return;
-        run(() -> {
+        run(READ, () -> {
             var got = new BillingClient(url, "").cosmetics(ask);
             if (OTHERS.size() > 2000) OTHERS.clear();
             for (UUID u : ask) OTHERS.put(u, new Seen(Cosmetic.look(got.getOrDefault(u, Map.of())), System.currentTimeMillis()));
@@ -173,17 +200,18 @@ public final class Cosmetics {
         void run() throws Exception;
     }
 
-    /** Un singur apel odata. Daca site-ul nu raspunde, pauza creste pana la o ora. */
-    private static void run(Job job) {
+    /** Un singur apel odata. */
+    private static void run(Pause pause, Job job) {
         busy = true;
         Thread.ofVirtual().name("MayaCraft cosmetice").start(() -> {
             try {
                 job.run();
-                failures = 0;
+                pause.clear();
             } catch (Exception e) {
-                failures = Math.min(6, failures + 1);
-                pauseUntil = System.currentTimeMillis() + (60_000L << failures - 1);
-                MayaCraftClient.LOG.info("Cosmeticele celorlalti nu sunt disponibile acum: {}", e.getMessage());
+                pause.failed();
+                // Ce nu s-a trimis se incearca din nou dupa pauza.
+                if (pause == SEND && publishAt == 0) publishAt = System.currentTimeMillis();
+                MayaCraftClient.LOG.info("Cosmeticele nu s-au putut {}: {}", pause == SEND ? "trimite" : "citi", e.getMessage());
             } finally {
                 busy = false;
             }
@@ -200,9 +228,9 @@ public final class Cosmetics {
         PanelStore.Login saved = PanelStore.load(KEY_FILE);
         // Nu a aparut niciodata pe site si nici nu vrea: nu trimitem nimic.
         if (worn.isEmpty() && saved == null) return;
-        run(() -> {
+        run(SEND, () -> {
             BillingClient site = new BillingClient(url, "");
-            String owner = url + "#" + me;
+            String owner = url + "#" + me + "#" + name;
             if (saved != null && saved.url().equals(owner)) {
                 try {
                     site.cosmeticsUpdate(me, saved.key(), worn);
@@ -247,6 +275,10 @@ public final class Cosmetics {
         @Override
         public void submit(PoseStack pose, SubmitNodeCollector out, int light, AvatarRenderState state, float yRot, float xRot) {
             Map<Slot, Cosmetic> look = state.getDataOrDefault(LOOK, Map.of());
+            Gestures.Now now = state.getDataOrDefault(Gestures.NOW, null);
+            if (now != null && now.gesture().emoji() >= 0 && !state.isInvisible && !state.isSpectator) {
+                out.submitCustomGeometry(pose, RenderTypes.entityCutout(EMOJI), (p, v) -> Gestures.emoji(now, state.bodyRot, new Brush(p, v, light)));
+            }
             if (look.isEmpty() || state.isInvisible || state.isSpectator) return;
             float t = state.ageInTicks / 20f;
             boolean upright = !state.isVisuallySwimming && !state.isFallFlying && !state.hasPose(Pose.SLEEPING) && state.deathTime == 0;

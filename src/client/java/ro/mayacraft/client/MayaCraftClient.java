@@ -26,8 +26,10 @@ import ro.mayacraft.client.core.ModGuard;
 import ro.mayacraft.client.core.Lang;
 import ro.mayacraft.client.core.Module;
 import ro.mayacraft.client.cosmetic.Cosmetics;
+import ro.mayacraft.client.cosmetic.Gestures;
 import ro.mayacraft.client.desk.Desk;
 import ro.mayacraft.client.hud.Hud;
+import ro.mayacraft.client.ui.GesturesScreen;
 import ro.mayacraft.client.ui.ModulesScreen;
 
 public final class MayaCraftClient implements ClientModInitializer {
@@ -36,6 +38,7 @@ public final class MayaCraftClient implements ClientModInitializer {
     public static final ClickCounter RIGHT = new ClickCounter();
     private static final Anim ZOOM = new Anim(1, 14);
     private static ClientConfig config;
+    private static KeyMapping gesturesKey;
     private static KeyMapping menuKey;
     private static KeyMapping deskKey;
     private static KeyMapping zoomKey;
@@ -98,6 +101,10 @@ public final class MayaCraftClient implements ClientModInitializer {
         mods = guard.scan();
     }
 
+    public static boolean isGesturesKey(net.minecraft.client.input.KeyEvent e) {
+        return gesturesKey.matches(e);
+    }
+
     /** Cu cat se inmulteste FOV-ul in cadrul curent. */
     public static float zoomFactor() {
         return ZOOM.get(System.nanoTime());
@@ -129,6 +136,7 @@ public final class MayaCraftClient implements ClientModInitializer {
         deskKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.mayacraft.desk", InputConstants.Type.KEYBOARD, InputConstants.KEY_B, category));
         zoomKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.mayacraft.zoom", InputConstants.Type.KEYBOARD, InputConstants.KEY_C, category));
         freecamKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.mayacraft.freecam", InputConstants.Type.KEYBOARD, InputConstants.KEY_V, category));
+        gesturesKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.mayacraft.gestures", InputConstants.Type.KEYBOARD, InputConstants.KEY_H, category));
         HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, Identifier.fromNamespaceAndPath("mayacraft", "hud"), Hud::renderAll);
         HudElementRegistry.attachElementAfter(VanillaHudElements.CHAT, Identifier.fromNamespaceAndPath("mayacraft", "desk"), Desk::renderPinned);
         HudElementRegistry.replaceElement(VanillaHudElements.MOB_EFFECTS, vanilla -> g -> {
@@ -147,6 +155,10 @@ public final class MayaCraftClient implements ClientModInitializer {
         Reconnect.tick(mc);
         Discord.tick(mc);
         Cosmetics.tick(mc);
+        Gestures.tick(mc);
+        while (gesturesKey.consumeClick()) {
+            if (mc.gui.screen() == null) mc.gui.setScreen(new GesturesScreen(null));
+        }
         while (menuKey.consumeClick()) {
             if (mc.gui.screen() == null) mc.gui.setScreen(new ModulesScreen(null));
         }

@@ -24,6 +24,7 @@ import ro.mayacraft.client.core.Cosmetic;
 import ro.mayacraft.client.core.Cosmetic.Slot;
 import ro.mayacraft.client.core.CosmeticProgress;
 import ro.mayacraft.client.cosmetic.Cosmetics;
+import ro.mayacraft.client.cosmetic.Gestures;
 import ro.mayacraft.client.cosmetic.Sprites;
 
 /** Dulapul cu cosmetice: jucatorul in stanga, rafturile in dreapta. */
@@ -74,7 +75,8 @@ public final class CosmeticsScreen extends MayaScreen {
             int n = i - row * cols;
             addRenderableWidget(new Card(all.get(i), gx + n % cols * (cw + 4), gridY + n / cols * (ch + 4), cw, ch));
         }
-        int half = (gw - 4) / 2;
+        int half = (gw - 8) / 3;
+        addRenderableWidget(new MayaButton(gx + 2 * (half + 4), py + ph - 27, half, 20, "Gesturi", "players", MayaButton.Style.DARK, () -> minecraft.gui.setScreen(new GesturesScreen(this))));
         addRenderableWidget(new MayaButton(gx, py + ph - 27, half, 20, "Scoate tot", "restart", MayaButton.Style.DARK, () -> {
             progress().takeOff();
             Cosmetics.changed();
@@ -143,6 +145,10 @@ public final class CosmeticsScreen extends MayaScreen {
 
     /** Un jucator desenat fara sa existe intr-o lume, deci merge si din meniul principal. focus = punctul din mijloc, in blocuri. */
     private static void player(GuiGraphicsExtractor g, Map<Slot, Cosmetic> look, float yaw, float scale, Vector3f focus, int x0, int y0, int x1, int y1) {
+        player(g, look, null, yaw, scale, focus, x0, y0, x1, y1);
+    }
+
+    static void player(GuiGraphicsExtractor g, Map<Slot, Cosmetic> look, Gestures.Now now, float yaw, float scale, Vector3f focus, int x0, int y0, int x1, int y1) {
         AvatarRenderState s = new AvatarRenderState();
         s.entityType = EntityTypes.PLAYER;
         s.skin = skin();
@@ -156,6 +162,7 @@ public final class CosmeticsScreen extends MayaScreen {
         s.bodyRot = 180 + yaw;
         s.showHat = s.showJacket = s.showLeftPants = s.showRightPants = s.showLeftSleeve = s.showRightSleeve = s.showCape = true;
         s.capeLean = 14 + 4 * (float) Math.sin(Ui.seconds() * 1.4);
+        s.setData(Gestures.NOW, now);
         Cosmetics.dress(s, look);
         g.entity(s, scale, focus, new Quaternionf().rotateZ((float) Math.PI).rotateX(-0.12f), null, x0, y0, x1, y1);
     }
@@ -188,7 +195,7 @@ public final class CosmeticsScreen extends MayaScreen {
     }
 
     /** Scris la doua treimi, sau mai mic daca nu incape, pe mijlocul cardului. */
-    private void small(GuiGraphicsExtractor g, String text, int x, int y, int w, int color) {
+    static void small(net.minecraft.client.gui.Font font, GuiGraphicsExtractor g, String text, int x, int y, int w, int color) {
         float k = Math.clamp((w - 6f) / font.width(text), 0.5f, 2 / 3f);
         String s = Ui.fit(font, text, Math.round((w - 6) / k));
         g.pose().pushMatrix();
@@ -330,9 +337,9 @@ public final class CosmeticsScreen extends MayaScreen {
             if (!open) g.fill(x + 3, top, x + w - 3, bottom, Ui.alpha(0x1A0C08, 0.55f - 0.35f * k));
             badge(g, c, x + 4, y + 4, 12);
             if (c.animated()) g.blit(GuiPipeline.TEXTURED, Cosmetics.texture("modele"), x + w - 15, y + 4, 112, 16, 11, 11, 16, 16, 128, 128, Ui.alpha(0xFFE27A, 0.6f + 0.4f * (float) Math.sin(Ui.seconds() * 4)));
-            small(g, t(c.title()), x, y + h - 16, w, 0xFF000000 | color);
+            small(font, g, t(c.title()), x, y + h - 16, w, 0xFF000000 | color);
             if (open) {
-                small(g, worn ? t("Echipat") : t(c.rarity().title), x, y + h - 9, w, worn ? Ui.GREEN : 0xFFCBAA8A);
+                small(font, g, worn ? t("Echipat") : t(c.rarity().title), x, y + h - 9, w, worn ? Ui.GREEN : 0xFFCBAA8A);
             } else {
                 int bw = w - 12;
                 g.fill(x + 6, y + h - 8, x + 6 + bw, y + h - 4, 0xFF2A120B);

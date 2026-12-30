@@ -1,0 +1,66 @@
+# Gesturile, 8 pe pagina. Ordinea da codul trimis celorlalti: nu muta randurile.
+# id | sursa | pagina | de cate ori (0 = pana te misti) | fisier Cryx sau foaie,coloana,rand | nume
+wave | cryx | Reacții | 3 | wave | Salut
+salute | cryx | Reacții | 1 | salute | Salut militar
+yes | cryx | Reacții | 1 | yes | Da
+no | cryx | Reacții | 1 | no | Nu
+shrug | cryx | Reacții | 1 | shrug | Habar n-am
+thinking | cryx | Reacții | 1 | thinking | Mă gândesc
+facepalm | cryx | Reacții | 1 | facepalm | Facepalm
+clap | maya | Reacții | 3 | - | Aplauze
+bow | cryx | Emoții | 1 | bow | Plecăciune
+praise | cryx | Emoții | 1 | praise | Slavă
+boast | cryx | Emoții | 4 | boast | Mă laud
+calculated | cryx | Emoții | 1 | calculated | Calculat
+quiet | cryx | Emoții | 1 | quiet | Liniște
+look | cryx | Emoții | 2 | look | Mă uit
+kiss | maya | Emoții | 1 | - | Pupic
+dizzy | cryx | Emoții | 2 | dizzy | Amețit
+groove | cryx | Dansuri | 0 | groove | Ritm
+floss | cryx | Dansuri | 0 | floss | Floss
+griddy | cryx | Dansuri | 0 | griddy | Griddy
+moonstep | cryx | Dansuri | 0 | moonstep | Pas lunar
+penguin | cryx | Dansuri | 0 | clubpenguin | Pinguin
+bunnyhop | cryx | Dansuri | 0 | bunnyhop | Iepuraș
+worm | cryx | Dansuri | 0 | worm | Viermele
+float | cryx | Dansuri | 1 | float | Plutire
+backflip | cryx | Acrobații | 1 | backflip | Salt pe spate
+cartwheel | maya | Acrobații | 1 | - | Roata
+handstand | cryx | Acrobații | 0 | handstand | Stat în mâini
+headspin | cryx | Acrobații | 1 | head_spinning | Cap rotitor
+jacks | maya | Acrobații | 0 | - | Sărituri
+pushups | maya | Acrobații | 0 | - | Flotări
+dab | cryx | Acrobații | 1 | dab | Dab
+dabplus | cryx | Acrobații | 1 | dab+ | Dab dublu
+sit | maya | Relaxare | 0 | - | Stau jos
+lie | maya | Relaxare | 0 | - | Întins
+chill | cryx | Relaxare | 0 | chill | Relaxat
+knees | cryx | Relaxare | 0 | knees | În genunchi
+swimming | cryx | Relaxare | 0 | swimming | Înot
+fishing | cryx | Relaxare | 1 | fishing | Pescuit
+warden | cryx | Relaxare | 1 | warden | Warden
+tpose | cryx | Relaxare | 0 | tpose | T-pose
+joy | emoji | Fețe | 1 | 0,2,0 | Râd cu lacrimi
+hearteyes | emoji | Fețe | 1 | 0,1,1 | Îndrăgostit
+kissface | emoji | Fețe | 1 | 0,2,1 | Te pup
+cool | emoji | Fețe | 1 | 0,2,2 | Șmecher
+tongue | emoji | Fețe | 1 | 0,4,1 | Limba scoasă
+sob | emoji | Fețe | 1 | 0,3,3 | Plâng
+angry | emoji | Fețe | 1 | 0,0,4 | Nervos
+clown | emoji | Fețe | 1 | 0,1,7 | Clovn
+poop | emoji | Semne | 1 | 0,2,7 | Caca
+skull | emoji | Semne | 1 | 0,3,7 | Craniu
+devil | emoji | Semne | 1 | 0,0,7 | Drăcușor
+gg | emoji | Semne | 1 | 0,2,10 | GG
+heart | emoji | Semne | 1 | 0,1,8 | Inimă
+fire | emoji | Semne | 1 | 1,1,7 | Foc
+hundred | emoji | Semne | 1 | 1,2,11 | O sută
+party | emoji | Semne | 1 | 1,0,20 | Petrecere
+thumbsup | emoji | Mâini | 1 | 0,4,13 | Bravo
+thumbsdown | emoji | Mâini | 1 | 1,2,1 | Nasol
+hand | emoji | Mâini | 1 | 1,4,0 | Mână
+pray | emoji | Mâini | 1 | 1,1,1 | Te rog
+check | emoji | Mâini | 1 | 1,2,6 | Bifat
+cross | emoji | Mâini | 1 | 1,3,6 | Greșit
+question | emoji | Mâini | 1 | 1,2,17 | Întrebare
+alert | emoji | Mâini | 1 | 1,3,17 | Atenție
