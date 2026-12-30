@@ -181,6 +181,50 @@ public final class ClientTest implements FabricClientGameTest {
         c.waitTicks(4);
     }
 
+    /** AI-ul citeste fara parole, propune, iar fisierul se scrie doar dupa Aplica si se poate pune la loc. */
+    private static void assistant(ClientGameTestContext c, MockPanel panel, MockBilling site) {
+        String was = panel.files.get("/server.properties");
+        String secret = was + "rcon.password=parolamea\r\n";
+        panel.files.put("/server.properties", secret);
+        press(c, "Fereastra MayaBill: MayaCraft", 1);
+        press(c, "Fereastra Consolă: MayaCraft Survival", 1);
+        press(c, "Server MayaCraft Survival", 1);
+        shot(c, "08a-bara");
+        press(c, "Asistent AI", 1);
+        c.waitTicks(15);
+        shot(c, "08b-ai");
+        site.ai.add("Mă uit în setări.\n<read path=\"/server.properties\"/>\n<list path=\"/plugins\"/>");
+        site.ai.add("Pun 50 de locuri și un mesaj de salut. După ce aplici, repornește serverul.\n<edit path=\"/server.properties\"><old>max-players=20</old><new>max-players=50</new></edit>\n"
+                + "<write path=\"/plugins/Salut/config.yml\">\n# Mesaj de intrare\nmesaj: 'Bun venit, {name}!'\nsunet: true\n</write>\n<write path=\"/plugins/rau.jar\">x</write>");
+        site.ai.add("Fișierele .jar nu le pot scrie, dar restul este gata de aplicat.");
+        press(c, "Scrie ce vrei să schimbe", 1);
+        c.getInput().typeChars("pune 50 de locuri si un mesaj de salut");
+        c.waitTicks(4);
+        press(c, "Trimite", 1);
+        c.waitTicks(40);
+        shot(c, "08c-propuneri");
+        List<String> sent = site.requests.stream().filter(r -> r.startsWith("POST ai")).toList();
+        check(sent.size() == 3 && sent.get(1).contains("HIDDEN-1") && sent.stream().noneMatch(r -> r.contains("parolamea")), "parola a plecat la AI sau pasii nu sunt trei: " + sent);
+        check(sent.get(2).contains("not+proposed"), "AI-ul nu a aflat ca .jar nu merge");
+        check(panel.files.get("/server.properties").equals(secret) && !panel.files.containsKey("/plugins/Salut/config.yml"), "a scris fara voie");
+        press(c, "Vezi /server.properties", 1);
+        shot(c, "08d-diferente");
+        press(c, "Aplică /server.properties", 1);
+        c.waitTicks(20);
+        check(panel.files.get("/server.properties").equals(secret.replace("max-players=20", "max-players=50")), "scris gresit: " + panel.files.get("/server.properties"));
+        press(c, "Refuză /plugins/Salut/config.yml", 1);
+        press(c, "Pune la loc ultima schimbare", 1);
+        press(c, "Pune la loc", 1);
+        c.waitTicks(20);
+        check(panel.files.get("/server.properties").equals(secret), "nu s-a pus la loc");
+        check(!panel.files.containsKey("/plugins/Salut/config.yml"), "a scris ce s-a refuzat");
+        shot(c, "08e-la-loc");
+        press(c, "Închide fereastra", 1);
+        panel.files.put("/server.properties", was);
+        press(c, "Fereastra Consolă: MayaCraft Survival", 1);
+        press(c, "Fereastra MayaBill: MayaCraft", 1);
+    }
+
     /** Fara cheia panelului, serverul din contul de pe site apare in Multiplayer si pleaca odata cu contul. */
     private static void siteServers(ClientGameTestContext c) {
         try (MockBilling site = new MockBilling()) {
@@ -280,6 +324,7 @@ public final class ClientTest implements FabricClientGameTest {
             c.waitTicks(20);
             check(Files.exists(MayaCraftClient.configDir().resolve("mayacraft-mayabill-SECRET.json")), "cheia API nu a legat contul");
             shot(c, "07l-cheie-buna");
+            assistant(c, panel, site);
             site.linked = false;
             press(c, "Citește din nou", 1);
             c.waitTicks(15);

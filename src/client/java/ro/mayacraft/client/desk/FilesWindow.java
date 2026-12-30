@@ -170,11 +170,12 @@ final class FilesWindow extends Window {
         p.tool("restart", t("Reîncarcă"), x + 19, y, 18, true, () -> go(folder));
         p.tool("file_add", t("Fișier nou"), x + 38, y, 18, true, () -> create(false));
         p.tool("folder_add", t("Folder nou"), x + 57, y, 18, true, () -> create(true));
+        p.tool("item/nether_star", t("Asistent AI"), x + 76, y, 18, true, () -> Desk.ai(server, null));
         int sw = Math.min(120, w / 3);
         search.draw(p, this, x + w - sw, y + 1, sw, 16);
         // Dintr-o cale lunga conteaza sfarsitul.
-        String where = PanelTexts.end(p.font, folder, w - sw - 88);
-        p.g.text(p.font, where, x + 80, y + 5, Ui.GOLD, false);
+        String where = PanelTexts.end(p.font, folder, w - sw - 107);
+        p.g.text(p.font, where, x + 99, y + 5, Ui.GOLD, false);
 
         int top = y + 21;
         List<PanelClient.Item> all = shown();

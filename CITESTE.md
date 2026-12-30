@@ -7,7 +7,7 @@ Client pentru Minecraft Java 26.4.1 (Fabric). **Nu este un produs oficial Minecr
 Cel mai simplu pe Windows: [MayaCraft Launcher](launcher/CITESTE.md). Sau, cu alt launcher:
 
 1. Instalează [Modrinth App](https://modrinth.com/app) sau [Prism Launcher](https://prismlauncher.org) și intră cu contul tău Microsoft.
-2. Importă `MayaCraft-Client-2.9.0.mrpack` (în Modrinth App: **+ → Upload a modpack**; în Prism: **Add Instance → Import**).
+2. Importă `MayaCraft-Client-2.10.0.mrpack` (în Modrinth App: **+ → Upload a modpack**; în Prism: **Add Instance → Import**).
 3. Pornește instanța. Launcherul descarcă singur Fabric și modurile de optimizare.
 
 Minecraft 26.4.1 cere Java 25; launcherul o descarcă de obicei singur. Varianta pentru Minecraft 1.21.11 a rămas în [commitul 1.2.0](https://github.com/DarkErrorZX/client-minecraft/tree/d6bac7e).
@@ -99,6 +99,15 @@ Pachetul include **ViaFabricPlus**: clientul află singur versiunea serverului. 
 - Modurile din pachet au amprentă SHA-512, verificată de launcher. În joc, **Securitate** semnalează orice mod nou sau schimbat.
 - Niciun client nu te apără de un mod rău instalat de tine: modurile au aceleași drepturi ca jocul.
 
+## Asistentul AI
+
+Steaua din bara serverului, din **Fișiere** sau din editor deschide **Asistent AI**: scrii ce vrei („pune 50 de locuri”, „de ce nu pornește serverul?”), iar AI-ul citește fișierele și propune schimbări.
+
+- Cere modulul **MayaClient 1.4**, contul de pe site legat, un server activ și un AI pornit de proprietarul site-ului: orice serviciu compatibil OpenAI sau Claude. Cheia lui stă doar pe site.
+- Nimic nu se scrie singur. **Vezi** arată rândurile schimbate, **Aplică** le scrie, **Refuză** le aruncă, iar ceasul din colț pune la loc ultima schimbare.
+- Fișierele citite pleacă la serviciul AI ales de site, scris sus în fereastră. Parolele, cheile și webhookurile recunoscute se ascund înainte; una scrisă într-un fel neobișnuit poate scăpa.
+- AI-ul vede doar serverul deschis, nu poate șterge fișiere, nu dă comenzi și nu scrie decât fișiere text.
+
 ## Discord
 
 Profilul arată că joci MayaCraft, unde (meniu, singur, pe mayacraft.biz, pe serverul propriu, în multiplayer) și ce: modul de joc, lumea (normală, Nether, End), jucătorii online pe mayacraft.biz sau că îți administrezi serverele. Are și două butoane: **Intră pe server** și **Cumpără host**. Se pornește o singură dată, de proprietarul site-ului:
@@ -125,7 +134,7 @@ Ai nevoie de JDK 25.
 Jarul apare în `build/libs`. Pachetul `.mrpack` se face apoi cu:
 
 ```bash
-mkdir -p dist && python3 tools/pack.py tools/moduri.json build/libs/mayacraft-client-2.9.0.jar dist/MayaCraft-Client-2.9.0.mrpack
+mkdir -p dist && python3 tools/pack.py tools/moduri.json build/libs/mayacraft-client-2.10.0.jar dist/MayaCraft-Client-2.10.0.mrpack
 ```
 Testul care pornește jocul și încearcă toate ecranele:
 

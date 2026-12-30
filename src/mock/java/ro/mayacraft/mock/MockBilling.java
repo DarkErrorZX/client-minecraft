@@ -19,6 +19,8 @@ public final class MockBilling implements AutoCloseable {
     public volatile String live = "offline";
     /** Raspuns brut in locul celui obisnuit, ca o pagina de eroare. */
     public volatile String broken;
+    /** Raspunsurile AI-ului, pe rand. */
+    public final java.util.Queue<String> ai = new java.util.concurrent.ConcurrentLinkedQueue<>();
     private volatile boolean paid;
     private volatile String now = "91.99.10.4:25565";
     private volatile String name = "survival.mayacraft.biz";
@@ -70,11 +72,18 @@ public final class MockBilling implements AutoCloseable {
             case "cosset" -> "{}";
             case "info" -> "{\"api\":3,\"discord\":{\"app\":\"123456789012345678\",\"server\":\"https://mayacraft.biz/intra\",\"host\":\"\"}}";
             case "status" -> "{\"state\":\"" + live + "\",\"address\":\"" + name + "\",\"online\":" + (live.equals("running") ? 3 : -1) + ",\"max\":20}";
+            case "ai" -> {
+                com.google.gson.JsonObject o = new com.google.gson.JsonObject();
+                o.addProperty("text", ai.isEmpty() ? "Nu mai am ce spune." : ai.poll());
+                o.addProperty("cut", false);
+                o.addProperty("left", 7);
+                yield o.toString();
+            }
             case "power" -> {
                 live = f.get("signal").equals("stop") ? "offline" : "running";
                 yield "{\"note\":\"\"}";
             }
-            case "me" -> "{\"name\":\"Ana\",\"site\":\"MayaCraft\",\"credit\":\"" + (paid ? "30,00 lei" : "50,00 lei") + "\",\"unpaid\":" + (paid ? 0 : 1) + ",\"shop\":true}";
+            case "me" -> "{\"name\":\"Ana\",\"site\":\"MayaCraft\",\"credit\":\"" + (paid ? "30,00 lei" : "50,00 lei") + "\",\"unpaid\":" + (paid ? 0 : 1) + ",\"shop\":true,\"ai\":{\"name\":\"Claude\",\"left\":9}}";
             case "services" -> "[" + service(1, "Iron 4 GB", "Survival", "Active", "srv0", true) + "," + service(2, "Iron 4 GB", "Skyblock", "Suspended", "", false) + "]";
             case "invoices" -> paid ? "[]" : "[" + invoice(true) + "]";
             case "renew" -> invoice(true);

@@ -153,19 +153,20 @@ public final class DeskScreen extends MayaScreen {
         PanelClient.Stats st = Host.stats(s.id());
         boolean stopped = st != null && st.state().equals("offline");
         p.g.nextStratum();
-        p.container(x, y, 8 * 19 + 7, 26, 0xFF);
+        p.container(x, y, 9 * 19 + 7, 26, 0xFF);
         // Un click gresit in bara nu trebuie sa ajunga la iconita de dedesubt.
-        p.hit(x, y, 8 * 19 + 7, 26, "Acțiuni", (e, twice) -> { });
+        p.hit(x, y, 9 * 19 + 7, 26, "Acțiuni", (e, twice) -> { });
         x += 4;
         y += 4;
         p.tool("item/command_block_minecart", t("Consolă"), x, y, 18, true, () -> Desk.console(s));
         p.tool("folder", t("Fișiere"), x + 19, y, 18, true, () -> Desk.files(s));
         p.tool("item/totem_of_undying", t("Jucători"), x + 38, y, 18, mine, () -> Desk.players(s));
         p.tool("item/bundle", t("Magazin"), x + 57, y, 18, mine, () -> Desk.shop(s));
-        p.tool("power_on", t("Pornește"), x + 76, y, 18, stopped, () -> Desk.power(s, PanelClient.Power.START));
-        p.tool("restart", t("Repornește"), x + 95, y, 18, !stopped, () -> Desk.power(s, PanelClient.Power.RESTART));
-        p.tool("power_off", t("Oprește"), x + 114, y, 18, !stopped, () -> Desk.power(s, PanelClient.Power.STOP));
-        p.tool("play", t("Intră pe server"), x + 133, y, 18, mine && !s.address().isEmpty() && minecraft.level == null, () -> Host.join(this, s));
+        p.tool("item/nether_star", t("Asistent AI"), x + 76, y, 18, true, () -> Desk.ai(s, null));
+        p.tool("power_on", t("Pornește"), x + 95, y, 18, stopped, () -> Desk.power(s, PanelClient.Power.START));
+        p.tool("restart", t("Repornește"), x + 114, y, 18, !stopped, () -> Desk.power(s, PanelClient.Power.RESTART));
+        p.tool("power_off", t("Oprește"), x + 133, y, 18, !stopped, () -> Desk.power(s, PanelClient.Power.STOP));
+        p.tool("play", t("Intră pe server"), x + 152, y, 18, mine && !s.address().isEmpty() && minecraft.level == null, () -> Host.join(this, s));
     }
 
     private void widgets(Paint p, int w, int h) {

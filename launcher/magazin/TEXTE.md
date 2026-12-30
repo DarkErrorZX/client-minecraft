@@ -58,6 +58,8 @@ Se pune pe o pagină publică de pe site, iar adresa ei în Partner Center. Cite
 >
 > **Discord.** Dacă aplicația Discord este deschisă, jocul îi spune, pe calculatorul tău, că joci MayaCraft, unde și în ce mod, iar Discord arată asta pe profilul tău. Adresa altor servere nu se trimite. Se oprește din modulul Discord al clientului.
 >
+> **Asistentul AI (opțional).** Dacă îl folosești, mesajele tale și fișierele de server pe care le citește ajung prin mayacraft.biz la serviciul AI ales de MayaCraft: [numele serviciului]. Parolele recunoscute se ascund înainte. Nu se trimite nimic dacă nu deschizi asistentul și nu îi scrii.
+>
 > **Ce nu facem.** Launcherul nu are reclame și nu trimite statistici de folosire.
 >
 > **Ștergere.** Deconectează-te din launcher ca să ștergi datele contului de pe calculator. Poți șterge și folderul „MayaCraft Launcher” din folderul tău de utilizator, dar acolo sunt și lumile tale. Accesul se poate retrage din contul Microsoft și din contul MayaCraft.

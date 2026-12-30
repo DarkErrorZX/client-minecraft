@@ -56,7 +56,7 @@ final class EditorWindow extends Window {
         return text != null && text.version() != savedVersion;
     }
 
-    private void load() {
+    void load() {
         Host.async(() -> client.read(server.id(), path), s -> {
             original = s;
             text = new TextBuffer(s);
@@ -226,9 +226,10 @@ final class EditorWindow extends Window {
     void body(Paint p, int x, int y, int w, int h) {
         Font font = p.font;
         p.button(t("Salvează"), "save", x, y, 84, 18, Ui.GREEN, dirty() && !busy, this::save);
+        p.tool("item/nether_star", t("Cere AI-ului să schimbe fișierul"), x + 86, y, 18, true, () -> Desk.ai(server, path));
         int sw = Math.min(140, w / 3);
         search.draw(p, this, x + w - sw, y + 1, sw, 16);
-        p.g.text(font, PanelTexts.end(font, path, w - sw - 96), x + 89, y + 5, Paint.DIM, false);
+        p.g.text(font, PanelTexts.end(font, path, w - sw - 116), x + 109, y + 5, Paint.DIM, false);
         int top = y + 21;
         int bottom = y + h - 12;
         p.g.fill(x, top, x + w, bottom, 0xFF08080A);

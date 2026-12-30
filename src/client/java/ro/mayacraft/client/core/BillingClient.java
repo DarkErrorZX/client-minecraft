@@ -27,6 +27,15 @@ public final class BillingClient {
     /** state: pending, ok, denied sau expired. */
     public record Answer(String state, String token) {}
 
+    /** Asistentul AI al site-ului: cui i se trimit fisierele si cate raspunsuri mai sunt azi. */
+    public record Ai(String name, int left) {}
+
+    /** player fals = mesaj al AI-ului. */
+    public record Message(boolean player, String text) {}
+
+    /** cut: raspunsul nu a incaput pana la capat. */
+    public record Said(String text, boolean cut, int left) {}
+
     public record Account(String name, String site, String credit, int unpaid, boolean shop) {}
 
     /** months: 0 = o singura plata sau gratuit; price gol = gratuit. */
@@ -179,6 +188,23 @@ public final class BillingClient {
         call(true, "power", "id", String.valueOf(service), "signal", signal);
     }
 
+    /** null = AI-ul nu este pornit pe site sau contul nu are voie. */
+    public Ai assistant() throws IOException, InterruptedException {
+        return read(call(false, "me"), o -> !o.has("ai") || o.get("ai").isJsonNull() ? null : new Ai(str(o.getAsJsonObject("ai"), "name"), o.getAsJsonObject("ai").get("left").getAsInt()));
+    }
+
+    /** Discutia intreaga; se termina cu un mesaj al jucatorului. */
+    public Said ai(List<Message> talk) throws IOException, InterruptedException {
+        com.google.gson.JsonArray all = new com.google.gson.JsonArray();
+        for (Message m : talk) {
+            JsonObject o = new JsonObject();
+            o.addProperty("role", m.player() ? "user" : "assistant");
+            o.addProperty("text", m.text());
+            all.add(o);
+        }
+        return read(call(95, true, "ai", "messages", all.toString()), o -> new Said(o.get("text").getAsString(), o.get("cut").getAsBoolean(), o.get("left").getAsInt()));
+    }
+
     public Info info() throws IOException, InterruptedException {
         return read(call(false, "info"), o -> {
             JsonObject d = o.getAsJsonObject("discord");
@@ -267,9 +293,13 @@ public final class BillingClient {
     }
 
     private JsonElement call(boolean post, String action, String... form) throws IOException, InterruptedException {
+        return call(45, post, action, form);
+    }
+
+    private JsonElement call(int seconds, boolean post, String action, String... form) throws IOException, InterruptedException {
         StringBuilder body = new StringBuilder();
         for (int i = 0; i < form.length; i += 2) body.append(i == 0 ? "" : "&").append(form[i]).append('=').append(enc(form[i + 1]));
-        HttpRequest.Builder b = HttpRequest.newBuilder(URI.create(base + "/index.php?m=mayaclient&a=" + action)).timeout(Duration.ofSeconds(45)).header("Accept", "application/json");
+        HttpRequest.Builder b = HttpRequest.newBuilder(URI.create(base + "/index.php?m=mayaclient&a=" + action)).timeout(Duration.ofSeconds(seconds)).header("Accept", "application/json");
         if (!token.isEmpty()) b.header("X-Maya-Token", token);
         if (post) b.header("Content-Type", "application/x-www-form-urlencoded").POST(HttpRequest.BodyPublishers.ofString(body.toString()));
         int s;
@@ -277,7 +307,7 @@ public final class BillingClient {
         var pending = http.sendAsync(b.build(), info -> new PanelClient.Limited());
         try {
             // Schimbarea adresei asteapta panelul si DNS-ul, deci poate dura.
-            HttpResponse<byte[]> res = pending.get(50, TimeUnit.SECONDS);
+            HttpResponse<byte[]> res = pending.get(seconds + 5, TimeUnit.SECONDS);
             s = res.statusCode();
             reply = new String(res.body(), StandardCharsets.UTF_8);
         } catch (TimeoutException e) {

@@ -98,6 +98,12 @@ public final class Desk {
         show(w -> same(w, PlayersWindow.class, s), () -> new PlayersWindow(Host.client(), s), 410, 266);
     }
 
+    static void ai(PanelClient.Server s, String path) {
+        show(w -> same(w, AiWindow.class, s), () -> new AiWindow(Host.client(), s), 430, 280);
+        Host.refreshAi(true);
+        if (path != null) ((AiWindow) top()).about(path);
+    }
+
     static void billing() {
         show(BillingWindow.class::isInstance, BillingWindow::new, 440, 280);
     }
@@ -109,6 +115,15 @@ public final class Desk {
     /** Editorul deschis pentru calea asta sau pentru ceva din folderul ei. */
     static boolean editing(PanelClient.Server s, String path) {
         return WINDOWS.stream().anyMatch(w -> same(w, EditorWindow.class, s) && (((EditorWindow) w).path + "/").startsWith(path + "/"));
+    }
+
+    static boolean unsaved(PanelClient.Server s, String path) {
+        return WINDOWS.stream().anyMatch(w -> same(w, EditorWindow.class, s) && ((EditorWindow) w).path.equals(path) && w.dirty());
+    }
+
+    /** Fisierul s-a scris din alta parte: editorul deschis il citeste din nou. */
+    static void reload(PanelClient.Server s, String path) {
+        for (Window w : WINDOWS) if (same(w, EditorWindow.class, s) && ((EditorWindow) w).path.equals(path) && !w.dirty()) ((EditorWindow) w).load();
     }
 
     static void front(Window w) {

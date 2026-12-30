@@ -49,6 +49,9 @@ public final class Host {
     private static boolean siteUnread;
     private static final String SITE = "site:";
     private static final int MAX_SITE = 15;
+    private static BillingClient.Ai ai;
+    private static boolean aiKnown;
+    private static long aiAt;
 
     private Host() {}
 
@@ -285,6 +288,9 @@ public final class Host {
     /** Contul de pe site s-a legat sau, cu null, s-a deconectat. */
     public static void site(BillingClient c) {
         site = c;
+        ai = null;
+        aiKnown = false;
+        aiAt = 0;
         // Legat din nou: serverele sterse candva din lista revin.
         if (c != null) MayaCraftClient.config().hostShow.keySet().removeIf(k -> k.startsWith(SITE));
         siteServers = List.of();
@@ -294,6 +300,34 @@ public final class Host {
         siteAt = 0;
         pending = true;
         refreshSite();
+    }
+
+    /** Contul legat, sau null. */
+    public static BillingClient site() {
+        return site;
+    }
+
+    public static BillingClient.Ai ai() {
+        return ai;
+    }
+
+    /** Site-ul a raspuns cel putin o data daca are AI. */
+    public static boolean aiKnown() {
+        return aiKnown;
+    }
+
+    public static void refreshAi(boolean now) {
+        BillingClient c = site;
+        long t = System.currentTimeMillis();
+        if (c == null || !now && t < aiAt) return;
+        aiAt = t + 15_000;
+        async(c::assistant, a -> {
+            if (site != c) return;
+            ai = a;
+            aiKnown = true;
+        }, why -> {
+            if (site == c) aiKnown = true;
+        });
     }
 
     public static BillingClient.Live live(int service) {
