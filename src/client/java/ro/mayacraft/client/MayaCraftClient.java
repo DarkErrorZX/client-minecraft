@@ -143,6 +143,7 @@ public final class MayaCraftClient implements ClientModInitializer {
             if (!config.on(Module.EFFECTS)) vanilla.extractRenderState(g);
         });
         Reconnect.register();
+        ro.mayacraft.client.ui.PauseStage.register();
         ClientLifecycleEvents.CLIENT_STARTED.register(mc -> AnyVersion.useAutoDetect());
         Discord.start();
         Cosmetics.start();

@@ -12,12 +12,7 @@ import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.LightCoordsUtil;
-import net.minecraft.world.entity.EntityTypes;
-import net.minecraft.world.entity.player.PlayerSkin;
-import org.joml.Quaternionf;
 import org.joml.Vector3f;
 import ro.mayacraft.client.core.Anim;
 import ro.mayacraft.client.core.Cosmetic;
@@ -25,6 +20,7 @@ import ro.mayacraft.client.core.Cosmetic.Slot;
 import ro.mayacraft.client.core.CosmeticProgress;
 import ro.mayacraft.client.cosmetic.Cosmetics;
 import ro.mayacraft.client.cosmetic.Gestures;
+import ro.mayacraft.client.cosmetic.Skins;
 import ro.mayacraft.client.cosmetic.Sprites;
 
 /** Dulapul cu cosmetice: jucatorul in stanga, rafturile in dreapta. */
@@ -75,6 +71,7 @@ public final class CosmeticsScreen extends MayaScreen {
             int n = i - row * cols;
             addRenderableWidget(new Card(all.get(i), gx + n % cols * (cw + 4), gridY + n / cols * (ch + 4), cw, ch));
         }
+        addRenderableWidget(new MayaButton(px + pw - 46, py + 5, 18, 18, "Skin și pelerină", "singleplayer", MayaButton.Style.ICON, () -> minecraft.gui.setScreen(parent instanceof SkinScreen ? parent : new SkinScreen(this))));
         int half = (gw - 8) / 3;
         addRenderableWidget(new MayaButton(gx + 2 * (half + 4), py + ph - 27, half, 20, "Gesturi", "players", MayaButton.Style.DARK, () -> minecraft.gui.setScreen(new GesturesScreen(this))));
         addRenderableWidget(new MayaButton(gx, py + ph - 27, half, 20, "Scoate tot", "restart", MayaButton.Style.DARK, () -> {
@@ -143,38 +140,36 @@ public final class CosmeticsScreen extends MayaScreen {
         return s == Slot.CAPE || s == Slot.BACK;
     }
 
-    /** Un jucator desenat fara sa existe intr-o lume, deci merge si din meniul principal. focus = punctul din mijloc, in blocuri. */
     private static void player(GuiGraphicsExtractor g, Map<Slot, Cosmetic> look, float yaw, float scale, Vector3f focus, int x0, int y0, int x1, int y1) {
         player(g, look, null, yaw, scale, focus, x0, y0, x1, y1);
     }
 
     static void player(GuiGraphicsExtractor g, Map<Slot, Cosmetic> look, Gestures.Now now, float yaw, float scale, Vector3f focus, int x0, int y0, int x1, int y1) {
-        AvatarRenderState s = new AvatarRenderState();
-        s.entityType = EntityTypes.PLAYER;
-        s.skin = skin();
-        s.lightCoords = LightCoordsUtil.FULL_BRIGHT;
-        s.boundingBoxWidth = 0.6f;
-        s.boundingBoxHeight = 1.8f;
-        s.eyeHeight = 1.62f;
-        s.scale = 1;
-        s.ageScale = 1;
-        s.ageInTicks = Ui.seconds() * 20;
-        s.bodyRot = 180 + yaw;
-        s.showHat = s.showJacket = s.showLeftPants = s.showRightPants = s.showLeftSleeve = s.showRightSleeve = s.showCape = true;
-        s.capeLean = 14 + 4 * (float) Math.sin(Ui.seconds() * 1.4);
-        s.setData(Gestures.NOW, now);
-        Cosmetics.dress(s, look);
-        g.entity(s, scale, focus, new Quaternionf().rotateZ((float) Math.PI).rotateX(-0.12f), null, x0, y0, x1, y1);
+        PlayerStage.draw(g, Skins.own(), look, now, yaw, 0, 0, scale, focus, x0, y0, x1, y1);
     }
 
-    private static java.util.function.Supplier<PlayerSkin> ownSkin;
-
-    private static PlayerSkin skin() {
-        if (ownSkin == null) {
-            Minecraft mc = Minecraft.getInstance();
-            ownSkin = mc.getSkinManager().createLookup(mc.getGameProfile(), false);
-        }
-        return ownSkin.get();
+    /** Un cosmetic de aproape, pe jucator. */
+    static void piece(GuiGraphicsExtractor g, Cosmetic c, float k, int x0, int y0, int x1, int y1) {
+        float room = y1 - y0;
+        float spin = 8 * (float) Math.sin(Ui.seconds() * 0.8 + c.id().hashCode() % 7) + 30 * k;
+        float scale = switch (c.slot()) {
+            case HAT -> room / 1.15f;
+            case CAPE -> room / 1.7f;
+            case HAND -> room / 1.3f;
+            case BACK -> room / 1.75f;
+            case BALLOON, PET -> room / 1.5f;
+            case AURA -> Math.min(room / 2.1f, (x1 - x0) / 2.05f);
+        };
+        float focus = switch (c.slot()) {
+            case HAT -> 1.95f;
+            case CAPE -> 1.05f;
+            case HAND -> 0.85f;
+            case BACK -> 1.15f;
+            case BALLOON -> 2.55f;
+            case AURA -> 1.0f;
+            case PET -> 1.55f;
+        };
+        player(g, Map.of(c.slot(), c), (back(c.slot()) ? 200 : 22) + spin, scale * (1 + 0.06f * k), new Vector3f(c.slot() == Slot.BALLOON ? 0.5f : c.slot() == Slot.PET ? -0.42f : c.slot() == Slot.HAND ? -0.25f : 0, focus, 0), x0, y0, x1, y1);
     }
 
     /** Jetonul OR al locului, in culoarea raritatii. */
@@ -187,6 +182,19 @@ public final class CosmeticsScreen extends MayaScreen {
             case AURA, PET -> "gesture";
         };
         sprite(g, c.rarity().name().toLowerCase(java.util.Locale.ROOT) + "_" + kind + "_token", x, y, size);
+    }
+
+    /** Desenul unui raft, cu mijlocul la cx. */
+    static void shelf(GuiGraphicsExtractor g, Slot slot, int cx, int y) {
+        switch (slot) {
+            case CAPE -> g.blit(GuiPipeline.TEXTURED, Cosmetics.texture("pelerina_regala"), cx - 5, y, 2, 2, 10, 16, 20, 32, 128, 64);
+            case HAT -> sprite(g, "legendary_hat_token", cx - 8, y, 16);
+            case BACK -> sprite(g, "legendary_sword", cx - 8, y, 16);
+            case HAND -> sprite(g, "popsicle", cx - 8, y, 16);
+            case BALLOON -> sprite(g, "legendary_balloon_token", cx - 8, y, 16);
+            case AURA -> sprite(g, "purple_crystal_shard", cx - 8, y, 16);
+            case PET -> sprite(g, "fox", cx - 8, y, 16);
+        }
     }
 
     private static void sprite(GuiGraphicsExtractor g, String name, int x, int y, int size) {
@@ -264,15 +272,7 @@ public final class CosmeticsScreen extends MayaScreen {
             Ui.slice(g, Cosmetics.texture(on ? "raft_ales" : hot ? "raft_sub" : "raft"), getX(), getY(), getWidth(), getHeight(), Ui.WHITE);
             int cx = getX() + getWidth() / 2;
             int y = getY() + 4 - (hot ? 1 : 0);
-            switch (slot) {
-                case CAPE -> g.blit(GuiPipeline.TEXTURED, Cosmetics.texture("pelerina_regala"), cx - 5, y, 2, 2, 10, 16, 20, 32, 128, 64);
-                case HAT -> sprite(g, "legendary_hat_token", cx - 8, y, 16);
-                case BACK -> sprite(g, "legendary_sword", cx - 8, y, 16);
-                case HAND -> sprite(g, "popsicle", cx - 8, y, 16);
-                case BALLOON -> sprite(g, "legendary_balloon_token", cx - 8, y, 16);
-                case AURA -> sprite(g, "purple_crystal_shard", cx - 8, y, 16);
-                case PET -> sprite(g, "fox", cx - 8, y, 16);
-            }
+            shelf(g, slot, cx, y);
             if (isHovered()) g.setTooltipForNextFrame(font, getMessage(), g.mouseX(), g.mouseY());
         }
 
@@ -313,27 +313,7 @@ public final class CosmeticsScreen extends MayaScreen {
             int top = y + 3;
             int bottom = y + h - 18;
             g.fillGradient(x + 3, top, x + w - 3, bottom, Ui.alpha(color, 0.05f), Ui.alpha(color, 0.30f + 0.15f * k));
-            float room = bottom - top;
-            float spin = 8 * (float) Math.sin(Ui.seconds() * 0.8 + c.id().hashCode() % 7) + 30 * k;
-            float scale = switch (c.slot()) {
-                case HAT -> room / 1.15f;
-                case CAPE -> room / 1.7f;
-                case HAND -> room / 1.3f;
-                case BACK -> room / 1.75f;
-                case BALLOON -> room / 1.5f;
-                case AURA -> Math.min(room / 2.1f, (w - 6) / 2.05f);
-                case PET -> room / 1.5f;
-            };
-            float focus = switch (c.slot()) {
-                case HAT -> 1.95f;
-                case CAPE -> 1.05f;
-                case HAND -> 0.85f;
-                case BACK -> 1.15f;
-                case BALLOON -> 2.55f;
-                case AURA -> 1.0f;
-                case PET -> 1.55f;
-            };
-            player(g, Map.of(c.slot(), c), (back(c.slot()) ? 200 : 22) + spin, scale * (1 + 0.06f * k), new Vector3f(c.slot() == Slot.BALLOON ? 0.5f : c.slot() == Slot.PET ? -0.42f : c.slot() == Slot.HAND ? -0.25f : 0, focus, 0), x + 3, top, x + w - 3, bottom);
+            piece(g, c, k, x + 3, top, x + w - 3, bottom);
             if (!open) g.fill(x + 3, top, x + w - 3, bottom, Ui.alpha(0x1A0C08, 0.55f - 0.35f * k));
             badge(g, c, x + 4, y + 4, 12);
             if (c.animated()) g.blit(GuiPipeline.TEXTURED, Cosmetics.texture("modele"), x + w - 15, y + 4, 112, 16, 11, 11, 16, 16, 128, 128, Ui.alpha(0xFFE27A, 0.6f + 0.4f * (float) Math.sin(Ui.seconds() * 4)));

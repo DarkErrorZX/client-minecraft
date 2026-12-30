@@ -1,5 +1,5 @@
 {
   "required": true, "package": "ro.mayacraft.client.mixin", "compatibilityLevel": "JAVA_25",
-  "client": ["LoadingOverlayMixin", "TitleScreenMixin", "MouseHandlerMixin", "GameRendererMixin", "ScreenMixin", "ResourcePackGuardMixin", "HttpUtilMixin", "JoinMultiplayerScreenMixin", "OnlineServerEntryMixin", "CameraMixin", "EntityMixin", "KeyboardInputMixin", "MinecraftMixin", "AvatarRendererMixin", "AvatarMixin", "PlayerModelMixin"],
+  "client": ["LoadingOverlayMixin", "TitleScreenMixin", "MouseHandlerMixin", "GameRendererMixin", "ScreenMixin", "ResourcePackGuardMixin", "HttpUtilMixin", "JoinMultiplayerScreenMixin", "OnlineServerEntryMixin", "CameraMixin", "EntityMixin", "KeyboardInputMixin", "MinecraftMixin", "AbstractClientPlayerMixin", "AvatarRendererMixin", "AvatarMixin", "PlayerModelMixin"],
   "injectors": {"defaultRequire": 1}
 }

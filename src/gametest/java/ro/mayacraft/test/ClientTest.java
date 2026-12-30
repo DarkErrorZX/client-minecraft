@@ -42,6 +42,12 @@ import ro.mayacraft.client.ui.HudEditorScreen;
 import ro.mayacraft.client.ui.CosmeticsScreen;
 import ro.mayacraft.client.ui.GesturesScreen;
 import ro.mayacraft.client.ui.ModulesScreen;
+import ro.mayacraft.client.ui.PlayerStage;
+import ro.mayacraft.client.ui.SkinScreen;
+import ro.mayacraft.client.cosmetic.Skins;
+import ro.mayacraft.mock.MockMojang;
+import net.minecraft.client.gui.screens.PauseScreen;
+import java.nio.file.Path;
 import ro.mayacraft.client.core.Cosmetic;
 import ro.mayacraft.client.core.Gesture;
 import ro.mayacraft.client.cosmetic.AvatarLayers;
@@ -381,6 +387,122 @@ public final class ClientTest implements FabricClientGameTest {
         c.waitForScreen(TitleScreen.class);
     }
 
+    /** Jucatorul 3D din meniu si ecranul de skin, cu un Mojang fals. */
+    private static void skins(ClientGameTestContext c) throws Exception {
+        c.runOnClient(mc -> wear("coroana", "aripi_dragon", "aerostat_rosu", "hand_mistral_staff", "vulpe"));
+        c.waitTicks(40);
+        shot(c, "17-meniu-imbracat");
+        PlayerStage stage = c.computeOnClient(mc -> (PlayerStage) mc.gui.screen().children().stream().filter(e -> e instanceof PlayerStage).findFirst().orElseThrow());
+        double sx = stage.getX() + stage.getWidth() / 2.0;
+        double sy = stage.getY() + stage.getHeight() / 2.0;
+        c.waitFor(mc -> stage.playing() == null, 400);
+        cursor(c, sx - 60, sy - 30);
+        shot(c, "17b-priveste-stanga-sus");
+        cursor(c, sx + 100, sy + 40);
+        shot(c, "17b-priveste-dreapta-jos");
+        cursor(c, sx, sy);
+        c.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+        c.waitTicks(3);
+        check(c.computeOnClient(mc -> stage.playing()) != null, "click pe jucator nu face un gest");
+        c.waitFor(mc -> stage.playing() == null, 400);
+        c.getInput().holdMouse(InputConstants.MOUSE_BUTTON_LEFT);
+        c.waitTick();
+        cursor(c, sx + 70, sy);
+        c.getInput().releaseMouse(InputConstants.MOUSE_BUTTON_LEFT);
+        c.waitTicks(2);
+        check(c.computeOnClient(mc -> stage.playing()) == null, "rotirea face si un gest");
+        shot(c, "17c-rotit");
+        click(c, "Mână");
+        c.waitForScreen(CosmeticsScreen.class);
+        c.setScreen(TitleScreen::new);
+        try (MockMojang m = new MockMojang()) {
+            // Contul de test nu este cumparat: se spune de ce, fara nicio cerere.
+            click(c, "Schimbă skinul");
+            c.waitForScreen(SkinScreen.class);
+            click(c, "Pelerine");
+            c.waitTicks(10);
+            shot(c, "18-skin-fara-cont");
+            Skins.testToken = MockMojang.TOKEN;
+            Skins.test = m.url();
+            click(c, "Skinuri");
+            Path dir = Files.createTempDirectory("skinuri");
+            for (int i = 0; i < 6; i++) Files.write(dir.resolve("Skin " + "abcdef".charAt(i) + ".png"), MockMojang.skin(i / 6f, i % 2 == 1, i == 4 ? 32 : 64));
+            Files.writeString(dir.resolve("rau.png"), "nu este imagine");
+            c.runOnClient(mc -> mc.gui.screen().onFilesDrop(List.of(dir.resolve("rau.png"))));
+            shot(c, "18b-skin-rau");
+            c.runOnClient(mc -> {
+                try (var l = Files.list(dir)) {
+                    mc.gui.screen().onFilesDrop(l.filter(f -> f.getFileName().toString().startsWith("Skin")).sorted().toList());
+                } catch (IOException e) {
+                    throw new java.io.UncheckedIOException(e);
+                }
+            });
+            check(c.computeOnClient(mc -> {
+                try {
+                    return Skins.list().size();
+                } catch (IOException e) {
+                    throw new java.io.UncheckedIOException(e);
+                }
+            }) == 6, "skinurile nu s-au adaugat");
+            click(c, "Skin d");
+            shot(c, "18c-skin-probat");
+            check(m.requests.isEmpty(), "proba trimite ceva la Mojang: " + m.requests);
+            click(c, "Folosește");
+            c.waitTicks(20);
+            check(m.requests.getLast().contains("POST /minecraft/profile/skins") && m.requests.getLast().contains("\r\n\r\nslim\r\n"), "skinul nu s-a trimis");
+            shot(c, "18d-skin-schimbat");
+            check(c.computeOnClient(mc -> Skins.own().body().id().getPath().startsWith("skin/")), "skinul nou nu se vede in client");
+            click(c, "Pelerine");
+            c.waitTicks(20);
+            click(c, "Migrator");
+            shot(c, "18e-pelerina");
+            click(c, "Folosește");
+            c.waitTicks(20);
+            check(m.active.equals("cape-1"), "pelerina nu s-a schimbat");
+            check(c.computeOnClient(mc -> Skins.own().cape() != null), "pelerina noua nu se vede");
+            click(c, "Fără pelerină");
+            click(c, "Folosește");
+            c.waitTicks(20);
+            check(m.active.isEmpty() && c.computeOnClient(mc -> Skins.own().cape() == null), "pelerina nu s-a scos");
+            m.status = 401;
+            click(c, "Migrator");
+            click(c, "Folosește");
+            c.waitTicks(20);
+            shot(c, "18f-sesiune-expirata");
+            m.status = 0;
+            click(c, "Folosește");
+            c.waitTicks(20);
+            check(m.active.equals("cape-1"), "dupa o eroare nu se mai poate incerca");
+        }
+        c.setScreen(TitleScreen::new);
+        c.waitForScreen(TitleScreen.class);
+        shot(c, "17d-meniu-skin-nou");
+        c.runOnClient(mc -> wear());
+    }
+
+    /** Skinul ales se vede si in lume, iar jucatorul 3D si in meniul de pauza. */
+    private static void skinWorld(ClientGameTestContext c) {
+        c.runOnClient(mc -> {
+            wear("coroana", "vulpe");
+            mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
+        });
+        shot(c, "19-skin-lume");
+        check(c.computeOnClient(mc -> mc.player.getSkin() == Skins.own()), "in lume se vede alt skin");
+        c.runOnClient(mc -> mc.options.setCameraType(CameraType.FIRST_PERSON));
+        shot(c, "19b-mana");
+        c.getInput().pressKey(InputConstants.KEY_ESCAPE);
+        c.waitForScreen(PauseScreen.class);
+        c.waitTicks(30);
+        shot(c, "19c-pauza");
+        click(c, "Skinuri");
+        c.waitForScreen(SkinScreen.class);
+        shot(c, "19d-skin-in-joc");
+        c.runOnClient(mc -> {
+            wear();
+            mc.gui.setScreen(null);
+        });
+    }
+
     private static void wear(String... ids) {
         Cosmetics.progress().takeOff();
         for (String id : ids) check(Cosmetics.progress().toggle(Cosmetic.of(id)), id);
@@ -507,7 +629,7 @@ public final class ClientTest implements FabricClientGameTest {
         List<String> cut = new ArrayList<>();
         for (String code : Lang.CODES) {
             c.runOnClient(mc -> MayaCraftClient.language(code));
-            List<Supplier<Screen>> screens = List.of(TitleScreen::new, () -> new ModulesScreen(null), () -> new HostScreen(null), () -> new SecurityScreen(null), () -> new ServerScreen(null), () -> new NewsScreen(null), () -> new HudEditorScreen(null), () -> new CosmeticsScreen(null));
+            List<Supplier<Screen>> screens = List.of(TitleScreen::new, () -> new ModulesScreen(null), () -> new HostScreen(null), () -> new SecurityScreen(null), () -> new ServerScreen(null), () -> new NewsScreen(null), () -> new HudEditorScreen(null), () -> new CosmeticsScreen(null), () -> new SkinScreen(null));
             for (int i = 0; i < screens.size(); i++) {
                 var make = screens.get(i);
                 c.setScreen(make::get);
@@ -688,6 +810,7 @@ public final class ClientTest implements FabricClientGameTest {
         c.runOnClient(mc -> MayaCraftClient.config().get(Module.BOOST).enabled = false);
 
         cosmetics(c);
+        skins(c);
         click(c, "Noutăți");
         c.waitForScreen(NewsScreen.class);
         shot(c, "02-noutati");
@@ -924,6 +1047,7 @@ public final class ClientTest implements FabricClientGameTest {
             check(c.computeOnClient(mc -> mc.player.isSprinting()), "toggle sprint nu alearga");
             c.getInput().releaseKey(o -> o.keyUp);
             cosmeticsWorld(c, world);
+            skinWorld(c);
             cosmeticsOfOthers(c);
             gestures(c);
             gesturesWorld(c);
@@ -940,6 +1064,8 @@ public final class ClientTest implements FabricClientGameTest {
         shot(c, "11-meniu-minim");
         c.setScreen(() -> new ModulesScreen(null));
         shot(c, "12-module-minim");
+        c.setScreen(() -> new SkinScreen(null));
+        shot(c, "12b-skin-minim");
         c.setScreen(TitleScreen::new);
         c.waitForScreen(TitleScreen.class);
     }

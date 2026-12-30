@@ -7,6 +7,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.screens.ConfirmLinkScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
@@ -16,9 +17,12 @@ import net.minecraft.client.gui.screens.worldselection.SelectWorldScreen;
 import ro.mayacraft.client.MayaCraftClient;
 import ro.mayacraft.client.ServerStatus;
 import ro.mayacraft.client.core.Anim;
+import ro.mayacraft.client.core.Cosmetic.Slot;
 import ro.mayacraft.client.core.Lang;
 import ro.mayacraft.client.core.Season;
 import ro.mayacraft.client.core.Social;
+import ro.mayacraft.client.cosmetic.Cosmetics;
+import ro.mayacraft.client.cosmetic.Skins;
 import ro.mayacraft.client.desk.Desk;
 
 /** Continutul meniului principal; TitleScreenMixin il pune peste ecranul de titlu original. */
@@ -52,7 +56,7 @@ public final class MainMenu {
         return Math.max(2, (screen.height - FOOTER - logoHeight() - 4 - buttonsHeight()) / 2) + logoHeight() + 4;
     }
 
-    public void init(Consumer<MayaButton> add) {
+    public void init(Consumer<AbstractWidget> add) {
         Minecraft mc = Minecraft.getInstance();
         boolean online = mc.allowsMultiplayer();
         int y = buttonsTop();
@@ -94,7 +98,25 @@ public final class MainMenu {
             Social s = social.get(i);
             add.accept(new MayaButton(screen.width - 6 - (n - i) * 22, screen.height - 40, 22, 22, s.name(), s.icon(), MayaButton.Style.LINK, () -> ConfirmLinkScreen.confirmLinkNow(screen, s.url())));
         }
+        stage(add, mc, n);
         ServerStatus.refresh();
+    }
+
+    /** Jucatorul in dreapta, cu ce poarta pe margine; butonul lui sta langa iconitele sociale sau, daca nu incape, deasupra lor. */
+    private void stage(Consumer<AbstractWidget> add, Minecraft mc, int social) {
+        int left = X + COL + 10;
+        int tiles = screen.width - 30;
+        int free = screen.width - 6 - social * 22 - 6 - left;
+        boolean beside = free >= 100;
+        int right = beside && free < tiles - 6 - left ? left + free : tiles - 6;
+        int bottom = screen.height - (beside ? 18 : 42);
+        int bw = Math.min(130, right - left);
+        int cx = (left + right) / 2;
+        add.accept(new PlayerStage(left, 40, right - left, bottom - 26 - 40, mc.getUser().getName(), Skins::own, () -> Cosmetics.progress().worn()));
+        add.accept(new MayaButton(cx - bw / 2, bottom - 22, bw, 20, "Schimbă skinul", "singleplayer", MayaButton.Style.DARK, () -> mc.gui.setScreen(new SkinScreen(screen))));
+        Slot[] slots = Slot.values();
+        int step = Math.clamp((screen.height - 44 - 40) / slots.length, 16, 26);
+        for (int i = 0; i < slots.length; i++) add.accept(new SlotTile(slots[i], tiles, 40 + i * step, 22, step - 2, screen));
     }
 
     private void play() {
@@ -125,8 +147,6 @@ public final class MainMenu {
 
         Ui.panel(g, w - 8 - barWidth, 8, barWidth, 28);
 
-        g.text(font, Ui.fit(font, "MayaCraft " + MayaCraftClient.version() + "  " + Lang.t("Client neoficial"), w - 130), X, h - 13, Ui.MUTED);
-        String name = Ui.fit(font, Minecraft.getInstance().getUser().getName(), 110);
-        g.text(font, name, w - 8 - font.width(name), h - 13, Ui.WHITE);
+        g.text(font, Ui.fit(font, "MayaCraft " + MayaCraftClient.version() + "  " + Lang.t("Client neoficial"), COL + 40), X, h - 13, Ui.MUTED);
     }
 }

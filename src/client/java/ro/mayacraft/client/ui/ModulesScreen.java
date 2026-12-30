@@ -38,9 +38,10 @@ public final class ModulesScreen extends MayaScreen {
         for (int i = 0; i < per && page * per + i < all.length; i++) {
             addRenderableWidget(new Card(all[page * per + i], px + 10 + i % cols * (cw + 4), py + 28 + i / cols * (ch + 3), cw, ch));
         }
-        addRenderableWidget(new MayaButton(px + 10, py + ph - 26, 130, 20, "Cosmetice", "item/nether_star", MayaButton.Style.DARK,
+        int bw = Math.min(130, (pw - 28 - (per < all.length ? 74 : 0)) / 2);
+        addRenderableWidget(new MayaButton(px + 10, py + ph - 26, bw, 20, "Cosmetice", "item/nether_star", MayaButton.Style.DARK,
                 () -> minecraft.gui.setScreen(new CosmeticsScreen(this))));
-        addRenderableWidget(new MayaButton(px + 144, py + ph - 26, 130, 20, "Editează HUD", "edit", MayaButton.Style.DARK,
+        addRenderableWidget(new MayaButton(px + 14 + bw, py + ph - 26, bw, 20, "Editează HUD", bw < 110 ? null : "edit", MayaButton.Style.DARK,
                 () -> minecraft.gui.setScreen(new HudEditorScreen(this))));
         if (per < all.length) {
             addRenderableWidget(new MayaButton(px + pw - 80, py + ph - 26, 70, 20, "Altele", null, MayaButton.Style.DARK, () -> {

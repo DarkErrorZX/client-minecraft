@@ -7,7 +7,7 @@ Client pentru Minecraft Java 26.4.1 (Fabric). **Nu este un produs oficial Minecr
 Cel mai simplu pe Windows: [MayaCraft Launcher](launcher/CITESTE.md). Sau, cu alt launcher:
 
 1. Instalează [Modrinth App](https://modrinth.com/app) sau [Prism Launcher](https://prismlauncher.org) și intră cu contul tău Microsoft.
-2. Importă `MayaCraft-Client-2.10.0.mrpack` (în Modrinth App: **+ → Upload a modpack**; în Prism: **Add Instance → Import**).
+2. Importă `MayaCraft-Client-2.11.0.mrpack` (în Modrinth App: **+ → Upload a modpack**; în Prism: **Add Instance → Import**).
 3. Pornește instanța. Launcherul descarcă singur Fabric și modurile de optimizare.
 
 Minecraft 26.4.1 cere Java 25; launcherul o descarcă de obicei singur. Varianta pentru Minecraft 1.21.11 a rămas în [commitul 1.2.0](https://github.com/DarkErrorZX/client-minecraft/tree/d6bac7e).
@@ -62,6 +62,16 @@ Butonul **Cosmetice** din meniul principal sau din Module. 580 de cosmetice pe 7
 - Dacă site-ul blochează VPN-urile, cine joacă prin VPN nu primește cosmeticele celorlalți.
 - Lista este în `src/main/resources/assets/mayacraft/cosmetice/catalog.txt`. Modelele 3D și desenele de 16x16 sunt din Origin Realms, folosite cu acordul lor; pelerinele și câteva piese animate sunt făcute pentru MayaCraft, cu `tools/make_cosmetics.py`.
 - Modelele OR se aleg în `tools/or_cosmetice.txt` (loc, raritate, model, culoare, nume în 8 limbi) și se pun în client cu `python3 tools/make_or.py <pachetul OR dezarhivat>`. Pachetul lor nu se pune în repo.
+
+## Skin și pelerină
+
+În dreapta meniului principal și în meniul de pauză stă personajul tău 3D, cu skinul contului și cu tot ce porți. Se uită după mouse, îl rotești trăgând de el, iar la click face un gest. Pe margine sunt cele 7 locuri de cosmetice; click pe unul deschide raftul lui.
+
+- **Skinul vine singur** din contul cu care ai pornit jocul. Dacă sesiunea nu are skin, se caută la Mojang după numele jucătorului și îl vezi doar tu.
+- **Schimbă skinul**: adaugi un PNG de 64x64 (sau 64x32, formatul vechi) din butonul **Adaugă** sau tras peste fereastră, îl probezi, alegi brațe clasice sau subțiri și apeși **Folosește**. Colecția stă în `config/mayacraft-skinuri`.
+- **Pelerine**: cele oficiale ale contului. Cele MayaCraft sunt în Cosmetice.
+- Skinul și pelerina oficială se schimbă la Mojang, deci cer un cont Minecraft cumpărat. Tu vezi schimbarea imediat, și pe mână; ceilalți după ce intri din nou pe server.
+- Sesiunea jocului se trimite doar la `api.minecraftservices.com`.
 
 ## Gesturi
 
@@ -134,7 +144,7 @@ Ai nevoie de JDK 25.
 Jarul apare în `build/libs`. Pachetul `.mrpack` se face apoi cu:
 
 ```bash
-mkdir -p dist && python3 tools/pack.py tools/moduri.json build/libs/mayacraft-client-2.10.0.jar dist/MayaCraft-Client-2.10.0.mrpack
+mkdir -p dist && python3 tools/pack.py tools/moduri.json build/libs/mayacraft-client-2.11.0.jar dist/MayaCraft-Client-2.11.0.mrpack
 ```
 Testul care pornește jocul și încearcă toate ecranele:
 
