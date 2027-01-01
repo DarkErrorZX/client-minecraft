@@ -7,7 +7,7 @@ Client pentru Minecraft Java 26.4.1 (Fabric). **Nu este un produs oficial Minecr
 Cel mai simplu pe Windows: [MayaCraft Launcher](launcher/CITESTE.md). Sau, cu alt launcher:
 
 1. Instalează [Modrinth App](https://modrinth.com/app) sau [Prism Launcher](https://prismlauncher.org) și intră cu contul tău Microsoft.
-2. Importă `MayaCraft-Client-2.12.0.mrpack` (în Modrinth App: **+ → Upload a modpack**; în Prism: **Add Instance → Import**).
+2. Importă `MayaCraft-Client-2.12.1.mrpack` (în Modrinth App: **+ → Upload a modpack**; în Prism: **Add Instance → Import**).
 3. Pornește instanța. Launcherul descarcă singur Fabric și modurile de optimizare.
 
 Minecraft 26.4.1 cere Java 25; launcherul o descarcă de obicei singur. Varianta pentru Minecraft 1.21.11 a rămas în [commitul 1.2.0](https://github.com/DarkErrorZX/client-minecraft/tree/d6bac7e).
@@ -69,15 +69,16 @@ Butonul **Cosmetice** din meniul principal sau din Module. 580 de cosmetice pe 7
 
 În dreapta meniului principal și în meniul de pauză stă personajul tău 3D, cu skinul contului și cu tot ce porți. Se uită după mouse, îl rotești trăgând de el, iar la click face un gest. Pe margine sunt cele 7 locuri de cosmetice; click pe unul deschide raftul lui.
 
-- **Skinul vine singur** din contul cu care ai pornit jocul. Dacă sesiunea nu are skin, se caută la Mojang după numele jucătorului și îl vezi doar tu.
+- **Skinul vine singur** din contul cu care ai pornit jocul. Dacă sesiunea nu are skin, se caută la Mojang după numele jucătorului.
+- **Skinurile celorlalți**: pe un server fără verificare Mojang, clientul caută la Mojang skinul fiecărui jucător după nume, tot fără plugin. Skinul dat de server (de exemplu de SkinsRestorer) are întâietate. Cine nu are MayaCraft vede skinurile pe un asemenea server doar dacă serverul are SkinsRestorer.
 - **Schimbă skinul**: adaugi un PNG de 64x64 (sau 64x32, formatul vechi) din butonul **Adaugă** sau tras peste fereastră, îl probezi, alegi brațe clasice sau subțiri și apeși **Folosește**. Colecția stă în `config/mayacraft-skinuri`.
 - **Pelerine**: cele oficiale ale contului. Cele MayaCraft sunt în Cosmetice.
-- Skinul și pelerina oficială se schimbă la Mojang, deci cer un cont Minecraft cumpărat. Tu vezi schimbarea imediat, și pe mână; ceilalți după ce intri din nou pe server.
+- Skinul și pelerina oficială se schimbă la Mojang, deci cer un cont Minecraft cumpărat. Tu vezi schimbarea imediat, și pe mână; cei cu MayaCraft într-un minut, restul după ce intri din nou pe server.
 - Sesiunea jocului se trimite doar la `api.minecraftservices.com`.
 
 ## Gesturi
 
-Tasta **H** în joc (se schimbă din Controale) sau butonul **Gesturi** din Cosmetice: 40 de gesturi animate și 24 de emoji-uri deasupra capului. Alegi cu click sau cu tastele 1-8, rotița schimbă pagina. Un gest se oprește când te miști, lovești sau ești lovit.
+Tasta **H** în joc (se schimbă din Controale) sau butonul **Gesturi** din Cosmetice: 40 de gesturi animate și 24 de emoji-uri deasupra capului. Alegi cu click sau cu tastele 1-8, rotița schimbă pagina. Un gest pornește doar când stai în picioare și se oprește când te miști, lovești sau ești lovit.
 
 - **Le văd toți cei cu MayaCraft, pe orice server**, fără plugin și fără site: gestul trece prin setarea Minecraft a straturilor de skin. Cine nu are clientul poate vedea o clipire de o jumătate de secundă a straturilor.
 - Cu **Se văd: nu** nu le trimiți și nu le vezi pe ale altora.
@@ -166,7 +167,7 @@ Ai nevoie de JDK 25.
 Jarul apare în `build/libs`. Pachetul `.mrpack` se face apoi cu:
 
 ```bash
-mkdir -p dist && python3 tools/pack.py tools/moduri.json build/libs/mayacraft-client-2.12.0.jar dist/MayaCraft-Client-2.12.0.mrpack
+mkdir -p dist && python3 tools/pack.py tools/moduri.json build/libs/mayacraft-client-2.12.1.jar dist/MayaCraft-Client-2.12.1.mrpack
 ```
 Testul care pornește jocul și încearcă toate ecranele:
 
@@ -178,7 +179,7 @@ Testul care pornește jocul și încearcă toate ecranele:
 
 - **Iconițele Biroului** (foldere, fișiere, jucători și celelalte) sunt desenate pentru acest proiect, din `tools/desk_icons.py`.
 - **Origin Realms**: iconițele din `assets/mayacraft/textures/gui/icons` și cosmeticele din `assets/mayacraft/cosmetice` și `textures/cosmetice`. Păstrează acordul lor scris și asigură-te că acoperă și clientul distribuit, nu doar site-ul.
-- **Gesturile**: 33 de animații din [Emotes Pack](https://voxel.shop/product/3520) de **Cryxow**, modificate pentru acest client; restul de 7 sunt făcute pentru MayaCraft. Emoji-urile sunt din Origin Realms.
+- **Gesturile**: 31 de animații din [Emotes Pack](https://voxel.shop/product/3520) de **Cryxow**, modificate pentru acest client; restul de 9 sunt făcute pentru MayaCraft. Emoji-urile sunt din Origin Realms.
 - **Iconițele rețelelor** (`social_*.png` și `discord.png`): făcute de **Boxpix Studios**, din pachetul gratuit „Social Icons Pack”. Nu le revinde și nu le prezenta ca fiind ale tale. Linkurile din meniu se pun la `social_links`, în `gradle.properties`.
 - **Limbile clientului**: `assets/mayacraft/limbi/texte.txt`, un rând de text pe linie și o coloană pentru fiecare limbă. Limba se alege din bara de sus a meniului sau din bara de jos a Biroului.
 - **Fundalul animat**: `assets/mayacraft/clip/meniu.mjpg`. Îl schimbi cu `sh tools/make_clip.sh clip.mp4` (cere ffmpeg).

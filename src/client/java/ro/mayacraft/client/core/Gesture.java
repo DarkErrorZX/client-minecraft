@@ -19,6 +19,8 @@ public final class Gesture {
     /** Codurile cu cei mai multi biti pusi: cine nu are clientul vede straturile skinului aproape neschimbate cat se trimite. */
     private static final int[] CODES = IntStream.range(1, 128).boxed().sorted((a, b) -> Integer.bitCount(b) != Integer.bitCount(a) ? Integer.bitCount(b) - Integer.bitCount(a) : a - b)
             .mapToInt(i -> i).toArray();
+    /** Nu este un gest: "mi-am schimbat skinul, cauta-l din nou". */
+    public static final int SKIN_CODE = CODES[80];
     private static final List<Gesture> ALL = load();
 
     private final int index;

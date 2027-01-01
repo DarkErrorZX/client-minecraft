@@ -4,7 +4,7 @@ Program nativ de Windows (Rust, fără browser înăuntru). Descarcă Minecraft,
 
 ## Pentru jucători
 
-1. Rulează `MayaCraft-Launcher-Setup-1.3.0.exe`. Nu cere drepturi de administrator.
+1. Rulează `MayaCraft-Launcher-Setup-1.3.1.exe`. Nu cere drepturi de administrator.
 2. Apasă **CONECTEAZĂ-TE** și intră cu contul Microsoft în browser.
 3. Apasă **INSTALEAZĂ**. Jocul se descarcă și pornește singur; nu trebuie alt launcher.
 

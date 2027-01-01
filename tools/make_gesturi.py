@@ -84,6 +84,26 @@ def attach(rot, pos):
 ease = lambda u: (lambda v: v * v * (3 - 2 * v))(min(1, max(0, u)))
 
 
+def tweak(name, length, rot, pos):
+    """Ce nu se vedea in joc: miscari prea mici sau prea scurte."""
+    n = len(next(iter(rot.values())))
+    at = lambda i: length * i / (n - 1)
+    if name == 'look':
+        for i in range(n): rot['head'][i] = [-30, 50 * sin(2 * pi * at(i) / length), 0]
+    if name == 'float':
+        # Se ridica de la pamant si se leagana cat pluteste.
+        pos['player_root'] = [[0, (11 + 1.5 * sin(2 * pi * at(i) / 2)) * ease(at(i) / 1.4) * (1 - ease((at(i) - length + 1.6) / 1.4)), 0] for i in range(n)]
+        rot['player_root'] = [[0, 0, 0]] * n
+    if name in ('dab', 'dabplus'):
+        # Poza se tine o secunda.
+        away = lambda i: sum(abs(a - b) for arm in ('right_arm', 'left_arm') for a, b in zip(rot[arm][i], rot[arm][0]))
+        top = max(range(n), key=away)
+        for t in (rot, pos):
+            for b in t: t[b] = t[b][:top] + [t[b][top]] * FPS + t[b][top:]
+        length += length * FPS / (n - 1)
+    return length, rot, pos
+
+
 # Ale noastre: bone -> (rotatie, mutare). x negativ la brat = in fata; z: dreapta +, stanga - = in lateral.
 def clap(t):
     y = 20 + 20 * cos(2 * pi * t / .4)
@@ -93,6 +113,18 @@ def clap(t):
 def kiss(t):
     a, b = ease(t / .35), ease((t - .7) / .4)
     return {'right_arm': ((-128 * a + 48 * b, -38 * a + 48 * b, 0),), 'head': ((-6 * a + 12 * b, 0, 6 * a - 6 * b),), 'hip': ((8 * b, 0, 0),), 'right_leg': ((-8 * b, 0, 0),), 'left_leg': ((-8 * b, 0, 0),)}
+
+
+def yes(t):
+    u = sin(pi * min(1, t / 1.8)) ** .5
+    k = .5 - .5 * cos(2 * pi * t / .6)
+    return {'head': ((-8 * u + 42 * k * u, 0, 0),), 'hip': ((5 * k * u, 0, 0),), 'right_leg': ((-5 * k * u, 0, 0),), 'left_leg': ((-5 * k * u, 0, 0),)}
+
+
+def no(t):
+    u = sin(pi * min(1, t / 1.8)) ** .5
+    k = sin(2 * pi * t / .6)
+    return {'head': ((6 * u, 46 * k * u, 0),), 'right_arm': ((-62 * u, -42 * u + 8 * k * u, 0),), 'left_arm': ((-62 * u, 42 * u + 8 * k * u, 0),)}
 
 
 def sit(t):
@@ -123,7 +155,7 @@ def cartwheel(t):
     return {'player_root': ((0, 0, 0), (0, 0, 0)), 'hip': ((0, 0, 360 * u), (0, 5 * sin(pi * u), 0)), 'right_arm': ((0, 0, 160 * k),), 'left_arm': ((0, 0, -160 * k),), 'right_leg': ((0, 0, 38 * k),), 'left_leg': ((0, 0, -38 * k),)}
 
 
-OWN = {'clap': (1.2, clap), 'kiss': (1.6, kiss), 'sit': (8, sit), 'lie': (4, lie), 'jacks': (.8, jacks), 'pushups': (1.4, pushups), 'cartwheel': (1.4, cartwheel)}
+OWN = {'yes': (1.8, yes), 'no': (1.8, no), 'clap': (1.2, clap), 'kiss': (1.6, kiss), 'sit': (8, sit), 'lie': (4, lie), 'jacks': (.8, jacks), 'pushups': (1.4, pushups), 'cartwheel': (1.4, cartwheel)}
 
 
 def own(name):
@@ -142,6 +174,7 @@ def main():
     for r in moves:
         length, rot, pos = own(r[0]) if r[1] == 'maya' else cryx(folder, r[4])
         if r[1] == 'cryx': attach(rot, pos)
+        length, rot, pos = tweak(r[0], length, rot, pos)
         n = len(next(iter(rot.values())))
         out += struct.pack('>HHB', round(length * 1000), n, sum(1 << BONES.index(b) for b in rot))
         for b in BONES:

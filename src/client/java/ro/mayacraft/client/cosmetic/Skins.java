@@ -1,6 +1,7 @@
 package ro.mayacraft.client.cosmetic;
 
 import com.mojang.authlib.GameProfile;
+import com.mojang.authlib.services.ProfileResult;
 import com.mojang.blaze3d.platform.NativeImage;
 import java.io.IOException;
 import java.nio.file.DirectoryStream;
@@ -13,13 +14,19 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.DefaultPlayerSkin;
 import net.minecraft.core.ClientAsset;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.players.NameAndId;
 import net.minecraft.world.entity.player.PlayerModelType;
 import net.minecraft.world.entity.player.PlayerSkin;
 import ro.mayacraft.client.Host;
@@ -29,7 +36,7 @@ import ro.mayacraft.client.core.SkinApi;
 import ro.mayacraft.client.core.SkinFile;
 import ro.mayacraft.client.ui.Ui;
 
-/** Skinul jucatorului de la acest calculator, gasit dupa contul lui, si colectia lui de skinuri. */
+/** Skinul jucatorului de la acest calculator, skinurile celorlalti cand serverul nu le stie si colectia ta de skinuri. */
 public final class Skins {
     /** Un skin din dosarul jucatorului. */
     public record Mine(String name, SkinFile file) {}
@@ -77,6 +84,122 @@ public final class Skins {
     /** Skinul tau in lume; null = cel dat de server. Un server fara verificare Mojang nu stie skinul nimanui. */
     public static PlayerSkin inWorld(GameProfile seen) {
         return chosen != null ? chosen : has(seen) ? null : own();
+    }
+
+    // ---------- ceilalti jucatori ----------
+
+    /** Ce s-a gasit la Mojang; skin null = nimic. asked = jucatorul a anuntat ca l-a schimbat, deci trece peste cel dat de server. */
+    private record Other(PlayerSkin skin, boolean asked, long at) {}
+
+    private record Due(GameProfile who, long at) {}
+
+    /** Cauta skinul de acum al unui cont, dupa UUID sau, pe serverele fara verificare Mojang, dupa nume. */
+    public interface Source {
+        CompletableFuture<Optional<PlayerSkin>> find(GameProfile who) throws Exception;
+    }
+
+    private static final long GAP_MS = 400;
+    private static final long AGAIN_MS = 15 * 60_000;
+    private static final Map<UUID, Other> OTHERS = new ConcurrentHashMap<>();
+    /** Cautari amanate: Mojang raspunde cateva zeci de secunde cu skinul vechi. */
+    private static final List<Due> DUE = new ArrayList<>();
+    private static final Set<UUID> MET = new HashSet<>();
+    private static volatile boolean busy;
+    private static volatile long quiet;
+    private static long toldAt;
+    private static boolean news;
+    /** Se schimba doar in teste. */
+    public static volatile Source source = Skins::mojang;
+
+    /** Skinul unui jucator din lume sau din lista Tab; null = cel dat de server. */
+    public static PlayerSkin seen(GameProfile p) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player != null && p.id().equals(mc.player.getUUID())) return inWorld(p);
+        Other o = OTHERS.get(p.id());
+        return o == null || !o.asked() && signed(p) ? null : o.skin();
+    }
+
+    /** Minecraft nu arata la ceilalti un skin fara semnatura Mojang, deci si acela se cauta. */
+    private static boolean signed(GameProfile p) {
+        return p.properties().get("textures").stream().anyMatch(t -> t.hasSignature());
+    }
+
+    /** Jucatorul a anuntat ca si-a schimbat skinul. */
+    static void again(GameProfile p) {
+        long now = System.currentTimeMillis();
+        DUE.removeIf(d -> d.who().id().equals(p.id()));
+        if (DUE.size() > 200) return;
+        DUE.add(new Due(p, now + 3000));
+        DUE.add(new Due(p, now + 70_000));
+    }
+
+    /** La iesirea din lume. */
+    public static void forget() {
+        OTHERS.clear();
+        DUE.clear();
+        MET.clear();
+    }
+
+    public static void tick(Minecraft mc) {
+        if (mc.level == null || mc.player == null) {
+            forget();
+            return;
+        }
+        long now = System.currentTimeMillis();
+        GameProfile ask = null;
+        for (var p : mc.level.players()) {
+            UUID u = p.getUUID();
+            // 4 = cont Minecraft, 3 = jucator pe un server fara verificare Mojang; restul sunt personaje ale serverului.
+            if (p == mc.player || u.version() != 4 && u.version() != 3) continue;
+            news |= MET.add(u);
+            Other o = OTHERS.get(u);
+            if (ask == null && !signed(p.getGameProfile()) && (o == null || now - o.at() > AGAIN_MS)) ask = p.getGameProfile();
+        }
+        // Cine apare acum a primit de la server skinul cu care ai intrat.
+        if (chosen != null && (news || toldAt == 0) && now - toldAt > 10_000) {
+            toldAt = now;
+            news = false;
+            Gestures.skinChanged();
+        }
+        if (busy || now < quiet) return;
+        for (Due d : DUE) {
+            if (d.at() > now) continue;
+            DUE.remove(d);
+            look(mc, d.who(), true);
+            return;
+        }
+        if (ask != null) look(mc, ask, false);
+    }
+
+    /** Cate unul, ca sa nu suparam Mojang pe un server plin. */
+    private static void look(Minecraft mc, GameProfile who, boolean asked) {
+        busy = true;
+        Thread.ofVirtual().name("MayaCraft skin").start(() -> {
+            long pause = GAP_MS;
+            try {
+                PlayerSkin s = source.find(who).get(20, TimeUnit.SECONDS).orElse(null);
+                mc.execute(() -> OTHERS.merge(who.id(), new Other(s, asked, System.currentTimeMillis()),
+                        (old, now) -> new Other(now.skin() != null ? now.skin() : old.skin(), old.asked() || now.asked(), now.at())));
+            } catch (Exception e) {
+                pause = 60_000;
+                MayaCraftClient.LOG.info("Skinul lui {} nu s-a gasit: {}", who.name(), e.toString());
+            } finally {
+                quiet = System.currentTimeMillis() + pause;
+                busy = false;
+            }
+        });
+    }
+
+    private static CompletableFuture<Optional<PlayerSkin>> mojang(GameProfile who) {
+        Minecraft mc = Minecraft.getInstance();
+        UUID id = who.id();
+        if (!signed(who)) {
+            if (!who.name().matches("\\w{2,16}")) return CompletableFuture.completedFuture(Optional.empty());
+            id = mc.services().nameToIdCache().get(who.name()).map(NameAndId::id).filter(u -> u.version() == 4).orElse(null);
+        }
+        // Nu prin profileResolver: acela tine minte raspunsul vechi.
+        ProfileResult r = id == null ? null : mc.services().sessionService().fetchProfile(id, true);
+        return r == null || !has(r.profile()) ? CompletableFuture.completedFuture(Optional.empty()) : mc.getSkinManager().get(r.profile());
     }
 
     // ---------- colectia ----------
@@ -175,6 +298,7 @@ public final class Skins {
     public static void use(SkinFile f, boolean slim, Runnable done, Consumer<String> failed) {
         Host.async(() -> api().skin(f.png(), slim), p -> {
             chosen = of(f, slim);
+            toldAt = 0;
             done.run();
         }, failed);
     }
@@ -182,6 +306,7 @@ public final class Skins {
     public static void use(Cape c, Runnable done, Consumer<String> failed) {
         Host.async(() -> api().cape(c == null ? "" : c.id()), p -> {
             chosen = with(c);
+            toldAt = 0;
             if (capes != null) capes = capes.stream().map(o -> new Cape(o.id(), o.name(), o.texture(), c != null && o.id().equals(c.id()))).toList();
             done.run();
         }, failed);

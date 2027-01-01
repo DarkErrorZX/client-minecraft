@@ -312,7 +312,7 @@ public final class Cosmetics {
             Map<Slot, Cosmetic> look = state.getDataOrDefault(LOOK, Map.of());
             Gestures.Now now = state.getDataOrDefault(Gestures.NOW, null);
             if (now != null && now.gesture().emoji() >= 0 && !state.isInvisible && !state.isSpectator) {
-                out.submitCustomGeometry(pose, RenderTypes.entityCutout(EMOJI), (p, v) -> Gestures.emoji(now, state.bodyRot, new Brush(p, v, light)));
+                out.submitCustomGeometry(pose, RenderTypes.entityCutout(EMOJI), (p, v) -> Gestures.emoji(now, state.bodyRot, state.nameTag != null, new Brush(p, v, light)));
             }
             if (look.isEmpty() || state.isInvisible || state.isSpectator) return;
             float t = state.ageInTicks / 20f;

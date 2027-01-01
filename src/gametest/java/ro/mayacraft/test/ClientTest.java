@@ -50,6 +50,7 @@ import net.minecraft.client.gui.screens.PauseScreen;
 import java.nio.file.Path;
 import ro.mayacraft.client.core.Cosmetic;
 import ro.mayacraft.client.core.Gesture;
+import ro.mayacraft.client.core.SkinFile;
 import ro.mayacraft.client.cosmetic.AvatarLayers;
 import ro.mayacraft.client.cosmetic.Cosmetics;
 import ro.mayacraft.client.cosmetic.Gestures;
@@ -723,9 +724,46 @@ public final class ClientTest implements FabricClientGameTest {
         c.runOnClient(mc -> mc.gui.setScreen(null));
     }
 
-    /** Un gest trece prin server ca straturi de skin si se vede la fel pe alt jucator; straturile adevarate revin. */
-    private static void gesturesWorld(ClientGameTestContext c) {
-        java.util.UUID other = java.util.UUID.nameUUIDFromBytes("OfflinePlayer:Dansator".getBytes(java.nio.charset.StandardCharsets.UTF_8));
+    private static java.util.UUID offline(String name) {
+        return java.util.UUID.nameUUIDFromBytes(("OfflinePlayer:" + name).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+    }
+
+    /** Opt jucatori in rand fac cate o pagina de gesturi; din poze se vede care nu misca. */
+    private static void gestureSheets(ClientGameTestContext c, TestSingleplayerContext world) {
+        world.getServer().runCommand("time set noon");
+        world.getServer().runCommand("gamemode creative @a");
+        world.getServer().runCommand("execute as @p at @s run fill ~-9 ~-1 ~-3 ~9 ~-1 ~12 smooth_stone");
+        world.getServer().runCommand("execute as @p at @s run tp @s ~ ~ ~ 0 5");
+        c.runOnClient(mc -> { mc.options.fov().set(60); });
+        c.getInput().resizeWindow(1600, 420);
+        for (int i = 0; i < Gesture.pages(); i++) {
+            int page = i;
+            c.runOnClient(mc -> {
+                for (int k = 0; k < 8; k++) {
+                    var p = new net.minecraft.client.player.RemotePlayer(mc.level, new com.mojang.authlib.GameProfile(offline("G" + page + k), "G" + page + k));
+                    p.setId(1_000_100 + k);
+                    p.setPos(mc.player.getX() + 7.7 - k * 2.2, mc.player.getY(), mc.player.getZ() + 7);
+                    p.setYRot(150);
+                    p.yBodyRot = p.yHeadRot = 150;
+                    p.yBodyRotO = p.yHeadRotO = 150;
+                    p.setOldPosAndRot();
+                    mc.level.addEntity(p);
+                }
+            });
+            c.waitTicks(5);
+            c.runOnClient(mc -> {
+                for (int k = 0; k < 8; k++) ((AvatarLayers) mc.level.getEntity(1_000_100 + k)).mayacraft$layers((byte) (Gestures.FLAG | Gesture.page(page).get(k).code()));
+            });
+            for (int f = 0; f < 10; f++) {
+                c.waitTicks(4);
+                c.takeScreenshot("g" + page + "-" + f);
+            }
+            c.runOnClient(mc -> { for (int k = 0; k < 8; k++) mc.level.removeEntity(1_000_100 + k, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED); });
+            c.waitTicks(3);
+        }
+    }
+
+    private static void dancer(ClientGameTestContext c, java.util.UUID other) {
         c.runOnClient(mc -> {
             var p = new net.minecraft.client.player.RemotePlayer(mc.level, new com.mojang.authlib.GameProfile(other, "Dansator"));
             p.setId(1_000_002);
@@ -733,7 +771,15 @@ public final class ClientTest implements FabricClientGameTest {
             p.setOldPosAndRot();
             mc.level.addEntity(p);
         });
+    }
+
+    /** Un gest trece prin server ca straturi de skin si se vede la fel pe alt jucator; straturile adevarate revin. */
+    private static void gesturesWorld(ClientGameTestContext c) {
+        java.util.UUID other = java.util.UUID.nameUUIDFromBytes("OfflinePlayer:Dansator".getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        dancer(c, other);
+        // Skinul ales in meniu se anunta jucatorului abia aparut; anuntul trece singur.
         c.waitTicks(3);
+        c.waitFor(mc -> ((AvatarLayers) mc.player).mayacraft$layers() >= 0, 40);
         byte mine = c.computeOnClient(mc -> ((AvatarLayers) mc.player).mayacraft$layers());
         check(mine >= 0, "bitul de gest este pus degeaba");
         for (String id : new String[] {"griddy", "backflip", "sit", "pushups", "cartwheel", "kiss", "heart"}) {
@@ -762,6 +808,73 @@ public final class ClientTest implements FabricClientGameTest {
             });
             c.waitTicks(20);
             c.waitFor(mc -> Gestures.playing(other) == null, 200);
+        }
+    }
+
+    /** Toate gesturile, pe acelasi drum: tasta, server, celalalt jucator. */
+    private static void gesturesAll(ClientGameTestContext c) {
+        java.util.UUID other = offline("Dansator");
+        byte mine = c.computeOnClient(mc -> ((AvatarLayers) mc.player).mayacraft$layers());
+        for (Gesture g : Gesture.all()) {
+            // Al doilea cerut imediat dupa primul nu se pierde.
+            c.runOnClient(mc -> Gestures.play(mc, g));
+            c.waitFor(mc -> ((AvatarLayers) mc.player).mayacraft$layers() == (byte) (Gestures.FLAG | g.code()), 60);
+            c.runOnClient(mc -> ((AvatarLayers) mc.level.getPlayerByUUID(other)).mayacraft$layers(((AvatarLayers) mc.player).mayacraft$layers()));
+            c.waitTicks(2);
+            check(c.computeOnClient(mc -> Gestures.playing(other) == g && Gestures.playing(mc.player.getUUID()) == g), g.id() + " nu a pornit");
+        }
+        c.waitFor(mc -> ((AvatarLayers) mc.player).mayacraft$layers() == mine, 40);
+        c.runOnClient(mc -> mc.options.keyShift.setDown(true));
+        c.waitTicks(25);
+        Gesture first = Gesture.all().getFirst();
+        c.runOnClient(mc -> Gestures.play(mc, first));
+        check(c.computeOnClient(mc -> Gestures.playing(mc.player.getUUID())) != first, "gest in timp ce esti aplecat");
+        c.waitTicks(2);
+        c.takeScreenshot("19-gest-aplecat");
+        c.runOnClient(mc -> mc.options.keyShift.setDown(false));
+        c.waitTicks(15);
+    }
+
+    /** Pe un server care nu stie skinurile, celalalt il vede pe cel de la Mojang; la schimbare il cauta din nou. */
+    private static void skinOfOthers(ClientGameTestContext c) {
+        java.util.UUID other = offline("Dansator");
+        var before = Skins.source;
+        var shown = new java.util.concurrent.atomic.AtomicReference<net.minecraft.world.entity.player.PlayerSkin>();
+        var asked = new java.util.concurrent.CopyOnWriteArrayList<String>();
+        try {
+            SkinFile[] files = {SkinFile.read(MockMojang.skin(0.1f, false, 64)), SkinFile.read(MockMojang.skin(0.6f, true, 64))};
+            var skins = c.computeOnClient(mc -> List.of(Skins.of(files[0], false), Skins.of(files[1], true)));
+            shown.set(skins.get(0));
+            Skins.source = who -> {
+                if (who.id().equals(other)) asked.add(who.name());
+                return java.util.concurrent.CompletableFuture.completedFuture(java.util.Optional.of(shown.get()));
+            };
+            c.runOnClient(mc -> {
+                mc.level.getPlayerByUUID(other).discard();
+                Skins.forget();
+            });
+            c.waitTicks(3);
+            dancer(c, other);
+            c.waitFor(mc -> ((net.minecraft.client.player.AbstractClientPlayer) mc.level.getPlayerByUUID(other)).getSkin() == skins.get(0), 100);
+            check(asked.equals(List.of("Dansator")), "cereri la Mojang: " + asked);
+            c.runOnClient(mc -> mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT));
+            c.waitTicks(5);
+            c.takeScreenshot("19-skin-celalalt");
+            shown.set(skins.get(1));
+            // Anuntul meu pleaca prin server; celalalt client primeste acelasi octet.
+            c.runOnClient(mc -> Gestures.skinChanged());
+            c.waitFor(mc -> ((AvatarLayers) mc.player).mayacraft$layers() == (byte) (Gestures.FLAG | Gesture.SKIN_CODE), 60);
+            c.runOnClient(mc -> ((AvatarLayers) mc.level.getPlayerByUUID(other)).mayacraft$layers(((AvatarLayers) mc.player).mayacraft$layers()));
+            c.waitFor(mc -> ((net.minecraft.client.player.AbstractClientPlayer) mc.level.getPlayerByUUID(other)).getSkin() == skins.get(1), 200);
+            check(asked.size() == 2, "cereri la Mojang: " + asked);
+            check(c.computeOnClient(mc -> Gestures.playing(other)) == null, "anuntul de skin face un gest");
+            c.takeScreenshot("19-skin-celalalt-nou");
+            c.waitFor(mc -> ((AvatarLayers) mc.player).mayacraft$layers() >= 0, 40);
+            c.runOnClient(mc -> mc.options.setCameraType(CameraType.FIRST_PERSON));
+        } catch (IOException e) {
+            throw new java.io.UncheckedIOException(e);
+        } finally {
+            Skins.source = before;
         }
     }
 
@@ -925,6 +1038,19 @@ public final class ClientTest implements FabricClientGameTest {
     }
 
     private void run(ClientGameTestContext c) throws Exception {
+        // MAYA_PROBA=gesturi: doar plansele cu toate gesturile, in cateva minute.
+        if ("gesturi".equals(System.getenv("MAYA_PROBA"))) {
+            c.waitForScreen(TitleScreen.class);
+            c.getInput().resizeWindow(320, 240);
+            try (TestSingleplayerContext world = c.worldBuilder().create()) {
+                world.getConnection().waitForChunksRender();
+                gestureSheets(c, world);
+                gesturesWorld(c);
+                gesturesAll(c);
+                skinOfOthers(c);
+            }
+            return;
+        }
         // Datele pentru Discord vin de pe site; pe calculatorul de test un Discord fals le poate citi.
         MockBilling discord = new MockBilling();
         ro.mayacraft.client.Discord.test = discord.url();
@@ -1214,6 +1340,8 @@ public final class ClientTest implements FabricClientGameTest {
             cosmeticsOfOthers(c);
             gestures(c);
             gesturesWorld(c);
+            gesturesAll(c);
+            skinOfOthers(c);
         }
         c.waitForScreen(TitleScreen.class);
         languages(c);

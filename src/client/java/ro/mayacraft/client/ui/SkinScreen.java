@@ -193,7 +193,7 @@ public final class SkinScreen extends MayaScreen {
             file = null;
             cape = null;
             bare = false;
-            say(t("Gata! Ceilalți o văd după ce intri din nou pe server."), true);
+            say(t("Gata! Cei cu MayaCraft o văd într-un minut, restul după ce intri din nou."), true);
             stage.play(Gesture.of("clap"));
             rebuildWidgets();
         };

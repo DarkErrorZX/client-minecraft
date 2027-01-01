@@ -12,6 +12,7 @@ import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.common.ServerboundClientInformationPacket;
 import net.minecraft.server.level.ClientInformation;
 import net.minecraft.world.entity.Pose;
@@ -19,6 +20,7 @@ import net.minecraft.world.entity.player.PlayerModelPart;
 import org.joml.Quaternionf;
 import ro.mayacraft.client.core.Gesture;
 import ro.mayacraft.client.core.Gesture.Bone;
+import ro.mayacraft.client.core.Lang;
 
 /**
  * Gesturile jucatorilor. Se trimit prin setarea vanilla a straturilor de skin, pe care orice server o da mai departe tuturor:
@@ -62,15 +64,26 @@ public final class Gestures {
     private static final Map<UUID, Byte> RAW = new ConcurrentHashMap<>();
     private static int pulse;
     private static int wait;
+    /** Gestul cerut cat inca se trimitea cel dinainte. */
+    private static Gesture next;
+    private static boolean tellSkin;
     private static CameraType before;
 
     private Gestures() {}
 
     /** Porneste gestul jucatorului de la acest calculator. */
     public static void play(Minecraft mc, Gesture g) {
-        if (mc.player == null || wait > 0 || !calm(mc.player)) return;
+        if (mc.player == null) return;
+        if (!calm(mc.player)) {
+            mc.player.sendOverlayMessage(Component.literal(Lang.t("Stai în picioare, pe loc, ca să faci un gest.")));
+            return;
+        }
+        if (wait > 0) {
+            next = g;
+            return;
+        }
         PLAYING.put(mc.player.getUUID(), new Play(g));
-        wait = 20;
+        wait = PULSE_TICKS + 4;
         if (before == null && mc.options.getCameraType() == CameraType.FIRST_PERSON) {
             before = CameraType.FIRST_PERSON;
             mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
@@ -79,6 +92,11 @@ public final class Gestures {
             send(mc, FLAG | g.code());
             pulse = PULSE_TICKS;
         }
+    }
+
+    /** Le spune celor cu MayaCraft din jur sa caute din nou skinul tau. */
+    public static void skinChanged() {
+        tellSkin = true;
     }
 
     public static Gesture playing(UUID player) {
@@ -101,6 +119,8 @@ public final class Gestures {
     public static void tick(Minecraft mc) {
         if (wait > 0) wait--;
         if (mc.level == null || mc.player == null) {
+            next = null;
+            tellSkin = false;
             PLAYING.clear();
             LAYERS.clear();
             RAW.clear();
@@ -109,13 +129,27 @@ public final class Gestures {
             return;
         }
         if (pulse > 0 && --pulse == 0) send(mc, -1);
+        if (wait == 0 && next != null) {
+            Gesture g = next;
+            next = null;
+            play(mc, g);
+        } else if (wait == 0 && tellSkin) {
+            tellSkin = false;
+            send(mc, FLAG | Gesture.SKIN_CODE);
+            pulse = PULSE_TICKS;
+            wait = PULSE_TICKS + 4;
+        }
         for (AbstractClientPlayer p : mc.level.players()) {
             UUID u = p.getUUID();
             byte raw = ((AvatarLayers) p).mayacraft$layers();
             Byte last = RAW.put(u, raw);
             if (raw >= 0) {
                 LAYERS.put(u, raw);
-            } else if (p != mc.player && (last == null || last != raw) && Cosmetics.progress().share()) {
+            } else if (p == mc.player || last != null && last == raw) {
+                // al meu sau deja pornit
+            } else if ((raw & 0x7F) == Gesture.SKIN_CODE) {
+                Skins.again(p.getGameProfile());
+            } else if (Cosmetics.progress().share()) {
                 Gesture g = Gesture.byCode(raw & 0x7F);
                 if (g != null) PLAYING.put(u, new Play(g));
             }
@@ -238,12 +272,12 @@ public final class Gestures {
         return (float) Math.toRadians(deg);
     }
 
-    /** Emoji-ul de deasupra capului, mereu cu fata la camera. */
-    static void emoji(Now n, float bodyRot, Brush b) {
+    /** Emoji-ul de deasupra capului (si a numelui), mereu cu fata la camera. */
+    static void emoji(Now n, float bodyRot, boolean named, Brush b) {
         float t = n.time();
         double grow = t < 0.3 ? 1 + 0.35 * Math.sin(t / 0.3 * Math.PI) : 1;
         double size = 14 * n.weight() * grow;
-        b.push().move(0, -21 - 0.8 * Math.sin(t * 3), 0).ry(180 - bodyRot + n.camera()).rz(6 * Math.sin(t * 5));
+        b.push().move(0, (named ? -28 : -21) - 0.8 * Math.sin(t * 3), 0).ry(180 - bodyRot + n.camera()).rz(6 * Math.sin(t * 5));
         b.picture(size, n.gesture().emoji() % 8 * 12 + 1, n.gesture().emoji() / 8 * 12 + 1, 10, 96, 48).pop();
     }
 }

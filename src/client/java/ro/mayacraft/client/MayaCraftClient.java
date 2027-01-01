@@ -167,6 +167,7 @@ public final class MayaCraftClient implements ClientModInitializer {
         Cosmetics.tick(mc);
         Friends.tick(mc);
         Gestures.tick(mc);
+        ro.mayacraft.client.cosmetic.Skins.tick(mc);
         Music.tick(mc);
         while (musicKey.consumeClick()) {
             if (mc.gui.screen() == null) mc.gui.setScreen(new MusicScreen(null));

@@ -2,8 +2,8 @@
 # id | sursa | pagina | de cate ori (0 = pana te misti) | fisier Cryx sau foaie,coloana,rand | nume
 wave | cryx | Reacții | 3 | wave | Salut
 salute | cryx | Reacții | 1 | salute | Salut militar
-yes | cryx | Reacții | 1 | yes | Da
-no | cryx | Reacții | 1 | no | Nu
+yes | maya | Reacții | 1 | - | Da
+no | maya | Reacții | 1 | - | Nu
 shrug | cryx | Reacții | 1 | shrug | Habar n-am
 thinking | cryx | Reacții | 1 | thinking | Mă gândesc
 facepalm | cryx | Reacții | 1 | facepalm | Facepalm
@@ -27,7 +27,7 @@ float | cryx | Dansuri | 1 | float | Plutire
 backflip | cryx | Acrobații | 1 | backflip | Salt pe spate
 cartwheel | maya | Acrobații | 1 | - | Roata
 handstand | cryx | Acrobații | 0 | handstand | Stat în mâini
-headspin | cryx | Acrobații | 1 | head_spinning | Cap rotitor
+headspin | cryx | Acrobații | 2 | head_spinning | Cap rotitor
 jacks | maya | Acrobații | 0 | - | Sărituri
 pushups | maya | Acrobații | 0 | - | Flotări
 dab | cryx | Acrobații | 1 | dab | Dab
