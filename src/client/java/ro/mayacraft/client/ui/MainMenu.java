@@ -14,8 +14,10 @@ import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import net.minecraft.client.gui.screens.multiplayer.SafetyScreen;
 import net.minecraft.client.gui.screens.options.OptionsScreen;
 import net.minecraft.client.gui.screens.worldselection.SelectWorldScreen;
+import ro.mayacraft.client.Friends;
 import ro.mayacraft.client.MayaCraftClient;
 import ro.mayacraft.client.ServerStatus;
+import ro.mayacraft.client.Updates;
 import ro.mayacraft.client.core.Anim;
 import ro.mayacraft.client.core.Cosmetic.Slot;
 import ro.mayacraft.client.core.Lang;
@@ -35,6 +37,8 @@ public final class MainMenu {
     private static final int FOOTER = 16;
     private final Screen screen;
     private int barWidth;
+    private int friendsRight;
+    private MayaButton update;
     private final long opened = System.nanoTime();
 
     private record Tool(String text, String icon, Runnable action) {}
@@ -77,6 +81,8 @@ public final class MainMenu {
         List<Tool> tools = List.of(
                 new Tool("Module", "mods", () -> mc.gui.setScreen(new ModulesScreen(screen))),
                 new Tool("Cosmetice", "item/nether_star", () -> mc.gui.setScreen(new CosmeticsScreen(screen))),
+                new Tool("Prieteni", "players", () -> mc.gui.setScreen(new FriendsScreen(screen))),
+                new Tool("Muzică", "music", () -> mc.gui.setScreen(new MusicScreen(screen))),
                 new Tool("Birou", "desk", () -> Desk.open(screen, null)),
                 new Tool("Host", "host", () -> mc.gui.setScreen(new HostScreen(screen))),
                 new Tool("MayaBill", "item/emerald", () -> Desk.openBilling(screen)),
@@ -91,6 +97,7 @@ public final class MainMenu {
             int tw = words ? mc.font.width(Lang.t(t.text())) + 29 : 22;
             add.accept(new MayaButton(x, 11, tw, words ? 20 : 22, t.text(), t.icon(), MayaButton.Style.LINK, t.action()));
             x += tw;
+            if (t.text().equals("Prieteni")) friendsRight = x;
         }
         List<Social> social = Social.of(MayaCraftClient.setting("social"));
         int n = Math.min(6, social.size());
@@ -99,6 +106,9 @@ public final class MainMenu {
             add.accept(new MayaButton(screen.width - 6 - (n - i) * 22, screen.height - 40, 22, 22, s.name(), s.icon(), MayaButton.Style.LINK, () -> ConfirmLinkScreen.confirmLinkNow(screen, s.url())));
         }
         stage(add, mc, n);
+        update = new MayaButton(screen.width - 36 - 176, 40, 176, 20, Lang.t("Versiune nouă: {0}", Updates.version()), "start", MayaButton.Style.DARK, () -> ConfirmLinkScreen.confirmLinkNow(screen, Updates.page()));
+        update.setVisible(!Updates.version().isEmpty());
+        add.accept(update);
         ServerStatus.refresh();
     }
 
@@ -146,6 +156,17 @@ public final class MainMenu {
         g.pose().popMatrix();
 
         Ui.panel(g, w - 8 - barWidth, 8, barWidth, 28);
+        int asks = Friends.requests();
+        if (asks > 0) {
+            String n = asks > 9 ? "9+" : "" + asks;
+            int bw = font.width(n) + 5;
+            g.fill(friendsRight - bw, 4, friendsRight, 15, Ui.RED);
+            g.text(font, n, friendsRight - bw + 3, 6, Ui.WHITE);
+        }
+        if (update != null && !update.isVisible() && !Updates.version().isEmpty()) {
+            update.setMessage(net.minecraft.network.chat.Component.literal(Lang.t("Versiune nouă: {0}", Updates.version())));
+            update.setVisible(true);
+        }
 
         g.text(font, Ui.fit(font, "MayaCraft " + MayaCraftClient.version() + "  " + Lang.t("Client neoficial"), COL + 40), X, h - 13, Ui.MUTED);
     }

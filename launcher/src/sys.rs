@@ -143,6 +143,15 @@ mod imp {
 }
 pub use imp::*;
 
+/// Porneste kitul fara ferestre: asteapta sa se inchida launcherul, il inlocuieste si il porneste la loc.
+pub fn install(kit: &Path) -> std::io::Result<()> {
+    let mut c = std::process::Command::new(kit);
+    c.args(["/S", "/PORNESTE"]);
+    if let Some(d) = kit.parent() {
+        c.current_dir(d);
+    }
+    c.spawn().map(drop)
+}
 pub fn open_dir(p: &Path) {
     let _ = std::fs::create_dir_all(p);
     open(&p.to_string_lossy());

@@ -14,6 +14,7 @@ public enum Module {
     MEMORY("memory", "Memorie", "Cât RAM folosește jocul", true, false, 1f, 0.07f),
     SPEED("speed", "Viteză", "Blocuri pe secundă", true, false, 1f, 0.14f),
     DAY("day", "Zi", "Ziua și ora din lume", true, false, 1f, 0.21f),
+    MUSIC("music", "Muzică", "Piesa din Maya FM; tasta N o schimbă din joc", true, true, 1f, 0.68f),
     SPRINT("sprint", "Sprint", "Alergi fără să ții tasta apăsată", false, false, 0f, 0f),
     ZOOM("zoom", "Zoom", "Ține apăsat C ca să apropii imaginea", false, true, 0f, 0f),
     BOOST("boost", "FPS Boost", "Setări grafice pentru FPS maxim; la oprire revin cele vechi", false, false, 0f, 0f),

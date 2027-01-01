@@ -155,9 +155,10 @@ pub struct Release {
 }
 
 /// Ultima versiune publicata pe GitHub: (pachet, launcher).
-pub fn latest(repo: &str, to: &Path, c: &Ctx) -> Res<(Option<Release>, Option<Release>)> {
+/// Ce este pe GitHub: (pachetul de moduri, launcherul).
+pub fn latest(repo: &str, pack: &Path, kit: &Path, c: &Ctx) -> Res<(Option<Release>, Option<Release>)> {
     let r = net::json(&format!("https://api.github.com/repos/{repo}/releases/latest"), None, 1, c)?;
-    let find = |a: &str, b: &str| {
+    let find = |a: &str, b: &str, to: &Path| {
         r["assets"].as_array()?.iter().find_map(|x| {
             let v = x["name"].as_str()?.strip_prefix(a)?.strip_suffix(b)?;
             if v.is_empty() || !v.bytes().all(|c| c.is_ascii_digit() || c == b'.') {
@@ -168,7 +169,7 @@ pub fn latest(repo: &str, to: &Path, c: &Ctx) -> Res<(Option<Release>, Option<Re
             Some(Release { version: v.into(), job })
         })
     };
-    Ok((find("MayaCraft-Client-", ".mrpack"), find("MayaCraft-Launcher-Setup-", ".exe")))
+    Ok((find("MayaCraft-Client-", ".mrpack", pack), find("MayaCraft-Launcher-Setup-", ".exe", kit)))
 }
 
 #[cfg(test)]

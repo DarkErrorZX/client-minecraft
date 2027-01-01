@@ -4,5 +4,8 @@
   "key.mayacraft.zoom": "Zoom",
   "key.category.mayacraft.main": "MayaCraft",
   "key.mayacraft.freecam": "Freecam",
-  "key.mayacraft.gestures": "Gesztusok"
+  "key.mayacraft.gestures": "Gesztusok",
+  "key.mayacraft.music": "Zene (Maya FM)",
+  "key.mayacraft.music_toggle": "Zene: indítás / szünet",
+  "key.mayacraft.music_next": "Zene: következő dal"
 }

@@ -1,9 +1,12 @@
 use crate::auth::{Account, Auth};
 use crate::fail::{Fail, Res};
 use crate::net::Ctx;
+use crate::friends::{self, Change, Mojang};
+use crate::minecraft::Goal;
+use crate::pack::{self, Pack, Release, newer, read_json, write};
 use crate::site::{All, SITE, Site, Start};
-use crate::pack::{self, Pack, newer, read_json, write};
 use crate::skin::{self, Look};
+use crate::worlds::{self, Places, Shot};
 use crate::{minecraft, net, sys};
 use serde_json::json;
 use std::fs;
@@ -18,6 +21,8 @@ const CLIENT_ID: &str = "4c8f81a2-95bb-44e9-9ea4-a7046d21486e";
 const REPO: &str = "DarkErrorZX/client-minecraft";
 pub static PACK: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/client.mrpack"));
 const TEXTS: &str = include_str!("../assets/texte.txt");
+
+const VERSION: &str = env!("CARGO_PKG_VERSION");
 
 pub enum Event {
     Redraw,
@@ -65,6 +70,15 @@ pub struct State {
     pub host: Option<All>,
     /// Skinul si cosmeticele; None = mascota.
     pub look: Option<Arc<Look>>,
+    /// Lista de prieteni; None = inca necitita.
+    pub friends: Option<friends::List>,
+    pub asking: bool,
+    /// Fila cu lumi este deschisa; altfel nimic din ea nu ramane in memorie.
+    pub looking: bool,
+    pub places: Option<Arc<Places>>,
+    pub shots: Option<Arc<Vec<Shot>>>,
+    /// Secunde jucate, numarate de client.
+    pub played: u64,
 }
 pub struct App {
     pub max_gb: u32,
@@ -73,11 +87,39 @@ pub struct App {
     stop: AtomicBool,
     auth: Auth,
     site: Site,
+    mojang: Mojang,
+    /// Contul se innoieste o singura data, chiar daca il cer mai multe fire.
+    session: Mutex<()>,
     wake: EventLoopProxy<Event>,
 }
 
 pub fn text(ro: bool, key: &str) -> &'static str {
     TEXTS.lines().find_map(|l| l.strip_prefix(key)?.strip_prefix(" | ")?.split_once(" | ")).map_or("?", |(a, b)| if ro { a } else { b })
+}
+
+fn base() -> String {
+    #[cfg(feature = "proba")]
+    if let Ok(u) = std::env::var("MAYA_SITE") {
+        return u;
+    }
+    SITE.into()
+}
+/// Varianta din Store se actualizeaza de acolo.
+fn upgrades() -> bool {
+    cfg!(any(windows, feature = "proba")) && !sys::from_store()
+}
+
+fn unbase64(s: &str) -> Option<Vec<u8>> {
+    const ABC: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let (mut out, mut a, mut n) = (Vec::new(), 0u32, 0);
+    for b in s.trim_end_matches('=').bytes() {
+        (a, n) = (a << 6 | ABC.iter().position(|x| *x == b)? as u32, n + 6);
+        if n >= 8 {
+            n -= 8;
+            out.push((a >> n) as u8);
+        }
+    }
+    Some(out)
 }
 
 impl App {
@@ -91,11 +133,13 @@ impl App {
                 gb: (s["gb"].as_u64().unwrap_or(4) as u32).clamp(2, max_gb),
                 ro: s["lang"].as_str().map_or_else(sys::romanian, |l| l == "ro"),
                 close: s["close"].as_bool().unwrap_or(true),
-                account: None, progress: None, busy: false, signing: false, playing: false, installed: false, client: String::new(), minecraft: String::new(), note: None, mods: Vec::new(), key: None, link: None, wait: false, host: None, look: None,
+                account: None, progress: None, busy: false, signing: false, playing: false, installed: false, client: String::new(), minecraft: String::new(), note: None, mods: Vec::new(), key: None, link: None, wait: false, host: None, look: None, friends: None, asking: false, looking: false, places: None, shots: None, played: 0,
             }),
             stop: AtomicBool::new(false),
             auth: Auth::new(CLIENT_ID),
-            site: Site { base: SITE.into() },
+            site: Site { base: base() },
+            mojang: Mojang::new(),
+            session: Mutex::new(()),
             wake,
             root,
         };
@@ -105,6 +149,7 @@ impl App {
         minecraft::clean_crashes(&app.game());
         let app = Arc::new(app);
         app.dress();
+        app.check();
         app
     }
 
@@ -187,7 +232,9 @@ impl App {
             Ok((p.version.clone(), p.minecraft.clone()))
         });
         mods.sort_by_key(|m| (!m.pack, m.file.to_lowercase()));
+        let played = read_json(&self.game().join("config").join("mayacraft-cosmetice.json"))["seconds"].as_u64().unwrap_or(0);
         let mut s = self.lock();
+        s.played = played;
         s.mods = mods;
         s.installed = state["version"].is_string();
         if let Ok((c, m)) = r {
@@ -202,7 +249,10 @@ impl App {
             _ => drop(fs::remove_file(&f)),
         }
         if a.is_none() {
-            self.lock().look = None;
+            {
+                let mut s = self.lock();
+                (s.look, s.friends) = (None, None);
+            }
             skin::forget(&self.root);
         }
         self.lock().account = a;
@@ -258,7 +308,224 @@ impl App {
         });
     }
 
-    pub fn play(self: &Arc<Self>, full: bool) {
+    /// Contul cu jeton bun.
+    fn account(&self) -> Res<Account> {
+        let _one = self.session.lock().unwrap_or_else(|e| e.into_inner());
+        let a = self.lock().account.clone().ok_or(Fail("EXPIRED", String::new()))?;
+        let n = self.auth.fresh(&a)?;
+        // Intre timp jucatorul putea sa iasa din cont.
+        let same = self.lock().account.as_ref().is_some_and(|x| x.id == a.id);
+        if same && n.token != a.token {
+            self.save_account(Some(n.clone()));
+        }
+        Ok(n)
+    }
+
+    /// Citeste lista de prieteni, dupa ce face schimbarea ceruta. `quiet` = fara mesaje, pentru citirile pornite singure.
+    pub fn friends(self: &Arc<Self>, quiet: bool, change: Option<(String, Change)>) {
+        let (game, playing) = {
+            let mut s = self.lock();
+            if s.account.is_none() || s.asking {
+                return;
+            }
+            s.asking = true;
+            if !quiet {
+                s.note = None;
+            }
+            (s.minecraft.clone(), s.playing)
+        };
+        let app = self.clone();
+        std::thread::spawn(move || {
+            let sent = change.as_ref().is_some_and(|c| c.1 == Change::Add && c.0.len() < 32);
+            let r = (|| {
+                let a = app.account()?;
+                if let Some((who, what)) = &change {
+                    app.mojang.change(&a.token, &game, who, *what)?;
+                }
+                // Cat timp joci, starea ta o spune jocul; launcherul nu o strica.
+                let mut l = app.mojang.list(&a.token, &game, !playing)?;
+                app.mates(&a.id, &mut l);
+                Ok((a.id, l))
+            })();
+            match r {
+                Ok((id, mut l)) => {
+                    let mut s = app.lock();
+                    if playing && let Some(old) = &s.friends {
+                        for f in &mut l.friends {
+                            f.status = old.friends.iter().find(|o| o.id == f.id).map(|o| o.status.clone()).unwrap_or_default();
+                        }
+                        l.sort();
+                    }
+                    if s.account.as_ref().is_some_and(|a| a.id == id) {
+                        s.friends = Some(l);
+                    }
+                    drop(s);
+                    if sent {
+                        app.note(Kind::Good, "okSent", None);
+                    }
+                }
+                Err(e) => {
+                    app.log(&e);
+                    if !quiet {
+                        app.note(Kind::Bad, &format!("err.{}", e.0), None);
+                    }
+                }
+            }
+            app.lock().asking = false;
+            app.redraw();
+        });
+    }
+    /// Serverele prietenilor, cu cheia facuta de joc si numai daca jucatorul a pornit optiunea acolo.
+    fn mates(&self, id: &str, l: &mut friends::List) {
+        let dir = self.game().join("config");
+        if l.friends.is_empty() || read_json(&dir.join("mayacraft.json"))["friendServers"] != true {
+            return;
+        }
+        let v = read_json(&dir.join("mayacraft-cosmetice-SECRET.json"));
+        let mut owner = v["url"].as_str().unwrap_or("").split('#');
+        if owner.next() != Some(&self.site.base) || owner.next().map(|i| i.replace('-', "")).as_deref() != Some(id) {
+            return;
+        }
+        let key = v["key"].as_str().map(str::to_string).or_else(|| String::from_utf8(sys::unlock(&unbase64(v["sealed"].as_str()?)?)?).ok());
+        let Some(key) = key else { return };
+        let of: Vec<&str> = l.friends.iter().take(200).map(|f| f.id.as_str()).collect();
+        match self.site.mates(id, &key, &of) {
+            Ok(all) => {
+                for (id, server) in all {
+                    if let Some(f) = l.friends.iter_mut().find(|f| f.id == id) {
+                        f.server = server;
+                    }
+                }
+                l.sort();
+            }
+            Err(e) => self.log(&e),
+        }
+    }
+
+    /// Citeste lumile, serverele si pozele cat timp fila este deschisa.
+    pub fn look_around(self: &Arc<Self>, on: bool) {
+        {
+            let mut s = self.lock();
+            (s.looking, s.places, s.shots) = (on, None, None);
+        }
+        if !on {
+            return;
+        }
+        let app = self.clone();
+        std::thread::spawn(move || {
+            let game = app.game();
+            let places = Arc::new(Places { worlds: worlds::worlds(&game), servers: worlds::servers(&game) });
+            if app.lock().looking {
+                app.lock().places = Some(places);
+                app.redraw();
+                let shots = Arc::new(worlds::shots(&game));
+                let mut s = app.lock();
+                if s.looking {
+                    s.shots = Some(shots);
+                }
+                drop(s);
+                app.redraw();
+            }
+        });
+    }
+
+    /// Versiunile noi: intai de pe site, iar ce lipseste de pe GitHub.
+    fn newest(&self, c: &Ctx) -> (Option<Release>, Option<Release>) {
+        let (pack, kit) = (self.root.join("client-nou.mrpack"), self.root.join("actualizare").join("MayaCraft-Launcher-Setup.exe"));
+        let (p, l) = self.site.versions(&pack, &kit).unwrap_or_else(|e| {
+            self.log(&e);
+            (None, None)
+        });
+        if p.is_some() && l.is_some() {
+            return (p, l);
+        }
+        let (gp, gl) = pack::latest(REPO, &pack, &kit, c).unwrap_or((None, None));
+        (p.or(gp), l.or(gl))
+    }
+    /// La pornire: launcherul se actualizeaza singur, apoi vedem daca are cineva o cerere de prietenie pentru noi.
+    fn check(self: &Arc<Self>) {
+        let app = self.clone();
+        std::thread::spawn(move || {
+            if upgrades() {
+                let mark = app.root.join("actualizare.json");
+                let tried = read_json(&mark)["version"].as_str().unwrap_or("").to_string();
+                if !tried.is_empty() && !newer(&tried, VERSION) {
+                    let _ = fs::remove_file(&mark);
+                    let _ = fs::remove_dir_all(app.root.join("actualizare"));
+                    app.note(Kind::Good, "updated", None);
+                    app.redraw();
+                }
+                let never = AtomicBool::new(false);
+                let l = app.newest(&Ctx { stop: &never, full: false, step: &|_, _, _| {} }).1;
+                if let Some(l) = l.filter(|l| newer(&l.version, VERSION)) {
+                    // A incercat deja versiunea asta si nu a mers: nu o ia de la capat la fiecare pornire.
+                    if l.version == tried || !app.upgrade_to(l) {
+                        app.note(Kind::Info, "newLauncher", Some(("upgrade", "upgrade")));
+                    }
+                    app.redraw();
+                }
+            }
+            app.friends(true, None);
+        });
+    }
+    /// Butonul de actualizare.
+    pub fn upgrade(self: &Arc<Self>) {
+        self.lock().note = None;
+        let app = self.clone();
+        std::thread::spawn(move || {
+            let never = AtomicBool::new(false);
+            let l = app.newest(&Ctx { stop: &never, full: false, step: &|_, _, _| {} }).1;
+            if !l.filter(|l| newer(&l.version, VERSION)).is_some_and(|l| app.upgrade_to(l)) {
+                app.note(Kind::Info, "newLauncher", Some(("download", "client")));
+            }
+            app.redraw();
+        });
+    }
+    /// Descarca kitul, il verifica si ii da locul. false = nu s-a putut acum.
+    fn upgrade_to(self: &Arc<Self>, l: Release) -> bool {
+        let Some(mut job) = l.job else { return false };
+        {
+            let mut s = self.lock();
+            if s.busy || s.playing || s.signing {
+                return false;
+            }
+            (s.busy, s.note, s.progress) = (true, None, Some(("upLauncher", 0, 0)));
+        }
+        self.stop.store(false, Relaxed);
+        self.redraw();
+        (job.exec, job.check) = (true, true);
+        let kit = job.path.clone();
+        let step = self.steps();
+        let r = net::download("upLauncher", vec![job], &Ctx { stop: &self.stop, full: false, step: &step })
+            .and_then(|_| write(&self.root.join("actualizare.json"), json!({"version": l.version}).to_string().as_bytes()))
+            .and_then(|_| Ok(sys::install(&kit)?));
+        match r {
+            Ok(()) => {
+                let _ = self.wake.send_event(Event::Quit);
+                true
+            }
+            Err(e) => {
+                self.log(&e);
+                let mut s = self.lock();
+                (s.busy, s.progress) = (false, None);
+                false
+            }
+        }
+    }
+    /// Anunta progresul, dar nu mai des decat se vede pe ecran.
+    fn steps(&self) -> impl Fn(&'static str, u64, u64) + Sync + '_ {
+        let last = Mutex::new((Instant::now(), ""));
+        move |name, done, total| {
+            let mut l = last.lock().unwrap();
+            if l.1 != name || l.0.elapsed() > Duration::from_millis(80) {
+                *l = (Instant::now(), name);
+                self.lock().progress = Some((name, done, total));
+                self.redraw();
+            }
+        }
+    }
+
+    pub fn play(self: &Arc<Self>, full: bool, goal: Goal) {
         {
             let mut s = self.lock();
             if s.busy || s.playing || s.signing || s.account.is_none() {
@@ -269,7 +536,7 @@ impl App {
         self.stop.store(false, Relaxed);
         let app = self.clone();
         std::thread::spawn(move || {
-            let r = app.run(full);
+            let r = app.run(full, &goal);
             app.finish(r);
             app.refresh();
             {
@@ -453,12 +720,12 @@ impl App {
         });
     }
 
-    /// Ia de pe GitHub un pachet mai nou, daca exista. Fara internet mergem cu ce avem.
+    /// Ia un pachet mai nou, daca exista. Fara internet mergem cu ce avem.
     fn update(&self, c: &Ctx) {
         let tmp = self.root.join("client-nou.mrpack");
-        let Ok((pack, launcher)) = pack::latest(REPO, &tmp, c) else { return };
-        if !sys::from_store() && launcher.is_some_and(|l| newer(&l.version, env!("CARGO_PKG_VERSION"))) {
-            self.note(Kind::Info, "newLauncher", Some(("download", "releases")));
+        let (pack, launcher) = self.newest(c);
+        if upgrades() && launcher.is_some_and(|l| newer(&l.version, VERSION)) {
+            self.note(Kind::Info, "newLauncher", Some(("upgrade", "upgrade")));
         }
         let have = self.lock().client.clone();
         if let Some(mut j) = pack.filter(|p| newer(&p.version, &have)).and_then(|p| p.job) {
@@ -470,23 +737,17 @@ impl App {
         }
     }
 
-    fn run(self: &Arc<Self>, full: bool) -> Res<Option<&'static str>> {
-        let last = Mutex::new((Instant::now(), ""));
-        let step = |name, done, total| {
-            let mut l = last.lock().unwrap();
-            if l.1 != name || l.0.elapsed() > Duration::from_millis(80) {
-                *l = (Instant::now(), name);
-                self.lock().progress = Some((name, done, total));
-                self.redraw();
-            }
-        };
+    fn run(self: &Arc<Self>, full: bool, goal: &Goal) -> Res<Option<&'static str>> {
+        let step = self.steps();
         let c = Ctx { stop: &self.stop, full, step: &step };
         self.update(&c);
         c.alive()?;
         let (data, game, gb) = (self.root.join("minecraft"), self.game(), self.lock().gb);
-        let a = self.lock().account.clone().ok_or(Fail("EXPIRED", String::new()))?;
-        let a = self.auth.fresh(&a)?;
-        self.save_account(Some(a.clone()));
+        let (old, ready) = { let s = self.lock(); (s.account.clone(), s.installed) };
+        let (a, offline) = match (self.account(), old) {
+            (Err(e), Some(old)) if matches!(e.0, "NET" | "BUSY") && ready && !full && Auth::recent(&old) => (old, true),
+            (r, _) => (r?, false),
+        };
         let state = self.root.join("pachet.json");
         let install = self.with_pack(|p| {
             let i = minecraft::install(&data, &game, &p.minecraft, &p.loader, gb, &c)?;
@@ -498,8 +759,11 @@ impl App {
             return Ok(Some("okRepaired"));
         }
         step("start", 0, 0);
-        let mut child = minecraft::launch(&install, &minecraft::Player { name: &a.name, id: &a.id, token: &a.token }, &self.auth.client, &game, &self.root.join("jurnal-joc.txt"))?;
+        let mut child = minecraft::launch(&install, &minecraft::Player { name: &a.name, id: &a.id, token: &a.token }, &self.auth.client, goal, &game, &self.root.join("jurnal-joc.txt"))?;
         self.lock().playing = true;
+        if offline {
+            self.note(Kind::Info, "offline", None);
+        }
         let app = self.clone();
         std::thread::spawn(move || {
             // Cateva secunde ramanem sa vedem daca jocul cade la pornire, apoi launcherul se inchide de tot.
@@ -520,6 +784,7 @@ impl App {
             app.lock().playing = false;
             // In joc se pot schimba skinul si cosmeticele.
             app.dress();
+            app.refresh();
             if code != 0 {
                 app.note(Kind::Bad, "crash", Some(("showLog", "log")));
             }
@@ -536,7 +801,8 @@ impl App {
             "youtube" => "https://www.youtube.com/@darkerrorz",
             "tiktok" => "https://www.tiktok.com/@darkerrrorz",
             "buy" => "https://www.minecraft.net/store/minecraft-java-bedrock-edition-pc",
-            "releases" => "https://github.com/DarkErrorZX/client-minecraft/releases",
+            "client" => "https://mayacraft.biz/client",
+            "shots" => return sys::open_dir(&self.game().join("screenshots")),
             "mods" => return sys::open_dir(&self.game().join("mods")),
             "log" => return sys::open_dir(&self.root),
             _ => return sys::open_dir(&self.game()),
@@ -560,5 +826,15 @@ impl App {
             self.finish(Err(e.into()));
         }
         self.refresh();
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn base64_is_read() {
+        assert_eq!(super::unbase64("TWF5YQ==").unwrap(), b"Maya");
+        assert_eq!(super::unbase64("+/8=").unwrap(), [0xfb, 0xff]);
+        assert!(super::unbase64("a b").is_none());
     }
 }

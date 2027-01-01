@@ -1,9 +1,13 @@
 package ro.mayacraft.client.ui;
 
+import com.mojang.blaze3d.platform.NativeImage;
 import java.time.LocalDate;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.renderer.texture.ExternalTextureProvider;
+import net.minecraft.client.renderer.texture.TextureResources;
 import net.minecraft.resources.Identifier;
 import ro.mayacraft.client.core.Season;
 
@@ -129,6 +133,11 @@ public final class Ui {
     /** Busola cu 32 de cadre; frame = directia sau timpul. */
     public static void compass(GuiGraphicsExtractor g, int frame, int x, int y, int size) {
         g.blit(GuiPipeline.TEXTURED, COMPASS, x, y, 0, Math.floorMod(frame, 32) * 32, size, size, 32, 32, 32, 1024);
+    }
+
+    /** Urca pe placa video o imagine facuta in joc; doar de pe firul jocului. */
+    public static void upload(Identifier id, NativeImage image) {
+        Minecraft.getInstance().getTextureManager().registerProvider(id, new ExternalTextureProvider(TextureResources.from2dImage(id::toString, image)));
     }
 
     public static void image(GuiGraphicsExtractor g, Identifier id, int x, int y, int w, int h, int tw, int th) {

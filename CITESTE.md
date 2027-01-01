@@ -7,7 +7,7 @@ Client pentru Minecraft Java 26.4.1 (Fabric). **Nu este un produs oficial Minecr
 Cel mai simplu pe Windows: [MayaCraft Launcher](launcher/CITESTE.md). Sau, cu alt launcher:
 
 1. Instalează [Modrinth App](https://modrinth.com/app) sau [Prism Launcher](https://prismlauncher.org) și intră cu contul tău Microsoft.
-2. Importă `MayaCraft-Client-2.11.0.mrpack` (în Modrinth App: **+ → Upload a modpack**; în Prism: **Add Instance → Import**).
+2. Importă `MayaCraft-Client-2.12.0.mrpack` (în Modrinth App: **+ → Upload a modpack**; în Prism: **Add Instance → Import**).
 3. Pornește instanța. Launcherul descarcă singur Fabric și modurile de optimizare.
 
 Minecraft 26.4.1 cere Java 25; launcherul o descarcă de obicei singur. Varianta pentru Minecraft 1.21.11 a rămas în [commitul 1.2.0](https://github.com/DarkErrorZX/client-minecraft/tree/d6bac7e).
@@ -20,6 +20,8 @@ Minecraft 26.4.1 cere Java 25; launcherul o descarcă de obicei singur. Varianta
 | B | Biroul: servere, consolă, fișiere, jucători |
 | C (ținută apăsată) | Zoom |
 | V | Freecam: doar singleplayer, creative sau spectator |
+| H | Gesturi |
+| N | Muzica din Maya FM |
 
 Toate se schimbă din Setări → Controls → MayaCraft.
 
@@ -80,6 +82,26 @@ Tasta **H** în joc (se schimbă din Controale) sau butonul **Gesturi** din Cosm
 - **Le văd toți cei cu MayaCraft, pe orice server**, fără plugin și fără site: gestul trece prin setarea Minecraft a straturilor de skin. Cine nu are clientul poate vedea o clipire de o jumătate de secundă a straturilor.
 - Cu **Se văd: nu** nu le trimiți și nu le vezi pe ale altora.
 - Lista este în `cosmetice/gesturi.txt`. Cadrele se fac cu `tools/make_gesturi.py`.
+
+## Prieteni
+
+Butonul **Prieteni** din meniul principal și din meniul de pauză. Folosește lista de prieteni a contului Minecraft, aceeași pe care o arată și Minecraft 26.2 sau mai nou și MayaCraft Launcher: adaugi după nume, accepți, refuzi, ștergi și vezi cine e în joc.
+
+- Lista este ținută de Mojang și cere un cont Minecraft cumpărat. Dacă era oprită, butonul **Pornește lista de prieteni** o deschide.
+- **Prietenii văd serverul meu**: pornit de tine, oprit la început. Doar prietenii acceptați care l-au pornit și ei văd adresa și pot apăsa **Intră**. Cere modulul **MayaClient 1.8**; site-ul uită adresa la 5 minute după ce ieși.
+
+## Maya FM
+
+Tasta **N** sau butonul **Muzică** din meniu: vezi piesa din aplicația Maya FM de pe calculator, cauți alta, schimbi volumul, sari sau pui pauză. Modulul **Muzică** arată piesa pe ecran cât joci. În Controale poți pune taste și pentru pauză și piesa următoare.
+
+- Cere aplicația Maya FM pentru calculator, versiunea 1.4.0 sau mai nouă, deschisă. Sunetul vine din ea, nu din joc; muzica Minecraft tace cât cântă.
+- Jocul vorbește cu aplicația doar pe calculatorul tău (`127.0.0.1`), cu o cheie nouă la fiecare pornire, scrisă în `%APPDATA%\Maya FM\minecraft.json`.
+- Coperțile se descarcă de la YouTube și SoundCloud.
+
+## Actualizări
+
+- Prin **MayaCraft Launcher** clientul se actualizează singur la pornire.
+- În alte launchere apare în meniul principal butonul **Versiune nouă**, care deschide pagina de descărcare. Versiunile vin de la modulul **MayaClient 1.8** de pe site.
 
 ## MayaBill
 
@@ -144,7 +166,7 @@ Ai nevoie de JDK 25.
 Jarul apare în `build/libs`. Pachetul `.mrpack` se face apoi cu:
 
 ```bash
-mkdir -p dist && python3 tools/pack.py tools/moduri.json build/libs/mayacraft-client-2.11.0.jar dist/MayaCraft-Client-2.11.0.mrpack
+mkdir -p dist && python3 tools/pack.py tools/moduri.json build/libs/mayacraft-client-2.12.0.jar dist/MayaCraft-Client-2.12.0.mrpack
 ```
 Testul care pornește jocul și încearcă toate ecranele:
 

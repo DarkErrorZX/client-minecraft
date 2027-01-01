@@ -20,10 +20,13 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import ro.mayacraft.client.MayaCraftClient;
+import ro.mayacraft.client.Music;
 import ro.mayacraft.client.core.Anim;
 import ro.mayacraft.client.core.HudLayout;
 import ro.mayacraft.client.core.Lang;
+import ro.mayacraft.client.core.MayaFm;
 import ro.mayacraft.client.core.Module;
+import ro.mayacraft.client.ui.MusicScreen;
 import ro.mayacraft.client.ui.Ui;
 
 /** Masoara si deseneaza elementele HUD. In editor (preview) apar date de exemplu cand lipsesc cele reale. */
@@ -74,6 +77,7 @@ public final class Hud {
                 yield new int[] {w + 28, 34};
             }
             case KEYSTROKES -> new int[] {62, 76};
+            case MUSIC -> song(preview) == null ? new int[] {0, 0} : new int[] {138, 30};
             case ARMOR -> {
                 int n = armor(preview).size();
                 yield n == 0 ? new int[] {0, 0} : new int[] {48, n * 17 + 3};
@@ -98,6 +102,7 @@ public final class Hud {
         switch (m) {
             case COORDS -> drawCoords(g);
             case KEYSTROKES -> drawKeys(g);
+            case MUSIC -> drawMusic(g, song(preview));
             case ARMOR -> drawArmor(g, armor(preview));
             case EFFECTS -> drawEffects(g, effects(preview));
             default -> {
@@ -201,6 +206,28 @@ public final class Hud {
         String t = i == 4 || i == 5 ? mouse : k.getTranslatedKeyMessage().getString();
         t = font().width(t) > w - 2 ? mouse : t;
         g.text(font(), t, x + (w - font().width(t) + 1) / 2, y + (h - 7) / 2, Ui.WHITE);
+    }
+
+    private static MayaFm.Song song(boolean preview) {
+        MayaFm.State s = Music.state();
+        if (s != null && !s.song().title().isEmpty()) return s.song();
+        return preview ? new MayaFm.Song("Sweden", "C418", "", 215) : null;
+    }
+
+    private static void drawMusic(GuiGraphicsExtractor g, MayaFm.Song song) {
+        if (song == null) return;
+        g.fill(0, 0, 138, 30, BG);
+        Music.cover(g, song, 2, 2, 26);
+        int room = 138 - 34;
+        int over = font().width(song.title()) - room;
+        // Titlul lung merge incet stanga-dreapta, cu o pauza la capete.
+        double wave = Math.clamp(Math.sin(Ui.seconds() * 2 * Math.PI / 12) * 1.4, -1, 1);
+        boolean on = Music.playing();
+        g.enableScissor(32, 2, 32 + room, 13);
+        g.text(font(), song.title(), 32 - (over > 0 ? (int) Math.round((wave + 1) / 2 * over) : 0), 3, on ? Ui.WHITE : Ui.MUTED);
+        g.disableScissor();
+        g.text(font(), Ui.fit(font(), song.artist(), room), 32, 14, on ? Ui.GOLD : Ui.MUTED);
+        MusicScreen.bar(g, 32, 25, room, 2);
     }
 
     private static List<ItemStack> armor(boolean preview) {

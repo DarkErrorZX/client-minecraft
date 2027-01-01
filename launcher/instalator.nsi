@@ -1,6 +1,7 @@
 ; Kitul de instalare. Se pune in folderul utilizatorului, fara drepturi de administrator.
 Unicode true
 !include MUI2.nsh
+!include FileFunc.nsh
 !define NAME "MayaCraft Launcher"
 !define KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\MayaCraftLauncher"
 Name "${NAME}"
@@ -30,14 +31,39 @@ Function .onInit
   StrCpy $INSTDIR $0
 FunctionEnd
 
+; Launcherul se actualizeaza singur cu /S /PORNESTE: orice ar fi, la sfarsit jucatorul are iar launcherul deschis.
+Function start
+  ${GetParameters} $R0
+  ClearErrors
+  ${GetOptions} $R0 "/PORNESTE" $R1
+  IfErrors +2
+  Exec '"$INSTDIR\${NAME}.exe"'
+FunctionEnd
+Function .onInstFailed
+  Call start
+FunctionEnd
+Function .onInstSuccess
+  Call start
+FunctionEnd
+
 Section
   SetOutPath "$INSTDIR"
+  SetOverwrite try
+  StrCpy $1 0
   retry:
   ClearErrors
   File "/oname=${NAME}.exe" "${EXE}"
-  IfErrors 0 +3
+  IfErrors 0 done
+  IfSilent 0 ask
+  ; Launcherul vechi are nevoie de o clipa ca sa se inchida.
+  IntOp $1 $1 + 1
+  IntCmp $1 60 ask
+  Sleep 500
+  Goto retry
+  ask:
   MessageBox MB_RETRYCANCEL "Inchide MayaCraft Launcher, apoi incearca din nou. / Close MayaCraft Launcher, then retry." /SD IDCANCEL IDRETRY retry
   Abort
+  done:
   WriteUninstaller "$INSTDIR\Dezinstalare.exe"
   CreateShortcut "$DESKTOP\${NAME}.lnk" "$INSTDIR\${NAME}.exe"
   CreateShortcut "$SMPROGRAMS\${NAME}.lnk" "$INSTDIR\${NAME}.exe"

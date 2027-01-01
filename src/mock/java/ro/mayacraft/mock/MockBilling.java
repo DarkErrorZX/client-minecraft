@@ -21,6 +21,7 @@ public final class MockBilling implements AutoCloseable {
     public volatile String broken;
     /** Raspunsurile AI-ului, pe rand. */
     public final java.util.Queue<String> ai = new java.util.concurrent.ConcurrentLinkedQueue<>();
+    public volatile String latest = "99.0.0";
     private volatile boolean paid;
     private volatile String now = "91.99.10.4:25565";
     private volatile String name = "survival.mayacraft.biz";
@@ -35,7 +36,7 @@ public final class MockBilling implements AutoCloseable {
             requests.add(x.getRequestMethod() + " " + action + " " + body);
             Map<String, String> f = new HashMap<>();
             for (String s : body.split("&")) if (s.indexOf('=') > 0) f.put(s.substring(0, s.indexOf('=')), URLDecoder.decode(s.substring(s.indexOf('=') + 1), StandardCharsets.UTF_8));
-            boolean open = action.equals("start") || action.equals("poll") || action.startsWith("cos") || action.equals("info");
+            boolean open = action.equals("start") || action.equals("poll") || action.startsWith("cos") || action.equals("info") || action.startsWith("mat") || action.equals("versions");
             boolean ok = open || linked && TOKEN.equals(x.getRequestHeaders().getFirst("X-Maya-Token"));
             String out = broken != null ? broken : ok ? "{\"ok\":true,\"data\":" + data(action, f) + "}" : "{\"ok\":false,\"error\":\"Contul nu mai este legat. Conectează-te din nou.\"}";
             byte[] b = out.getBytes(StandardCharsets.UTF_8);
@@ -69,7 +70,14 @@ public final class MockBilling implements AutoCloseable {
             case "poll" -> "{\"state\":\"" + state + "\",\"token\":\"" + (state.equals("ok") ? TOKEN : "") + "\"}";
             case "cosget" -> "{\"" + f.get("u").split(",")[0] + "\":{\"hat\":\"coroana\",\"pet\":\"nu_exista\"}}";
             case "cosnew" -> "{\"key\":\"" + "ab".repeat(32) + "\"}";
-            case "cosset" -> "{}";
+            case "cosset", "matset" -> "{}";
+            case "matget" -> {
+                StringBuilder b = new StringBuilder();
+                String[] of = f.getOrDefault("of", "").split(",");
+                for (int i = 0; i < of.length && i < 3; i++) b.append(i == 0 ? "" : ",").append('"').append(of[i]).append("\":\"").append(i == 0 ? "play.mayacraft.biz" : i == 1 ? "file:///c:/x" : "91.99.10.4:25570").append('"');
+                yield "{" + b + "}";
+            }
+            case "versions" -> "{\"launcher\":null,\"client\":{\"version\":\"" + latest + "\",\"size\":1,\"sha256\":\"x\",\"file\":\"client/descarca/pachet\"},\"page\":\"client\"}";
             case "info" -> "{\"api\":3,\"discord\":{\"app\":\"123456789012345678\",\"server\":\"https://mayacraft.biz/intra\",\"host\":\"\"}}";
             case "status" -> "{\"state\":\"" + live + "\",\"address\":\"" + name + "\",\"online\":" + (live.equals("running") ? 3 : -1) + ",\"max\":20}";
             case "ai" -> {

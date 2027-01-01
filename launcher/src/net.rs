@@ -11,15 +11,16 @@ use std::sync::{Mutex, OnceLock};
 use std::time::Duration;
 
 /// De aici se descarca fisiere. Orice alta gazda este refuzata, chiar daca o cere un fisier descarcat.
-const HOSTS: [&str; 12] = [
+const HOSTS: [&str; 13] = [
     "piston-meta.mojang.com", "piston-data.mojang.com", "launchermeta.mojang.com", "libraries.minecraft.net", "resources.download.minecraft.net",
     "maven.fabricmc.net", "meta.fabricmc.net", "cdn.modrinth.com", "api.github.com", "github.com",
-    "sessionserver.mojang.com", "textures.minecraft.net",
+    "sessionserver.mojang.com", "textures.minecraft.net", "mayacraft.biz",
 ];
 
 pub fn allowed(url: &str) -> Res<()> {
     let host = url.strip_prefix("https://").and_then(|u| u.split('/').next()).unwrap_or("");
-    if HOSTS.contains(&host) { Ok(()) } else { Err(broken(format!("Gazda nepermisa: {url}"))) }
+    let trial = cfg!(any(test, feature = "proba")) && url.starts_with("http://127.0.0.1:");
+    if HOSTS.contains(&host) || trial { Ok(()) } else { Err(broken(format!("Gazda nepermisa: {url}"))) }
 }
 
 #[cfg(not(feature = "proba"))]

@@ -1,4 +1,6 @@
 tabPlay | Joacă | Play
+tabWorlds | Lumi | Worlds
+tabFriends | Prieteni | Friends
 tabHost | Servere | Servers
 tabNews | Noutăți | News
 tabMods | Moduri | Mods
@@ -39,6 +41,44 @@ okRepaired | Fișierele sunt în regulă. | All files are fine.
 crash | Jocul s-a închis cu o eroare. Dacă ai adăugat moduri, oprește-le și încearcă din nou. | The game closed with an error. If you added mods, turn them off and try again.
 newLauncher | Există un launcher mai nou. | A newer launcher is available.
 download | Descarcă | Download
+upgrade | Actualizează | Update
+upLauncher | Actualizez launcherul | Updating the launcher
+updated | Launcherul s-a actualizat singur. Ești la zi. | The launcher updated itself. You're up to date.
+offline | Nu ai internet, așa că merg doar lumile tale, nu și serverele. | You're offline, so only your own worlds work, not servers.
+played | Jucat | Played
+enter | Joacă | Play
+join | Intră | Join
+today | azi | today
+yesterday | ieri | yesterday
+daysAgo | acum {} zile | {} days ago
+noWorlds | Aici apar lumile și serverele tale după ce joci prima dată. Intri în ele dintr-un singur click. | Your worlds and servers show up here after you play once. Join them with a single click.
+signFirst | Conectează-te cu contul Microsoft ca să intri direct. | Sign in with your Microsoft account to join directly.
+saved | Servere salvate | Saved servers
+shots | Poze din joc | Screenshots
+noShots | Nu ai încă nicio poză. În joc, apasă F2. | No screenshots yet. Press F2 in game.
+friendsHelp | Prietenii tăi din Minecraft, aceiași ca în joc: vezi cine este conectat și intri lângă ei. Conectează-te ca să îi vezi. | Your Minecraft friends, the same as in game: see who is online and join them. Sign in to see them.
+friendsNote | Este lista oficială Minecraft. Adresa serverului apare doar la prietenii care folosesc MayaCraft și au ales să o arate. | This is the official Minecraft list. Server addresses show only for friends who use MayaCraft and chose to share them.
+noFriendsData | Nu am putut citi prietenii. | Could not read your friends.
+friendName | Scrie numele din Minecraft | Type a Minecraft name
+add | Adaugă | Add
+accept | Acceptă | Accept
+decline | Refuză | Decline
+remove | Șterge | Remove
+cancelAsk | Retrage | Take back
+wants | Vrea să fie prietenul tău | Wants to be your friend
+sent | Cerere trimisă | Request sent
+playsOn | Joacă pe | Playing on
+alone | Nu ai încă prieteni aici. Scrie un nume mai sus. | No friends here yet. Type a name above.
+fr.online | Conectat | Online
+fr.offline | Deconectat | Offline
+fr.server | Joacă pe un server | Playing on a server
+fr.realms | Joacă pe Realms | Playing on Realms
+fr.world | Joacă singur | Playing alone
+fr.hosted | Joacă în lumea lui | Playing in a hosted world
+okSent | Cererea a fost trimisă. | Request sent.
+err.NOPLAYER | Cererea nu a mers. Verifică numele: trebuie să fie exact cel din Minecraft și să nu fie deja prietenul tău. | That didn't work. Check the name: it must match the Minecraft name exactly and not be your friend already.
+err.NOFRIENDS | Lista de prieteni este oprită sau blocată pentru contul tău. O pornești din joc, din Prieteni. | The friends list is off or blocked for your account. Turn it on in game, under Friends.
+err.FRIENDS | Serviciul de prieteni nu a răspuns cum trebuie. Încearcă mai târziu. | The friends service gave an unexpected answer. Try again later.
 buy | Cumpără jocul | Buy the game
 showLog | Arată jurnalul | Show the log
 err.NET | Nu am putut descărca tot. Verifică internetul și încearcă din nou. Continuă de unde a rămas. | Could not download everything. Check your internet and try again. It continues where it stopped.
@@ -58,8 +98,8 @@ err.BUSY | Serverele Microsoft sunt ocupate. Încearcă peste câteva minute. | 
 err.APP | Microsoft nu a acceptat launcherul. Anunță echipa MayaCraft. | Microsoft did not accept the launcher. Tell the MayaCraft team.
 err.APPROVAL | Mojang nu a aprobat încă MayaCraft Launcher. Contul tău este în regulă. Încearcă din nou mai târziu. | Mojang has not approved MayaCraft Launcher yet. Your account is fine. Try again later.
 err.OTHER | Ceva nu a mers. Detaliile sunt în jurnal. | Something went wrong. Details are in the log.
-news.1 | Launcher MayaCraft | MayaCraft Launcher
-news.1.text | Instalezi o dată și apeși Joacă. Minecraft, Java și modurile se descarcă singure. | Install once and press Play. Minecraft, Java and the mods download by themselves.
+news.1 | Launcherul se actualizează singur | The launcher updates itself
+news.1.text | Versiunile noi vin singure. Ai și prietenii, lumile și pozele tale la un click. | New versions arrive by themselves. Your friends, worlds and screenshots are one click away.
 news.2 | MayaBill în joc | MayaBill in game
 news.2.text | Vezi serverele și facturile, reînnoiești și schimbi adresa serverului fără să ieși din joc. | See servers and invoices, renew and change the server address without leaving the game.
 news.3 | Biroul | The Desk

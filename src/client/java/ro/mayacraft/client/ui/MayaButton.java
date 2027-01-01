@@ -16,7 +16,7 @@ public final class MayaButton extends AbstractButton {
     public enum Style { ROW, PLAY, LINK, DARK, ICON }
 
     private final Style style;
-    private final String icon;
+    private String icon;
     private final Runnable action;
     private final Anim hover = new Anim(0, 16);
     private Supplier<String> note;
@@ -33,6 +33,10 @@ public final class MayaButton extends AbstractButton {
     public MayaButton note(Supplier<String> note) {
         this.note = note;
         return this;
+    }
+
+    public void icon(String icon) {
+        this.icon = icon;
     }
 
     @Override

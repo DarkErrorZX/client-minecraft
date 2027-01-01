@@ -387,6 +387,147 @@ public final class ClientTest implements FabricClientGameTest {
         c.waitForScreen(TitleScreen.class);
     }
 
+    /** O lista falsa in locul celei de la Mojang. */
+    private static final class Pals implements ro.mayacraft.client.Friends.Source {
+        final List<String> calls = new java.util.concurrent.CopyOnWriteArrayList<>();
+        volatile ro.mayacraft.client.Friends.State state = ro.mayacraft.client.Friends.State.OFF;
+        final List<ro.mayacraft.client.Friends.Friend> friends = new java.util.concurrent.CopyOnWriteArrayList<>();
+        final List<ro.mayacraft.client.Friends.Friend> in = new java.util.concurrent.CopyOnWriteArrayList<>();
+        final List<ro.mayacraft.client.Friends.Friend> out = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+        static ro.mayacraft.client.Friends.Friend of(int i, String name) {
+            return new ro.mayacraft.client.Friends.Friend(new java.util.UUID(0x4000L + i, 0x8000000000000000L + i), name);
+        }
+
+        @Override public ro.mayacraft.client.Friends.State state() { return state; }
+        @Override public List<ro.mayacraft.client.Friends.Friend> friends() { return friends; }
+        @Override public List<ro.mayacraft.client.Friends.Friend> incoming() { return in; }
+        @Override public List<ro.mayacraft.client.Friends.Friend> outgoing() { return out; }
+        @Override public com.mojang.authlib.services.response.PresenceStatus status(java.util.UUID id) {
+            var all = com.mojang.authlib.services.response.PresenceStatus.values();
+            return all[(int) (id.getMostSignificantBits() & 7) % all.length];
+        }
+        @Override public void add(String name) { calls.add("add " + name); out.add(of(90, name)); }
+        @Override public void accept(java.util.UUID id) { calls.add("accept"); friends.addAll(in); in.clear(); }
+        @Override public void decline(java.util.UUID id) { calls.add("decline"); in.clear(); }
+        @Override public void revoke(java.util.UUID id) { calls.add("revoke"); out.clear(); }
+        @Override public void remove(java.util.UUID id) { calls.add("remove"); friends.removeIf(f -> f.id().equals(id)); }
+        @Override public void enable(Screen parent) { state = ro.mayacraft.client.Friends.State.READY; Minecraft.getInstance().gui.setScreen(parent); }
+    }
+
+    private static void friends(ClientGameTestContext c) throws Exception {
+        var real = ro.mayacraft.client.Friends.source;
+        Pals p = new Pals();
+        try (MockBilling site = new MockBilling()) {
+            ro.mayacraft.client.Friends.test = site.url();
+            ro.mayacraft.client.Friends.source = p;
+            ro.mayacraft.client.Updates.test = site.url();
+            ro.mayacraft.client.Updates.check();
+            c.waitFor(mc -> ro.mayacraft.client.Updates.version().equals("99.0.0"), 200);
+            check(ro.mayacraft.client.Updates.page().toString().equals(site.url() + "/client"), "pagina de descarcare: " + ro.mayacraft.client.Updates.page());
+            click(c, "Prieteni");
+            c.waitForScreen(ro.mayacraft.client.ui.FriendsScreen.class);
+            shot(c, "18a-prieteni-oprit");
+            click(c, "Pornește lista de prieteni");
+            c.waitTicks(4);
+            shot(c, "18b-prieteni-gol");
+            String[] names = {"AnaMC", "Bogdan_07", "Vlad", "Steve", "Notch", "jeb_", "Dinnerbone", "Alex"};
+            for (int i = 0; i < names.length; i++) p.friends.add(Pals.of(i, names[i]));
+            p.in.add(Pals.of(50, "UnNumeFoarteLung"));
+            c.waitTicks(4);
+            shot(c, "18c-prieteni");
+            c.getInput().pressKey(InputConstants.KEY_ESCAPE);
+            c.waitForScreen(TitleScreen.class);
+            shot(c, "18d-meniu-cerere");
+            click(c, "Prieteni");
+            click(c, "Acceptă");
+            click(c, "Adaugă");
+            check(p.calls.equals(List.of("accept")), "nume gol: " + p.calls);
+            c.runOnClient(mc -> mc.gui.screen().children().forEach(e -> { if (e instanceof EditBox b) b.setValue("nume rau!"); }));
+            click(c, "Adaugă");
+            c.runOnClient(mc -> mc.gui.screen().children().forEach(e -> { if (e instanceof EditBox b) b.setValue("Herobrine"); }));
+            click(c, "Adaugă");
+            check(p.calls.equals(List.of("accept", "add Herobrine")), "adaugarea: " + p.calls);
+            check(site.requests.stream().noneMatch(r -> r.contains(" mat")), "a intrebat site-ul fara acord: " + site.requests);
+            // Fara sesiune adevarata, cheia se pune direct.
+            c.runOnClient(mc -> {
+                try {
+                    ro.mayacraft.client.PanelStore.save("mayacraft-cosmetice-SECRET.json", new ro.mayacraft.client.PanelStore.Login(site.url() + "#" + mc.getUser().getProfileId() + "#" + mc.getUser().getName(), "ab".repeat(32)));
+                } catch (IOException e) {
+                    throw new IllegalStateException(e);
+                }
+            });
+            click(c, "Prietenii văd serverul meu: nu");
+            c.waitFor(mc -> !ro.mayacraft.client.Friends.server(Pals.of(0, "").id()).isEmpty(), 200);
+            c.waitTicks(4);
+            shot(c, "18e-prieteni-servere");
+            check(c.computeOnClient(mc -> ro.mayacraft.client.Friends.server(Pals.of(1, "").id()).isEmpty()), "adresa rea a fost primita");
+            find(c, "Intră");
+            check(site.requests.stream().noneMatch(r -> r.contains("matset")), "a trimis un server desi e in meniu");
+            click(c, "Șterge prietenul");
+            check(!p.calls.contains("remove"), "a sters din prima");
+            click(c, "Apasă din nou ca să ștergi");
+            check(p.calls.contains("remove"), "nu a sters");
+            c.runOnClient(mc -> {
+                ro.mayacraft.client.Friends.share(false);
+                try {
+                    ro.mayacraft.client.PanelStore.clear("mayacraft-cosmetice-SECRET.json");
+                } catch (IOException e) {
+                    throw new IllegalStateException(e);
+                }
+            });
+        } finally {
+            ro.mayacraft.client.Friends.source = real;
+            ro.mayacraft.client.Friends.test = null;
+        }
+        c.setScreen(TitleScreen::new);
+        c.waitForScreen(TitleScreen.class);
+    }
+
+    private static void music(ClientGameTestContext c) throws Exception {
+        java.nio.file.Path dir = java.nio.file.Files.createTempDirectory("mayafm");
+        ro.mayacraft.client.Music.test(dir.resolve("minecraft.json"), null);
+        click(c, "Muzică");
+        c.waitForScreen(ro.mayacraft.client.ui.MusicScreen.class);
+        shot(c, "19a-muzica-inchisa");
+        click(c, "Descarcă Maya FM");
+        c.waitFor(mc -> !(mc.gui.screen() instanceof ro.mayacraft.client.ui.MusicScreen));
+        c.getInput().pressKey(InputConstants.KEY_ESCAPE);
+        c.waitForScreen(ro.mayacraft.client.ui.MusicScreen.class);
+        try (ro.mayacraft.mock.MockMayaFm fm = new ro.mayacraft.mock.MockMayaFm(dir)) {
+            ro.mayacraft.client.Music.test(fm.file, fm.covers());
+            c.waitFor(mc -> ro.mayacraft.client.Music.state() != null, 200);
+            c.waitTicks(10);
+            shot(c, "19b-muzica");
+            click(c, "Pornește sau oprește");
+            c.waitFor(mc -> !ro.mayacraft.client.Music.playing(), 100);
+            click(c, "Piesa următoare");
+            c.waitFor(mc -> ro.mayacraft.client.Music.state().song().artist().startsWith("Forma"), 100);
+            c.runOnClient(mc -> mc.gui.screen().children().forEach(e -> { if (e instanceof EditBox b) b.setValue("minecraft"); }));
+            click(c, "Caută");
+            c.waitFor(mc -> ro.mayacraft.client.Music.state().results().size() == 9, 100);
+            c.waitTicks(20);
+            shot(c, "19c-muzica-cautare");
+            double[] p = find(c, "Caută o piesă sau un artist");
+            cursor(c, p[0], p[1] + 14 + 26 * 2 + 13);
+            c.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+            c.waitFor(mc -> ro.mayacraft.client.Music.state().song().artist().equals("Кино"), 100);
+            double[] v = find(c, "Volum: 80%");
+            cursor(c, v[0], v[1]);
+            c.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+            c.waitFor(mc -> Math.abs(ro.mayacraft.client.Music.state().volume() - 1) < 0.05, 100);
+            shot(c, "19d-muzica-pusa");
+            check(fm.commands.stream().anyMatch(x -> x.contains("\"play\",\"value\":2")), "nu a cerut piesa: " + fm.commands);
+            check(fm.refused == 0, "cheia nu a mers");
+        }
+        // Aplicatia s-a inchis: ecranul revine singur la butonul de pornire.
+        c.waitFor(mc -> ro.mayacraft.client.Music.state() == null, 200);
+        c.waitTicks(4);
+        find(c, "Descarcă Maya FM");
+        c.setScreen(TitleScreen::new);
+        c.waitForScreen(TitleScreen.class);
+    }
+
     /** Jucatorul 3D din meniu si ecranul de skin, cu un Mojang fals. */
     private static void skins(ClientGameTestContext c) throws Exception {
         c.runOnClient(mc -> wear("coroana", "aripi_dragon", "aerostat_rosu", "hand_mistral_staff", "vulpe"));
@@ -514,19 +655,24 @@ public final class ClientTest implements FabricClientGameTest {
         world.getServer().runCommand("time set day");
         String[][] looks = {{"boneta", "aripi_inger", "saxofon", "balon_catel", "pisica"}, {"acvariu", "racheta", "or_neptunes_trident", "balon_dragon", "or_bloomling"},
                 {"or_leprechaun_hat", "or_glacial_wings", "or_guitar_acoustic", "balon_phoenix", "aura_inimi"}, {"or_royal_crown", "pelerina_lava", "or_lotus_lantern", "or_sleigh_balloon", "fluture"},
-                {"casca_miner", "or_panda_pack", "or_cotton_candy", "balon_simplu", "aura_rune"}};
+                {"casca_miner", "or_panda_pack", "or_cotton_candy", "balon_simplu", "aura_rune"}, {"coroana", "aripi_inger", "trompeta", "aerostat_curcubeu", "aura_foc"}, {"elice", "rucsac", "or_foam_finger", "aerostat_verde", "aura_toxica"}};
         for (int i = 0; i < looks.length; i++) {
             String[] l = looks[i];
             c.runOnClient(mc -> {
                 wear(l);
                 Cosmetics.announce(mc, Cosmetic.of(l[0]));
             });
+            if (i == looks.length - 1) {
+                world.getServer().runCommand("item replace entity @a armor.head with diamond_helmet");
+                world.getServer().runCommand("item replace entity @a armor.chest with diamond_chestplate");
+            }
             for (CameraType type : new CameraType[] {CameraType.THIRD_PERSON_BACK, CameraType.THIRD_PERSON_FRONT}) {
                 c.runOnClient(mc -> mc.options.setCameraType(type));
                 c.waitTicks(12);
                 c.takeScreenshot("16-lume-" + i + "-" + type.ordinal());
             }
         }
+        world.getServer().runCommand("clear @a");
         c.runOnClient(mc -> {
             mc.options.setCameraType(CameraType.FIRST_PERSON);
             wear();
@@ -629,7 +775,7 @@ public final class ClientTest implements FabricClientGameTest {
         List<String> cut = new ArrayList<>();
         for (String code : Lang.CODES) {
             c.runOnClient(mc -> MayaCraftClient.language(code));
-            List<Supplier<Screen>> screens = List.of(TitleScreen::new, () -> new ModulesScreen(null), () -> new HostScreen(null), () -> new SecurityScreen(null), () -> new ServerScreen(null), () -> new NewsScreen(null), () -> new HudEditorScreen(null), () -> new CosmeticsScreen(null), () -> new SkinScreen(null));
+            List<Supplier<Screen>> screens = List.of(TitleScreen::new, () -> new ModulesScreen(null), () -> new HostScreen(null), () -> new SecurityScreen(null), () -> new ServerScreen(null), () -> new NewsScreen(null), () -> new HudEditorScreen(null), () -> new CosmeticsScreen(null), () -> new SkinScreen(null), () -> new ro.mayacraft.client.ui.FriendsScreen(null), () -> new ro.mayacraft.client.ui.MusicScreen(null));
             for (int i = 0; i < screens.size(); i++) {
                 var make = screens.get(i);
                 c.setScreen(make::get);
@@ -811,6 +957,8 @@ public final class ClientTest implements FabricClientGameTest {
 
         cosmetics(c);
         skins(c);
+        friends(c);
+        music(c);
         click(c, "Noutăți");
         c.waitForScreen(NewsScreen.class);
         shot(c, "02-noutati");
@@ -1014,6 +1162,21 @@ public final class ClientTest implements FabricClientGameTest {
             c.runOnClient(mc -> { for (Module m : new Module[] {Module.MEMORY, Module.SPEED, Module.DAY}) MayaCraftClient.config().get(m).enabled = true; });
             c.waitTicks(3);
             c.takeScreenshot("07f-hud-nou");
+            java.nio.file.Path dir = java.nio.file.Files.createTempDirectory("mayafm");
+            try (ro.mayacraft.mock.MockMayaFm fm = new ro.mayacraft.mock.MockMayaFm(dir)) {
+                ro.mayacraft.client.Music.test(fm.file, fm.covers());
+                fm.now = 1;
+                c.waitFor(mc -> ro.mayacraft.client.Music.playing(), 200);
+                c.waitTicks(20);
+                c.takeScreenshot("07g-hud-muzica");
+                c.getInput().pressKey(InputConstants.KEY_N);
+                c.waitForScreen(ro.mayacraft.client.ui.MusicScreen.class);
+                shot(c, "07g-muzica-in-joc");
+                c.getInput().pressKey(InputConstants.KEY_ESCAPE);
+                c.waitTicks(3);
+                check(c.computeOnClient(mc -> mc.gui.screen() == null), "ecranul de muzica nu se inchide");
+            }
+            c.waitFor(mc -> ro.mayacraft.client.Music.state() == null, 200);
             c.getInput().pressKey(InputConstants.KEY_RSHIFT);
             c.waitForScreen(ModulesScreen.class);
             click(c, "Sprint");

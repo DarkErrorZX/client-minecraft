@@ -3,6 +3,7 @@
 mod app;
 mod auth;
 mod fail;
+mod friends;
 mod minecraft;
 mod net;
 mod pack;
@@ -11,6 +12,7 @@ mod paint;
 mod skin;
 mod sys;
 mod ui;
+mod worlds;
 
 use app::{App, Event};
 use std::num::NonZeroU32;
@@ -35,6 +37,8 @@ struct Main {
     window: Option<(Rc<Window>, softbuffer::Surface<Rc<Window>, Rc<Window>>)>,
     start: Instant,
     next: Instant,
+    /// Cand se citeste din nou lista de prieteni.
+    poll: Instant,
     front: bool,
     mods: ModifiersState,
 }
@@ -86,6 +90,12 @@ impl ApplicationHandler<Event> for Main {
                 self.redraw();
             }
             el.set_control_flow(ControlFlow::WaitUntil(self.next));
+        } else if self.front && self.ui.on_friends() {
+            if Instant::now() >= self.poll {
+                self.poll = Instant::now() + Duration::from_secs(60);
+                self.ui.poll();
+            }
+            el.set_control_flow(ControlFlow::WaitUntil(self.poll));
         } else {
             el.set_control_flow(ControlFlow::Wait);
         }
@@ -116,7 +126,9 @@ impl ApplicationHandler<Event> for Main {
                 MouseScrollDelta::LineDelta(_, y) => y * 48.0,
                 MouseScrollDelta::PixelDelta(p) => p.y as f32,
             }),
-            WindowEvent::KeyboardInput { event, .. } if event.state == ElementState::Pressed => match event.logical_key {
+            WindowEvent::KeyboardInput { event, .. } if event.state == ElementState::Pressed => match &event.logical_key {
+                Key::Named(NamedKey::Backspace) => self.ui.typing(None),
+                Key::Character(t) if !self.mods.control_key() && !self.mods.alt_key() => self.ui.typing(Some(t)),
                 Key::Named(NamedKey::Tab) => self.ui.next(self.mods.shift_key()),
                 Key::Named(NamedKey::Enter | NamedKey::Space) if !event.repeat => self.ui.enter(),
                 Key::Named(NamedKey::ArrowLeft) => self.ui.arrow(-1),
@@ -142,7 +154,7 @@ fn main() {
     std::panic::set_hook(Box::new(move |p| drop(std::fs::write(&log, format!("{p}")))));
     let el = EventLoop::<Event>::with_user_event().build().expect("fereastra");
     let app = App::new(el.create_proxy());
-    let mut m = Main { ui: Ui::new(app.clone()), app, window: None, start: Instant::now(), next: Instant::now(), front: true, mods: ModifiersState::empty() };
+    let mut m = Main { ui: Ui::new(app.clone()), app, window: None, start: Instant::now(), next: Instant::now(), poll: Instant::now(), front: true, mods: ModifiersState::empty() };
     let _ = el.run_app(&mut m);
 }
 
@@ -152,7 +164,7 @@ mod tests {
 
     #[test]
     fn every_text_has_both_languages_and_glyphs() {
-        let (f, src) = (Fonts::new(), concat!(include_str!("app.rs"), include_str!("ui.rs"), include_str!("minecraft.rs"), include_str!("auth.rs"), include_str!("net.rs"), include_str!("site.rs")));
+        let (f, src) = (Fonts::new(), concat!(include_str!("app.rs"), include_str!("ui.rs"), include_str!("minecraft.rs"), include_str!("auth.rs"), include_str!("net.rs"), include_str!("site.rs"), include_str!("friends.rs")));
         let mut keys = Vec::new();
         for l in include_str!("../assets/texte.txt").lines() {
             let p: Vec<&str> = l.split(" | ").collect();

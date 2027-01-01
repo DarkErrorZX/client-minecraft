@@ -31,6 +31,7 @@ import ro.mayacraft.client.desk.Desk;
 import ro.mayacraft.client.hud.Hud;
 import ro.mayacraft.client.ui.GesturesScreen;
 import ro.mayacraft.client.ui.ModulesScreen;
+import ro.mayacraft.client.ui.MusicScreen;
 
 public final class MayaCraftClient implements ClientModInitializer {
     public static final Logger LOG = LoggerFactory.getLogger("MayaCraft");
@@ -43,6 +44,9 @@ public final class MayaCraftClient implements ClientModInitializer {
     private static KeyMapping deskKey;
     private static KeyMapping zoomKey;
     private static KeyMapping freecamKey;
+    private static KeyMapping musicKey;
+    private static KeyMapping musicToggleKey;
+    private static KeyMapping musicNextKey;
     private static ModGuard guard;
     private static volatile List<ModGuard.Entry> mods = List.of();
     private static boolean holdingSprint;
@@ -137,6 +141,9 @@ public final class MayaCraftClient implements ClientModInitializer {
         zoomKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.mayacraft.zoom", InputConstants.Type.KEYBOARD, InputConstants.KEY_C, category));
         freecamKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.mayacraft.freecam", InputConstants.Type.KEYBOARD, InputConstants.KEY_V, category));
         gesturesKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.mayacraft.gestures", InputConstants.Type.KEYBOARD, InputConstants.KEY_H, category));
+        musicKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.mayacraft.music", InputConstants.Type.KEYBOARD, InputConstants.KEY_N, category));
+        musicToggleKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.mayacraft.music_toggle", InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), category));
+        musicNextKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.mayacraft.music_next", InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), category));
         HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, Identifier.fromNamespaceAndPath("mayacraft", "hud"), Hud::renderAll);
         HudElementRegistry.attachElementAfter(VanillaHudElements.CHAT, Identifier.fromNamespaceAndPath("mayacraft", "desk"), Desk::renderPinned);
         HudElementRegistry.replaceElement(VanillaHudElements.MOB_EFFECTS, vanilla -> g -> {
@@ -146,7 +153,9 @@ public final class MayaCraftClient implements ClientModInitializer {
         ro.mayacraft.client.ui.PauseStage.register();
         ClientLifecycleEvents.CLIENT_STARTED.register(mc -> AnyVersion.useAutoDetect());
         Discord.start();
+        Music.start();
         Cosmetics.start();
+        ClientLifecycleEvents.CLIENT_STARTED.register(mc -> Updates.check());
         ClientTickEvents.END_CLIENT_TICK.register(MayaCraftClient::tick);
     }
 
@@ -156,7 +165,14 @@ public final class MayaCraftClient implements ClientModInitializer {
         Reconnect.tick(mc);
         Discord.tick(mc);
         Cosmetics.tick(mc);
+        Friends.tick(mc);
         Gestures.tick(mc);
+        Music.tick(mc);
+        while (musicKey.consumeClick()) {
+            if (mc.gui.screen() == null) mc.gui.setScreen(new MusicScreen(null));
+        }
+        while (musicToggleKey.consumeClick()) Music.send("toggle", null);
+        while (musicNextKey.consumeClick()) Music.send("next", null);
         while (gesturesKey.consumeClick()) {
             if (mc.gui.screen() == null) mc.gui.setScreen(new GesturesScreen(null));
         }

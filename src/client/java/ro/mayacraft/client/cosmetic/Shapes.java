@@ -47,7 +47,9 @@ final class Shapes {
                 int n = 6;
                 for (int i = 0; i < n; i++) {
                     double a = t * 45 + i * 360.0 / n;
-                    b.push().ry(a).move(0, 9 + 3 * Math.sin(t * 1.6 + i * 2.1), -13).rz(10 * Math.sin(t * 2 + i)).glow(true).sprite(d.get(i % d.size()), 5.2, 1).glow(false).pop();
+                    // Se leagana in jurul ei, nu se intoarce pe muchie: din profil ar ramane doar o dunga.
+                    b.push().ry(a).move(0, 8 + 4 * Math.sin(t * 1.6 + i * 2.1), -13.5).ry(32 * Math.sin(t * 1.3 + i * 1.7)).rz(10 * Math.sin(t * 2 + i));
+                    b.glow(true).sprite(d.get(i % d.size()), 6.8, 1.7).glow(false).pop();
                 }
             }
             case "cub" -> {
@@ -86,6 +88,28 @@ final class Shapes {
             for (Models.Quad q : quads) if (q.side() == s) b.quad(q, t);
             b.pop();
         }
+    }
+
+    /** Lumina de sub aura: un cerc pe jos, care se roteste, si scantei care urca. Culoarea este cea a raritatii. */
+    static void halo(Cosmetic c, Brush b, float t) {
+        boolean fire = c.kind().equals("model");
+        int color = fire ? 0xFF9A2E : c.rarity().color;
+        b.glow(true);
+        for (int i = 0; i < 24; i++) {
+            double k = 0.45 + 0.55 * Math.max(0, Math.sin(t * 2.4 + i * Math.PI / 6));
+            b.push().ry(t * 20 + i * 15).box(LIGHT, shade(color, k), -1.55, 23.5, -12.4, 3.1, 0.4, 0.9).pop();
+        }
+        for (int i = 0; i < 10; i++) {
+            double life = (t * 0.35 + i * 0.37) % 1;
+            double size = 1.5 * Math.min(1, 5 * life) * (1 - life);
+            b.push().ry(i * 137.5 + t * 16).move(0, 23 - 30 * life, -11 - 1.5 * Math.sin(t + i)).ry(45).rz(45);
+            b.box(LIGHT, i % 3 == 0 ? 0xFFFFFF : color, -size / 2, -size / 2, -size / 2, size, size, size).pop();
+        }
+        b.glow(false);
+    }
+
+    private static int shade(int rgb, double k) {
+        return (int) ((rgb >> 16 & 255) * k) << 16 | (int) ((rgb >> 8 & 255) * k) << 8 | (int) ((rgb & 255) * k);
     }
 
     private static void pet(Brush b, float t) {
@@ -161,10 +185,14 @@ final class Shapes {
             }
             case "foc" -> {
                 b.glow(true);
-                for (int i = 0; i < 10; i++) {
+                // Doua randuri de flacari; cele din fata sunt mai mici si se rotesc invers.
+                for (int i = 0; i < 20; i++) {
+                    boolean near = i >= 12;
                     int f = (int) (t * 9 + i * 1.7) % 4;
-                    double h = 5.5 + 1.2 * Math.sin(t * 3 + i * 1.9);
-                    b.push().ry(t * 24 + i * 36).move(0, 24, -11).flat((3 + f) * 16, 16, 16, 0xFFFFFF, -3, -h, 6, h).pop();
+                    double w = near ? 6 : 8.4;
+                    double h = (near ? 6.5 : 11) + 1.8 * Math.sin(t * 3.4 + i * 1.9);
+                    b.push().ry(near ? -t * 38 + i * 45 : t * 24 + i * 30).move(0, 24, near ? -9 : -12.5).rx(near ? 6 : -8);
+                    b.flat((3 + f) * 16, 16, 16, 0xFFFFFF, -w / 2, -h, w, h).pop();
                 }
                 b.glow(false);
             }

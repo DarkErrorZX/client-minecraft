@@ -8,6 +8,9 @@ use std::fs;
 use std::io::Read;
 use std::path::Path;
 
+#[path = "shapes.rs"]
+mod shapes;
+
 /// Rotatie, marime si loc. Unitatea este pixelul de skin; y creste in jos, iar fata jucatorului este spre -z, ca in joc.
 #[derive(Clone, Copy)]
 struct M([[f32; 3]; 3], [f32; 3]);
@@ -112,6 +115,11 @@ fn still(i: Image) -> Texture {
 struct Worn {
     slot: String,
     kind: String,
+    name: String,
+    /// Culoarea raritatii, pentru lumina de sub aura.
+    color: u32,
+    /// Locul lui modele.png in texturi, daca are ceva facut din cod.
+    art: Option<usize>,
     parts: Vec<Vec<Quad>>,
     flap: u8,
     hinge: f32,
@@ -188,11 +196,21 @@ impl Look {
         let catalog = String::from_utf8(zip.data(&format!("{list}/catalog.txt"))?).map_err(|e| broken(e.to_string()))?;
         let mut models: Option<(Vec<u8>, Image)> = None;
         let mut sprites: Option<(Vec<String>, Image)> = None;
+        let mut art = None;
         for id in worn.values().filter_map(Value::as_str) {
             let Some(c) = catalog.lines().map(|l| l.split(" | ").collect::<Vec<_>>()).find(|c| c.len() >= 7 && c[0] == id) else { continue };
             let draw: Vec<&str> = c[5].split(' ').collect();
             let [kind, name, ..] = draw[..] else { continue };
-            let mut w = Worn { slot: c[1].into(), kind: kind.into(), parts: Vec::new(), flap: 0, hinge: 0.0, bottom: 6.0 };
+            let color = match (kind, c[2]) { ("model", _) => 0xFF9A2E, (_, "RARE") => 0x5AB4FF, (_, "EPIC") => 0xC07CFF, (_, "LEGENDARY") => 0xFF8A4A, (_, "LIMITED") => 0x74E45A, _ => 0xC4CCD8 };
+            let mut w = Worn { slot: c[1].into(), kind: kind.into(), name: name.into(), color, art: None, parts: Vec::new(), flap: 0, hinge: 0.0, bottom: if kind == "model" { 7.5 } else { 5.7 } };
+            if kind == "model" || w.slot == "AURA" {
+                if art.is_none() {
+                    let i = Image::read(&zip.data(&format!("{pics}/modele.png"))?, 128).filter(|i| i.w == 128 && i.h >= 32).ok_or_else(|| broken("Materiale stricate"))?;
+                    art = Some(self.textures.len());
+                    self.textures.push(still(i));
+                }
+                w.art = art;
+            }
             match kind {
                 "pelerina" => {
                     let n = draw.get(2).and_then(|n| n.parse::<usize>().ok()).unwrap_or(1).clamp(1, 64);
@@ -209,8 +227,8 @@ impl Look {
                     let (bin, art) = models.as_ref().unwrap();
                     self.model(&mut w, bin, art, name)?;
                 }
-                // Formele facute din cod in client; aici nu au un model de citit.
-                "model" => continue,
+                // Formele facute din cod in client nu au un model de citit; le deseneaza shapes.rs.
+                "model" => {}
                 _ => {
                     if sprites.is_none() {
                         let names = String::from_utf8_lossy(&zip.data(&format!("{list}/or.txt"))?).lines().map(str::to_string).collect();
@@ -228,7 +246,7 @@ impl Look {
                         "scut" => (12.0, 1.8, false),
                         "mana" => (12.0, 1.3, false),
                         "balon" => (12.0, 4.5, false),
-                        "orbita" => (5.2, 1.0, false),
+                        "orbita" => (6.8, 1.7, false),
                         "cub" => (8.5, 6.5, true),
                         "fluture" => (11.0, 0.8, false),
                         _ => continue,
@@ -247,7 +265,7 @@ impl Look {
                     }
                 }
             }
-            if !w.parts.is_empty() {
+            if !w.parts.is_empty() || kind == "model" {
                 self.worn.push(w);
             }
         }
@@ -528,7 +546,7 @@ impl Hero {
         self.px.fill(0);
         self.z.fill(0.0);
         // Baloanele si palariile inalte au nevoie de loc deasupra capului.
-        let tall = if look.wears("BALLOON") { 64.0 } else if look.wears("HAT") { 55.0 } else { 50.0 };
+        let tall = if look.wears("BALLOON") { 74.0 } else if look.wears("HAT") { 55.0 } else { 50.0 };
         let wide = if look.wears("PET") { 48.0 } else if look.wears("BACK") || look.wears("AURA") { 44.0 } else { 36.0 };
         let unit = (size.1 as f32 / tall).min(size.0 as f32 / wide);
         // Insula are 11 unitati sub talpi, plus marginea din fata vazuta de sus.
@@ -635,6 +653,14 @@ impl Hero {
     fn worn(&mut self, l: &Look, w: &Worn, m: &M, t: f32, clear: bool) {
         let balloon = [-11.0 + 1.4 * (t * 0.9).sin(), -21.0 + 1.2 * (t * 1.7).sin(), 5.0 + (t * 0.8).cos()];
         let pet = || m.mv(13.0 + (t * 0.9).sin(), -5.0 + 1.6 * (t * 2.1).sin(), 4.0 + (t * 0.9).cos()).ry(14.0 * (t * 0.8).sin()).rz(5.0 * (t * 2.1).sin());
+        if let Some(art) = w.art.filter(|_| !clear).map(|i| l.textures[i].at(t)) {
+            if w.slot == "AURA" {
+                shapes::halo(self, art, m, w.color, t);
+            }
+            if w.kind == "model" {
+                shapes::model(self, art, m, &w.name, balloon, t);
+            }
+        }
         let mut group = |m: M, i: usize, side: Option<i32>| {
             for q in w.parts[i].iter().filter(|q| q.clear == clear && side.is_none_or(|s| s == q.side)) {
                 self.quad(&m, q, l.textures[q.tex].at(t));
@@ -656,7 +682,7 @@ impl Hero {
             "balon" => group(m.mv(balloon[0], balloon[1], balloon[2]).rz(4.0 * (t * 1.3).sin()).ry(25.0 * (t * 0.7).sin()), 0, None),
             "orbita" => (0..6).for_each(|i| {
                 let k = i as f32;
-                group(m.ry(t * 45.0 + k * 60.0).mv(0.0, 9.0 + 3.0 * (t * 1.6 + k * 2.1).sin(), -13.0).rz(10.0 * (t * 2.0 + k).sin()), i % w.parts.len(), None)
+                group(m.ry(t * 45.0 + k * 60.0).mv(0.0, 8.0 + 4.0 * (t * 1.6 + k * 2.1).sin(), -13.5).ry(32.0 * (t * 1.3 + k * 1.7).sin()).rz(10.0 * (t * 2.0 + k).sin()), i % w.parts.len(), None)
             }),
             "cub" => {
                 let k = if w.flap == 1 { 0.1 * (t * 5.0).sin() } else { 0.0 };
@@ -667,6 +693,7 @@ impl Hero {
                 group(pet().rx(35.0).ry(flap), 0, None);
                 group(pet().rx(35.0).ry(-flap), 1, None);
             }
+            "model" => {}
             _ => {
                 let m = match w.slot.as_str() {
                     "BALLOON" => m.mv(balloon[0], balloon[1], balloon[2]).rz(4.0 * (t * 1.3).sin()).ry(18.0 * (t * 0.7).sin()),
@@ -949,7 +976,7 @@ mod tests {
     /// Imbraca personajul cu fiecare cosmetic din clientul construit.
     #[test]
     fn every_cosmetic_can_be_drawn() {
-        let Some(jar) = fs::read_dir("../build/libs").into_iter().flatten().flatten().map(|f| f.path()).find(|p| p.to_string_lossy().ends_with(concat!("client-", "2.11.0", ".jar"))) else { return };
+        let Some(jar) = fs::read_dir("../build/libs").into_iter().flatten().flatten().map(|f| f.path()).find(|p| p.to_string_lossy().ends_with(concat!("client-", "2.12.0", ".jar"))) else { return };
         let dir = std::env::temp_dir().join(format!("maya-skin-{}", std::process::id()));
         fs::create_dir_all(dir.join("mods")).unwrap();
         fs::create_dir_all(dir.join("config")).unwrap();
@@ -961,7 +988,7 @@ mod tests {
         fs::write(dir.join("config/mayacraft-cosmetice.json"), json!({"worn": all}).to_string()).unwrap();
         let mut l = Look::mascot();
         l.dress(&dir).unwrap();
-        let made = catalog.lines().filter(|l| l.contains(" | model ") || l.contains(" | pelerina ")).count();
+        let made = catalog.lines().filter(|l| l.contains(" | pelerina ")).count();
         assert_eq!(l.worn.len(), all.len() - made);
         assert!(l.cape.is_some());
         let mut h = Hero::new();

@@ -1,4 +1,6 @@
 use crate::app::{App, Kind, text};
+use crate::friends::{Change, Friend, name_ok};
+use crate::minecraft::Goal;
 use crate::paint::{Canvas, Fonts, Image, Rect, mix};
 use crate::skin::{Hero, Look};
 use crate::sys;
@@ -18,7 +20,7 @@ const GREEN: u32 = 0x3C8527;
 const RED: u32 = 0x8A2F2C;
 const GREY: u32 = 0x4A4F61;
 const WHITE: u32 = 0xFFFFFF;
-const TABS: [&str; 5] = ["tabPlay", "tabHost", "tabNews", "tabMods", "tabSet"];
+pub const TABS: [&str; 7] = ["tabPlay", "tabWorlds", "tabFriends", "tabHost", "tabNews", "tabMods", "tabSet"];
 const LINKS: [&str; 4] = ["site", "discord", "youtube", "tiktok"];
 static ART: [&[u8]; 4] = [include_bytes!("../assets/fundal_1.webp"), include_bytes!("../assets/fundal_2.webp"), include_bytes!("../assets/fundal_3.webp"), include_bytes!("../assets/fundal_4.webp")];
 
@@ -45,6 +47,13 @@ pub enum Act {
     Power(u64, &'static str),
     Renew(u64),
     Pay(u64),
+    /// Porneste jocul direct pe un server sau intr-o lume.
+    Join(Goal),
+    /// Trimite cererea catre numele scris.
+    Add,
+    Friend(String, Change),
+    Friends,
+    Shot(std::path::PathBuf),
 }
 
 pub struct Ui {
@@ -70,6 +79,8 @@ pub struct Ui {
     /// Butonul apasat o data, care cere inca un click ca sa fie sigur.
     sure: Option<Act>,
     pub tab: usize,
+    /// Numele scris in fila Prieteni.
+    typed: String,
     scroll: f32,
     height: f32,
 }
@@ -86,9 +97,9 @@ impl Ui {
         Ui {
             app,
             fonts: Fonts::new(),
-            icons: load(&[include_bytes!("../assets/i_play.png"), include_bytes!("../assets/i_host.png"), include_bytes!("../assets/i_news.png"), include_bytes!("../assets/i_mods.png"), include_bytes!("../assets/i_options.png")]),
+            icons: load(&[include_bytes!("../assets/i_play.png"), include_bytes!("../assets/i_worlds.png"), include_bytes!("../assets/i_friends.png"), include_bytes!("../assets/i_host.png"), include_bytes!("../assets/i_news.png"), include_bytes!("../assets/i_mods.png"), include_bytes!("../assets/i_options.png")]),
             links: load(&[include_bytes!("../assets/i_site.png"), include_bytes!("../assets/i_discord.png"), include_bytes!("../assets/i_youtube.png"), include_bytes!("../assets/i_tiktok.png")]),
-            back: Vec::new(), back_size: (0, 0), cards: Vec::new(), hits: Vec::new(), hero: Hero::new(), mascot: Arc::new(Look::mascot()), face: None, drag: None, mouse: (-1.0, -1.0), down: false, slide: false, focus: None, sure: None, tab: 0, scroll: 0.0, height: 0.0,
+            back: Vec::new(), back_size: (0, 0), cards: Vec::new(), hits: Vec::new(), hero: Hero::new(), mascot: Arc::new(Look::mascot()), face: None, drag: None, mouse: (-1.0, -1.0), down: false, slide: false, focus: None, sure: None, tab: 0, typed: String::new(), scroll: 0.0, height: 0.0,
         }
     }
 
@@ -180,6 +191,11 @@ impl Ui {
             }
             c.image(&self.icons[i], Rect(16.0, r.1 + 8.0, 32.0, 32.0), 255);
             c.text(14.0, 62.0, r.1 + 16.0, if self.tab == i { GOLD } else { WHITE }, t(k));
+            if let Some(n) = st.friends.as_ref().map(|f| f.incoming.len()).filter(|n| *n > 0 && *k == "tabFriends") {
+                let b = Rect(SIDE - 36.0, r.1 + 13.0, 22.0, 22.0);
+                c.fill(b, 0xD5605A);
+                c.center(12.0, b, WHITE, &n.min(99).to_string());
+            }
             hits.push((r, a));
         }
         for (i, k) in LINKS.iter().enumerate() {
@@ -253,7 +269,14 @@ impl Ui {
             c.text(size, x + 18.0, ty + 2.0, DIM, &b);
             let ram = format!("RAM {} GB", st.gb);
             let rw = c.width(12.0, &ram);
-            c.text(12.0, fw - 18.0 - rw, y + 34.0, DIM, &ram);
+            // Timpul jucat, daca este de aratat.
+            let hours = if st.played >= 3600 { format!("{} {} h", t("played"), st.played / 3600) } else { format!("{} {} min", t("played"), st.played / 60) };
+            let hw = c.width(12.0, &hours);
+            let two = st.played >= 60 && hw < side_w;
+            c.text(12.0, fw - 18.0 - rw, y + if two { 24.0 } else { 34.0 }, DIM, &ram);
+            if two {
+                c.text(12.0, fw - 18.0 - hw, y + 44.0, DIM, &hours);
+            }
             if let Some((_, d, n)) = st.progress {
                 c.fill(Rect(x, y - 6.0, mw, 6.0), 0x05070D);
                 c.fill(Rect(x, y - 6.0, mw * if n > 0 { d as f32 / n as f32 } else { 0.0 }, 6.0), GOLD);
@@ -282,8 +305,141 @@ impl Ui {
                 }
             };
             let idle = !st.busy && !st.playing;
-            match self.tab {
-                1 => match (&st.key, &st.link, &st.host) {
+            match TABS[self.tab] {
+                "tabWorlds" => {
+                    let ready = idle && !st.signing && st.account.is_some();
+                    match &st.places {
+                        None => {
+                            c.text(14.0, px, y, DIM, t("wait"));
+                            y += 34.0;
+                        }
+                        Some(p) => {
+                            if p.worlds.is_empty() && p.servers.is_empty() {
+                                y = c.para(13.0, px, y, pw, DIM, t("noWorlds")) + 14.0;
+                            } else if st.account.is_none() {
+                                y = c.para(13.0, px, y, pw, DIM, t("signFirst")) + 14.0;
+                            }
+                            let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs());
+                            let cw = (pw - 14.0) / 2.0;
+                            let bw = c.width(13.0, t("enter")).max(c.width(13.0, t("join"))) + 26.0;
+                            for (i, w) in p.worlds.iter().enumerate() {
+                                let r = Rect(px + (cw + 14.0) * (i % 2) as f32, y + 74.0 * (i / 2) as f32, cw, 64.0);
+                                c.fill(r, BOX);
+                                let ic = Rect(r.0 + 8.0, r.1 + 8.0, 48.0, 48.0);
+                                c.image(w.icon.as_ref().unwrap_or(&self.icons[1]), ic, 255);
+                                let name = c.cut(14.0, cw - bw - 84.0, &w.name);
+                                c.text(14.0, r.0 + 68.0, r.1 + 14.0, WHITE, &name);
+                                let ago = match now.saturating_sub(w.when) / 86400 { 0 => t("today").to_string(), 1 => t("yesterday").into(), n => t("daysAgo").replace("{}", &n.to_string()) };
+                                let ago = c.cut(12.0, cw - bw - 84.0, &ago);
+                                c.text(12.0, r.0 + 68.0, r.1 + 36.0, DIM, &ago);
+                                button(&mut c, Rect(r.0 + cw - bw - 10.0, r.1 + 16.0, bw, 32.0), "enter", Act::Join(Goal::World(w.folder.clone())), GREEN, ready, self);
+                            }
+                            y += 74.0 * p.worlds.len().div_ceil(2) as f32;
+                            if !p.servers.is_empty() {
+                                c.text(18.0, px, y + 8.0, GOLD, t("saved"));
+                                y += 42.0;
+                            }
+                            for (name, ip) in &p.servers {
+                                c.fill(Rect(px, y, pw, 48.0), BOX);
+                                let left = c.cut(14.0, (pw - bw) * 0.5, name);
+                                c.text(14.0, px + 14.0, y + 15.0, WHITE, &left);
+                                let right = c.cut(12.0, (pw - bw) * 0.4, ip);
+                                let rw = c.width(12.0, &right);
+                                c.text(12.0, px + pw - bw - 26.0 - rw, y + 17.0, DIM, &right);
+                                button(&mut c, Rect(px + pw - bw - 10.0, y + 8.0, bw, 32.0), "join", Act::Join(Goal::Server(ip.clone())), GREEN, ready, self);
+                                y += 56.0;
+                            }
+                        }
+                    }
+                    if let Some(all) = &st.shots {
+                        c.text(18.0, px, y + 8.0, GOLD, t("shots"));
+                        let bw = c.width(13.0, t("openMods")) + 26.0;
+                        button(&mut c, Rect(px + pw - bw, y, bw, 32.0), "openMods", Act::Open("shots"), 0x2B3452, true, self);
+                        y += 44.0;
+                        if all.is_empty() {
+                            y = c.para(13.0, px, y, pw, DIM, t("noShots"));
+                        }
+                        let cw = (pw - 28.0) / 3.0;
+                        let ch = cw * 9.0 / 16.0;
+                        let mut open = Vec::new();
+                        for (i, s) in all.iter().enumerate() {
+                            let (r, a) = (Rect(px + (cw + 14.0) * (i % 3) as f32, y + (ch + 14.0) * (i / 3) as f32, cw, ch), Act::Shot(s.file.clone()));
+                            c.fill(r.grow(2.0), if self.hot(r, &a) { GOLD } else { 0x05070D });
+                            c.image(&s.small, r, 255);
+                            open.push((r, a));
+                        }
+                        hits.extend(open);
+                        y += (ch + 14.0) * all.len().div_ceil(3) as f32;
+                    }
+                }
+                "tabFriends" => match (&st.account, &st.friends) {
+                    (None, _) => {
+                        y = c.para(14.0, px, y, pw, WHITE, t("friendsHelp")) + 14.0;
+                        button(&mut c, Rect(px, y, 230.0, 44.0), "signin", Act::Go, GREEN, !st.busy && !st.signing, self);
+                        y += 60.0;
+                    }
+                    (Some(_), None) => {
+                        c.text(14.0, px, y, DIM, t(if st.asking { "wait" } else { "noFriendsData" }));
+                        button(&mut c, Rect(px, y + 34.0, 180.0, 36.0), "reload", Act::Friends, GREEN, !st.asking, self);
+                        y += 86.0;
+                    }
+                    (Some(_), Some(l)) => {
+                        let on = !st.asking;
+                        let (bw, rw) = (c.width(13.0, t("add")) + 30.0, c.width(13.0, t("reload")) + 26.0);
+                        let field = Rect(px, y, pw - bw - rw - 20.0, 38.0);
+                        c.fill(field, GOLD);
+                        c.fill(field.grow(-2.0), 0x05070D);
+                        if self.typed.is_empty() {
+                            c.text(13.0, px + 14.0, y + 11.0, DIM, t("friendName"));
+                        }
+                        c.text(13.0, px + 14.0, y + 11.0, WHITE, &self.typed);
+                        let at = px + 15.0 + c.width(13.0, &self.typed);
+                        c.fill(Rect(if self.typed.is_empty() { px + 9.0 } else { at }, y + 9.0, 2.0, 20.0), GOLD);
+                        button(&mut c, Rect(px + pw - bw - rw - 10.0, y, bw, 38.0), "add", Act::Add, GREEN, on && name_ok(&self.typed), self);
+                        button(&mut c, Rect(px + pw - rw, y, rw, 38.0), "reload", Act::Friends, 0x2B3452, on, self);
+                        y += 54.0;
+                        let ready = idle && !st.signing;
+                        let mut line = |c: &mut Canvas, y: f32, f: &Friend, sub: (&str, u32), all: Vec<(&'static str, Act, u32, bool)>| {
+                            c.fill(Rect(px, y, pw, 50.0), BOX);
+                            c.fill(Rect(px + 14.0, y + 20.0, 10.0, 10.0), sub.1);
+                            let mut bx = px + pw - 10.0;
+                            for (k, a, color, on) in all {
+                                let bw = c.width(13.0, t(k)) + 26.0;
+                                bx -= bw;
+                                button(c, Rect(bx, y + 9.0, bw, 32.0), k, a, color, on, self);
+                                bx -= 8.0;
+                            }
+                            c.text(14.0, px + 36.0, y + 9.0, WHITE, &f.name);
+                            let s = c.cut(12.0, bx - px - 40.0, sub.0);
+                            c.text(12.0, px + 36.0, y + 29.0, if sub.1 == GREY { DIM } else { sub.1 }, &s);
+                        };
+                        for f in &l.incoming {
+                            line(&mut c, y, f, (t("wants"), GOLD), vec![("decline", Act::Friend(f.id.clone(), Change::Remove), 0x2B3452, on), ("accept", Act::Friend(f.id.clone(), Change::Add), GREEN, on)]);
+                            y += 58.0;
+                        }
+                        for f in &l.friends {
+                            let gone = Act::Friend(f.id.clone(), Change::Remove);
+                            let mut all = vec![(if self.sure.as_ref() == Some(&gone) { "sure" } else { "remove" }, gone, 0x2B3452, on)];
+                            let state = match f.status.as_str() { "PLAYING_SERVER" => "fr.server", "PLAYING_REALMS" => "fr.realms", "PLAYING_OFFLINE" => "fr.world", "PLAYING_HOSTED_SERVER" => "fr.hosted", _ if f.online() => "fr.online", _ => "fr.offline" };
+                            let mut sub = t(state).to_string();
+                            if !f.server.is_empty() {
+                                sub = format!("{} {}", t("playsOn"), f.server);
+                                all.push(("join", Act::Join(Goal::Server(f.server.clone())), GREEN, ready));
+                            }
+                            line(&mut c, y, f, (&sub, if f.online() || !f.server.is_empty() { 0x6CC349 } else { GREY }), all);
+                            y += 58.0;
+                        }
+                        for f in &l.outgoing {
+                            line(&mut c, y, f, (t("sent"), GREY), vec![("cancelAsk", Act::Friend(f.id.clone(), Change::Remove), 0x2B3452, on)]);
+                            y += 58.0;
+                        }
+                        if l.friends.is_empty() && l.incoming.is_empty() && l.outgoing.is_empty() {
+                            y = c.para(13.0, px, y, pw, WHITE, t("alone")) + 8.0;
+                        }
+                        y = c.para(12.0, px, y + 6.0, pw, DIM, t("friendsNote"));
+                    }
+                },
+                "tabHost" => match (&st.key, &st.link, &st.host) {
                     (None, None, _) => {
                         y = c.para(14.0, px, y, pw, WHITE, t("hostHelp")) + 8.0;
                         y = c.para(13.0, px, y, pw, DIM, t("hostHow")) + 16.0;
@@ -362,6 +518,9 @@ impl Ui {
                             }
                             c.text(12.0, px + 14.0, y + 56.0, DIM, &due);
                             let mut all = Vec::new();
+                            if let Some(a) = Some(address.as_str()).filter(|_| state == "st.running" && st.account.is_some()).and_then(|_| crate::worlds::address(&v.live.as_ref()?.address)) {
+                                all.push(("join", Act::Join(Goal::Server(a)), GREEN, idle && !st.signing));
+                            }
                             if v.power {
                                 let up = matches!(state, "st.running" | "st.starting" | "st.stopping");
                                 if up {
@@ -419,7 +578,7 @@ impl Ui {
                         }
                     }
                 },
-                2 => {
+                "tabNews" => {
                     if self.cards.is_empty() {
                         // Miniaturi mici, nu imaginile intregi.
                         self.cards = ART.iter().map(|b| {
@@ -443,7 +602,7 @@ impl Ui {
                     }
                     y += (ih + 126.0) * 2.0;
                 }
-                3 => {
+                "tabMods" => {
                     y = c.para(13.0, px, y, pw, DIM, t("modsHelp")) + 12.0;
                     if cfg!(windows) {
                         button(&mut c, Rect(px, y, 190.0, 40.0), "addMods", Act::AddMod, GREEN, idle, self);
@@ -614,7 +773,26 @@ impl Ui {
             self.focus = Some(self.hits[i].1.clone());
         }
     }
+    pub fn on_friends(&self) -> bool {
+        TABS[self.tab] == "tabFriends"
+    }
+    /// Fila deschisa la prieteni se citeste singura din cand in cand.
+    pub fn poll(&self) {
+        self.app.friends(true, None);
+    }
+    /// Litere scrise in campul de nume; None = sterge una.
+    pub fn typing(&mut self, t: Option<&str>) {
+        if self.on_friends() {
+            match t {
+                None => drop(self.typed.pop()),
+                Some(t) => self.typed.extend(t.chars().filter(|c| c.is_ascii_alphanumeric() || *c == '_').take(16 - self.typed.len())),
+            }
+        }
+    }
     pub fn enter(&mut self) {
+        if self.focus.is_none() && self.on_friends() {
+            return self.act(Act::Add);
+        }
         if let Some(a) = self.focus.clone().filter(|f| self.hits.iter().any(|h| h.1 == *f)) {
             self.act(a);
         }
@@ -631,7 +809,8 @@ impl Ui {
     fn act(&mut self, a: Act) {
         let app = self.app.clone();
         // Oprirea scoate jucatorii, iar plata ia bani: cer doua clickuri.
-        if matches!(a, Act::Pay(_) | Act::Power(_, "stop" | "restart")) && self.sure.as_ref() != Some(&a) {
+        let friend = |id: &str| self.app.lock().friends.as_ref().is_some_and(|l| l.friends.iter().any(|f| f.id == id));
+        if (matches!(a, Act::Pay(_) | Act::Power(_, "stop" | "restart")) || matches!(&a, Act::Friend(id, Change::Remove) if friend(id))) && self.sure.as_ref() != Some(&a) {
             self.sure = Some(a);
             return;
         }
@@ -645,6 +824,20 @@ impl Ui {
             Act::Power(id, s) => app.power(id, s),
             Act::Renew(id) => app.renew(id),
             Act::Pay(id) => app.pay(id),
+            Act::Join(g) => {
+                self.act(Act::Tab(0));
+                app.play(false, g);
+            }
+            Act::Friends => app.friends(false, None),
+            Act::Friend(id, what) => app.friends(false, Some((id, what))),
+            Act::Add => {
+                let free = !app.lock().asking;
+                if free && name_ok(&self.typed) {
+                    app.friends(false, Some((std::mem::take(&mut self.typed), Change::Add)));
+                }
+            }
+            Act::Shot(f) => sys::open(&f.to_string_lossy()),
+            Act::Open("upgrade") => app.upgrade(),
             Act::Tab(i) => {
                 (self.tab, self.scroll) = (i, 0.0);
                 // Tinem in memorie doar imaginile filei deschise.
@@ -653,26 +846,27 @@ impl Ui {
                     (self.back, self.back_size) = (Vec::new(), (0, 0));
                 }
                 self.sure = None;
-                if i != 2 {
+                if TABS[i] != "tabNews" {
                     self.cards = Vec::new();
                 }
-                if i == 3 {
-                    app.refresh();
-                }
-                if i == 1 {
-                    app.reload();
+                app.look_around(TABS[i] == "tabWorlds");
+                match TABS[i] {
+                    "tabMods" => app.refresh(),
+                    "tabHost" => app.reload(),
+                    "tabFriends" => app.friends(true, None),
+                    _ => {}
                 }
             }
             Act::Account => if app.lock().account.is_some() { app.logout() } else { app.login() },
             Act::Go => {
                 let (stop, login) = { let s = app.lock(); (s.busy || s.signing, s.account.is_none()) };
-                if stop { app.cancel() } else if login { app.login() } else { app.play(false) }
+                if stop { app.cancel() } else if login { app.login() } else { app.play(false, Goal::Menu) }
             }
             Act::Open(k) => app.open(k),
             Act::CloseNote => app.lock().note = None,
             Act::Repair => {
                 self.act(Act::Tab(0));
-                app.play(true);
+                app.play(true, Goal::Menu);
             }
             Act::AddMod => app.add_mod(),
             Act::Mod(f) => app.toggle_mod(&f),

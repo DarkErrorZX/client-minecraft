@@ -152,6 +152,35 @@ public final class BillingClient {
         call(true, "cosset", "u", player.toString().replace("-", ""), "key", key, "items", new com.google.gson.Gson().toJson(worn));
     }
 
+    /** Serverul pe care il vad prietenii mei cateva minute; gol = nu mai arat nimic. */
+    public void shareServer(java.util.UUID me, String key, String server, java.util.Collection<java.util.UUID> friends) throws IOException, InterruptedException {
+        call(true, "matset", "u", plain(me), "key", key, "server", server, "to", String.join(",", friends.stream().map(BillingClient::plain).toList()));
+    }
+
+    /** Serverele prietenilor care mi le arata. */
+    public java.util.Map<java.util.UUID, String> friendServers(java.util.UUID me, String key, java.util.Collection<java.util.UUID> friends) throws IOException, InterruptedException {
+        return read(call(true, "matget", "u", plain(me), "key", key, "of", String.join(",", friends.stream().map(BillingClient::plain).toList())), o -> {
+            java.util.Map<java.util.UUID, String> out = new java.util.HashMap<>();
+            for (java.util.UUID u : friends) if (o.has(plain(u))) out.put(u, o.get(plain(u)).getAsString());
+            return out;
+        });
+    }
+
+    private static String plain(java.util.UUID u) {
+        return u.toString().replace("-", "");
+    }
+
+    /** Versiunea clientului de pe site, sau gol; page este pagina de descarcare. */
+    public record Latest(String client, URI page) {}
+
+    public Latest latest() throws IOException, InterruptedException {
+        return read(call(15, false, "versions"), o -> {
+            JsonElement c = o.get("client");
+            String v = c == null || c.isJsonNull() ? "" : c.getAsJsonObject().get("version").getAsString();
+            return new Latest(v.matches("\\d{1,4}(\\.\\d{1,4}){1,3}") ? v : "", page(o));
+        });
+    }
+
     public void logout() throws IOException, InterruptedException {
         call(true, "logout");
     }

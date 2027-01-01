@@ -218,34 +218,69 @@ public final class Cosmetics {
         });
     }
 
-    private static void publish(Minecraft mc, String url) {
-        Map<String, String> worn = new HashMap<>();
-        if (progress.share()) own.forEach((s, c) -> worn.put(s.id(), c.id()));
-        UUID me = mc.getUser().getProfileId();
-        String name = mc.getUser().getName();
-        String session = mc.getUser().getAccessToken();
-        var mojang = mc.services().sessionService();
-        PanelStore.Login saved = PanelStore.load(KEY_FILE);
-        // Nu a aparut niciodata pe site si nici nu vrea: nu trimitem nimic.
-        if (worn.isEmpty() && saved == null) return;
-        run(SEND, () -> {
-            BillingClient site = new BillingClient(url, "");
-            String owner = url + "#" + me + "#" + name;
-            if (saved != null && saved.url().equals(owner)) {
-                try {
-                    site.cosmeticsUpdate(me, saved.key(), worn);
-                    return;
-                } catch (BillingClient.Unlinked e) {
-                    PanelStore.clear(KEY_FILE);
-                }
-            }
-            if (worn.isEmpty()) return;
+    /** O cerere semnata cu cheia jucatorului de pe site. */
+    public interface Signed<T> {
+        void with(T site, String key) throws Exception;
+    }
+
+    /** Cine este jucatorul pentru site, citit pe firul jocului. Cheia se ia o singura data, cu dovada de la Mojang, si se pastreaza. */
+    public record Identity(String url, UUID id, String name, String session, com.mojang.authlib.minecraft.SessionService mojang, Map<String, String> worn) {
+        private static final Object ONE = new Object();
+
+        /** Cheia ta nu ajunge din greseala in jurnale. */
+        @Override
+        public String toString() {
+            return "Identity[" + name + "]";
+        }
+
+        private String owner() {
+            return url + "#" + id + "#" + name;
+        }
+
+        private String saved() {
+            PanelStore.Login l = PanelStore.load(KEY_FILE);
+            return l != null && l.url().equals(owner()) ? l.key() : null;
+        }
+
+        private String fresh(BillingClient site) throws Exception {
             byte[] r = new byte[20];
             new SecureRandom().nextBytes(r);
             String nonce = HexFormat.of().formatHex(r);
-            mojang.joinServer(me, session, site.proof(nonce));
-            PanelStore.save(KEY_FILE, new PanelStore.Login(owner, site.cosmeticsPublish(name, nonce, worn)));
-        });
+            mojang.joinServer(id, session, site.proof(nonce));
+            String key = site.cosmeticsPublish(name, nonce, worn);
+            PanelStore.save(KEY_FILE, new PanelStore.Login(owner(), key));
+            return key;
+        }
+
+        public void call(Signed<BillingClient> what) throws Exception {
+            // O cheie noua o opreste pe cea veche, deci nu se cer doua deodata.
+            synchronized (ONE) {
+                BillingClient site = new BillingClient(url, "");
+                String key = saved();
+                if (key != null) {
+                    try {
+                        what.with(site, key);
+                        return;
+                    } catch (BillingClient.Unlinked e) {
+                        PanelStore.clear(KEY_FILE);
+                    }
+                }
+                what.with(site, fresh(site));
+            }
+        }
+    }
+
+    public static Identity identity(Minecraft mc, String url) {
+        Map<String, String> worn = new HashMap<>();
+        if (progress.share()) own.forEach((s, c) -> worn.put(s.id(), c.id()));
+        return new Identity(url, mc.getUser().getProfileId(), mc.getUser().getName(), mc.getUser().getAccessToken(), mc.services().sessionService(), Map.copyOf(worn));
+    }
+
+    private static void publish(Minecraft mc, String url) {
+        Identity who = identity(mc, url);
+        // Nu a aparut niciodata pe site si nici nu vrea: nu trimitem nimic.
+        if (who.worn().isEmpty() && PanelStore.load(KEY_FILE) == null) return;
+        run(SEND, () -> who.call((site, key) -> site.cosmeticsUpdate(who.id(), key, who.worn())));
     }
 
     // ---------- desenare ----------
@@ -289,7 +324,6 @@ public final class Cosmetics {
                         return;
                     }
                     case HAT -> {
-                        if (!state.headEquipment.isEmpty() && !c.id().equals("aureola")) return;
                         at = getParentModel().head;
                     }
                     case BACK -> {
@@ -306,6 +340,14 @@ public final class Cosmetics {
                 }
                 pose.pushPose();
                 if (at != null) at.translateAndRotate(pose);
+                // Peste armura cosmeticul se pune putin mai mare sau mai in spate, ca sa nu intre in ea.
+                if (slot == Slot.HAT && !state.headEquipment.isEmpty()) {
+                    pose.translate(0, -0.28f, 0);
+                    pose.scale(1.17f, 1.17f, 1.17f);
+                    pose.translate(0, 0.25f, 0);
+                } else if (slot == Slot.BACK && !state.chestEquipment.isEmpty()) {
+                    pose.translate(0, 0, 0.07f);
+                }
                 if (c.kind().equals("or3d")) {
                     Models.Model m = Models.of(c.draw().getFirst());
                     out.submitCustomGeometry(pose, RenderTypes.entityCutoutCull(MODELS_3D), (p, v) -> Shapes.model(m, m.solid(), slot, new Brush(p, v, light), t));
@@ -313,6 +355,7 @@ public final class Cosmetics {
                 } else {
                     out.submitCustomGeometry(pose, RenderTypes.entityCutout(Shapes.usesModels(c) ? MODELS : OR), (p, v) -> Shapes.draw(c, new Brush(p, v, light), t));
                 }
+                if (slot == Slot.AURA) out.submitCustomGeometry(pose, RenderTypes.entityCutout(MODELS), (p, v) -> Shapes.halo(c, new Brush(p, v, light), t));
                 if (slot == Slot.BALLOON) out.submitCustomGeometry(pose, RenderTypes.entityCutout(MODELS), (p, v) -> Shapes.string(c, new Brush(p, v, light), t));
                 pose.popPose();
             });

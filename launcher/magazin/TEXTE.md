@@ -11,6 +11,7 @@ MayaCraft Launcher este un launcher neoficial pentru clientul MayaCraft. Instale
 - Instalare și pornire dintr-un singur buton
 - Moduri de performanță incluse; poți adăuga și opri moduri
 - Fila Servere pentru clienții MayaCraft: starea serverului, pornire, oprire și repornire
+- Lumile, serverele și prietenii tăi Minecraft, fără să pornești jocul
 - Română și engleză
 
 Aplicația nu este un produs oficial Minecraft și nu este aprobată de Mojang sau Microsoft și nu are legătură cu acestea.
@@ -24,6 +25,7 @@ MayaCraft Launcher is an unofficial launcher for the MayaCraft client. It instal
 - Install and play from one button
 - Performance mods included; add mods or turn them off
 - Servers tab for MayaCraft hosting customers: server status, start, stop and restart
+- Your worlds, servers and Minecraft friends without starting the game
 - English and Romanian
 
 NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
@@ -56,7 +58,13 @@ Se pune pe o pagină publică de pe site, iar adresa ei în Partner Center. Cite
 >
 > **Skinul.** Dacă îți schimbi skinul sau pelerina din joc, imaginea aleasă pleacă la Mojang, în contul tău. Dacă sesiunea nu are skin, jocul îl caută la Mojang după numele de jucător. Launcherul cere de la Mojang skinul și pelerina contului tău, după ID-ul de jucător, ca să îți arate personajul; le păstrează pe calculator și le șterge când te deconectezi.
 >
-> **Descărcări.** Fișierele vin de la Mojang, Fabric, Modrinth și GitHub. Ca la orice descărcare, aceste servicii văd adresa ta IP.
+> **Prieteni.** Fila și ecranul Prieteni folosesc lista de prieteni a contului tău, ținută de Mojang. Dacă pornești în joc „Prietenii văd serverul meu”, jocul trimite la mayacraft.biz adresa serverului pe care joci și ID-urile prietenilor tăi acceptați; site-ul o arată doar lor și o uită la 5 minute după ce ieși. La început este oprit.
+>
+> **Maya FM.** Dacă ai aplicația Maya FM deschisă, jocul îi citește piesa și îi trimite comenzile, doar pe calculatorul tău. Coperțile pieselor se descarcă de la YouTube și SoundCloud.
+>
+> **Actualizări.** La pornire, launcherul și jocul întreabă mayacraft.biz ce versiune este cea mai nouă.
+>
+> **Descărcări.** Fișierele vin de la Mojang, Fabric, Modrinth, mayacraft.biz și GitHub. Ca la orice descărcare, aceste servicii văd adresa ta IP.
 >
 > **Discord.** Dacă aplicația Discord este deschisă, jocul îi spune, pe calculatorul tău, că joci MayaCraft, unde și în ce mod, iar Discord arată asta pe profilul tău. Adresa altor servere nu se trimite. Se oprește din modulul Discord al clientului.
 >

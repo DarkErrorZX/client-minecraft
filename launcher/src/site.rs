@@ -1,7 +1,9 @@
 //! Contul de pe site (modulul MayaClient din MayaBill): servere, facturi si magazin. Nu are nevoie de Minecraft si nu il porneste.
 use crate::fail::{Fail, Res};
-use crate::net::agent;
+use crate::net::{Hash, Job, agent};
+use crate::pack::Release;
 use serde_json::Value;
+use std::path::Path;
 use std::time::Duration;
 
 pub const SITE: &str = "https://mayacraft.biz";
@@ -88,7 +90,7 @@ impl All {
 }
 
 /// Semne care nu se vad sau intorc textul, bune de pacalit omul.
-fn hidden(c: char) -> bool {
+pub fn hidden(c: char) -> bool {
     matches!(c, '\u{ad}' | '\u{61c}' | '\u{180e}' | '\u{200b}'..='\u{200f}' | '\u{202a}'..='\u{202e}' | '\u{2060}'..='\u{206f}' | '\u{feff}')
 }
 /// Text de pe site, bun de scris pe ecran.
@@ -113,20 +115,43 @@ fn list<T>(v: &Value, f: impl Fn(&Value) -> Res<T>) -> Res<Vec<T>> {
 }
 
 impl Site {
-    /// Site-ul trimite doar cai; pagina deschisa ramane mereu pe adresa lui.
+    /// Ultimele versiuni puse pe site: (pachetul de moduri, launcherul). None = nu le ofera site-ul.
+    pub fn versions(&self, pack: &Path, kit: &Path) -> Res<(Option<Release>, Option<Release>)> {
+        let v = self.call("", "versions", None)?;
+        let one = |v: &Value, to: &Path| {
+            let version = v["version"].as_str().filter(|s| (1..=20).contains(&s.len()) && s.bytes().all(|b| b.is_ascii_digit() || b == b'.'))?;
+            let hash = v["sha256"].as_str().filter(|h| h.len() == 64 && h.bytes().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b)))?;
+            let job = Job::new(self.path(&v["file"]).ok()?, to.into(), v["size"].as_u64().filter(|n| (1..256 << 20).contains(n)), Hash::Sha256(hash.into())).checked();
+            Some(Release { version: version.into(), job: Some(job) })
+        };
+        Ok((one(&v["client"], pack), one(&v["launcher"], kit)))
+    }
+
+    /// Serverele prietenilor care au ales sa le arate: (ID, adresa).
+    pub fn mates(&self, me: &str, key: &str, of: &[&str]) -> Res<Vec<(String, String)>> {
+        let v = self.call("", "matget", Some(&[("u", me), ("key", key), ("of", &of.join(","))]))?;
+        Ok(v.as_object().into_iter().flatten().filter_map(|(k, a)| Some((k.clone(), crate::worlds::address(a.as_str()?)?))).collect())
+    }
+
     fn page(&self, v: &Value) -> Res<String> {
-        let p = v["page"].as_str().unwrap_or("");
+        self.path(&v["page"])
+    }
+    /// Site-ul trimite doar cai; adresa ramane mereu a lui.
+    fn path(&self, v: &Value) -> Res<String> {
+        let p = v.as_str().unwrap_or("");
         let ok = p.len() <= 300 && p.starts_with(|c: char| c.is_ascii_alphanumeric()) && p.bytes().all(|b| b.is_ascii_alphanumeric() || b"_./?=&%-".contains(&b)) && !p.contains("..") && !p.contains("//");
         if ok { Ok(format!("{}/{p}", self.base)) } else { Err(odd()) }
     }
 
     fn call(&self, token: &str, action: &str, form: Option<&[(&str, &str)]>) -> Res<Value> {
         let url = format!("{}/index.php?m=mayaclient&a={action}", self.base);
+        // La pornire nu asteptam mult dupa versiuni: exista si GitHub.
+        let limit = Some(Duration::from_secs(if action == "versions" { 8 } else { 60 }));
         let lost = |e: ureq::Error| Fail("SITENET", e.to_string());
         // Fara redirectionari: cheia nu pleaca niciodata spre alt site.
         let mut r = match form {
-            Some(f) => agent().post(&url).config().max_redirects(0).max_redirects_will_error(false).timeout_global(Some(Duration::from_secs(60))).build().header("X-Maya-Token", token).send_form(f.iter().copied()),
-            None => agent().get(&url).config().max_redirects(0).max_redirects_will_error(false).timeout_global(Some(Duration::from_secs(60))).build().header("X-Maya-Token", token).call(),
+            Some(f) => agent().post(&url).config().max_redirects(0).max_redirects_will_error(false).timeout_global(limit).build().header("X-Maya-Token", token).send_form(f.iter().copied()),
+            None => agent().get(&url).config().max_redirects(0).max_redirects_will_error(false).timeout_global(limit).build().header("X-Maya-Token", token).call(),
         }.map_err(lost)?;
         let code = r.status().as_u16();
         let b = r.body_mut().with_config().limit(4 << 20).read_to_vec().map_err(lost)?;

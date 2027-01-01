@@ -77,8 +77,10 @@ final class Brush {
         out.addVertex(at.x, at.y, at.z, 0xFF000000 | color, u / (sheetW > 0 ? sheetW : sheet), v / sheet, OverlayTexture.NO_OVERLAY, glow ? LightCoordsUtil.FULL_BRIGHT : light, normal.x, normal.y, normal.z);
     }
 
+    /** Ce lumineaza are normala in sus pe toate fetele, altfel laturile s-ar intuneca. */
     private void normal(float x, float y, float z) {
-        pose.last().transformNormal(x, y, z, normal);
+        if (glow) normal.set(up);
+        else pose.last().transformNormal(x, y, z, normal);
     }
 
     /** Cutie din colt; fiecare fata ia cate un pixel de material pentru fiecare pixel de model. */

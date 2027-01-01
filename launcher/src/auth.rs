@@ -189,6 +189,10 @@ impl Auth {
         }
     }
 
+    /// Fara internet, contul verificat in ultima luna poate porni jocul: merg lumile de pe calculator, nu si serverele online.
+    pub fn recent(a: &Account) -> bool {
+        a.until + 30 * 86400 > now()
+    }
     /// Jeton bun pentru joc, innoit daca expira in mai putin de o ora.
     pub fn fresh(&self, a: &Account) -> Res<Account> {
         if a.until > now() + 3600 { Ok(a.clone()) } else { self.token(&[("grant_type", "refresh_token"), ("refresh_token", &a.refresh)], &a.refresh) }

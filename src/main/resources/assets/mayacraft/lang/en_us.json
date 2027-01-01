@@ -4,5 +4,8 @@
   "key.mayacraft.zoom": "Zoom",
   "key.category.mayacraft.main": "MayaCraft",
   "key.mayacraft.freecam": "Freecam",
-  "key.mayacraft.gestures": "Gestures"
+  "key.mayacraft.gestures": "Gestures",
+  "key.mayacraft.music": "Music (Maya FM)",
+  "key.mayacraft.music_toggle": "Music: play / pause",
+  "key.mayacraft.music_next": "Music: next song"
 }

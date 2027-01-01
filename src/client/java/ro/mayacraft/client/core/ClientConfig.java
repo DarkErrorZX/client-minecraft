@@ -29,6 +29,7 @@ public final class ClientConfig {
         int deskScale;
         @SerializedName(value = "language", alternate = "deskLanguage")
         String language;
+        boolean friendServers;
         Map<String, ModuleState> modules = new LinkedHashMap<>();
         Map<String, String> boostBackup = new LinkedHashMap<>();
         Map<String, HostList.Entry> hostServers = new LinkedHashMap<>();
@@ -43,6 +44,8 @@ public final class ClientConfig {
     public int deskScale;
     /** Limba clientului, din Lang.CODES. */
     public String language = "ro";
+    /** Prietenii vad serverul pe care joc, iar eu pe al lor. Oprit pana cand jucatorul il porneste. */
+    public boolean friendServers;
 
     /** Setarile grafice dinainte de FPS Boost; gol cand este oprit. */
     public final Map<String, String> boostBackup = new LinkedHashMap<>();
@@ -76,6 +79,7 @@ public final class ClientConfig {
         if (data.serverName != null) config.serverName = data.serverName;
         if (data.serverAddress != null) config.serverAddress = data.serverAddress;
         if (data.language != null && Lang.CODES.contains(data.language)) config.language = data.language;
+        config.friendServers = data.friendServers;
         config.deskScale = Math.clamp(data.deskScale, 0, 16);
         if (data.boostBackup != null) config.boostBackup.putAll(data.boostBackup);
         if (data.hostServers != null) config.hostServers.putAll(data.hostServers);
@@ -130,6 +134,7 @@ public final class ClientConfig {
         data.serverAddress = serverAddress;
         data.deskScale = deskScale;
         data.language = language;
+        data.friendServers = friendServers;
         data.boostBackup = boostBackup;
         data.hostServers = hostServers;
         data.hostShow = hostShow;

@@ -267,12 +267,27 @@ pub struct Player<'a> {
     pub token: &'a str,
 }
 
+/// Unde ajunge jucatorul imediat dupa pornire.
+#[derive(Clone, PartialEq, Default, Debug)]
+pub enum Goal {
+    #[default]
+    Menu,
+    Server(String),
+    /// Folderul lumii.
+    World(String),
+}
+
 /// Porneste jocul separat de launcher. Iesirea merge intr-un fisier, ca sa se vada de ce a cazut.
-pub fn launch(i: &Install, p: &Player, client_id: &str, game: &Path, log: &Path) -> Res<Child> {
+pub fn launch(i: &Install, p: &Player, client_id: &str, goal: &Goal, game: &Path, log: &Path) -> Res<Child> {
     let vars = [("${auth_player_name}", p.name), ("${auth_uuid}", p.id), ("${auth_access_token}", p.token), ("${auth_xuid}", ""), ("${clientid}", client_id)];
     let out = File::create(log)?;
     let mut c = Command::new(&i.java);
     c.args(i.argv.iter().map(|a| vars.iter().find(|v| v.0 == a).map_or(a.as_str(), |v| v.1)));
+    match goal {
+        Goal::Menu => {}
+        Goal::Server(a) => drop(c.args(["--quickPlayMultiplayer", a])),
+        Goal::World(w) => drop(c.args(["--quickPlaySingleplayer", w])),
+    }
     // Optiuni Java puse in sistem de alt program: ar putea incarca orice cod in joc, langa contul jucatorului.
     for k in ["JAVA_TOOL_OPTIONS", "_JAVA_OPTIONS", "JDK_JAVA_OPTIONS", "CLASSPATH"] {
         c.env_remove(k);
@@ -340,7 +355,7 @@ mod tests {
         let i = install(&d.join("minecraft"), &d.join("joc"), "26.4.1", "0.20.1", 3, &c).unwrap();
         crate::pack::Pack::read(crate::app::PACK).unwrap().sync(&d.join("joc"), &d.join("pachet.json"), &c).unwrap();
         let id = "0".repeat(32);
-        let p = launch(&i, &Player { name: "Proba", id: &id, token: "0" }, "", &d.join("joc"), &d.join("joc.txt")).unwrap();
+        let p = launch(&i, &Player { name: "Proba", id: &id, token: "0" }, "", &Goal::Menu, &d.join("joc"), &d.join("joc.txt")).unwrap();
         fs::write(d.join("pid"), p.id().to_string()).unwrap();
     }
 

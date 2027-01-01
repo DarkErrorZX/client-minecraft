@@ -17,8 +17,6 @@ import java.util.Set;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.ExternalTextureProvider;
-import net.minecraft.client.renderer.texture.TextureResources;
 import net.minecraft.client.resources.DefaultPlayerSkin;
 import net.minecraft.core.ClientAsset;
 import net.minecraft.resources.Identifier;
@@ -29,6 +27,7 @@ import ro.mayacraft.client.MayaCraftClient;
 import ro.mayacraft.client.core.PanelClient.PanelException;
 import ro.mayacraft.client.core.SkinApi;
 import ro.mayacraft.client.core.SkinFile;
+import ro.mayacraft.client.ui.Ui;
 
 /** Skinul jucatorului de la acest calculator, gasit dupa contul lui, si colectia lui de skinuri. */
 public final class Skins {
@@ -144,7 +143,7 @@ public final class Skins {
         Identifier id = Identifier.fromNamespaceAndPath("mayacraft", name);
         if (READY.add(name)) {
             try (NativeImage image = NativeImage.read(png)) {
-                Minecraft.getInstance().getTextureManager().registerProvider(id, new ExternalTextureProvider(TextureResources.from2dImage(id::toString, image)));
+                Ui.upload(id, image);
             } catch (IOException e) {
                 throw new IllegalStateException(e);
             }

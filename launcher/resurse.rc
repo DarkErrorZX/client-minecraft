@@ -1,7 +1,7 @@
 1 ICON "assets/icon.ico"
 1 VERSIONINFO
-FILEVERSION 1,2,7,0
-PRODUCTVERSION 1,2,7,0
+FILEVERSION 1,3,0,0
+PRODUCTVERSION 1,3,0,0
 BEGIN
   BLOCK "StringFileInfo"
   BEGIN
@@ -9,9 +9,9 @@ BEGIN
     BEGIN
       VALUE "CompanyName", "MayaCraft"
       VALUE "FileDescription", "MayaCraft Launcher"
-      VALUE "FileVersion", "1.2.7"
+      VALUE "FileVersion", "1.3.0"
       VALUE "ProductName", "MayaCraft Launcher"
-      VALUE "ProductVersion", "1.2.7"
+      VALUE "ProductVersion", "1.3.0"
       VALUE "OriginalFilename", "MayaCraft Launcher.exe"
     END
   END

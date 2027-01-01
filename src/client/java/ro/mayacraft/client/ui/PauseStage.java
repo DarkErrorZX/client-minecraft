@@ -21,9 +21,11 @@ public final class PauseStage {
             int bottom = Math.min(h - 8, h / 2 + 110);
             int top = Math.max(26, bottom - 210);
             var add = Screens.getWidgets(screen);
-            add.add(new PlayerStage(left, top, room, bottom - 48 - top, mc.getUser().getName(), Skins::own, () -> Cosmetics.progress().worn()));
-            add.add(new MayaButton(left, bottom - 44, room, 20, "Skinuri", "singleplayer", MayaButton.Style.DARK, () -> mc.gui.setScreen(new SkinScreen(screen))));
-            add.add(new MayaButton(left, bottom - 22, room, 20, "Cosmetice", "item/nether_star", MayaButton.Style.DARK, () -> mc.gui.setScreen(new CosmeticsScreen(screen))));
+            add.add(new PlayerStage(left, top, room, bottom - 70 - top, mc.getUser().getName(), Skins::own, () -> Cosmetics.progress().worn()));
+            add.add(new MayaButton(left, bottom - 66, room, 20, "Skinuri", "singleplayer", MayaButton.Style.DARK, () -> mc.gui.setScreen(new SkinScreen(screen))));
+            add.add(new MayaButton(left, bottom - 44, room, 20, "Cosmetice", "item/nether_star", MayaButton.Style.DARK, () -> mc.gui.setScreen(new CosmeticsScreen(screen))));
+            add.add(new MayaButton(left, bottom - 22, room - 24, 20, "Prieteni", "players", MayaButton.Style.DARK, () -> mc.gui.setScreen(new FriendsScreen(screen))));
+            add.add(new MayaButton(left + room - 20, bottom - 22, 20, 20, "Muzică", "music", MayaButton.Style.ICON, () -> mc.gui.setScreen(new MusicScreen(screen))));
         });
     }
 }
